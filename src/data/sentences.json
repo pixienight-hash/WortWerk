@@ -9,17 +9,20 @@
       "en": "Could you please pass me the salt?"
     },
     "usage": "Ευγενικό αίτημα στο τραπέζι ή σε καθημερινή περίσταση.",
+    "usageEn": "Polite request at the dining table or in an everyday situation.",
     "context": "Am Esstisch",
     "grammar": "Konjunktiv II – höfliche Bitte (könnten + Dativ + Akkusativ)",
     "structure": "Könnten Sie mir bitte + [Akkusativ] + reichen?",
     "examples": [
       {
         "de": "Entschuldigung, könnten Sie mir bitte das Salz reichen?",
-        "el": "Συγγνώμη, θα μπορούσατε να μου δώσετε το αλάτι, παρακαλώ;"
+        "el": "Συγγνώμη, θα μπορούσατε να μου δώσετε το αλάτι, παρακαλώ;",
+        "en": "Excuse me, could you please pass me the salt?"
       },
       {
         "de": "Könnten Sie mir bitte die Speisekarte reichen?",
-        "el": "Θα μπορούσατε να μου δώσετε τον κατάλογο, παρακαλώ;"
+        "el": "Θα μπορούσατε να μου δώσετε τον κατάλογο, παρακαλώ;",
+        "en": "Could you please hand me the menu?"
       }
     ],
     "alternatives": [
@@ -30,6 +33,7 @@
       "das Salz herüberreichen"
     ],
     "memoryHook": "reichen = φτάνω/δίνω με το χέρι (όπως αγγλ. reach).",
+    "memoryHookEn": "reichen = reach / hand over (cognate with English 'reach').",
     "tags": ["Alltag", "Essen", "Höflichkeit"],
     "learning": {
       "status": "new",
@@ -49,13 +53,15 @@
       "en": "Squaring the circle (an impossible task)."
     },
     "usage": "Χρησιμοποιείται για ένα πρόβλημα που μοιάζει άλυτο ή αντιφατικό.",
+    "usageEn": "Used for a problem that seems unsolvable or inherently contradictory.",
     "context": "Diskussion / Arbeitsalltag",
     "grammar": "Genitivattribut (die Quadratur + des Kreises)",
     "structure": "die Quadratur + [Genitiv]",
     "examples": [
       {
         "de": "Alle Wünsche gleichzeitig zu erfüllen, ist die Quadratur des Kreises.",
-        "el": "Το να ικανοποιήσει κανείς όλες τις επιθυμίες ταυτόχρονα είναι ο τετραγωνισμός του κύκλου."
+        "el": "Το να ικανοποιήσει κανείς όλες τις επιθυμίες ταυτόχρονα είναι ο τετραγωνισμός του κύκλου.",
+        "en": "Fulfilling everyone's wishes at the same time is squaring the circle."
       }
     ],
     "alternatives": [
@@ -65,6 +71,7 @@
       "ein Ding der Unmöglichkeit"
     ],
     "memoryHook": "Ακριβής αντιστοιχία με τα ελληνικά: τετραγωνισμός (Quadratur) του κύκλου (des Kreises).",
+    "memoryHookEn": "Direct equivalent to English: squaring (Quadratur) the circle (des Kreises).",
     "tags": ["Redewendung", "Bildungssprache", "C1"],
     "learning": {
       "status": "new",
@@ -84,13 +91,15 @@
       "en": "Just made it in time!"
     },
     "usage": "Αυθόρμητη ανακούφιση όταν προλαβαίνεις κάτι την τελευταία στιγμή.",
+    "usageEn": "Spontaneous expression of relief when you make it at the very last moment.",
     "context": "Am Bahnhof / Bei einer Frist",
     "grammar": "Ellipse im Perfekt (Ich habe es gerade noch geschafft.)",
     "structure": "Gerade noch + [Partizip II]!",
     "examples": [
       {
         "de": "Der Zug fährt gleich ab – gerade noch geschafft!",
-        "el": "Το τρένο φεύγει τώρα – ίσα-ίσα που το πρόλαβα!"
+        "el": "Το τρένο φεύγει τώρα – ίσα-ίσα που το πρόλαβα!",
+        "en": "The train is about to leave – just made it!"
       }
     ],
     "alternatives": [
@@ -101,6 +110,7 @@
       "auf den letzten Drücker"
     ],
     "memoryHook": "gerade noch = μόλις και μετά βίας · geschafft = τα κατάφερα.",
+    "memoryHookEn": "gerade noch = just barely · geschafft = managed / made it.",
     "tags": ["Alltag", "Zeit", "Spontan"],
     "learning": {
       "status": "new",
@@ -120,13 +130,15 @@
       "en": "May I bother you for a moment?"
     },
     "usage": "Ευγενική προσέγγιση πριν απευθύνεις ερώτηση σε κάποιον που απασχολείται.",
+    "usageEn": "Polite opening before asking someone who is busy a quick question.",
     "context": "Im Büro / In der Öffentlichkeit",
     "grammar": "Modalverb dürfen im Präsens + Akkusativ (Sie) + Infinitiv",
     "structure": "Darf ich + [Person im Akkusativ] + kurz + [Infinitiv]?",
     "examples": [
       {
         "de": "Entschuldigung, darf ich Sie kurz stören? Ich habe eine kurze Frage.",
-        "el": "Συγγνώμη, μπορώ να σας ενοχλήσω για λίγο; Έχω μια σύντομη ερώτηση."
+        "el": "Συγγνώμη, μπορώ να σας ενοχλήσω για λίγο; Έχω μια σύντομη ερώτηση.",
+        "en": "Excuse me, may I bother you for a moment? I have a quick question."
       }
     ],
     "alternatives": [
@@ -137,6 +149,7 @@
       "kurz unterbrechen"
     ],
     "memoryHook": "darf ich = επιτρέπεται να · kurz = για λίγο · stören = ενοχλώ.",
+    "memoryHookEn": "darf ich = may I · kurz = briefly · stören = disturb / bother.",
     "tags": ["Höflichkeit", "Büro", "Alltag"],
     "learning": {
       "status": "new",
@@ -156,13 +169,15 @@
       "en": "Could you please let me out for a moment?"
     },
     "usage": "Όταν θέλεις να βγεις από κάθισμα σε τρένο, λεωφορείο, αεροπλάνο ή σειρά καθισμάτων.",
+    "usageEn": "Used when you need to get past someone from a seat on a train, bus, plane, or row of seats.",
     "context": "In der Bahn / Im Kino",
     "grammar": "Konjunktiv II + trennbares Verb (herauslassen) am Satzende",
     "structure": "Könnten Sie mich bitte kurz + [Infinitiv]?",
     "examples": [
       {
         "de": "Ich muss an der nächsten Station aussteigen. Könnten Sie mich bitte kurz herauslassen?",
-        "el": "Πρέπει να κατέβω στην επόμενη στάση. Θα μπορούσατε να με αφήσετε να βγω, παρακαλώ;"
+        "el": "Πρέπει να κατέβω στην επόμενη στάση. Θα μπορούσατε να με αφήσετε να βγω, παρακαλώ;",
+        "en": "I have to get off at the next stop. Could you please let me out for a moment?"
       }
     ],
     "alternatives": [
@@ -174,6 +189,7 @@
       "vorbeilassen"
     ],
     "memoryHook": "heraus + lassen = αφήνω να βγει προς τα έξω.",
+    "memoryHookEn": "heraus (out) + lassen (let) = let someone out.",
     "tags": ["Unterwegs", "Verkehr", "Höflichkeit"],
     "learning": {
       "status": "new",
@@ -193,13 +209,15 @@
       "en": "Duties and rights."
     },
     "usage": "Σταθερό ζεύγος λέξεων σε συμβόλαια, νόμους, εργασιακό και κοινωνικό πλαίσιο.",
+    "usageEn": "Fixed binomial pair used in contracts, laws, workplace, and civic contexts.",
     "context": "Vertrag / Gesellschaft / Arbeit",
     "grammar": "Zwillingsformel (Pluralformen ohne Artikel)",
     "structure": "[Nomen Plural] und [Nomen Plural]",
     "examples": [
       {
         "de": "Im Arbeitsvertrag stehen alle Pflichten und Rechte klar beschrieben.",
-        "el": "Στο συμβόλαιο εργασίας περιγράφονται καθαρά όλες οι υποχρεώσεις και τα δικαιώματα."
+        "el": "Στο συμβόλαιο εργασίας περιγράφονται καθαρά όλες οι υποχρεώσεις και τα δικαιώματα.",
+        "en": "All duties and rights are clearly set out in the employment contract."
       }
     ],
     "alternatives": [
@@ -209,6 +227,7 @@
       "Aufgaben und Ansprüche"
     ],
     "memoryHook": "die Pflicht (υποχρέωση) + das Recht (δικαίωμα) — κλασικό δίδυμο.",
+    "memoryHookEn": "die Pflicht (duty) + das Recht (right) — a classic fixed pair.",
     "tags": ["Recht", "Beruf", "B1"],
     "learning": {
       "status": "new",
@@ -228,13 +247,15 @@
       "en": "That completely depends."
     },
     "usage": "Όταν δεν υπάρχει μία απόλυτη απάντηση ναι ή όχι και όλα εξαρτώνται από τις συνθήκες.",
+    "usageEn": "Used when there is no simple yes-or-no answer and everything depends on the circumstances.",
     "context": "Im Gespräch / Bei einer Entscheidung",
     "grammar": "Verb mit Präposition: ankommen auf + Akkusativ (Pronominaladverb darauf)",
     "structure": "Das kommt (ganz) darauf an (+ Nebensatz).",
     "examples": [
       {
         "de": "Kommst du morgen mit? – Das kommt ganz darauf an, wie das Wetter wird.",
-        "el": "Θα έρθεις μαζί αύριο; – Εξαρτάται απόλυτα από το πώς θα είναι ο καιρός."
+        "el": "Θα έρθεις μαζί αύριο; – Εξαρτάται απόλυτα από το πώς θα είναι ο καιρός.",
+        "en": "Are you coming along tomorrow? – That completely depends on how the weather turns out."
       }
     ],
     "alternatives": [
@@ -245,6 +266,7 @@
       "abhängen von"
     ],
     "memoryHook": "ankommen auf = εξαρτώμαι από · darauf = σε αυτό.",
+    "memoryHookEn": "ankommen auf = depend on · darauf = on that.",
     "tags": ["Gespräch", "Alltag", "B1"],
     "learning": {
       "status": "new",
@@ -264,13 +286,15 @@
       "en": "Don't mention it! / No problem at all!"
     },
     "usage": "Ευγενική απάντηση σε ένα «ευχαριστώ».",
+    "usageEn": "Polite response to someone saying thank you.",
     "context": "Nach einem Dankeschön",
     "grammar": "Negation mit kein + Nomen (die Ursache)",
     "structure": "Keine Ursache!",
     "examples": [
       {
         "de": "Vielen Dank für deine Hilfe! – Keine Ursache!",
-        "el": "Ευχαριστώ πολύ για τη βοήθειά σου! – Δεν κάνει τίποτα!"
+        "el": "Ευχαριστώ πολύ για τη βοήθειά σου! – Δεν κάνει τίποτα!",
+        "en": "Thank you very much for your help! – Don't mention it!"
       }
     ],
     "alternatives": [
@@ -281,6 +305,7 @@
       "Kein Problem"
     ],
     "memoryHook": "Ursache = αιτία/λόγος → «δεν υπάρχει λόγος (να ευχαριστείς)».",
+    "memoryHookEn": "Ursache = cause/reason → literally 'no cause (to thank me)'.",
     "tags": ["Höflichkeit", "Alltag"],
     "learning": {
       "status": "new",
@@ -300,13 +325,15 @@
       "en": "Would you have a moment for me?"
     },
     "usage": "Ευγενική ερώτηση σε συνάδελφο, προϊστάμενο ή υπάλληλο πριν από μια συζήτηση.",
+    "usageEn": "Polite question to a colleague, manager, or staff member before starting a conversation.",
     "context": "Am Arbeitsplatz / Beratung",
     "grammar": "Konjunktiv II von haben (hätten) + Akkusativ (einen Moment)",
     "structure": "Hätten Sie + [Zeitangabe] + Zeit für + [Akkusativ]?",
     "examples": [
       {
         "de": "Guten Tag Frau Weber, hätten Sie einen Moment Zeit für mich?",
-        "el": "Καλημέρα κυρία Βέμπερ, θα είχατε μια στιγμή χρόνο για μένα;"
+        "el": "Καλημέρα κυρία Βέμπερ, θα είχατε μια στιγμή χρόνο για μένα;",
+        "en": "Good day Ms. Weber, would you have a moment for me?"
       }
     ],
     "alternatives": [
@@ -317,6 +344,7 @@
       "einen Augenblick Zeit haben"
     ],
     "memoryHook": "hätten = θα είχατε (πιο ευγενικό από το haben).",
+    "memoryHookEn": "hätten = would have (softer and more polite than 'haben').",
     "tags": ["Beruf", "Höflichkeit", "B1"],
     "learning": {
       "status": "new",
@@ -336,13 +364,15 @@
       "en": "I will get back to you as soon as I know more."
     },
     "usage": "Επαγγελματική διατύπωση σε e-mail, τηλέφωνο ή συνάντηση όταν εκκρεμεί μια πληροφορία.",
+    "usageEn": "Professional phrasing in emails, calls, or meetings when you are waiting on further information.",
     "context": "E-Mail / Telefonat im Beruf",
     "grammar": "Reflexives Verb (sich melden bei + Dativ) + temporaler Nebensatz mit sobald",
     "structure": "Ich melde mich bei [Dativ], sobald + [Nebensatz].",
     "examples": [
       {
         "de": "Vielen Dank für Ihre Anfrage. Ich melde mich bei Ihnen, sobald ich mehr weiß.",
-        "el": "Ευχαριστώ πολύ για το αίτημά σας. Θα επικοινωνήσω μαζί σας μόλις μάθω περισσότερα."
+        "el": "Ευχαριστώ πολύ για το αίτημά σας. Θα επικοινωνήσω μαζί σας μόλις μάθω περισσότερα.",
+        "en": "Thank you very much for your inquiry. I will get back to you as soon as I know more."
       }
     ],
     "alternatives": [
@@ -353,6 +383,7 @@
       "Rückmeldung geben"
     ],
     "memoryHook": "sich melden = δίνω σημείο ζωής/επικοινωνώ · sobald = μόλις.",
+    "memoryHookEn": "sich melden = get in touch / report back · sobald = as soon as.",
     "tags": ["Beruf", "E-Mail", "Kommunikation"],
     "learning": {
       "status": "new",
@@ -372,13 +403,15 @@
       "en": "Thank you in advance for your support."
     },
     "usage": "Κλασικό ευγενικό κλείσιμο σε επαγγελματικά e-mail όταν ζητάμε βοήθεια ή ενέργεια.",
+    "usageEn": "Classic polite closing in business emails when requesting help or action.",
     "context": "Geschäftliche E-Mail",
     "grammar": "Präpositionalphrase (im Voraus) + für + Akkusativ",
     "structure": "Vielen Dank im Voraus für + [Akkusativ].",
     "examples": [
       {
         "de": "Bitte senden Sie mir die Unterlagen bis Freitag. Vielen Dank im Voraus für Ihre Unterstützung.",
-        "el": "Παρακαλώ στείλτε μου τα έγγραφα μέχρι την Παρασκευή. Σας ευχαριστώ εκ των προτέρων για την υποστήριξή σας."
+        "el": "Παρακαλώ στείλτε μου τα έγγραφα μέχρι την Παρασκευή. Σας ευχαριστώ εκ των προτέρων για την υποστήριξή σας.",
+        "en": "Please send me the documents by Friday. Thank you in advance for your support."
       }
     ],
     "alternatives": [
@@ -388,6 +421,7 @@
       "besten Dank im Voraus"
     ],
     "memoryHook": "im Voraus = εκ των προτέρων (vor + aus).",
+    "memoryHookEn": "im Voraus = in advance (vor + aus = ahead of time).",
     "tags": ["Beruf", "E-Mail", "B2"],
     "learning": {
       "status": "new",
@@ -407,13 +441,15 @@
       "en": "It is worth planning ahead early."
     },
     "usage": "Μοτίβο πρότασης για να δώσεις μια πρακτική συμβουλή ή αξιολόγηση.",
+    "usageEn": "Sentence pattern for giving practical advice or making an evaluation.",
     "context": "Ratgeber / Planung / Beruf",
     "grammar": "Unpersönliches Verb (es lohnt sich) + Infinitivsatz mit zu",
     "structure": "Es lohnt sich, + [Angabe] + zu + [Infinitiv].",
     "examples": [
       {
         "de": "Gerade vor großen Projekten lohnt es sich, frühzeitig zu planen.",
-        "el": "Ειδικά πριν από μεγάλα έργα αξίζει τον κόπο να προγραμματίζει κανείς έγκαιρα."
+        "el": "Ειδικά πριν από μεγάλα έργα αξίζει τον κόπο να προγραμματίζει κανείς έγκαιρα.",
+        "en": "Especially before major projects, it is worth planning ahead early."
       }
     ],
     "alternatives": [
@@ -423,6 +459,7 @@
       "sich auszahlen"
     ],
     "memoryHook": "der Lohn = ανταμοιβή/μισθός → es lohnt sich = αποδίδει/αξίζει.",
+    "memoryHookEn": "der Lohn = reward/wage → es lohnt sich = it pays off / is worthwhile.",
     "tags": ["Satzmuster", "B2", "Planung"],
     "learning": {
       "status": "new",
@@ -442,13 +479,15 @@
       "en": "The sooner we start, the faster we will finish."
     },
     "usage": "Εκφράζει αναλογική σχέση αιτίας-αποτελέσματος (όσο... τόσο...).",
+    "usageEn": "Expresses a proportional cause-and-effect relationship ('the more..., the more...').",
     "context": "Teamarbeit / Zeitmanagement",
     "grammar": "Zweiteilige Konjunktion je ... desto (Nebensatz + Komparativ + Verb)",
     "structure": "Je + [Komparativ] + [Nebensatz], desto + [Komparativ] + [Verb] + [Subjekt].",
     "examples": [
       {
         "de": "Lass uns loslegen – je eher wir anfangen, desto schneller sind wir fertig.",
-        "el": "Ας ξεκινήσουμε – όσο πιο νωρίς ξεκινήσουμε, τόσο πιο γρήγορα θα τελειώσουμε."
+        "el": "Ας ξεκινήσουμε – όσο πιο νωρίς ξεκινήσουμε, τόσο πιο γρήγορα θα τελειώσουμε.",
+        "en": "Let's get going – the sooner we start, the faster we'll finish."
       }
     ],
     "alternatives": [
@@ -458,6 +497,7 @@
       "je ... umso ..."
     ],
     "memoryHook": "je = όσο (ρήμα στο τέλος) · desto = τόσο (ρήμα αμέσως μετά το συγκριτικό).",
+    "memoryHookEn": "je = the [comparative] (verb at the end) · desto = the [comparative] (verb right after the comparative).",
     "tags": ["Satzmuster", "Grammatik", "B1"],
     "learning": {
       "status": "new",
@@ -477,13 +517,15 @@
       "en": "To get straight to the point / sum something up precisely."
     },
     "usage": "Όταν κάποιος διατυπώνει μια σκέψη καθαρά, σύντομα και εύστοχα.",
+    "usageEn": "Used when someone expresses an idea clearly, concisely, and spot-on.",
     "context": "Präsentation / Diskussion",
     "grammar": "Feste Verb-Nomen-Verbindung (auf + Akkusativ + bringen)",
     "structure": "[Akkusativ] auf den Punkt bringen",
     "examples": [
       {
         "de": "Du hast das Problem wirklich auf den Punkt gebracht.",
-        "el": "Εντόπισες και διατύπωσες το πρόβλημα ακριβώς στην ουσία του."
+        "el": "Εντόπισες και διατύπωσες το πρόβλημα ακριβώς στην ουσία του.",
+        "en": "You really summed up the problem right to the point."
       }
     ],
     "alternatives": [
@@ -493,6 +535,7 @@
       "treffend formulieren"
     ],
     "memoryHook": "auf den Punkt = ακριβώς στο σημείο / στο κέντρο του στόχου.",
+    "memoryHookEn": "auf den Punkt = right on the dot / straight to the core of the matter.",
     "tags": ["Redewendung", "Kommunikation", "B2"],
     "learning": {
       "status": "new",
@@ -512,13 +555,15 @@
       "en": "On the whole / All in all, I am satisfied."
     },
     "usage": "Για συνολική αποτίμηση μιας εμπειρίας ή ενός αποτελέσματος παρά τις μικρές λεπτομέρειες.",
+    "usageEn": "Used for an overall assessment of an experience or result despite minor flaws.",
     "context": "Feedback / Bewertung",
     "grammar": "Substantivierte Adjektive im Dativ (im Großen und Ganzen)",
     "structure": "Im Großen und Ganzen + [Verb] + [Subjekt] + ...",
     "examples": [
       {
         "de": "Es gab kleine Verzögerungen, aber im Großen und Ganzen bin ich zufrieden.",
-        "el": "Υπήρξαν μικρές καθυστερήσεις, αλλά σε γενικές γραμμές είμαι ικανοποιημένος."
+        "el": "Υπήρξαν μικρές καθυστερήσεις, αλλά σε γενικές γραμμές είμαι ικανοποιημένος.",
+        "en": "There were minor delays, but on the whole I am satisfied."
       }
     ],
     "alternatives": [
@@ -529,6 +574,7 @@
       "insgesamt"
     ],
     "memoryHook": "groß (μεγάλο) + ganz (όλο) → βλέποντας τη μεγάλη εικόνα.",
+    "memoryHookEn": "groß (large) + ganz (whole) → looking at the big picture.",
     "tags": ["Ausdruck", "Feedback", "B2"],
     "learning": {
       "status": "new",
@@ -548,13 +594,15 @@
       "en": "That is beyond question / undisputed."
     },
     "usage": "Τονίζει ότι κάτι είναι απολύτως σίγουρο και δεν χωράει αμφιβολία.",
+    "usageEn": "Emphasizes that something is completely certain and leaves no room for doubt.",
     "context": "Argumentation / Meeting",
     "grammar": "Feste Verbindung mit Präposition außer + Dativ (ohne Artikel)",
     "structure": "[Subjekt] steht außer Frage.",
     "examples": [
       {
         "de": "Dass wir Qualität liefern müssen, steht außer Frage.",
-        "el": "Ότι πρέπει να προσφέρουμε ποιότητα είναι αναμφισβήτητο."
+        "el": "Ότι πρέπει να προσφέρουμε ποιότητα είναι αναμφισβήτητο.",
+        "en": "That we must deliver quality is beyond question."
       }
     ],
     "alternatives": [
@@ -565,6 +613,7 @@
       "unbestritten"
     ],
     "memoryHook": "außer Frage = έξω από κάθε ερώτηση/αμφιβολία.",
+    "memoryHookEn": "außer Frage = literally 'outside of question' (beyond doubt).",
     "tags": ["Argumentation", "B2", "Beruf"],
     "learning": {
       "status": "new",
@@ -584,13 +633,15 @@
       "en": "I have lost track / lost the overview."
     },
     "usage": "Όταν υπάρχουν υπερβολικά πολλές πληροφορίες, εργασίες ή λεπτομέρειες ταυτόχρονα.",
+    "usageEn": "Used when there are too many pieces of information, tasks, or details to keep track of at once.",
     "context": "Im Büro / Beim Lernen",
     "grammar": "Perfekt mit haben + verlieren → verloren",
     "structure": "Ich habe den Überblick (über + Akk.) verloren.",
     "examples": [
       {
         "de": "Bei so vielen E-Mails habe ich langsam den Überblick verloren.",
-        "el": "Με τόσα πολλά e-mail έχω αρχίσει να χάνω τη γενική εικόνα."
+        "el": "Με τόσα πολλά e-mail έχω αρχίσει να χάνω τη γενική εικόνα.",
+        "en": "With so many emails, I have gradually lost track."
       }
     ],
     "alternatives": [
@@ -600,6 +651,7 @@
       "den Faden verlieren"
     ],
     "memoryHook": "über (από πάνω) + Blick (βλέμμα) = η εποπτική ματιά.",
+    "memoryHookEn": "über (over) + Blick (view/glance) = an overview.",
     "tags": ["Alltag", "Arbeit", "B1"],
     "learning": {
       "status": "new",
@@ -619,13 +671,15 @@
       "en": "We have to find a joint solution."
     },
     "usage": "Εποικοδομητική φράση σε διαφωνία, διαπραγμάτευση ή συνεργασία.",
+    "usageEn": "Constructive phrase used during a disagreement, negotiation, or collaboration.",
     "context": "Konfliktlösung / Teamgespräch",
     "grammar": "Modalverb müssen + Akkusativ (eine gemeinsame Lösung) + Infinitiv",
     "structure": "Wir müssen + [Akkusativ] + finden.",
     "examples": [
       {
         "de": "Streiten hilft nicht weiter – wir müssen eine gemeinsame Lösung finden.",
-        "el": "Ο καβγάς δεν βοηθάει – πρέπει να βρούμε μια κοινή λύση."
+        "el": "Ο καβγάς δεν βοηθάει – πρέπει να βρούμε μια κοινή λύση.",
+        "en": "Arguing doesn't help – we have to find a joint solution."
       }
     ],
     "alternatives": [
@@ -635,6 +689,7 @@
       "einen Kompromiss schließen"
     ],
     "memoryHook": "gemeinsam = από κοινού · die Lösung = η λύση.",
+    "memoryHookEn": "gemeinsam = joint/shared · die Lösung = the solution.",
     "tags": ["Beruf", "Gespräch", "B1"],
     "learning": {
       "status": "new",
@@ -654,13 +709,15 @@
       "en": "Could you please repeat that one more time?"
     },
     "usage": "Όταν δεν άκουσες ή δεν κατάλαβες καθαρά τι είπε ο συνομιλητής σου.",
+    "usageEn": "Used when you didn't hear or clearly understand what the other person said.",
     "context": "Am Telefon / Im Unterricht / Im Gespräch",
     "grammar": "Konjunktiv II (könnten) + untrennbares Verb wiederholen",
     "structure": "Könnten Sie [Objekt] bitte noch einmal + [Infinitiv]?",
     "examples": [
       {
         "de": "Die Verbindung war schlecht. Könnten Sie das bitte noch einmal wiederholen?",
-        "el": "Η γραμμή είχε παράσιτα. Θα μπορούσατε να το επαναλάβετε άλλη μία φορά, παρακαλώ;"
+        "el": "Η γραμμή είχε παράσιτα. Θα μπορούσατε να το επαναλάβετε άλλη μία φορά, παρακαλώ;",
+        "en": "The connection was bad. Could you please repeat that one more time?"
       }
     ],
     "alternatives": [
@@ -670,6 +727,7 @@
       "nochmals sagen"
     ],
     "memoryHook": "wieder (ξανά) + holen (φέρνω) = επαναλαμβάνω.",
+    "memoryHookEn": "wieder (again) + holen (fetch/bring) = repeat.",
     "tags": ["Höflichkeit", "Telefon", "Alltag"],
     "learning": {
       "status": "new",
@@ -689,13 +747,15 @@
       "en": "From my perspective, there is a lot to be said for it."
     },
     "usage": "Εκλεπτυσμένος τρόπος να στηρίξεις μια πρόταση σε συζήτηση, σύσκεψη ή δοκίμιο.",
+    "usageEn": "Refined way to support a proposal in a discussion, meeting, or essay.",
     "context": "Meeting / Debatte / Aufsatz",
     "grammar": "Präpositionalphrase (aus + Dativ) + sprechen für (Pronominaladverb dafür)",
     "structure": "Aus meiner Sicht spricht vieles + [dafür / dagegen].",
     "examples": [
       {
         "de": "Aus meiner Sicht spricht vieles dafür, das Projekt schrittweise einzuführen.",
-        "el": "Κατά την άποψή μου υπάρχουν πολλά υπέρ του να εφαρμοστεί το έργο σταδιακά."
+        "el": "Κατά την άποψή μου υπάρχουν πολλά υπέρ του να εφαρμοστεί το έργο σταδιακά.",
+        "en": "From my perspective, there is a lot to be said for rolling out the project step by step."
       }
     ],
     "alternatives": [
@@ -706,6 +766,7 @@
       "aus meiner Perspektive"
     ],
     "memoryHook": "sprechen für = «μιλάω υπέρ» → vieles spricht dafür.",
+    "memoryHookEn": "sprechen für = speak in favor of → vieles spricht dafür (much speaks for it).",
     "tags": ["Argumentation", "C1", "Beruf"],
     "learning": {
       "status": "new",
@@ -725,13 +786,15 @@
       "en": "May I offer you something to drink?"
     },
     "usage": "Κλασική φράση φιλοξενίας σε επισκέπτες στο σπίτι ή στο γραφείο.",
+    "usageEn": "Classic hospitality phrase for guests at home or visitors in the office.",
     "context": "Besuch empfangen / Im Büro",
     "grammar": "Modalverb dürfen + Dativ (Ihnen) + trennbares Verb anbieten",
     "structure": "Darf ich Ihnen + [etwas zu + Infinitiv] + anbieten?",
     "examples": [
       {
         "de": "Nehmen Sie gerne Platz! Darf ich Ihnen etwas zu trinken anbieten?",
-        "el": "Καθίστε παρακαλώ! Μπορώ να σας προσφέρω κάτι να πιείτε;"
+        "el": "Καθίστε παρακαλώ! Μπορώ να σας προσφέρω κάτι να πιείτε;",
+        "en": "Please have a seat! May I offer you something to drink?"
       }
     ],
     "alternatives": [
@@ -741,6 +804,7 @@
       "etwas reichen"
     ],
     "memoryHook": "anbieten = προσφέρω (με δοτική προσώπου: Ihnen).",
+    "memoryHookEn": "anbieten = offer (takes dative for the person: Ihnen).",
     "tags": ["Gastfreundschaft", "Höflichkeit", "Büro"],
     "learning": {
       "status": "new",
@@ -760,13 +824,15 @@
       "en": "Unfortunately, that cannot be avoided."
     },
     "usage": "Παθητική εναλλακτική με sich lassen για αναπόφευκτες καταστάσεις.",
+    "usageEn": "Passive alternative using 'sich lassen' for unavoidable situations.",
     "context": "Erklärung / Beruf / Alltag",
     "grammar": "Passiversatzform: sich lassen + Infinitiv (= kann nicht vermieden werden)",
     "structure": "Das lässt sich (leider) nicht + [Infinitiv].",
     "examples": [
       {
         "de": "Wartezeiten während der Hauptreisezeit lassen sich leider nicht vermeiden.",
-        "el": "Οι χρόνοι αναμονής κατά την περίοδο αιχμής δυστυχώς δεν μπορούν να αποφευχθούν."
+        "el": "Οι χρόνοι αναμονής κατά την περίοδο αιχμής δυστυχώς δεν μπορούν να αποφευχθούν.",
+        "en": "Wait times during peak travel season unfortunately cannot be avoided."
       }
     ],
     "alternatives": [
@@ -776,6 +842,7 @@
       "unvermeidlich sein"
     ],
     "memoryHook": "sich lassen + Infinitiv = «μπορεί να ...-θεί» (κομψός παθητικός τύπος B2/C1).",
+    "memoryHookEn": "sich lassen + infinitive = 'can be ...-ed' (an elegant B2/C1 passive substitute).",
     "tags": ["Satzmuster", "Passiversatz", "B2"],
     "learning": {
       "status": "new",
@@ -795,13 +862,15 @@
       "en": "That is obvious / plain to see."
     },
     "usage": "Όταν ένα συμπέρασμα είναι τόσο ξεκάθαρο που δεν χρειάζεται ιδιαίτερη απόδειξη.",
+    "usageEn": "Used when a conclusion is so clear that it needs no further proof.",
     "context": "Diskussion / Analyse",
     "grammar": "Idiomatische Wendung: liegen + auf + Dativ (der Hand)",
     "structure": "[Subjekt] liegt auf der Hand.",
     "examples": [
       {
         "de": "Die Vorteile dieser Methode liegen auf der Hand.",
-        "el": "Τα πλεονεκτήματα αυτής της μεθόδου είναι ολοφάνερα."
+        "el": "Τα πλεονεκτήματα αυτής της μεθόδου είναι ολοφάνερα.",
+        "en": "The advantages of this method are plain to see."
       }
     ],
     "alternatives": [
@@ -812,6 +881,7 @@
       "klar sein"
     ],
     "memoryHook": "Κυριολεκτικά «βρίσκεται πάνω στην παλάμη» — τόσο κοντά και φανερό.",
+    "memoryHookEn": "Literally 'it lies on the hand' — right in front of you and unmistakable.",
     "tags": ["Redewendung", "B2", "Argumentation"],
     "learning": {
       "status": "new",
@@ -831,13 +901,15 @@
       "en": "As far as I know, the appointment takes place tomorrow."
     },
     "usage": "Όταν δίνεις μια πληροφορία με επιφύλαξη («απ' όσο ξέρω»).",
+    "usageEn": "Used when sharing information with a small caveat ('as far as I know').",
     "context": "Terminabsprache / Büro",
     "grammar": "Nebensatz mit soweit + Hauptsatz mit Verb an Position 2 (stattfinden)",
     "structure": "Soweit ich weiß, + [Verb] + [Subjekt] + ...",
     "examples": [
       {
         "de": "Soweit ich weiß, ist das Büro heute bis 17 Uhr geöffnet.",
-        "el": "Απ’ όσο γνωρίζω, το γραφείο είναι σήμερα ανοιχτό μέχρι τις 17:00."
+        "el": "Απ’ όσο γνωρίζω, το γραφείο είναι σήμερα ανοιχτό μέχρι τις 17:00.",
+        "en": "As far as I know, the office is open until 5 p.m. today."
       }
     ],
     "alternatives": [
@@ -847,6 +919,7 @@
       "meines Wissens"
     ],
     "memoryHook": "soweit = όσο μακριά φτάνει (η γνώση μου) · stattfinden = λαμβάνει χώρα.",
+    "memoryHookEn": "soweit = as far as (my knowledge goes) · stattfinden = take place.",
     "tags": ["Alltag", "Termine", "B1"],
     "learning": {
       "status": "new",

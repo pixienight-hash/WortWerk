@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { AlertTriangle, Check, FileJson, PenLine, Upload } from "lucide-react";
 import {
-  SENTENCE_TYPES,
+  SENTENCE_ONLY_TYPES,
   SENTENCE_CEFR_LEVELS,
   SENTENCE_TYPE_LABELS,
   parseSentenceJsonInput,
@@ -11,34 +11,34 @@ import {
   type SentenceType,
   type SentenceCefr,
   type SentenceImportReviewRow,
-} from "@/lib/sentences-data";
-import { useAppLang, sentencePrimaryMeaning } from "@/lib/i18n";
+} from "../services/sentence-engine";
+import { useAppLang, sentencePrimaryMeaning } from "@/core/i18n";
 
 const SAMPLE_JSON = JSON.stringify(
   [
     {
-      sentence: "Das macht Sinn.",
-      type: "everyday_expression",
+      sentence: "Könnten Sie das bitte noch einmal erklären?",
+      type: "polite_request",
       cefr: "B1",
       meaning: {
-        el: "Αυτό βγάζει νόημα.",
-        en: "That makes sense.",
+        el: "Θα μπορούσατε να το εξηγήσετε άλλη μία φορά, παρακαλώ;",
+        en: "Could you please explain that one more time?",
       },
-      usage: "Όταν συμφωνείς με ένα λογικό επιχείρημα ή εξήγηση.",
-      context: "Im Gespräch / Meeting",
-      grammar: "Feste Verbindung (Sinn machen / ergeben)",
-      structure: "Das macht Sinn.",
+      usage: "Όταν ζητάς ευγενικά διευκρίνιση σε μάθημα ή συνάντηση.",
+      context: "Im Unterricht / Meeting",
+      grammar: "Konjunktiv II (könnten) + bitte + Infinitiv am Ende",
+      structure: "Könnten Sie + [Objekt] + bitte + [Infinitiv]?",
       examples: [
         {
-          de: "Dein Vorschlag klingt gut – das macht absolut Sinn.",
-          el: "Η πρότασή σου ακούγεται καλή – βγάζει απόλυτο νόημα.",
-          en: "Your suggestion sounds good – that makes complete sense.",
+          de: "Entschuldigung, könnten Sie das bitte noch einmal langsam erklären?",
+          el: "Συγγνώμη, θα μπορούσατε να το εξηγήσετε άλλη μία φορά αργά;",
+          en: "Excuse me, could you please explain that slowly one more time?",
         },
       ],
-      alternatives: ["Das ergibt Sinn."],
-      synonyms: ["einleuchtend sein"],
-      memoryHook: "der Sinn = sense / meaning.",
-      tags: ["Alltag", "Gespräch"],
+      alternatives: ["Würden Sie das bitte noch einmal erklären?"],
+      synonyms: ["nochmals erläutern"],
+      memoryHook: "Konjunktiv II (könnten) makes any request instantly polite.",
+      tags: ["Höflichkeit", "Gespräch"],
     },
   ],
   null,
@@ -74,7 +74,7 @@ export default function SentenceAddView({
 
   // Manual form state (also used for editing an existing sentence)
   const [sentence, setSentence] = useState(editingEntry?.sentence ?? "");
-  const [type, setType] = useState<SentenceType>(editingEntry?.type ?? "everyday_expression");
+  const [type, setType] = useState<SentenceType>(editingEntry?.type ?? "sentence");
   const [cefr, setCefr] = useState<SentenceCefr>(editingEntry?.cefr ?? "B1");
   const [meaningEl, setMeaningEl] = useState(editingEntry?.meaning.el ?? "");
   const [meaningEn, setMeaningEn] = useState(editingEntry?.meaning.en ?? "");
@@ -179,10 +179,7 @@ export default function SentenceAddView({
     if (!trimmed) {
       setMessage({
         ok: false,
-        text: t(
-          "Συμπλήρωσε τη γερμανική πρόταση ή έκφραση.",
-          "Enter the German sentence or expression.",
-        ),
+        text: t("Συμπλήρωσε τη γερμανική πρόταση.", "Enter the German sentence."),
       });
       return;
     }
@@ -270,8 +267,8 @@ export default function SentenceAddView({
                   `Editing ${editingEntry.id} · learning progress is preserved`,
                 )
               : t(
-                  "Εισαγωγή προτάσεων & εκφράσεων μέσω JSON ή φόρμας",
-                  "Import sentences & expressions via JSON or form",
+                  "Εισαγωγή προτάσεων μέσω JSON ή φόρμας",
+                  "Import sentences via JSON or form",
                 )}
           </p>
         </div>
@@ -345,12 +342,12 @@ export default function SentenceAddView({
               {isEn ? (
                 <>
                   Paste a <strong>single entry</strong> or a <strong>JSON array</strong> of
-                  sentences/expressions. JSON validity and duplicates are checked automatically.
+                  sentences. JSON validity and duplicates are checked automatically.
                 </>
               ) : (
                 <>
                   Επικόλλησε <strong>μία καταχώριση</strong> ή <strong>JSON array</strong> με
-                  πολλές προτάσεις/εκφράσεις. Ελέγχεται αυτόματα η εγκυρότητα και τυχόν διπλότυπα.
+                  πολλές προτάσεις. Ελέγχεται αυτόματα η εγκυρότητα και τυχόν διπλότυπα.
                 </>
               )}
             </p>
@@ -535,7 +532,7 @@ export default function SentenceAddView({
         >
           <div>
             <label className="text-xs font-semibold text-[#4A453D]">
-              {t("Γερμανική πρόταση ή έκφραση *", "German sentence or expression *")}
+              {t("Γερμανική πρόταση *", "German sentence *")}
             </label>
             <input
               type="text"
@@ -561,7 +558,11 @@ export default function SentenceAddView({
                 onChange={(e) => setType(e.target.value as SentenceType)}
                 className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3 py-2.5 text-xs text-[#211F1C]"
               >
-                {SENTENCE_TYPES.map((tp) => (
+                {(editingEntry &&
+                !(SENTENCE_ONLY_TYPES as readonly string[]).includes(editingEntry.type)
+                  ? [...SENTENCE_ONLY_TYPES, editingEntry.type]
+                  : SENTENCE_ONLY_TYPES
+                ).map((tp) => (
                   <option key={tp} value={tp}>
                     {SENTENCE_TYPE_LABELS[tp].de} (
                     {isEn ? SENTENCE_TYPE_LABELS[tp].en : SENTENCE_TYPE_LABELS[tp].el})

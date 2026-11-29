@@ -65,14 +65,12 @@ describe("B2GoalTracker", () => {
       meaning: { greek: ["εξηγώ"] },
     });
 
-    const onOpenB2Stats = vi.fn();
-    const onPracticeClosest = vi.fn();
+    const onPracticeModule = vi.fn();
 
     render(
       <B2GoalTracker
         vocab={[mastered, consolidating, untouched, nonB2]}
-        onOpenB2Stats={onOpenB2Stats}
-        onPracticeClosest={onPracticeClosest}
+        onPracticeModule={onPracticeModule}
       />,
     );
 
@@ -92,14 +90,42 @@ describe("B2GoalTracker", () => {
     fireEvent.click(screen.getByRole("button", { name: /Πιο κοντά στην κατάκτηση/ }));
     expect(screen.getByText("vermeiden")).toBeInTheDocument();
 
-    // Action buttons invoke callbacks with real data
-    fireEvent.click(screen.getByRole("button", { name: /Εξάσκηση πιο κοντινών/ }));
-    expect(onPracticeClosest).toHaveBeenCalledTimes(1);
-    const practicedWords = (onPracticeClosest.mock.calls[0]?.[0] ?? []) as { word: string }[];
-    expect(practicedWords.map((w) => w.word)).toContain("vermeiden");
+    // Removed legacy buttons must not appear in B2 tab
+    expect(screen.queryByRole("button", { name: /Εξάσκηση πιο κοντινών/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Αναλυτική πρόοδος B2/ })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Αναλυτική πρόοδος B2/ }));
-    expect(onOpenB2Stats).toHaveBeenCalledTimes(1);
+    // Module practice button invokes callback with prioritized B2 words
+    fireEvent.click(screen.getByRole("button", { name: /Εξάσκηση Module/ }));
+    expect(onPracticeModule).toHaveBeenCalledTimes(1);
+    const practicedWords = (onPracticeModule.mock.calls[0]?.[0] ?? []) as { word: string }[];
+    expect(practicedWords.map((w) => w.word)).toContain("vermeiden");
+    expect(practicedWords.map((w) => w.word)).not.toContain("erklären");
+  });
+
+  it("shows category-named practice button when a B2 category is selected", () => {
+    const catWord = normalizeEntry({
+      word: "die Voraussetzung",
+      type: "Nomen",
+      cefr: "B2",
+      meaning: { greek: ["η προϋπόθεση"] },
+    });
+    const onPracticeModule = vi.fn();
+
+    render(
+      <B2GoalTracker
+        vocab={[catWord]}
+        categoryName="Module 1"
+        skipCefrFilter
+        onPracticeModule={onPracticeModule}
+      />,
+    );
+
+    const catBtn = screen.getByRole("button", { name: /Εξάσκηση Module 1 \(1\)/ });
+    fireEvent.click(catBtn);
+    expect(onPracticeModule).toHaveBeenCalledTimes(1);
+    expect((onPracticeModule.mock.calls[0]?.[0] as { word: string }[])[0]?.word).toBe(
+      "die Voraussetzung",
+    );
   });
 
   it("renders a clean empty state when no B2 words exist", () => {

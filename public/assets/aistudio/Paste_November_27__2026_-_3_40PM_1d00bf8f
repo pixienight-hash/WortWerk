@@ -1,0 +1,1254 @@
+
+[
+  {
+    "word": "sich sehnen nach + Dat.",
+    "type": "verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "λαχταρώ, νοσταλγώ, επιθυμώ έντονα κάτι",
+      "english": "to long for, to yearn for"
+    },
+    "usage": "Ακολουθείται από nach + Dativ και εκφράζει έντονη επιθυμία ή νοσταλγία.",
+    "examples": [
+      {
+        "de": "Sie sehnt sich nach einem ruhigeren Leben.",
+        "el": "Λαχταρά μια πιο ήρεμη ζωή."
+      },
+      {
+        "de": "Nach so langer Zeit sehne ich mich nach meiner Familie.",
+        "el": "Ύστερα από τόσο καιρό, νοσταλγώ την οικογένειά μου."
+      }
+    ],
+    "etymology": "Το sehnen συνδέεται ιστορικά με την έννοια της επιθυμίας και της νοσταλγίας. Η πρόθεση nach δηλώνει εδώ την κατεύθυνση της επιθυμίας: προς κάτι που λείπει.",
+    "funFact": "",
+    "synonyms": ["sich wünschen – εύχομαι", "sich zurückwünschen – επιθυμώ να επιστρέψω σε κάτι"],
+    "antonyms": ["verzichten auf – αποποιούμαι, παραιτούμαι από"],
+    "exercise": {
+      "question": "Nach einem langen Arbeitstag sehne ich mich ___ Ruhe.",
+      "answer": "nach"
+    },
+    "tags": ["gefühle", "wünsche", "verben"],
+    "stem": "sehn",
+    "prefixFamily": [],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "verwirklichen",
+    "type": "verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "πραγματοποιώ, υλοποιώ, κάνω κάτι πραγματικότητα",
+      "english": "to realize, to make something come true"
+    },
+    "usage": "Χρησιμοποιείται για σχέδια, στόχους, ιδέες και όνειρα που γίνονται πραγματικότητα.",
+    "examples": [
+      {
+        "de": "Sie möchte ihren Traum verwirklichen.",
+        "el": "Θέλει να πραγματοποιήσει το όνειρό της."
+      },
+      {
+        "de": "Mit viel Arbeit hat er seine Pläne verwirklicht.",
+        "el": "Με πολλή δουλειά υλοποίησε τα σχέδιά του."
+      }
+    ],
+    "etymology": "Αποτελείται από το πρόθημα ver- και το wirken (επιδρώ, ενεργώ, παράγω αποτέλεσμα). Το Wirklichkeit σημαίνει πραγματικότητα. Το verwirklichen σημαίνει κυριολεκτικά να κάνω κάτι πραγματικότητα.",
+    "funFact": "",
+    "synonyms": ["realisieren – πραγματοποιώ", "umsetzen – υλοποιώ"],
+    "antonyms": ["aufgeben – εγκαταλείπω", "scheitern – αποτυγχάνω"],
+    "exercise": {
+      "question": "Sie möchte ihren größten Wunsch ___.",
+      "answer": "verwirklichen"
+    },
+    "tags": ["ziele", "pläne", "verben"],
+    "stem": "wirk",
+    "prefixFamily": [
+      "bewirken – προκαλώ, επιφέρω",
+      "einwirken – επιδρώ",
+      "mitwirken – συνεργώ, συμβάλλω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Begeisterung (nur Sg.) für + Akk.",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "die",
+    "plural": null,
+    "meaning": {
+      "greek": "ενθουσιασμός, πάθος για κάτι",
+      "english": "enthusiasm, excitement"
+    },
+    "usage": "Ακολουθείται συνήθως από für + Akkusativ και δηλώνει έντονο ενδιαφέρον ή ενθουσιασμό.",
+    "examples": [
+      {
+        "de": "Ihre Begeisterung für Musik ist beeindruckend.",
+        "el": "Ο ενθουσιασμός της για τη μουσική είναι εντυπωσιακός."
+      },
+      {
+        "de": "Er spricht mit großer Begeisterung über seine Arbeit.",
+        "el": "Μιλά με μεγάλο ενθουσιασμό για τη δουλειά του."
+      }
+    ],
+    "etymology": "Προέρχεται από το begeistern, που σημαίνει ενθουσιάζω. Το geist σημαίνει πνεύμα ή νους. Η λέξη συνδέεται με την ιδέα της έντονης εσωτερικής κινητοποίησης.",
+    "funFact": "",
+    "synonyms": ["Enthusiasmus – ενθουσιασμός", "Leidenschaft – πάθος"],
+    "antonyms": ["Desinteresse – αδιαφορία", "Gleichgültigkeit – απάθεια"],
+    "exercise": {
+      "question": "Sie hat eine große Begeisterung ___ Sport.",
+      "answer": "für"
+    },
+    "tags": ["gefühle", "interessen", "nomen"],
+    "stem": "geist",
+    "prefixFamily": [
+      "begeistern – ενθουσιάζω",
+      "entgeistern – απογοητεύω, αφαιρώ τον ενθουσιασμό"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Anregung",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Anregungen",
+    "meaning": {
+      "greek": "ερέθισμα, παρότρυνση, ιδέα, πρόταση",
+      "english": "suggestion, stimulus, inspiration"
+    },
+    "usage": "Χρησιμοποιείται για μια ιδέα ή πρόταση που δίνει ώθηση για σκέψη ή δράση.",
+    "examples": [
+      {
+        "de": "Vielen Dank für Ihre hilfreichen Anregungen.",
+        "el": "Σας ευχαριστώ πολύ για τις χρήσιμες προτάσεις σας."
+      },
+      {
+        "de": "Das Buch gab mir viele Anregungen.",
+        "el": "Το βιβλίο μου έδωσε πολλά ερεθίσματα."
+      }
+    ],
+    "etymology": "Προέρχεται από το anregen: an- (προς, σε επαφή με κάτι) + regen (κινώ, ενεργοποιώ). Η Anregung είναι αυτό που θέτει κάτι σε κίνηση, δηλαδή ένα ερέθισμα ή μια ιδέα.",
+    "funFact": "",
+    "synonyms": ["Vorschlag – πρόταση", "Impuls – ώθηση, ερέθισμα"],
+    "antonyms": ["Hemmung – αναστολή", "Stillstand – ακινησία"],
+    "exercise": {
+      "question": "Der Vortrag gab mir eine interessante ___.",
+      "answer": "Anregung"
+    },
+    "tags": ["ideen", "kommunikation", "nomen"],
+    "stem": "reg",
+    "prefixFamily": [
+      "anregen – παρακινώ, διεγείρω",
+      "aufregen – αναστατώνω",
+      "aufregen sich – αναστατώνομαι"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "verbunden mit + Dat.",
+    "type": "adjective",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "συνδεδεμένος με, συνδεόμενος με",
+      "english": "connected with, associated with"
+    },
+    "usage": "Ακολουθείται από mit + Dativ και δηλώνει σύνδεση ή συσχέτιση μεταξύ πραγμάτων.",
+    "examples": [
+      {
+        "de": "Ein Umzug ist oft mit vielen Veränderungen verbunden.",
+        "el": "Μια μετακόμιση συνδέεται συχνά με πολλές αλλαγές."
+      },
+      {
+        "de": "Diese Entscheidung ist mit großen Risiken verbunden.",
+        "el": "Αυτή η απόφαση συνδέεται με μεγάλους κινδύνους."
+      }
+    ],
+    "etymology": "Μετοχή του verbinden: ver- + binden (δένω). Το binden σημαίνει δένω ή ενώνω. Το verbunden περιγράφει κάτι που έχει δεθεί ή συνδεθεί με κάτι άλλο.",
+    "funFact": "",
+    "synonyms": ["verknüpft mit – συνδεδεμένος με", "gekoppelt mit – συζευγμένος με"],
+    "antonyms": ["getrennt von – χωρισμένος από", "unabhängig von – ανεξάρτητος από"],
+    "exercise": {
+      "question": "Die neue Aufgabe ist mit viel Verantwortung ___.",
+      "answer": "verbunden"
+    },
+    "tags": ["beziehungen", "zusammenhang", "adjektive"],
+    "stem": "bind",
+    "prefixFamily": [
+      "binden – δένω",
+      "anbinden – προσδένω, συνδέω",
+      "verbinden – συνδέω",
+      "einbinden – ενσωματώνω",
+      "abbinden – δένω σφιχτά, απολινώνω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Welle",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Wellen",
+    "meaning": {
+      "greek": "κύμα, κύμα γεγονότων ή συναισθημάτων",
+      "english": "wave, surge"
+    },
+    "usage": "Χρησιμοποιείται κυριολεκτικά για τα κύματα και μεταφορικά για μια απότομη αύξηση ή εξάπλωση.",
+    "examples": [
+      {
+        "de": "Eine große Welle traf das Boot.",
+        "el": "Ένα μεγάλο κύμα χτύπησε τη βάρκα."
+      },
+      {
+        "de": "Die Nachricht löste eine Welle der Begeisterung aus.",
+        "el": "Η είδηση προκάλεσε ένα κύμα ενθουσιασμού."
+      }
+    ],
+    "etymology": "Παλαιά γερμανική λέξη, συγγενική με λέξεις άλλων γερμανικών γλωσσών που δηλώνουν κύμα ή κυματισμό. Δεν αναλύεται σε σύγχρονα παραγωγικά συνθετικά.",
+    "funFact": "",
+    "synonyms": ["Brandung – θαλασσοταραχή, κυματισμός", "Flut – πλημμυρίδα, κύμα"],
+    "antonyms": ["Stille – ηρεμία", "Ruhe – γαλήνη"],
+    "exercise": {
+      "question": "Eine große ___ schlug gegen das Ufer.",
+      "answer": "Welle"
+    },
+    "tags": ["natur", "bewegung", "nomen"],
+    "stem": "well",
+    "prefixFamily": [],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Ausbildung zu + Dat.",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Ausbildungen",
+    "meaning": {
+      "greek": "εκπαίδευση, κατάρτιση για ένα επάγγελμα ή μια ειδικότητα",
+      "english": "training, vocational education"
+    },
+    "usage": "Η έκφραση Ausbildung zu + Dativ δηλώνει την κατάρτιση για ένα συγκεκριμένο επάγγελμα ή ρόλο.",
+    "examples": [
+      {
+        "de": "Sie macht eine Ausbildung zur Krankenschwester.",
+        "el": "Κάνει εκπαίδευση για να γίνει νοσηλεύτρια."
+      },
+      {
+        "de": "Die Ausbildung zum Mechaniker dauert drei Jahre.",
+        "el": "Η επαγγελματική κατάρτιση για μηχανικός διαρκεί τρία χρόνια."
+      }
+    ],
+    "etymology": "Αποτελείται από aus- (προς τα έξω, ολοκληρωμένα) + Bildung (μόρφωση, διαμόρφωση), από το bilden (διαμορφώνω). Η Ausbildung δηλώνει τη διαδικασία απόκτησης γνώσεων και επαγγελματικών δεξιοτήτων.",
+    "funFact": "",
+    "synonyms": ["Berufsausbildung – επαγγελματική κατάρτιση", "Qualifizierung – εξειδίκευση"],
+    "antonyms": ["Unwissenheit – άγνοια", "Ausbildungsmangel – έλλειψη κατάρτισης"],
+    "exercise": {
+      "question": "Er macht eine Ausbildung ___ Elektriker.",
+      "answer": "zum"
+    },
+    "tags": ["bildung", "beruf", "nomen"],
+    "stem": "bild",
+    "prefixFamily": [
+      "bilden – διαμορφώνω, σχηματίζω",
+      "ausbilden – εκπαιδεύω",
+      "weiterbilden – επιμορφώνω",
+      "fortbilden – μετεκπαιδεύω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "eingesperrt",
+    "type": "adjective",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "κλεισμένος, φυλακισμένος, περιορισμένος σε έναν χώρο",
+      "english": "locked up, imprisoned, confined"
+    },
+    "usage": "Μετοχή του einsperren. Περιγράφει κάποιον ή κάτι που βρίσκεται κλεισμένο σε έναν χώρο.",
+    "examples": [
+      {
+        "de": "Der Hund war den ganzen Tag im Haus eingesperrt.",
+        "el": "Ο σκύλος ήταν κλεισμένος στο σπίτι όλη μέρα."
+      },
+      {
+        "de": "Ich fühle mich in diesem kleinen Büro eingesperrt.",
+        "el": "Νιώθω περιορισμένος σε αυτό το μικρό γραφείο."
+      }
+    ],
+    "etymology": "Αποτελείται από ein- (μέσα) + sperren (κλείνω, αποκλείω). Το eingesperrt σημαίνει κυριολεκτικά ότι κάποιος έχει κλειστεί μέσα.",
+    "funFact": "",
+    "synonyms": ["eingeschlossen – εγκλωβισμένος", "gefangen – αιχμάλωτος"],
+    "antonyms": ["frei – ελεύθερος", "befreit – απελευθερωμένος"],
+    "exercise": {
+      "question": "Das Tier war in einem Käfig ___.",
+      "answer": "eingesperrt"
+    },
+    "tags": ["zustände", "freiheit", "adjektive"],
+    "stem": "sperr",
+    "prefixFamily": [
+      "sperren – κλείνω, αποκλείω",
+      "absperren – αποκλείω έναν χώρο",
+      "aussperren – αφήνω κάποιον έξω, αποκλείω",
+      "einsperren – κλείνω μέσα, φυλακίζω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Mut (nur Sg.)",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "der",
+    "plural": null,
+    "meaning": {
+      "greek": "θάρρος, τόλμη",
+      "english": "courage, bravery"
+    },
+    "usage": "Χρησιμοποιείται συχνά στις εκφράσεις Mut haben (έχω θάρρος) και all seinen Mut zusammennehmen (συγκεντρώνω όλο μου το θάρρος).",
+    "examples": [
+      {
+        "de": "Man braucht Mut, um etwas Neues zu beginnen.",
+        "el": "Χρειάζεται θάρρος για να ξεκινήσει κανείς κάτι καινούργιο."
+      },
+      {
+        "de": "Sie hatte den Mut, ihre Meinung offen zu sagen.",
+        "el": "Είχε το θάρρος να εκφράσει ανοιχτά τη γνώμη της."
+      }
+    ],
+    "etymology": "Παλαιά γερμανική λέξη, ιστορικά συνδεδεμένη με την έννοια της διάθεσης, της ψυχικής στάσης και της αποφασιστικότητας.",
+    "funFact": "",
+    "synonyms": ["Tapferkeit – γενναιότητα", "Courage – θάρρος"],
+    "antonyms": ["Angst – φόβος", "Feigheit – δειλία"],
+    "exercise": {
+      "question": "Sie hatte den ___, alles neu zu beginnen.",
+      "answer": "Mut"
+    },
+    "tags": ["charakter", "gefühle", "nomen"],
+    "stem": "mut",
+    "prefixFamily": [],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "zusammennehmen",
+    "type": "verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "συγκεντρώνω, επιστρατεύω, μαζεύω τις δυνάμεις μου",
+      "english": "to pull oneself together, to gather"
+    },
+    "usage": "Συχνά χρησιμοποιείται στην έκφραση all seinen Mut zusammennehmen (επιστρατεύω όλο μου το θάρρος). Είναι χωριζόμενο ρήμα.",
+    "examples": [
+      {
+        "de": "Sie nahm all ihren Mut zusammen und sprach mit dem Chef.",
+        "el": "Επιστράτευσε όλο της το θάρρος και μίλησε με τον διευθυντή."
+      },
+      {
+        "de": "Nimm dich zusammen und konzentriere dich!",
+        "el": "Συγκεντρώσου και επικεντρώσου!"
+      }
+    ],
+    "etymology": "Αποτελείται από zusammen (μαζί, σε ένα σύνολο) + nehmen (παίρνω). Η κυριολεκτική ιδέα είναι να συγκεντρώνω κάτι σε ένα σύνολο.",
+    "funFact": "",
+    "synonyms": ["sich sammeln – συγκεντρώνομαι", "sich beherrschen – συγκρατώ τον εαυτό μου"],
+    "antonyms": ["die Kontrolle verlieren – χάνω τον έλεγχο", "aufgeben – εγκαταλείπω"],
+    "exercise": {
+      "question": "Sie musste all ihren Mut ___.",
+      "answer": "zusammennehmen"
+    },
+    "tags": ["gefühle", "selbstkontrolle", "verben"],
+    "stem": "nehm",
+    "prefixFamily": [
+      "annehmen – αποδέχομαι",
+      "aufnehmen – προσλαμβάνω, καταγράφω",
+      "abnehmen – αφαιρώ, μειώνομαι",
+      "übernehmen – αναλαμβάνω",
+      "zunehmen – αυξάνομαι"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Lebensunterhalt (nur Sg.)",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "der",
+    "plural": null,
+    "meaning": {
+      "greek": "βιοπορισμός, μέσα διαβίωσης, συντήρηση",
+      "english": "livelihood, living expenses, means of subsistence"
+    },
+    "usage": "Αναφέρεται στα χρήματα ή στα μέσα που χρειάζεται κάποιος για να ζήσει. Συχνή έκφραση: seinen Lebensunterhalt verdienen.",
+    "examples": [
+      {
+        "de": "Sie verdient ihren Lebensunterhalt als Lehrerin.",
+        "el": "Κερδίζει τα προς το ζην ως εκπαιδευτικός."
+      },
+      {
+        "de": "Viele Menschen können ihren Lebensunterhalt kaum finanzieren.",
+        "el": "Πολλοί άνθρωποι δυσκολεύονται να καλύψουν τα έξοδα διαβίωσής τους."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη: Leben (ζωή) + Unterhalt (συντήρηση, οικονομική υποστήριξη). Το Unterhalt συνδέεται με το unterhalten (συντηρώ, υποστηρίζω). Κυριολεκτικά δηλώνει ό,τι συντηρεί τη ζωή.",
+    "funFact": "",
+    "synonyms": ["Existenzgrundlage – βάση διαβίωσης", "Lebensgrundlage – μέσα διαβίωσης"],
+    "antonyms": ["Mittellosigkeit – έλλειψη χρημάτων", "Armut – φτώχεια"],
+    "exercise": {
+      "question": "Er verdient seinen ___ als selbstständiger Berater.",
+      "answer": "Lebensunterhalt"
+    },
+    "tags": ["arbeit", "finanzen", "nomen"],
+    "stem": "leb",
+    "prefixFamily": [
+      "leben – ζω",
+      "erleben – βιώνω",
+      "überleben – επιβιώνω",
+      "beleben – ζωντανεύω",
+      "verleben – περνώ μια περίοδο ζωής"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Nähe zu + Dat. (nur Sg.)",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "die",
+    "plural": null,
+    "meaning": {
+      "greek": "εγγύτητα, κοντινή απόσταση, οικειότητα",
+      "english": "proximity, closeness"
+    },
+    "usage": "Ακολουθείται από zu + Dativ όταν δηλώνεται εγγύτητα προς ένα πρόσωπο ή πράγμα.",
+    "examples": [
+      {
+        "de": "Die Nähe zu ihrer Familie ist ihr sehr wichtig.",
+        "el": "Η εγγύτητα με την οικογένειά της είναι πολύ σημαντική για εκείνη."
+      },
+      {
+        "de": "Wir wohnen in der Nähe des Bahnhofs.",
+        "el": "Μένουμε κοντά στον σταθμό."
+      }
+    ],
+    "etymology": "Προέρχεται από το nah (κοντινός). Το επίθημα -e σχηματίζει ουσιαστικό που δηλώνει την κατάσταση ή την ιδιότητα του να βρίσκεται κάτι κοντά.",
+    "funFact": "",
+    "synonyms": ["Nähe – εγγύτητα", "Verbundenheit – συναισθηματικός δεσμός"],
+    "antonyms": ["Distanz – απόσταση", "Ferne – μακρινή απόσταση"],
+    "exercise": {
+      "question": "Die Nähe ___ Natur ist für sie wichtig.",
+      "answer": "zur"
+    },
+    "tags": ["beziehungen", "orte", "nomen"],
+    "stem": "nah",
+    "prefixFamily": [],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Unternehmensberater",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Unternehmensberater",
+    "meaning": {
+      "greek": "σύμβουλος επιχειρήσεων",
+      "english": "business consultant, management consultant"
+    },
+    "usage": "Επαγγελματίας που συμβουλεύει επιχειρήσεις σχετικά με τη στρατηγική, την οργάνωση και τη λειτουργία τους.",
+    "examples": [
+      {
+        "de": "Der Unternehmensberater analysiert die wirtschaftliche Situation der Firma.",
+        "el": "Ο σύμβουλος επιχειρήσεων αναλύει την οικονομική κατάσταση της εταιρείας."
+      },
+      {
+        "de": "Das Unternehmen hat einen externen Unternehmensberater engagiert.",
+        "el": "Η επιχείρηση προσέλαβε έναν εξωτερικό σύμβουλο επιχειρήσεων."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη: Unternehmen (επιχείρηση) + Berater (σύμβουλος). Unternehmen προέρχεται από unter- (κάτω, υπό) + nehmen (παίρνω, αναλαμβάνω), ενώ Berater προέρχεται από beraten (συμβουλεύω).",
+    "funFact": "",
+    "synonyms": ["Managementberater – σύμβουλος διοίκησης", "Wirtschaftsberater – οικονομικός σύμβουλος"],
+    "antonyms": [],
+    "exercise": {
+      "question": "Der ___ unterstützt Firmen bei wichtigen Entscheidungen.",
+      "answer": "Unternehmensberater"
+    },
+    "tags": ["beruf", "wirtschaft", "nomen"],
+    "stem": "rat",
+    "prefixFamily": [
+      "raten – συμβουλεύω",
+      "beraten – συμβουλεύω",
+      "abraten – αποτρέπω με συμβουλή",
+      "erraten – μαντεύω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Unternehmensberaterin",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Unternehmensberaterinnen",
+    "meaning": {
+      "greek": "σύμβουλος επιχειρήσεων (γυναίκα)",
+      "english": "female business consultant"
+    },
+    "usage": "Θηλυκός τύπος του Unternehmensberater.",
+    "examples": [
+      {
+        "de": "Die Unternehmensberaterin entwickelte eine neue Strategie.",
+        "el": "Η σύμβουλος επιχειρήσεων ανέπτυξε μια νέα στρατηγική."
+      },
+      {
+        "de": "Als Unternehmensberaterin arbeitet sie mit internationalen Firmen.",
+        "el": "Ως σύμβουλος επιχειρήσεων συνεργάζεται με διεθνείς εταιρείες."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη: Unternehmen (επιχείρηση) + Beraterin (σύμβουλος, θηλυκό). Το -in σχηματίζει τον θηλυκό τύπο επαγγελματικών ουσιαστικών.",
+    "funFact": "",
+    "synonyms": ["Managementberaterin – σύμβουλος διοίκησης", "Wirtschaftsberaterin – οικονομική σύμβουλος"],
+    "antonyms": [],
+    "exercise": {
+      "question": "Die ___ berät Unternehmen bei Veränderungen.",
+      "answer": "Unternehmensberaterin"
+    },
+    "tags": ["beruf", "wirtschaft", "nomen"],
+    "stem": "rat",
+    "prefixFamily": [
+      "raten – συμβουλεύω",
+      "beraten – συμβουλεύω",
+      "abraten – αποτρέπω με συμβουλή",
+      "erraten – μαντεύω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Führungsposition",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Führungspositionen",
+    "meaning": {
+      "greek": "ηγετική θέση, θέση ευθύνης ή διοίκησης",
+      "english": "leadership position, management position"
+    },
+    "usage": "Χρησιμοποιείται για μια θέση με ευθύνη καθοδήγησης ή διοίκησης ανθρώπων και διαδικασιών.",
+    "examples": [
+      {
+        "de": "Sie möchte eine Führungsposition übernehmen.",
+        "el": "Θέλει να αναλάβει μια ηγετική θέση."
+      },
+      {
+        "de": "Für diese Führungsposition braucht man viel Erfahrung.",
+        "el": "Για αυτή τη θέση ευθύνης χρειάζεται μεγάλη εμπειρία."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη: Führung (ηγεσία, καθοδήγηση) + Position (θέση). Führung προέρχεται από führen (οδηγώ, καθοδηγώ), ενώ Position έχει λατινική προέλευση από το positio (τοποθέτηση, θέση).",
+    "funFact": "",
+    "synonyms": ["Leitungsposition – θέση διοίκησης", "Leitungsfunktion – διοικητική λειτουργία"],
+    "antonyms": ["untergeordnete Position – υφιστάμενη θέση"],
+    "exercise": {
+      "question": "Nach einigen Jahren möchte er eine ___ übernehmen.",
+      "answer": "Führungsposition"
+    },
+    "tags": ["arbeit", "karriere", "nomen"],
+    "stem": "führ",
+    "prefixFamily": [
+      "führen – οδηγώ, καθοδηγώ",
+      "anführen – ηγούμαι",
+      "durchführen – πραγματοποιώ",
+      "einführen – εισάγω",
+      "ausführen – εκτελώ"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Druck (nur Sg.)",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "der",
+    "plural": null,
+    "meaning": {
+      "greek": "πίεση, ψυχολογική ή επαγγελματική πίεση",
+      "english": "pressure, stress"
+    },
+    "usage": "Χρησιμοποιείται κυριολεκτικά για τη φυσική πίεση και μεταφορικά για την ψυχολογική ή κοινωνική πίεση. Συχνή έκφραση: unter Druck stehen.",
+    "examples": [
+      {
+        "de": "Viele Menschen stehen bei der Arbeit unter großem Druck.",
+        "el": "Πολλοί άνθρωποι βρίσκονται υπό μεγάλη πίεση στη δουλειά."
+      },
+      {
+        "de": "Der Druck, erfolgreich zu sein, kann sehr belastend sein.",
+        "el": "Η πίεση να πετύχει κανείς μπορεί να είναι πολύ επιβαρυντική."
+      }
+    ],
+    "etymology": "Προέρχεται από το drucken (πιέζω, τυπώνω). Συνδέεται με την έννοια της άσκησης δύναμης πάνω σε μια επιφάνεια ή, μεταφορικά, πάνω σε ένα πρόσωπο.",
+    "funFact": "",
+    "synonyms": ["Belastung – επιβάρυνση", "Anspannung – ένταση"],
+    "antonyms": ["Entspannung – χαλάρωση", "Druckfreiheit – απουσία πίεσης"],
+    "exercise": {
+      "question": "Vor der Prüfung steht sie unter großem ___.",
+      "answer": "Druck"
+    },
+    "tags": ["arbeit", "gefühle", "nomen"],
+    "stem": "druck",
+    "prefixFamily": [
+      "drücken – πιέζω",
+      "ausdrücken – εκφράζω, πιέζω προς τα έξω",
+      "eindrücken – πιέζω προς τα μέσα",
+      "unterdrücken – καταπιέζω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "überleben",
+    "type": "verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "επιβιώνω, καταφέρνω να ζήσω μετά από κίνδυνο ή δυσκολία",
+      "english": "to survive, to outlive"
+    },
+    "usage": "Χρησιμοποιείται για την επιβίωση μετά από ατύχημα, κρίση, ασθένεια ή δύσκολη κατάσταση.",
+    "examples": [
+      {
+        "de": "Zum Glück hat er den Unfall überlebt.",
+        "el": "Ευτυχώς επέζησε από το ατύχημα."
+      },
+      {
+        "de": "Viele kleine Unternehmen konnten die Krise nicht überleben.",
+        "el": "Πολλές μικρές επιχειρήσεις δεν κατάφεραν να επιβιώσουν από την κρίση."
+      }
+    ],
+    "etymology": "Αποτελείται από über- (πέρα από, υπεράνω) + leben (ζω). Δηλώνει ότι κάποιος συνεχίζει να ζει πέρα από ένα επικίνδυνο ή δύσκολο γεγονός.",
+    "funFact": "",
+    "synonyms": ["durchkommen – τα καταφέρνω, επιβιώνω", "fortbestehen – συνεχίζω να υπάρχει"],
+    "antonyms": ["sterben – πεθαίνω", "zugrunde gehen – καταστρέφομαι, αφανίζομαι"],
+    "exercise": {
+      "question": "Nur wenige Menschen konnten diese Katastrophe ___.",
+      "answer": "überleben"
+    },
+    "tags": ["leben", "krisen", "verben"],
+    "stem": "leb",
+    "prefixFamily": [
+      "erleben – βιώνω",
+      "beleben – ζωντανεύω",
+      "verleben – περνώ μια περίοδο ζωής",
+      "weiterleben – συνεχίζω να ζω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Schock (nur Sg.)",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "der",
+    "plural": null,
+    "meaning": {
+      "greek": "σοκ, ισχυρή ψυχική αναστάτωση",
+      "english": "shock, trauma"
+    },
+    "usage": "Περιγράφει μια έντονη συναισθηματική αντίδραση σε ένα ξαφνικό ή δυσάρεστο γεγονός.",
+    "examples": [
+      {
+        "de": "Die Nachricht war für alle ein großer Schock.",
+        "el": "Η είδηση ήταν μεγάλο σοκ για όλους."
+      },
+      {
+        "de": "Nach dem Unfall stand sie noch lange unter Schock.",
+        "el": "Μετά το ατύχημα παρέμεινε για πολύ καιρό σε κατάσταση σοκ."
+      }
+    ],
+    "etymology": "Δάνειο από το γαλλικό choc, με σημασία χτύπημα ή σύγκρουση. Η λέξη χρησιμοποιείται τόσο για σωματικό όσο και για ψυχικό σοκ.",
+    "funFact": "",
+    "synonyms": ["Bestürzung – κατάπληξη, αποτροπιασμός", "Erschütterung – κλονισμός"],
+    "antonyms": ["Ruhe – ηρεμία", "Gelassenheit – ψυχραιμία"],
+    "exercise": {
+      "question": "Die unerwartete Nachricht war ein großer ___.",
+      "answer": "Schock"
+    },
+    "tags": ["gefühle", "ereignisse", "nomen"],
+    "stem": "schock",
+    "prefixFamily": [],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "entscheidend",
+    "type": "adjective",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "καθοριστικός, αποφασιστικός, κρίσιμος",
+      "english": "decisive, crucial, determining"
+    },
+    "usage": "Χρησιμοποιείται για έναν παράγοντα ή μια στιγμή που επηρεάζει καθοριστικά το αποτέλεσμα.",
+    "examples": [
+      {
+        "de": "Für den Erfolg ist eine gute Vorbereitung entscheidend.",
+        "el": "Για την επιτυχία, η καλή προετοιμασία είναι καθοριστική."
+      },
+      {
+        "de": "Das war der entscheidende Moment.",
+        "el": "Αυτή ήταν η καθοριστική στιγμή."
+      }
+    ],
+    "etymology": "Προέρχεται από το entscheiden (αποφασίζω), με το επίθημα -end που σχηματίζει μετοχή ενεστώτα και επίθετα. Το entscheiden συνδέεται με το scheiden (χωρίζω, διακρίνω) και το πρόθημα ent-. Η αρχική ιδέα είναι ο διαχωρισμός ανάμεσα σε επιλογές.",
+    "funFact": "",
+    "synonyms": ["ausschlaggebend – καθοριστικός", "maßgeblich – ουσιαστικός, καθοριστικός"],
+    "antonyms": ["unwichtig – ασήμαντος", "nebensächlich – δευτερεύων"],
+    "exercise": {
+      "question": "Eine gute Ausbildung ist für die Karriere ___.",
+      "answer": "entscheidend"
+    },
+    "tags": ["entscheidungen", "erfolg", "adjektive"],
+    "stem": "scheid",
+    "prefixFamily": [
+      "scheiden – χωρίζω, διαχωρίζω",
+      "unterscheiden – διακρίνω",
+      "ausscheiden – αποχωρώ, αποκλείω",
+      "entscheiden – αποφασίζω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Wendepunkt",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Wendepunkte",
+    "meaning": {
+      "greek": "σημείο καμπής, καμπή, καθοριστική στιγμή",
+      "english": "turning point"
+    },
+    "usage": "Δηλώνει μια στιγμή ή ένα γεγονός μετά το οποίο μια κατάσταση αλλάζει ουσιαστικά.",
+    "examples": [
+      {
+        "de": "Der Umzug war ein Wendepunkt in ihrem Leben.",
+        "el": "Η μετακόμιση ήταν ένα σημείο καμπής στη ζωή της."
+      },
+      {
+        "de": "Die Krise wurde zum Wendepunkt für das Unternehmen.",
+        "el": "Η κρίση αποτέλεσε σημείο καμπής για την επιχείρηση."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη: Wende (στροφή, αλλαγή κατεύθυνσης) + Punkt (σημείο). Wende προέρχεται από wenden (στρέφω, αλλάζω κατεύθυνση). Κυριολεκτικά σημαίνει το σημείο στο οποίο κάτι στρέφεται προς μια νέα κατεύθυνση.",
+    "funFact": "",
+    "synonyms": ["Wendestelle – σημείο αλλαγής", "Umbruch – ριζική αλλαγή"],
+    "antonyms": ["Kontinuität – συνέχεια", "Stillstand – στασιμότητα"],
+    "exercise": {
+      "question": "Dieses Ereignis war ein wichtiger ___ in seinem Leben.",
+      "answer": "Wendepunkt"
+    },
+    "tags": ["veränderung", "leben", "nomen"],
+    "stem": "wend",
+    "prefixFamily": [
+      "wenden – στρέφω, αλλάζω κατεύθυνση",
+      "abwenden – αποτρέπω, αποστρέφω",
+      "anwenden – εφαρμόζω",
+      "verwenden – χρησιμοποιώ"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "meditieren",
+    "type": "verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "διαλογίζομαι, κάνω διαλογισμό",
+      "english": "to meditate"
+    },
+    "usage": "Δηλώνει την πρακτική της συγκέντρωσης και της εσωτερικής παρατήρησης, συνήθως για ηρεμία ή αυτοσυγκέντρωση.",
+    "examples": [
+      {
+        "de": "Sie meditiert jeden Morgen zehn Minuten.",
+        "el": "Κάνει διαλογισμό κάθε πρωί για δέκα λεπτά."
+      },
+      {
+        "de": "Meditieren hilft ihm, sich besser zu konzentrieren.",
+        "el": "Ο διαλογισμός τον βοηθά να συγκεντρώνεται καλύτερα."
+      }
+    ],
+    "etymology": "Δάνειο από το λατινικό meditari, που σημαίνει σκέφτομαι, συλλογίζομαι ή στοχάζομαι.",
+    "funFact": "",
+    "synonyms": ["nachdenken – σκέφτομαι", "kontemplieren – συλλογίζομαι"],
+    "antonyms": ["sich ablenken – αποσπώ την προσοχή μου"],
+    "exercise": {
+      "question": "Um zur Ruhe zu kommen, ___ sie jeden Abend.",
+      "answer": "meditiert"
+    },
+    "tags": ["gesundheit", "achtsamkeit", "verben"],
+    "stem": "medit",
+    "prefixFamily": [],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Einstellung zu + Dat.",
+    "type": "noun",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Einstellungen",
+    "meaning": {
+      "greek": "στάση, νοοτροπία, αντίληψη απέναντι σε κάτι",
+      "english": "attitude, mindset, opinion"
+    },
+    "usage": "Ακολουθείται από zu + Dativ όταν δηλώνεται η στάση κάποιου απέναντι σε ένα θέμα.",
+    "examples": [
+      {
+        "de": "Seine Einstellung zur Arbeit hat sich verändert.",
+        "el": "Η στάση του απέναντι στην εργασία έχει αλλάξει."
+      },
+      {
+        "de": "Jeder Mensch hat eine andere Einstellung zum Leben.",
+        "el": "Κάθε άνθρωπος έχει διαφορετική στάση απέναντι στη ζωή."
+      }
+    ],
+    "etymology": "Προέρχεται από το einstellen: ein- (μέσα) + stellen (τοποθετώ). Το Einstellung δηλώνει αρχικά την τοποθέτηση ή ρύθμιση και μεταφορικά τη νοητική τοποθέτηση, δηλαδή τη στάση ή τη νοοτροπία.",
+    "funFact": "",
+    "synonyms": ["Haltung – στάση", "Ansicht – άποψη"],
+    "antonyms": ["Ablehnung – απόρριψη", "Gegnerschaft – εναντίωση"],
+    "exercise": {
+      "question": "Wie ist deine Einstellung ___ neuen Technologien?",
+      "answer": "zu"
+    },
+    "tags": ["meinungen", "persönlichkeit", "nomen"],
+    "stem": "stell",
+    "prefixFamily": [
+      "stellen – τοποθετώ",
+      "aufstellen – στήνω, διατυπώνω",
+      "vorstellen – παρουσιάζω, φαντάζομαι",
+      "herstellen – κατασκευάζω",
+      "einstellen – ρυθμίζω, προσλαμβάνω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "bewusst",
+    "type": "adjective",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "συνειδητός, ενήμερος, με επίγνωση",
+      "english": "conscious, aware, deliberate"
+    },
+    "usage": "Μπορεί να δηλώνει επίγνωση μιας κατάστασης ή μια πράξη που γίνεται σκόπιμα. Συχνή έκφραση: sich bewusst sein.",
+    "examples": [
+      {
+        "de": "Sie trifft ihre Entscheidungen sehr bewusst.",
+        "el": "Παίρνει τις αποφάσεις της πολύ συνειδητά."
+      },
+      {
+        "de": "Mir ist bewusst, dass diese Aufgabe schwierig ist.",
+        "el": "Έχω επίγνωση ότι αυτή η εργασία είναι δύσκολη."
+      }
+    ],
+    "etymology": "Σχηματίζεται από be- και wusst, που συνδέεται με το wissen (γνωρίζω). Η λέξη δηλώνει κατάσταση γνώσης ή επίγνωσης.",
+    "funFact": "",
+    "synonyms": ["absichtlich – σκόπιμος", "achtsam – συνειδητός, προσεκτικός"],
+    "antonyms": ["unbewusst – ασυνείδητος", "unabsichtlich – ακούσιος"],
+    "exercise": {
+      "question": "Mir ist ___, wie wichtig diese Entscheidung ist.",
+      "answer": "bewusst"
+    },
+    "tags": ["bewusstsein", "denken", "adjektive"],
+    "stem": "wiss",
+    "prefixFamily": [
+      "wissen – γνωρίζω",
+      "erfahren – μαθαίνω, πληροφορούμαι",
+      "nachweisen – αποδεικνύω",
+      "verweisen – παραπέμπω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "umstellen",
+    "type": "verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "αλλάζω, αναδιοργανώνω, προσαρμόζω κάτι σε νέα κατάσταση",
+      "english": "to change over, to reorganize, to switch"
+    },
+    "usage": "Χωριζόμενο ρήμα. Χρησιμοποιείται για αλλαγή συστήματος, τρόπου λειτουργίας, διατροφής ή συνήθειας. umstellen auf + Akk. = αλλάζω σε κάτι.",
+    "examples": [
+      {
+        "de": "Wir müssen unsere Arbeitsweise umstellen.",
+        "el": "Πρέπει να αλλάξουμε τον τρόπο εργασίας μας."
+      },
+      {
+        "de": "Sie hat ihre Ernährung auf pflanzliche Lebensmittel umgestellt.",
+        "el": "Άλλαξε τη διατροφή της σε φυτικές τροφές."
+      }
+    ],
+    "etymology": "Αποτελείται από um- (γύρω, αλλαγή ή μετατόπιση) + stellen (τοποθετώ). Η βασική ιδέα είναι η αλλαγή της διάταξης ή της τοποθέτησης.",
+    "funFact": "",
+    "synonyms": ["ändern – αλλάζω", "anpassen – προσαρμόζω"],
+    "antonyms": ["beibehalten – διατηρώ", "festhalten an – επιμένω σε"],
+    "exercise": {
+      "question": "Das Unternehmen muss seine Strategie ___.",
+      "answer": "umstellen"
+    },
+    "tags": ["veränderung", "organisation", "verben"],
+    "stem": "stell",
+    "prefixFamily": [
+      "stellen – τοποθετώ",
+      "einstellen – ρυθμίζω, προσλαμβάνω",
+      "umstellen – αναδιοργανώνω",
+      "aufstellen – στήνω, διατυπώνω",
+      "herstellen – κατασκευάζω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "ankommen",
+    "type": "verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "έχω απήχηση, γίνομαι αποδεκτός, βρίσκω θετική ανταπόκριση",
+      "english": "to be well received, to appeal, to be popular"
+    },
+    "usage": "Στη συγκεκριμένη σημασία χρησιμοποιείται συχνά με το bei + Dativ: bei jemandem gut/schlecht ankommen.",
+    "examples": [
+      {
+        "de": "Seine Idee kam bei den Kollegen gut an.",
+        "el": "Η ιδέα του είχε θετική απήχηση στους συναδέλφους."
+      },
+      {
+        "de": "Der neue Film kommt beim Publikum sehr gut an.",
+        "el": "Η νέα ταινία έχει πολύ καλή απήχηση στο κοινό."
+      }
+    ],
+    "etymology": "Αποτελείται από an- (προς, σε επαφή με) + kommen (έρχομαι). Μεταφορικά, κάτι «φτάνει» σε κάποιον και γίνεται αποδεκτό ή βρίσκει ανταπόκριση.",
+    "funFact": "",
+    "synonyms": ["gefallen – αρέσω", "Anklang finden – βρίσκω απήχηση"],
+    "antonyms": ["ablehnen – απορρίπτω", "auf Ablehnung stoßen – συναντώ απόρριψη"],
+    "exercise": {
+      "question": "Die neue Idee ist bei allen gut ___.",
+      "answer": "angekommen"
+    },
+    "tags": ["kommunikation", "reaktionen", "verben"],
+    "stem": "komm",
+    "prefixFamily": [
+      "kommen – έρχομαι",
+      "bekommen – παίρνω, λαμβάνω",
+      "mitkommen – έρχομαι μαζί",
+      "zurückkommen – επιστρέφω",
+      "vorkommen – συμβαίνω, εμφανίζομαι"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "auswandern",
+    "type": "verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "μεταναστεύω από τη χώρα μου, εκπατρίζομαι",
+      "english": "to emigrate"
+    },
+    "usage": "Δηλώνει τη μόνιμη ή μακροχρόνια αναχώρηση από μια χώρα για εγκατάσταση σε άλλη. Συχνά χρησιμοποιείται με nach + Dativ ή in + Akkusativ.",
+    "examples": [
+      {
+        "de": "Viele Menschen wandern aus wirtschaftlichen Gründen aus.",
+        "el": "Πολλοί άνθρωποι μεταναστεύουν για οικονομικούς λόγους."
+      },
+      {
+        "de": "Ihre Familie ist vor zehn Jahren nach Kanada ausgewandert.",
+        "el": "Η οικογένειά της μετανάστευσε στον Καναδά πριν από δέκα χρόνια."
+      }
+    ],
+    "etymology": "Αποτελείται από aus- (έξω, μακριά από) + wandern (μετακινούμαι, περιπλανιέμαι). Κυριολεκτικά δηλώνει την αναχώρηση από μια χώρα.",
+    "funFact": "",
+    "synonyms": ["emigrieren – μεταναστεύω από μια χώρα", "das Land verlassen – εγκαταλείπω τη χώρα"],
+    "antonyms": ["einwandern – μεταναστεύω σε μια χώρα", "zurückkehren – επιστρέφω"],
+    "exercise": {
+      "question": "Sie ist vor fünf Jahren nach Österreich ___.",
+      "answer": "ausgewandert"
+    },
+    "tags": ["migration", "länder", "verben"],
+    "stem": "wand",
+    "prefixFamily": [
+      "wandern – μετακινούμαι, πεζοπορώ",
+      "einwandern – μεταναστεύω σε μια χώρα",
+      "auswandern – μεταναστεύω από μια χώρα",
+      "abwandern – αποχωρώ, μετακινούμαι μακριά",
+      "zuwandern – μεταναστεύω προς μια περιοχή"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "jdn. / sich anlügen",
+    "type": "verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "λέω ψέματα σε κάποιον / λέω ψέματα στον εαυτό μου",
+      "english": "to lie to someone / to lie to oneself"
+    },
+    "usage": "Χωριζόμενο ρήμα. Χρησιμοποιείται με Akkusativ για το πρόσωπο στο οποίο λέγεται ψέμα: jemanden anlügen ή sich selbst anlügen.",
+    "examples": [
+      {
+        "de": "Du solltest deine Freunde nicht anlügen.",
+        "el": "Δεν πρέπει να λες ψέματα στους φίλους σου."
+      },
+      {
+        "de": "Manchmal lügen wir uns selbst an.",
+        "el": "Μερικές φορές λέμε ψέματα στον ίδιο μας τον εαυτό."
+      }
+    ],
+    "etymology": "Αποτελείται από an- (προς κάποιον) + lügen (λέω ψέματα). Το an- δηλώνει εδώ την κατεύθυνση της πράξης προς ένα πρόσωπο.",
+    "funFact": "",
+    "synonyms": ["belügen – λέω ψέματα σε κάποιον", "täuschen – εξαπατώ"],
+    "antonyms": ["die Wahrheit sagen – λέω την αλήθεια", "ehrlich sein – είμαι ειλικρινής"],
+    "exercise": {
+      "question": "Er wollte seine Eltern nicht ___.",
+      "answer": "anlügen"
+    },
+    "tags": ["kommunikation", "ehrlichkeit", "verben"],
+    "stem": "lüg",
+    "prefixFamily": [
+      "lügen – λέω ψέματα",
+      "belügen – λέω ψέματα σε κάποιον",
+      "vorlügen – παρουσιάζω κάτι ψευδώς"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "etw. zugeben",
+    "type": "verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "παραδέχομαι κάτι, ομολογώ",
+      "english": "to admit, to confess"
+    },
+    "usage": "Χωριζόμενο ρήμα. Χρησιμοποιείται όταν κάποιος αναγνωρίζει ή παραδέχεται κάτι, συχνά ένα λάθος ή μια αλήθεια.",
+    "examples": [
+      {
+        "de": "Er musste zugeben, dass er einen Fehler gemacht hatte.",
+        "el": "Έπρεπε να παραδεχτεί ότι είχε κάνει λάθος."
+      },
+      {
+        "de": "Sie gab offen zu, dass sie Angst hatte.",
+        "el": "Παραδέχτηκε ανοιχτά ότι φοβόταν."
+      }
+    ],
+    "etymology": "Αποτελείται από zu- (προς, επιπλέον) + geben (δίνω). Η σημερινή σημασία «παραδέχομαι» είναι ιδιωματική και δεν αποδίδεται κυριολεκτικά από τα δύο συστατικά.",
+    "funFact": "",
+    "synonyms": ["eingestehen – παραδέχομαι", "bekennen – ομολογώ"],
+    "antonyms": ["leugnen – αρνούμαι", "abstreiten – διαψεύδω"],
+    "exercise": {
+      "question": "Er wollte seinen Fehler nicht ___.",
+      "answer": "zugeben"
+    },
+    "tags": ["kommunikation", "ehrlichkeit", "verben"],
+    "stem": "geb",
+    "prefixFamily": [
+      "geben – δίνω",
+      "abgeben – παραδίδω",
+      "aufgeben – εγκαταλείπω",
+      "angeben – δηλώνω, καυχιέμαι",
+      "ausgeben – ξοδεύω, εκδίδω",
+      "übergeben – παραδίδω"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "zusammenhängen mit + Dat.",
+    "type": "verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": "σχετίζομαι με, συνδέομαι με, έχω σχέση με",
+      "english": "to be connected with, to be related to"
+    },
+    "usage": "Χωριζόμενο ρήμα. Ακολουθείται από mit + Dativ και δηλώνει σχέση ή αλληλεξάρτηση μεταξύ πραγμάτων.",
+    "examples": [
+      {
+        "de": "Diese Probleme hängen eng miteinander zusammen.",
+        "el": "Αυτά τα προβλήματα συνδέονται στενά μεταξύ τους."
+      },
+      {
+        "de": "Der Erfolg hängt oft mit guter Vorbereitung zusammen.",
+        "el": "Η επιτυχία συχνά συνδέεται με την καλή προετοιμασία."
+      }
+    ],
+    "etymology": "Αποτελείται από zusammen (μαζί) + hängen (κρέμομαι, συνδέομαι). Η εικόνα είναι δύο ή περισσότερα πράγματα που κρέμονται μαζί και επομένως συνδέονται.",
+    "funFact": "",
+    "synonyms": ["verbunden sein mit – συνδέομαι με", "in Zusammenhang stehen mit – σχετίζομαι με"],
+    "antonyms": ["unabhängig sein von – είμαι ανεξάρτητος από", "getrennt sein von – είμαι χωρισμένος από"],
+    "exercise": {
+      "question": "Der Erfolg hängt oft ___ vielen Faktoren zusammen.",
+      "answer": "mit"
+    },
+    "tags": ["zusammenhang", "beziehungen", "verben"],
+    "stem": "häng",
+    "prefixFamily": [
+      "hängen – κρέμομαι",
+      "abhängen von – εξαρτώμαι από",
+      "aufhängen – κρεμώ",
+      "aushängen – αναρτώ, εκθέτω",
+      "einhängen – κρεμώ μέσα, τοποθετώ σε ανάρτηση"
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-26"
+  }
+]

@@ -20,8 +20,17 @@ import {
   type SentenceAnswerVerdict,
   type SentenceEvalResult,
   type SentenceExerciseMode,
-} from "@/lib/sentences-data";
-import { useAppLang, sentencePrimaryMeaning, sentenceSecondaryMeaning } from "@/lib/i18n";
+} from "../services/sentence-engine";
+import {
+  useAppLang,
+  sentencePrimaryMeaning,
+  sentenceSecondaryMeaning,
+  sentenceUsage,
+  sentenceMemoryHook,
+} from "@/core/i18n";
+import { speakGerman } from "@/core/storage/phrase-store";
+
+export { speakGerman };
 
 const UMLAUTS = ["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"] as const;
 
@@ -71,19 +80,6 @@ const MODE_META: Record<
   },
 };
 
-export function speakGerman(text: string): void {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  try {
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "de-DE";
-    utter.rate = 0.94;
-    window.speechSynthesis.speak(utter);
-  } catch {
-    // Ignore speech synthesis errors in unsupported environments
-  }
-}
-
 interface SessionOutcome {
   entryId: string;
   sentence: string;
@@ -131,8 +127,10 @@ export default function SentencePracticeRunner({
   } | null>(null);
   const [outcomes, setOutcomes] = useState<SessionOutcome[]>([]);
   const [done, setDone] = useState(false);
+  const [flipped, setFlipped] = useState(false);
 
   const textInputRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
+  const recordedKeyRef = useRef<string | null>(null);
   const current = questions[index];
 
   useEffect(() => {
@@ -142,6 +140,8 @@ export default function SentencePracticeRunner({
     setActiveBlankIdx(0);
     setHintUsed(false);
     setChecked(null);
+    setFlipped(false);
+    recordedKeyRef.current = null;
   }, [index, current?.key, current?.blanks]);
 
   if (questions.length === 0) {
@@ -257,7 +257,8 @@ export default function SentencePracticeRunner({
   }
 
   function handleOptionSelect(optId: string, isCorrect: boolean) {
-    if (checked || !current) return;
+    if (checked || !current || recordedKeyRef.current === current.key) return;
+    recordedKeyRef.current = current.key;
     setSelectedOptId(optId);
     const verdict: SentenceAnswerVerdict = isCorrect ? "exact" : "wrong";
     const updated = onRecordAnswer(current.entry.id, {
@@ -287,7 +288,8 @@ export default function SentencePracticeRunner({
 
   function handleCheckTyped(e?: React.FormEvent) {
     if (e) e.preventDefault();
-    if (checked || !current) return;
+    if (checked || !current || recordedKeyRef.current === current.key) return;
+    recordedKeyRef.current = current.key;
 
     if (current.mode === "lueckentext" && current.blanks) {
       const results = current.blanks.map((blank, idx) =>
@@ -426,9 +428,67 @@ export default function SentencePracticeRunner({
           </div>
         </div>
 
-        <p className="mt-2 text-xs text-[#8B8680]">
+        <p className="mt-2 text-xs text-[#57524A]">
           {isEn ? meta.subtitleEn : meta.subtitleEl}
         </p>
+
+        {checked && flipped ? (
+          <div className="ww-flip mt-4 rounded-2xl bg-[#211F1C] p-5 text-[#F5F0E6]">
+            <div className="flex items-start justify-between gap-3">
+              <div className="ww-display text-xl font-bold leading-snug text-white">
+                {current.entry.sentence}
+              </div>
+              <button
+                type="button"
+                onClick={() => speakGerman(current.entry.sentence)}
+                aria-label={t("Ακρόαση πρότασης", "Listen to sentence")}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-white"
+              >
+                <Volume2 size={15} />
+              </button>
+            </div>
+            <div className="mt-3 text-base font-semibold text-[#F7DF9E]">{primaryMeaning}</div>
+            {secondaryMeaning && (
+              <div className="mt-1 text-xs text-[#E4DFD2]">{secondaryMeaning}</div>
+            )}
+            {current.entry.context && (
+              <div className="mt-3 border-t border-white/15 pt-2.5 text-xs text-[#DFD7C4]">
+                <strong className="text-white">{t("Περίσταση:", "Context:")}</strong>{" "}
+                {current.entry.context}
+              </div>
+            )}
+            {sentenceUsage(current.entry, lang) && (
+              <div className="mt-2 text-xs leading-relaxed text-[#EAE4D8]">
+                <strong className="text-white">{t("Χρήση:", "Usage:")}</strong>{" "}
+                {sentenceUsage(current.entry, lang)}
+              </div>
+            )}
+            {current.entry.grammar && (
+              <div className="mt-2 text-xs leading-relaxed text-[#EAE4D8]">
+                <strong className="text-white">{t("Γραμματική:", "Grammar:")}</strong>{" "}
+                {current.entry.grammar}
+              </div>
+            )}
+            {current.entry.structure && (
+              <div className="mt-2 text-xs leading-relaxed text-[#EAE4D8]">
+                <strong className="text-white">{t("Δομή:", "Structure:")}</strong>{" "}
+                {current.entry.structure}
+              </div>
+            )}
+            {current.entry.alternatives && current.entry.alternatives.length > 0 && (
+              <div className="mt-2 text-xs leading-relaxed text-[#DFD7C4]">
+                <strong className="text-white">{t("Εναλλακτικές:", "Alternatives:")}</strong>{" "}
+                {current.entry.alternatives.join(" · ")}
+              </div>
+            )}
+            {sentenceMemoryHook(current.entry, lang) && (
+              <div className="mt-2 text-xs italic text-[#F7DF9E]">
+                💡 {sentenceMemoryHook(current.entry, lang)}
+              </div>
+            )}
+          </div>
+        ) : (
+          <>
 
         {/* A. BEDEUTUNG */}
         {current.mode === "bedeutung" && (
@@ -458,9 +518,9 @@ export default function SentencePracticeRunner({
                 const isSelected = selectedOptId === opt.id;
                 let border = "border-[#E8E0CE] bg-white text-[#211F1C]";
                 if (checked) {
-                  if (opt.isCorrect) border = "border-[#3F8C5F] bg-[#3F8C5F]/10 text-[#1F5637]";
-                  else if (isSelected) border = "border-[#C1543C] bg-[#C1543C]/10 text-[#8A2F1C]";
-                  else border = "border-[#ECE4D3] bg-[#FAF8F4] text-[#8B8680]";
+                  if (opt.isCorrect) border = "border-[#2B6E47] bg-[#2B6E47]/10 text-[#1B4D30]";
+                  else if (isSelected) border = "border-[#B83B2E] bg-[#B83B2E]/10 text-[#7D231A]";
+                  else border = "border-[#ECE4D3] bg-[#FAF8F4] text-[#57524A]";
                 }
                 return (
                   <button
@@ -482,26 +542,20 @@ export default function SentencePracticeRunner({
         {current.mode === "situation" && current.situationPrompt && (
           <div className="mt-4">
             <div className="rounded-2xl border border-[#DCE8EE] bg-[#F2F7F9] p-4">
-              <div className="ww-mono text-[10px] font-semibold uppercase tracking-wider text-[#3C7D9B]">
+              <div className="ww-mono text-[10px] font-semibold uppercase tracking-wider text-[#245A73]">
                 {t("Περίσταση", "Situation")} · {current.situationPrompt.context}
               </div>
-              {(!isEn || !current.entry.usage) && (
-                <div className="mt-1.5 text-sm font-medium leading-relaxed text-[#211F1C]">
-                  {isEn
+              <div className="mt-1.5 text-sm font-medium leading-relaxed text-[#211F1C]">
+                {sentenceUsage(current.entry, lang) ||
+                  (isEn
                     ? `Choose the right German expression for: "${primaryMeaning}".`
-                    : current.situationPrompt.usage}
-                </div>
-              )}
-              {isEn && current.entry.usage && (
-                <div className="mt-1.5 text-sm font-medium leading-relaxed text-[#211F1C]">
-                  You want to express: &ldquo;{primaryMeaning}&rdquo;
-                </div>
-              )}
-              {!isEn && (
-                <div className="mt-2 text-xs text-[#6B7278]">
-                  Θέλεις να εκφράσεις: «{primaryMeaning}»
-                </div>
-              )}
+                    : current.situationPrompt.usage)}
+              </div>
+              <div className="mt-2 text-xs text-[#4A5660]">
+                {isEn
+                  ? `You want to express: “${primaryMeaning}”`
+                  : `Θέλεις να εκφράσεις: «${primaryMeaning}»`}
+              </div>
             </div>
 
             <div className="mt-4 flex flex-col gap-2.5">
@@ -509,9 +563,9 @@ export default function SentencePracticeRunner({
                 const isSelected = selectedOptId === opt.id;
                 let border = "border-[#E8E0CE] bg-white text-[#211F1C]";
                 if (checked) {
-                  if (opt.isCorrect) border = "border-[#3F8C5F] bg-[#3F8C5F]/10 text-[#1F5637]";
-                  else if (isSelected) border = "border-[#C1543C] bg-[#C1543C]/10 text-[#8A2F1C]";
-                  else border = "border-[#ECE4D3] bg-[#FAF8F4] text-[#8B8680]";
+                  if (opt.isCorrect) border = "border-[#2B6E47] bg-[#2B6E47]/10 text-[#1B4D30]";
+                  else if (isSelected) border = "border-[#B83B2E] bg-[#B83B2E]/10 text-[#7D231A]";
+                  else border = "border-[#ECE4D3] bg-[#FAF8F4] text-[#57524A]";
                 }
                 return (
                   <button
@@ -618,28 +672,28 @@ export default function SentencePracticeRunner({
         {(current.mode === "erinnern" || current.mode === "schreiben") && (
           <form onSubmit={handleCheckTyped} className="mt-4">
             <div className="rounded-2xl bg-[#F5F0E6] p-4">
-              <div className="ww-mono text-[10px] uppercase tracking-wider text-[#8B8680]">
+              <div className="ww-mono text-[10px] uppercase tracking-wider text-[#57524A]">
                 {current.entry.context || (isEn ? typeMeta.en : typeMeta.el)}
               </div>
               <div className="ww-display mt-1 text-lg font-semibold leading-snug text-[#211F1C]">
                 {primaryMeaning}
               </div>
               {secondaryMeaning && (
-                <div className="mt-1 text-xs text-[#8B8680]">{secondaryMeaning}</div>
+                <div className="mt-1 text-xs text-[#57524A]">{secondaryMeaning}</div>
               )}
-              {current.mode === "erinnern" && !isEn && current.entry.usage && (
-                <div className="mt-2 border-t border-[#E8E0CE] pt-2 text-xs text-[#6B655D]">
-                  {current.entry.usage}
+              {current.mode === "erinnern" && sentenceUsage(current.entry, lang) && (
+                <div className="mt-2 border-t border-[#E8E0CE] pt-2 text-xs text-[#4A453D]">
+                  {sentenceUsage(current.entry, lang)}
                 </div>
               )}
             </div>
 
             {hintUsed && !checked && (
-              <div className="mt-2.5 rounded-xl border border-[#E8DFC8] bg-[#FCF8EE] px-3.5 py-2 text-xs text-[#7A5114]">
+              <div className="mt-2.5 rounded-xl border border-[#E8DFC8] bg-[#FCF8EE] px-3.5 py-2 text-xs text-[#6B4F1D]">
                 <span className="font-semibold">{t("Υπόδειξη:", "Hint:")}</span>{" "}
                 <span className="ww-mono">{firstLettersHint}</span>
                 {current.entry.structure && (
-                  <div className="mt-1 text-[11px] text-[#8B8680]">
+                  <div className="mt-1 text-[11px] text-[#57524A]">
                     {t("Δομή:", "Structure:")} {current.entry.structure}
                   </div>
                 )}
@@ -713,6 +767,8 @@ export default function SentencePracticeRunner({
               </>
             )}
           </form>
+        )}
+          </>
         )}
 
         {/* FEEDBACK PANEL */}
@@ -819,12 +875,21 @@ export default function SentencePracticeRunner({
 
             <button
               type="button"
-              onClick={handleNext}
-              className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#211F1C] py-3 text-sm font-semibold text-[#F5F0E6]"
+              onClick={() => setFlipped((f) => !f)}
+              className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full border border-[#DFD5C0] bg-[#F5F0E6] py-2.5 text-xs font-semibold text-[#211F1C]"
             >
-              {index + 1 >= questions.length
-                ? t("Ολοκλήρωση", "Finish")
-                : t("Επόμενη ερώτηση", "Next question")}
+              <RotateCcw size={14} />
+              {flipped
+                ? t("Επιστροφή στην ερώτηση", "Back to question")
+                : t("Αναστροφή κάρτας · Πληροφορίες", "Flip card · Info")}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleNext}
+              className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#211F1C] py-3 text-sm font-semibold text-[#F5F0E6]"
+            >
+              {t("Επόμενο", "Next")}
               <ChevronRight size={16} />
             </button>
           </div>

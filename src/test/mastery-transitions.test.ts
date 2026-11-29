@@ -165,7 +165,7 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
     expect(mastery(w).successes).toBe(2);
     expect(mastery(w).activeContexts).toBe(2);
 
-    // 2. Learning -> Consolidating (3rd unique active success in a 3rd distinct context)
+    // 2. Learning -> Consolidating (3rd distinct game: mc + recall + fill or recall + fill + context)
     w.evidence.push(
       addEvidence(w, {
         mode: "context",
@@ -179,14 +179,12 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
     expect(consolidating.mastered).toBe(false);
     expect(consolidating.successes).toBe(3);
     expect(consolidating.activeContexts).toBe(3);
-    expect(consolidating.requirements.successes).toBe(false);
-    expect(consolidating.requirements.contexts).toBe(false);
     expect(consolidating.requirements.delayed).toBe(false);
     expect(wordAssimilationTimestamp(w, "assimilated")).toBe(BASE_TS + 4 * DAY);
     expect(wordAssimilationTimestamp(w, "mastered")).toBeNull();
     expect(vocabProgressStats([w], BASE_TS + 4 * DAY).consolidating).toBe(1);
 
-    // 3. Consolidating -> Mastered (4th unique active success completing 7-14d window)
+    // 3. Consolidating -> Mastered (completing the [6, 14] delayed window after Day 4 -> Day 11)
     w.evidence.push(
       addEvidence(w, {
         mode: "context",
@@ -221,6 +219,34 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
     expect(retainedStats.retained).toBe(1);
     expect(retainedStats.provisionallyMastered).toBe(0);
     expect(retainedStats.mastered).toBe(1);
+  });
+
+  it("reaches Consolidating on Day 0 via 3 different games (mc + recall + fill) and Mastered after Day 3 & Day 10 checks", () => {
+    const w = createNoun();
+    w.evidence.push(
+      addEvidence(w, { mode: "mc", context: "der Tisch", day: 0 }),
+      addEvidence(w, { mode: "recall", context: "τραπέζι", day: 0 }),
+      addEvidence(w, { mode: "fill", context: "Der ______ steht im Zimmer.", day: 0 }),
+    );
+    expect(mastery(w).level).toBe("Consolidating");
+    expect(mastery(w).mastered).toBe(false);
+    expect(wordAssimilationTimestamp(w, "assimilated")).toBe(BASE_TS);
+
+    // Day 3 (+3d in [2, 5]): recall + mc
+    w.evidence.push(
+      addEvidence(w, { mode: "recall", context: "τραπέζι", day: 3 }),
+      addEvidence(w, { mode: "mc", context: "der Tisch", day: 3 }),
+    );
+    expect(mastery(w).delayed).toBe(1);
+    expect(mastery(w).mastered).toBe(false);
+
+    // Day 10 (+7d after Day 3, i.e. Day 10 from Day 0, in [6, 14]): fill -> Mastered!
+    w.evidence.push(
+      addEvidence(w, { mode: "fill", context: "Der ______ steht im Zimmer.", day: 10 }),
+    );
+    expect(mastery(w).delayed).toBe(2);
+    expect(mastery(w).mastered).toBe(true);
+    expect(mastery(w).level).toBe("Provisionally mastered");
   });
 
   describe("New -> Learning guards", () => {
@@ -285,7 +311,7 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       expect(m.level).toBe("Learning");
       expect(m.successes).toBe(0);
       expect(m.activeContexts).toBe(0);
-      expect(m.contexts).toBe(0);
+      expect(m.activities).toBe(1);
       expect(m.mastered).toBe(false);
     });
 
@@ -356,64 +382,52 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
   });
 
   describe("Consolidating -> Mastered anti-skipping ablation matrix", () => {
-    it("blocks Mastered when fewer than 4 unique active successes exist (even with 4 days and 3-step delayed chain)", () => {
+    it("blocks Mastered when fewer than 3 active successes exist (e.g. only 2 active recalls + MC)", () => {
       const w = createNoun();
-      // Day 0, 1, 4, 11 complete the delayed chain, but Day 11 repeats recall on the Day 0 context.
+      // Day 0: mc + recall, Day 3: fill -> only 2 active successes and 1 delayed step
       w.evidence = [
+        addEvidence(w, { mode: "mc", context: "der Tisch", day: 0 }),
         addEvidence(w, { mode: "recall", context: "c0", day: 0 }),
-        addEvidence(w, { mode: "fill", context: "c1", day: 1 }),
-        addEvidence(w, {
-          mode: "context",
-          context: "c2",
-          day: 4,
-          newContext: true,
-        }),
-        addEvidence(w, { mode: "recall", context: "c0", day: 11 }),
+        addEvidence(w, { mode: "fill", context: "c1", day: 3 }),
       ];
       const m = mastery(w);
-      expect(m.delayed).toBe(3);
-      expect(m.successes).toBe(3);
-      expect(m.requirements.successes).toBe(false);
-      expect(m.mastered).toBe(false);
       expect(m.level).toBe("Consolidating");
+      expect(m.successes).toBe(2);
+      expect(m.requirements.successes).toBe(false);
+      expect(m.requirements.delayed).toBe(false);
+      expect(m.mastered).toBe(false);
     });
 
-    it("blocks Mastered when 4th context comes only from MC, Flashcard, or a failed attempt instead of an active success", () => {
+    it("blocks Mastered when fewer than 3 distinct contexts exist (flashcard or failed attempts never supply contexts)", () => {
       const w = createNoun();
-      // 4 unique mode:contextKey successes across only 3 distinct active contexts (c1 reused by fill + recall)
+      // Only 2 distinct contexts across active + graded; flashcard and wrong attempt must NOT supply a 3rd context
       w.evidence = [
         addEvidence(w, { mode: "recall", context: "c0", day: 0 }),
-        addEvidence(w, { mode: "fill", context: "c1", day: 1 }),
+        addEvidence(w, { mode: "fill", context: "Der ______ steht im Zimmer.", day: 3 }),
         addEvidence(w, {
           mode: "context",
-          context: "c2",
-          day: 4,
+          context: "Der Tisch steht im Zimmer.",
+          day: 10,
           newContext: true,
         }),
-        addEvidence(w, { mode: "recall", context: "c1", day: 11 }),
-        // Non-active attempts in extra contexts must NOT satisfy the 4-context requirement
-        addEvidence(w, { mode: "mc", context: "c3-mc", day: 11 }),
-        addEvidence(w, { mode: "flashcard", context: "c4-fc", day: 11 }),
+        addEvidence(w, { mode: "flashcard", context: "c4-fc", day: 10 }),
         addEvidence(w, {
           mode: "context",
           context: "c5-wrong",
-          day: 11,
+          day: 10,
           correct: false,
           exact: false,
         }),
       ];
       const m = mastery(w);
-      expect(m.successes).toBe(4);
-      expect(m.activeContexts).toBe(3);
-      expect(m.contexts).toBe(3);
+      expect(m.contexts).toBe(2);
       expect(m.requirements.contexts).toBe(false);
       expect(m.mastered).toBe(false);
-      expect(m.level).toBe("Consolidating");
     });
 
     it("blocks Mastered when only 1 active activity type is used", () => {
       const w = createNoun();
-      w.evidence = [0, 1, 4, 11].map((day, idx) =>
+      w.evidence = [0, 3, 10].map((day, idx) =>
         addEvidence(w, {
           mode: "recall",
           context: `c${idx}`,
@@ -422,9 +436,9 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
         }),
       );
       const m = mastery(w);
-      expect(m.successes).toBe(4);
-      expect(m.contexts).toBe(4);
-      expect(m.delayed).toBe(3);
+      expect(m.successes).toBe(3);
+      expect(m.contexts).toBe(3);
+      expect(m.delayed).toBe(2);
       expect(m.activities).toBe(1);
       expect(m.requirements.activities).toBe(false);
       expect(m.mastered).toBe(false);
@@ -434,18 +448,13 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
     it("blocks Mastered when successes occur on fewer than 3 distinct calendar days", () => {
       const w = createNoun();
       w.evidence = [
+        addEvidence(w, { mode: "mc", context: "der Tisch", day: 0 }),
         addEvidence(w, { mode: "recall", context: "c0", day: 0 }),
         addEvidence(w, { mode: "fill", context: "c1", day: 0 }),
         addEvidence(w, {
           mode: "context",
           context: "c2",
-          day: 1,
-          newContext: true,
-        }),
-        addEvidence(w, {
-          mode: "context",
-          context: "c3",
-          day: 1,
+          day: 3,
           newContext: true,
         }),
       ];
@@ -457,26 +466,21 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       expect(m.level).toBe("Consolidating");
     });
 
-    it("blocks Mastered when exact typed Recall is missing (only Fill + Context)", () => {
+    it("blocks Mastered when exact typed Recall is missing (only MC + Fill + Context)", () => {
       const w = createNoun();
       w.evidence = [
+        addEvidence(w, { mode: "mc", context: "der Tisch", day: 0 }),
         addEvidence(w, { mode: "fill", context: "c0", day: 0 }),
         addEvidence(w, {
           mode: "context",
           context: "c1",
-          day: 1,
+          day: 3,
           newContext: true,
         }),
         addEvidence(w, {
           mode: "context",
           context: "c2",
-          day: 4,
-          newContext: true,
-        }),
-        addEvidence(w, {
-          mode: "context",
-          context: "c3",
-          day: 11,
+          day: 10,
           newContext: true,
         }),
       ];
@@ -487,57 +491,30 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       expect(m.level).toBe("Consolidating");
     });
 
-    it("blocks Mastered when no genuinely novel Context exists (flag false or context seen previously)", () => {
-      // Case A: newContext flag false on all entries
-      const noFlag = createMasteredWord();
-      noFlag.evidence = (noFlag.evidence as Record<string, unknown>[]).map((e) => ({
-        ...e,
-        newContext: false,
-      }));
-      expect(mastery(noFlag).requirements.novel).toBe(false);
-      expect(mastery(noFlag).mastered).toBe(false);
-      expect(mastery(noFlag).level).toBe("Consolidating");
-
-      // Case B: context entries claim newContext=true, but those sentences were already seen earlier
-      const recycled = createNoun();
-      const seenBefore = "Auf dem Tisch liegen zwei Bücher.";
-      recycled.evidence = [
-        // Earlier failed/exposure encounter of the context sentence
-        addEvidence(recycled, {
-          mode: "flashcard",
-          context: seenBefore,
-          day: 0,
-        }),
-        addEvidence(recycled, { mode: "recall", context: "c0", day: 0 }),
-        addEvidence(recycled, { mode: "fill", context: "c1", day: 1 }),
-        addEvidence(recycled, {
-          mode: "context",
-          context: seenBefore,
-          day: 4,
-          newContext: true,
-        }),
-        addEvidence(recycled, {
-          mode: "fill",
-          context: "c3",
-          day: 11,
-          newContext: false,
-        }),
+    it("blocks Mastered when sentence use (fill or context) is missing (only MC + Recall)", () => {
+      const w = createNoun();
+      w.evidence = [
+        addEvidence(w, { mode: "mc", context: "der Tisch", day: 0 }),
+        addEvidence(w, { mode: "recall", context: "τραπέζι", day: 0 }),
+        addEvidence(w, { mode: "recall", context: "table", day: 3 }),
+        addEvidence(w, { mode: "recall", context: "τραπέζι", day: 10 }),
       ];
-      const m = mastery(recycled);
+      const m = mastery(w);
       expect(m.novel).toBe(false);
       expect(m.requirements.novel).toBe(false);
       expect(m.mastered).toBe(false);
-      expect(m.level).toBe("Consolidating");
     });
 
-    it("enforces exact local calendar-day delayed chain windows (1-2d, 3-5d, 7-14d)", () => {
-      // Verify lower bound (0, +1, +3, +7 -> days 0, 1, 4, 11) and upper bound (0, +2, +5, +14 -> days 0, 2, 7, 21)
+    it("enforces exact local calendar-day delayed chain windows (2-5d, 6-14d)", () => {
+      // Valid chains: lower bound [0, 2, 8], target [0, 3, 10], +10d after Day 3 [0, 3, 13], upper bound [0, 5, 19]
       for (const days of [
-        [0, 1, 4, 11],
-        [0, 2, 7, 21],
+        [0, 2, 8],
+        [0, 3, 10],
+        [0, 3, 13],
+        [0, 5, 19],
       ]) {
         const w = createNoun();
-        const chainModes: Mode[] = ["recall", "fill", "context", "context"];
+        const chainModes: Mode[] = ["recall", "fill", "context"];
         w.evidence = days.map((day, idx) =>
           addEvidence(w, {
             mode: chainModes[idx] ?? "context",
@@ -546,16 +523,15 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
             newContext: idx >= 2,
           }),
         );
-        expect(mastery(w).delayed).toBe(3);
+        expect(mastery(w).delayed).toBe(2);
         expect(mastery(w).mastered).toBe(true);
       }
 
-      // Calendar day diff works across midnight (late night Day 0 -> early morning Day 1 = 1 day)
+      // Calendar day diff works across midnight (late night Day 0 -> early morning Day 2 = 2 days)
       const day0Late = new Date(2026, 0, 1, 23, 30, 0).getTime();
-      const day1Early = new Date(2026, 0, 2, 0, 30, 0).getTime();
-      const day4Morning = new Date(2026, 0, 5, 9, 0, 0).getTime();
-      const day11Morning = new Date(2026, 0, 12, 9, 0, 0).getTime();
-      expect(calendarDayDiff(day0Late, day1Early)).toBe(1);
+      const day2Early = new Date(2026, 0, 3, 0, 30, 0).getTime();
+      const day9Morning = new Date(2026, 0, 10, 9, 0, 0).getTime();
+      expect(calendarDayDiff(day0Late, day2Early)).toBe(2);
       const midnightWord = createNoun();
       midnightWord.evidence = [
         addEvidence(midnightWord, {
@@ -567,38 +543,29 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
         addEvidence(midnightWord, {
           mode: "fill",
           context: "c1",
-          timestamp: day1Early,
+          timestamp: day2Early,
           sessionId: "m1",
         }),
         addEvidence(midnightWord, {
           mode: "context",
           context: "c2",
-          timestamp: day4Morning,
+          timestamp: day9Morning,
           newContext: true,
           sessionId: "m2",
-        }),
-        addEvidence(midnightWord, {
-          mode: "context",
-          context: "c3",
-          timestamp: day11Morning,
-          newContext: true,
-          sessionId: "m3",
         }),
       ];
       expect(mastery(midnightWord).mastered).toBe(true);
 
       // Invalid chains violating each window's lower or upper bound must stay Consolidating
       const invalidChains: number[][] = [
-        [0, 0, 4, 11], // step 1 too early (0d < 1d)
-        [0, 3, 7, 15], // step 1 too late (3d > 2d)
-        [0, 1, 3, 11], // step 2 too early (2d < 3d)
-        [0, 1, 7, 15], // step 2 too late (6d > 5d)
-        [0, 1, 4, 10], // step 3 too early (6d < 7d)
-        [0, 1, 4, 19], // step 3 too late (15d > 14d)
+        [0, 1, 8], // step 1 too early (1d < 2d)
+        [0, 6, 13], // step 1 too late (6d > 5d)
+        [0, 3, 8], // step 2 too early (5d < 6d)
+        [0, 3, 18], // step 2 too late (15d > 14d)
       ];
       for (const days of invalidChains) {
         const w = createNoun();
-        const chainModes: Mode[] = ["recall", "fill", "context", "context"];
+        const chainModes: Mode[] = ["recall", "fill", "context"];
         w.evidence = days.map((day, idx) =>
           addEvidence(w, {
             mode: chainModes[idx] ?? "context",
@@ -840,11 +807,11 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
   });
 
   describe("Full vocabulary corpus reachability & safe seed enrichment", () => {
-    it("allows all 455 seed words (including all 50 B2 words) to reach Mastered and Retained using only real exercises and examples", () => {
+    it("allows all 533 seed words (including all 116 B2 words) to reach Mastered and Retained using only real exercises and examples", () => {
       const words = (VOCAB_SEED as Record<string, unknown>[]).map(normalizeEntry);
-      expect(words).toHaveLength(455);
+      expect(words).toHaveLength(533);
       const b2Words = words.filter(isB2Word);
-      expect(b2Words).toHaveLength(50);
+      expect(b2Words).toHaveLength(116);
 
       for (const w of words) {
         expect(hasFillExercise(w), `Missing Fill exercise for ${w.word}`).toBe(true);
@@ -960,7 +927,7 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
   });
 
   describe("Mastery-aligned nextReview scheduling & review queue priority", () => {
-    it("guides a word seamlessly through 1d -> 3d -> 8d -> 21d -> 30d without skipping windows even with multiple same-day answers", () => {
+    it("guides a word seamlessly through 3d -> 7d (Day 10) -> 21d -> 30d without skipping windows even with multiple same-day answers", () => {
       const w = createNoun({
         examples: [
           {
@@ -974,7 +941,7 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
         ],
       });
 
-      // Day 0: Flashcard + MC + Recall all on the same day (high fallback 15d must NOT skip the 1-2d window!)
+      // Day 0: Flashcard + MC + Recall + Fill all on the same day -> Level 1 (Consolidating) -> schedules +3d!
       let currentTs = BASE_TS;
       w.evidence.push(
         addEvidence(w, {
@@ -985,7 +952,7 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
         }),
         addEvidence(w, {
           mode: "mc",
-          context: "mc0",
+          context: "der Tisch",
           timestamp: currentTs + 1000,
           sessionId: "d0",
         }),
@@ -996,35 +963,43 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
           newContext: false,
           sessionId: "d0",
         }),
+        addEvidence(w, {
+          mode: "fill",
+          context: "Der ______ steht im Zimmer.",
+          timestamp: currentTs + 3000,
+          newContext: false,
+          sessionId: "d0",
+        }),
       );
-      const next1 = computeAlignedNextReview(w, true, 15 * DAY, currentTs + 2000);
-      expect(calendarDayDiff(currentTs, next1)).toBe(1);
+      expect(mastery(w).level).toBe("Consolidating");
+      const next1 = computeAlignedNextReview(w, true, 15 * DAY, currentTs + 3000);
+      expect(calendarDayDiff(currentTs, next1)).toBe(3);
 
-      // Day 1: In 1-2d window -> answer Fill -> schedules +3 days (Day 4)
+      // Day 3: In [2, 5] window -> answer Recall -> schedules +7 days (Day 10)
       currentTs = next1;
       expect(masteryScheduleState(w, currentTs)).toMatchObject({
         stage: "awaiting_step_1",
         inWindow: true,
-        daysLeftInWindow: 1,
+        daysLeftInWindow: 2,
       });
       w.evidence.push(
         addEvidence(w, {
-          mode: "fill",
-          context: "Der ______ steht im Zimmer.",
+          mode: "recall",
+          context: "τραπέζι",
           timestamp: currentTs,
           newContext: false,
-          sessionId: "d1",
+          sessionId: "d3",
         }),
       );
       const next2 = computeAlignedNextReview(w, true, 15 * DAY, currentTs);
-      expect(calendarDayDiff(currentTs, next2)).toBe(3);
+      expect(calendarDayDiff(currentTs, next2)).toBe(7);
 
-      // Day 4: In 3-5d window -> answer Context #1 -> Consolidating -> schedules +8 days (Day 12)
+      // Day 10: In [6, 14] window -> answer Context -> Provisionally mastered -> schedules +21 days (Day 31)
       currentTs = next2;
       expect(masteryScheduleState(w, currentTs)).toMatchObject({
         stage: "awaiting_step_2",
         inWindow: true,
-        daysLeftInWindow: 2,
+        daysLeftInWindow: 7,
       });
       w.evidence.push(
         addEvidence(w, {
@@ -1032,40 +1007,20 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
           context: "Auf dem Tisch liegen zwei Bücher.",
           timestamp: currentTs,
           newContext: true,
-          sessionId: "d4",
-        }),
-      );
-      expect(mastery(w).level).toBe("Consolidating");
-      const next3 = computeAlignedNextReview(w, true, 30 * DAY, currentTs);
-      expect(calendarDayDiff(currentTs, next3)).toBe(8);
-
-      // Day 12: In 7-14d window -> answer Context #2 -> Provisionally mastered -> schedules +21 days (Day 33)
-      currentTs = next3;
-      expect(masteryScheduleState(w, currentTs)).toMatchObject({
-        stage: "awaiting_step_3",
-        inWindow: true,
-        daysLeftInWindow: 6,
-      });
-      w.evidence.push(
-        addEvidence(w, {
-          mode: "context",
-          context: "Wir decken den Tisch für das Abendessen.",
-          timestamp: currentTs,
-          newContext: true,
-          sessionId: "d12",
+          sessionId: "d10",
         }),
       );
       expect(mastery(w).level).toBe("Provisionally mastered");
-      const next4 = computeAlignedNextReview(w, true, 10 * DAY, currentTs);
-      expect(calendarDayDiff(currentTs, next4)).toBe(21);
+      const next3 = computeAlignedNextReview(w, true, 10 * DAY, currentTs);
+      expect(calendarDayDiff(currentTs, next3)).toBe(21);
 
-      // Early review on Day 20 (8d after chainEnd) keeps target anchored to Day 33 (+13d remaining, NOT +21d!)
+      // Early review on Day 18 (8d after chainEnd) keeps target anchored to Day 31 (+13d remaining, NOT +21d!)
       const earlyTs = currentTs + 8 * DAY;
       const anchored = computeAlignedNextReview(w, true, 30 * DAY, earlyTs);
       expect(calendarDayDiff(earlyTs, anchored)).toBe(13);
 
-      // Day 33 (>= 20d after chainEnd): retention_ready -> active recall -> Retained -> +30d maintenance
-      currentTs = next4;
+      // Day 31 (>= 20d after chainEnd): retention_ready -> active recall -> Retained -> +30d maintenance
+      currentTs = next3;
       expect(masteryScheduleState(w, currentTs)).toMatchObject({
         stage: "retention_ready",
         inWindow: true,
@@ -1076,12 +1031,12 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
           context: "τραπέζι",
           timestamp: currentTs,
           newContext: false,
-          sessionId: "d33",
+          sessionId: "d31",
         }),
       );
       expect(mastery(w).level).toBe("Retained");
-      const next5 = computeAlignedNextReview(w, true, 30 * DAY, currentTs);
-      expect(calendarDayDiff(currentTs, next5)).toBe(30);
+      const next4 = computeAlignedNextReview(w, true, 30 * DAY, currentTs);
+      expect(calendarDayDiff(currentTs, next4)).toBe(30);
     });
 
     it("schedules +1d after active-recall failure and guides a fresh recovery chain back to Mastered", () => {
@@ -1101,13 +1056,12 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       const retryTs = computeAlignedNextReview(w, false, 30 * DAY, failTs);
       expect(calendarDayDiff(failTs, retryTs)).toBe(1);
 
-      // Follow the aligned schedule through a fresh 1 -> 3 -> 8 chain after failure
+      // Follow the aligned schedule through a fresh 3d -> 7d chain after failure
       let ts = retryTs;
       const steps = [
         { mode: "recall" as const, context: "τραπέζι" },
         { mode: "fill" as const, context: "Der ______ steht im Zimmer." },
         { mode: "context" as const, context: "Auf dem Tisch liegen zwei Bücher." },
-        { mode: "context" as const, context: "Wir decken den Tisch für das Abendessen." },
       ];
       for (let i = 0; i < steps.length; i++) {
         w.evidence.push(
@@ -1129,20 +1083,19 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
     it("sorts due words by expiring mastery window urgency first, then retention-ready, then regular due words", () => {
       const nowTs = BASE_TS + 40 * DAY;
 
-      // 1. Expiring today (day 2 of 1-2d window -> 0 days left)
+      // 1. Expiring today (day 5 of 2-5d window -> 0 days left)
       const expiringToday = createNoun({ word: "der Apfel" });
       expiringToday.evidence = [
-        addEvidence(expiringToday, { mode: "recall", context: "μήλο", day: 38 }),
+        addEvidence(expiringToday, { mode: "recall", context: "μήλο", day: 35 }),
       ];
 
-      // 2. Expiring in 2 days (day 3 of 3-5d window -> 2 days left)
+      // 2. Expiring in 2 days (day 3 of 2-5d window -> 2 days left)
       const expiringIn2d = createNoun({ word: "die Birne" });
       expiringIn2d.evidence = [
-        addEvidence(expiringIn2d, { mode: "recall", context: "αχλάδι", day: 36 }),
-        addEvidence(expiringIn2d, { mode: "fill", context: "c1", day: 37 }),
+        addEvidence(expiringIn2d, { mode: "recall", context: "αχλάδι", day: 37 }),
       ];
 
-      // 3. Ready for Retained (mastered 25 days ago)
+      // 3. Ready for Retained (mastered 29 days ago)
       const retentionReady = createMasteredWord();
       retentionReady.word = "die Kirsche";
 
@@ -1163,9 +1116,9 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
     });
 
     it("assigns active recall games targeting missing criteria for in-window words while keeping all 5 games for others", () => {
-      const nowTs = BASE_TS + 2 * DAY;
+      const nowTs = BASE_TS + 3 * DAY;
 
-      // Word in 1-2d window with only Fill so far -> needs Recall first
+      // Word in 2-5d window with only Fill so far -> needs Recall first
       const needsRecall = createNoun({
         word: "das Buch",
         examples: [
@@ -1182,8 +1135,8 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       ];
       expect(preferredActiveGameForWord(needsRecall)).toBe("recall");
 
-      // Word in 1-2d window with Recall already done -> needs novel Context
-      const needsNovel = createNoun({
+      // Word in 2-5d window with Recall already done -> needs sentence exercise (fill or context)
+      const needsSentence = createNoun({
         word: "das Haus",
         examples: [
           { de: "Das Haus hat einen großen Garten.", el: "Το σπίτι έχει μεγάλο κήπο." },
@@ -1193,8 +1146,8 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
           },
         ],
       });
-      needsNovel.evidence = [addEvidence(needsNovel, { mode: "recall", context: "σπίτι", day: 0 })];
-      expect(preferredActiveGameForWord(needsNovel)).toBe("context");
+      needsSentence.evidence = [addEvidence(needsSentence, { mode: "recall", context: "σπίτι", day: 0 })];
+      expect(preferredActiveGameForWord(needsSentence)).toBe("fill");
 
       // In buildAllGamesQuestions with prioritizeMasteryWindows=true, in-window words never get flashcard/mc
       const regularPool = Array.from({ length: 8 }, (_, i) =>
@@ -1206,18 +1159,18 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
           ],
         }),
       );
-      const questions = buildAllGamesQuestions([needsRecall, needsNovel, ...regularPool], {
+      const questions = buildAllGamesQuestions([needsRecall, needsSentence, ...regularPool], {
         prioritizeMasteryWindows: true,
         nowTs,
         shuffleOrder: false,
         rng: () => 0.5,
       });
       expect(questions[0]?.type).toBe("recall");
-      expect(questions[1]?.type).toBe("context");
+      expect(questions[1]?.type).toBe("fill");
       const allTypes = new Set(questions.map((q) => q.type));
       expect(allTypes.has("flashcard")).toBe(true);
       expect(allTypes.has("mc")).toBe(true);
-      expect(allTypes.has("fill")).toBe(true);
+      expect(allTypes.has("context")).toBe(true);
     });
   });
 });

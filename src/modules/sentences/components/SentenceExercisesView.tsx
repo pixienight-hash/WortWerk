@@ -9,7 +9,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import {
-  SENTENCE_TYPES,
+  SENTENCE_ONLY_TYPES,
   SENTENCE_CEFR_LEVELS,
   SENTENCE_TYPE_LABELS,
   buildSentenceSession,
@@ -19,8 +19,8 @@ import {
   type SentencePracticeQuestion,
   type SentenceAnswerVerdict,
   type SentenceExerciseMode,
-} from "@/lib/sentences-data";
-import { useAppLang } from "@/lib/i18n";
+} from "../services/sentence-engine";
+import { useAppLang } from "@/core/i18n";
 import SentencePracticeRunner from "./SentencePracticeRunner";
 
 type ExerciseChoice = Exclude<SentenceExerciseMode, "flashcard"> | "mix";
@@ -48,8 +48,8 @@ const EXERCISE_CARDS: Array<{
     descEn: "See the German sentence and choose the right English or Greek meaning.",
     weightEl: "Αναγνώριση",
     weightEn: "Recognition",
-    color: "#4FA091",
-    bg: "rgba(79,160,145,0.14)",
+    color: "#246E62",
+    bg: "rgba(36,110,98,0.13)",
     icon: BookOpenCheck,
   },
   {
@@ -57,12 +57,12 @@ const EXERCISE_CARDS: Array<{
     titleEl: "Erinnern",
     titleEn: "Erinnern",
     tag: "B",
-    descEl: "Εμφανίζεται η ελληνική σημασία και ανακαλείς τη γερμανική έκφραση.",
-    descEn: "See the English meaning and recall the German expression.",
+    descEl: "Εμφανίζεται η ελληνική σημασία και ανακαλείς τη γερμανική πρόταση.",
+    descEn: "See the English meaning and recall the German sentence.",
     weightEl: "Ενεργή ανάκληση",
     weightEn: "Active recall",
-    color: "#CB9146",
-    bg: "rgba(203,145,70,0.15)",
+    color: "#8A5B1A",
+    bg: "rgba(203,145,70,0.18)",
     icon: Brain,
   },
   {
@@ -74,8 +74,8 @@ const EXERCISE_CARDS: Array<{
     descEn: "The sentence appears with one or more blanks to fill in.",
     weightEl: "Ενεργή ανάκληση",
     weightEn: "Active recall",
-    color: "#8B7BC7",
-    bg: "rgba(139,123,199,0.14)",
+    color: "#5A4999",
+    bg: "rgba(90,73,153,0.13)",
     icon: PenLine,
   },
   {
@@ -84,12 +84,12 @@ const EXERCISE_CARDS: Array<{
     titleEn: "Situation",
     tag: "D",
     descEl:
-      "Εμφανίζεται μια καθημερινή ή επαγγελματική περίσταση και επιλέγεις την κατάλληλη έκφραση.",
-    descEn: "See an everyday or workplace situation and pick the fitting expression.",
+      "Εμφανίζεται μια καθημερινή ή επαγγελματική περίσταση και επιλέγεις την κατάλληλη πρόταση.",
+    descEn: "See an everyday or workplace situation and pick the fitting sentence.",
     weightEl: "Εφαρμογή σε πλαίσιο",
     weightEn: "Contextual choice",
-    color: "#3C7D9B",
-    bg: "rgba(60,125,155,0.13)",
+    color: "#2A627D",
+    bg: "rgba(42,98,125,0.13)",
     icon: MessageSquareText,
   },
   {
@@ -102,8 +102,8 @@ const EXERCISE_CARDS: Array<{
     descEn: "Type the entire sentence from memory with strict structure & spelling evaluation.",
     weightEl: "Απαραίτητο για Mastered",
     weightEn: "Required for Mastered",
-    color: "#B5542E",
-    bg: "rgba(181,84,46,0.13)",
+    color: "#9B411E",
+    bg: "rgba(155,65,30,0.13)",
     icon: Keyboard,
   },
   {
@@ -191,10 +191,10 @@ export default function SentenceExercisesView({ sentences, onRecordAnswer }: Pro
         <h1 className="ww-display text-[26px] font-semibold leading-tight text-[#211F1C]">
           Übungen
         </h1>
-        <p className="mt-0.5 text-[13px] text-[#8B8680]">
+        <p className="mt-0.5 text-[13px] text-[#57524A]">
           {t(
-            `5 εξειδικευμένες ασκήσεις για προτάσεις & εκφράσεις · ${filteredPool.length} διαθέσιμες`,
-            `5 dedicated exercises for sentences & expressions · ${filteredPool.length} available`,
+            `5 εξειδικευμένες ασκήσεις για προτάσεις · ${filteredPool.length} διαθέσιμες`,
+            `5 dedicated exercises for sentences · ${filteredPool.length} available`,
           )}
         </p>
       </div>
@@ -229,7 +229,7 @@ export default function SentenceExercisesView({ sentences, onRecordAnswer }: Pro
           >
             {t("Όλοι οι τύποι", "All types")}
           </button>
-          {SENTENCE_TYPES.map((tp) => (
+          {SENTENCE_ONLY_TYPES.map((tp) => (
             <button
               key={tp}
               type="button"
@@ -299,9 +299,9 @@ export default function SentenceExercisesView({ sentences, onRecordAnswer }: Pro
                       </span>
                     </div>
                   </div>
-                  <ChevronRight size={16} className="text-[#A79F8E]" />
+                  <ChevronRight size={16} className="text-[#5E584F]" />
                 </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-[#6B655D]">{desc}</p>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#4A453D]">{desc}</p>
               </div>
             </button>
           );

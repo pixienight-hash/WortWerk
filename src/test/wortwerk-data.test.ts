@@ -23,17 +23,46 @@ describe('WortWerk import and backup', () => {
   it('does not add a mergeable existing word with missing meaning', () => { const result = applyImport([word()], [{ entry: { word: 'Tisch', type: 'Nomen' }, action: 'add' }]); expect(result.added).toBe(0); expect(result.skipped).toBe(1); });
 });
 describe('Evidence-based mastery', () => {
-  it('changing context IDs or sessions cannot inflate identical prompts', () => { const w = word(); w.evidence = Array.from({ length: 7 }, (_, i) => ({ ...evidence(w, i), context: 'same sentence', prompt: 'same prompt' })); expect(mastery(w).contexts).toBe(1); expect(mastery(w).successes).toBe(1); expect(mastery(w).mastered).toBe(false); });
-  it('MC correct answers do not prove mastery or active recall successes', () => { const w = word(); w.evidence = Array.from({ length: 7 }, (_, i) => evidence(w, i, 'mc')); expect(mastery(w).mastered).toBe(false); expect(mastery(w).successes).toBe(0); });
+  it('changing context IDs or sessions cannot inflate identical prompts on the same day', () => { const w = word(); w.evidence = Array.from({ length: 7 }, (_, i) => ({ ...evidence(w, i, 'recall', 'same sentence', 0), contextId: `cid-${i}`, sessionId: `s-${i}`, context: 'same sentence', prompt: 'same prompt' })); expect(mastery(w).contexts).toBe(1); expect(mastery(w).successes).toBe(1); expect(mastery(w).mastered).toBe(false); });
+  it('MC correct answers alone do not prove Level 1, mastery, or active recall successes', () => { const w = word(); w.evidence = Array.from({ length: 7 }, (_, i) => evidence(w, i, 'mc')); expect(mastery(w).level).toBe('Learning'); expect(mastery(w).mastered).toBe(false); expect(mastery(w).successes).toBe(0); });
   it('flashcard self-ratings do not prove mastery', () => { const w = word(); w.evidence = Array.from({ length: 7 }, (_, i) => evidence(w, i, 'flashcard')); expect(mastery(w).mastered).toBe(false); expect(w.evidence[0].correct).toBeNull(); });
   it('repeated answers in same context do not prove mastery', () => { const w = word(); w.evidence = Array.from({ length: 7 }, (_, i) => evidence(w, i, 'recall', 'same', 0)); expect(mastery(w).contexts).toBe(1); expect(mastery(w).successes).toBe(1); expect(mastery(w).mastered).toBe(false); });
-  it('full four-context, four-retrieval scenario across 1-2/3-5/7-14d chain is provisionally mastered', () => {
+  it('reaches Level 1 (Consolidating) on Day 0 with 3 different games (mc + recall + fill) and Mastered after Day 3 & Day 10 checks', () => {
+    const w = word();
+    w.evidence = [
+      evidence(w, 0, 'mc', 'der Tisch', 0),
+      evidence(w, 1, 'recall', 'τραπέζι', 0),
+      evidence(w, 2, 'fill', 'Der Tisch steht im Zimmer.', 0),
+    ];
+    const lvl1 = mastery(w);
+    expect(lvl1.level).toBe('Consolidating');
+    expect(lvl1.mastered).toBe(false);
+    expect(lvl1.activities).toBe(3);
+    expect(lvl1.contexts).toBe(3);
+
+    // Day 3: write & pick correctly (+3d inside [2, 5])
+    w.evidence.push(
+      evidence(w, 3, 'recall', 'τραπέζι', 3),
+      evidence(w, 4, 'mc', 'der Tisch', 3),
+    );
+    expect(mastery(w).delayed).toBe(1);
+    expect(mastery(w).mastered).toBe(false);
+
+    // Day 10: sentence exercise (+7d after Day 3, i.e. Day 10 from start, inside [6, 14]) -> Mastered!
+    w.evidence.push(evidence(w, 5, 'fill', 'Der Tisch steht im Zimmer.', 10));
+    const m = mastery(w);
+    expect(m.delayed).toBe(2);
+    expect(m.days).toBe(3);
+    expect(m.mastered).toBe(true);
+    expect(m.level).toBe('Provisionally mastered');
+  });
+  it('full multi-game scenario across +3d / +10d chain is provisionally mastered', () => {
     const m = mastery(positive());
     expect(m.contexts).toBe(4);
     expect(m.successes).toBe(4);
     expect(m.activities).toBe(3);
     expect(m.days).toBe(4);
-    expect(m.delayed).toBe(3);
+    expect(m.delayed).toBe(2);
     expect(m.mastered).toBe(true);
     expect(m.level).toBe('Provisionally mastered');
   });
@@ -41,27 +70,32 @@ describe('Evidence-based mastery', () => {
     const fresh = normalizeEntry({ word: 'der Tisch', type: 'Nomen', meaning: { greek: ['τραπέζι'] }, learning: { confidence: 0, timesSeen: 0, timesCorrect: 0, nextReview: 0 } });
     expect(mastery(fresh).level).toBe('New');
 
-    // 1–2 active successes -> Learning
-    fresh.evidence = [evidence(fresh, 0, 'recall', 'c0', 0), evidence(fresh, 1, 'fill', 'c1', 1)];
+    // 1–2 games -> Learning
+    fresh.evidence = [evidence(fresh, 0, 'recall', 'c0', 0), evidence(fresh, 1, 'fill', 'c1', 0)];
     expect(mastery(fresh).level).toBe('Learning');
     expect(mastery(fresh).mastered).toBe(false);
 
-    // 3 unique active successes across 3 distinct contexts -> Consolidating (still not Mastered)
-    fresh.evidence.push(evidence(fresh, 2, 'context', 'c2', 4));
+    // 3 different games across 3 distinct contexts -> Consolidating (Level 1, still not Mastered)
+    fresh.evidence.push(evidence(fresh, 2, 'mc', 'der Tisch', 0));
     expect(mastery(fresh).level).toBe('Consolidating');
     expect(mastery(fresh).mastered).toBe(false);
 
-    // 4th active success completing the 7–14d delayed window -> Provisionally mastered (Mastered)
-    fresh.evidence.push(evidence(fresh, 3, 'context', 'c3', 11));
+    // Day 3 active recall -> delayed step 1
+    fresh.evidence.push(evidence(fresh, 3, 'recall', 'c0', 3));
+    expect(mastery(fresh).delayed).toBe(1);
+    expect(mastery(fresh).mastered).toBe(false);
+
+    // Day 10 active sentence use completing the [6, 14] delayed window -> Provisionally mastered (Mastered)
+    fresh.evidence.push(evidence(fresh, 4, 'context', 'c2', 10));
     expect(mastery(fresh).level).toBe('Provisionally mastered');
     expect(mastery(fresh).mastered).toBe(true);
 
     // 19 days after chainEnd is still Mastered (not yet Retained)
-    const almostRetained = { ...fresh, evidence: [...fresh.evidence, evidence(fresh, 4, 'recall', 'c0', 30)] };
+    const almostRetained = { ...fresh, evidence: [...fresh.evidence, evidence(fresh, 5, 'recall', 'c0', 29)] };
     expect(mastery(almostRetained).level).toBe('Provisionally mastered');
 
     // >= 20 days after chainEnd -> Retained
-    fresh.evidence.push(evidence(fresh, 4, 'recall', 'c0', 31));
+    fresh.evidence.push(evidence(fresh, 5, 'recall', 'c0', 30));
     expect(mastery(fresh).level).toBe('Retained');
     expect(mastery(fresh).mastered).toBe(true);
   });
@@ -74,15 +108,24 @@ describe('Evidence-based mastery', () => {
     });
     w.evidence = [
       evidence(w, 0, 'recall', 'τραπέζι', 0),
-      evidence(w, 1, 'fill', 'Der ______ ist groß.', 1),
-      evidence(w, 2, 'context', 'Der Tisch ist groß.', 4),
+      evidence(w, 1, 'fill', 'Der ______ ist groß.', 3),
+      evidence(w, 2, 'context', 'Der Tisch ist groß.', 10),
     ];
-    // fill and context normalize to the same canonical sentence -> only 2 active contexts -> stays Learning
+    // fill and context normalize to the same canonical sentence -> only 2 contexts -> stays Learning
     expect(mastery(w).activeContexts).toBe(2);
     expect(mastery(w).level).toBe('Learning');
   });
-  it('three encounters are insufficient for Mastered', () => { const w = positive(); w.evidence.pop(); expect(mastery(w).mastered).toBe(false); expect(mastery(w).level).toBe('Consolidating'); });
-  it('requires at least two active activity types (1 fails, 2 succeeds)', () => {
+  it('three Day 0 encounters without delayed confirmation are Consolidating but not Mastered', () => {
+    const w = word();
+    w.evidence = [
+      evidence(w, 0, 'mc', 'c0', 0),
+      evidence(w, 1, 'recall', 'c1', 0),
+      evidence(w, 2, 'fill', 'c2', 0),
+    ];
+    expect(mastery(w).mastered).toBe(false);
+    expect(mastery(w).level).toBe('Consolidating');
+  });
+  it('requires 3 different games including at least 2 active games (1 or 2 games fail, 3 succeed)', () => {
     const oneMode = positive();
     oneMode.evidence = oneMode.evidence.map((e: any) => ({ ...e, mode: 'recall' }));
     expect(mastery(oneMode).mastered).toBe(false);
@@ -90,44 +133,61 @@ describe('Evidence-based mastery', () => {
     const twoModes = word();
     twoModes.evidence = [
       evidence(twoModes, 0, 'recall', 'c0', 0),
-      evidence(twoModes, 1, 'context', 'c1', 2),
-      evidence(twoModes, 2, 'context', 'c2', 7),
-      evidence(twoModes, 3, 'context', 'c3', 21),
+      evidence(twoModes, 1, 'context', 'c1', 3),
+      evidence(twoModes, 2, 'context', 'c2', 10),
     ];
     expect(mastery(twoModes).activities).toBe(2);
-    expect(mastery(twoModes).delayed).toBe(3);
-    expect(mastery(twoModes).mastered).toBe(true);
+    expect(mastery(twoModes).mastered).toBe(false);
+
+    const threeModes = word();
+    threeModes.evidence = [
+      evidence(threeModes, 0, 'mc', 'der Tisch', 0),
+      evidence(threeModes, 1, 'recall', 'c0', 0),
+      evidence(threeModes, 2, 'context', 'c1', 3),
+      evidence(threeModes, 3, 'recall', 'c0', 10),
+    ];
+    expect(mastery(threeModes).activities).toBe(3);
+    expect(mastery(threeModes).delayed).toBe(2);
+    expect(mastery(threeModes).mastered).toBe(true);
   });
-  it('enforces real calendar-day delayed windows (1-2d, 3-5d, 7-14d)', () => {
+  it('enforces real calendar-day delayed windows (2-5d, 6-14d)', () => {
     const sameDay = positive();
     sameDay.evidence = sameDay.evidence.map((e: any) => ({ ...e, timestamp: base }));
     expect(mastery(sameDay).days).toBe(1);
     expect(mastery(sameDay).delayed).toBe(0);
     expect(mastery(sameDay).mastered).toBe(false);
 
-    // Upper boundary: +2d, +5d, +14d -> passes
-    const upperBound = word();
-    upperBound.evidence = [0, 2, 7, 21].map((day, i) => evidence(upperBound, i, ['recall', 'fill', 'context', 'context'][i]!, `c${i}`, day));
-    expect(mastery(upperBound).delayed).toBe(3);
-    expect(mastery(upperBound).mastered).toBe(true);
+    // Lower boundary (+2d, +6d -> days 0, 2, 8) and upper boundary (+5d, +14d -> days 0, 5, 19) -> pass
+    for (const days of [[0, 2, 8], [0, 3, 10], [0, 3, 13], [0, 5, 19]]) {
+      const valid = word();
+      valid.evidence = days.map((day, i) => evidence(valid, i, ['recall', 'fill', 'context'][i]!, `c${i}`, day));
+      expect(mastery(valid).delayed).toBe(2);
+      expect(mastery(valid).mastered).toBe(true);
+    }
 
-    // Outside first window (+3d instead of 1-2d) -> fails
-    const badStep1 = word();
-    badStep1.evidence = [0, 3, 7, 15].map((day, i) => evidence(badStep1, i, ['recall', 'fill', 'context', 'context'][i]!, `c${i}`, day));
-    expect(mastery(badStep1).delayed).toBeLessThan(3);
-    expect(mastery(badStep1).mastered).toBe(false);
+    // Outside first window (+1d < 2d) -> fails
+    const tooEarlyStep1 = word();
+    tooEarlyStep1.evidence = [0, 1, 8].map((day, i) => evidence(tooEarlyStep1, i, ['recall', 'fill', 'context'][i]!, `c${i}`, day));
+    expect(mastery(tooEarlyStep1).delayed).toBeLessThan(2);
+    expect(mastery(tooEarlyStep1).mastered).toBe(false);
 
-    // Outside second window (+2d instead of 3-5d) -> fails
-    const badStep2 = word();
-    badStep2.evidence = [0, 1, 3, 11].map((day, i) => evidence(badStep2, i, ['recall', 'fill', 'context', 'context'][i]!, `c${i}`, day));
-    expect(mastery(badStep2).delayed).toBeLessThan(3);
-    expect(mastery(badStep2).mastered).toBe(false);
+    // Outside first window (+6d > 5d) -> fails
+    const tooLateStep1 = word();
+    tooLateStep1.evidence = [0, 6, 13].map((day, i) => evidence(tooLateStep1, i, ['recall', 'fill', 'context'][i]!, `c${i}`, day));
+    expect(mastery(tooLateStep1).delayed).toBeLessThan(2);
+    expect(mastery(tooLateStep1).mastered).toBe(false);
 
-    // Outside third window (+16d instead of 7-14d) -> fails
-    const badStep3 = word();
-    badStep3.evidence = [0, 1, 4, 20].map((day, i) => evidence(badStep3, i, ['recall', 'fill', 'context', 'context'][i]!, `c${i}`, day));
-    expect(mastery(badStep3).delayed).toBeLessThan(3);
-    expect(mastery(badStep3).mastered).toBe(false);
+    // Outside second window (+5d < 6d) -> fails
+    const tooEarlyStep2 = word();
+    tooEarlyStep2.evidence = [0, 3, 8].map((day, i) => evidence(tooEarlyStep2, i, ['recall', 'fill', 'context'][i]!, `c${i}`, day));
+    expect(mastery(tooEarlyStep2).delayed).toBeLessThan(2);
+    expect(mastery(tooEarlyStep2).mastered).toBe(false);
+
+    // Outside second window (+15d > 14d) -> fails
+    const tooLateStep2 = word();
+    tooLateStep2.evidence = [0, 3, 18].map((day, i) => evidence(tooLateStep2, i, ['recall', 'fill', 'context'][i]!, `c${i}`, day));
+    expect(mastery(tooLateStep2).delayed).toBeLessThan(2);
+    expect(mastery(tooLateStep2).mastered).toBe(false);
   });
   it('requires exact spelling, unaided retrieval, Recall typed, and article', () => {
     for (const patch of [{ exact: false }, { hintUsed: true }, { articleCorrect: false }]) {
@@ -137,11 +197,21 @@ describe('Evidence-based mastery', () => {
     }
     // Missing Recall (only fill + context) cannot become Mastered
     const noRecall = word();
-    noRecall.evidence = [0, 1, 4, 11].map((day, i) => evidence(noRecall, i, i === 0 ? 'fill' : 'context', `c${i}`, day));
+    noRecall.evidence = [0, 3, 10].map((day, i) => evidence(noRecall, i, i === 0 ? 'mc' : i === 1 ? 'fill' : 'context', `c${i}`, day));
     expect(mastery(noRecall).typed).toBe(false);
     expect(mastery(noRecall).mastered).toBe(false);
   });
-  it('requires a novel sentence context', () => { const w = positive(); w.evidence = w.evidence.map((e: any) => ({ ...e, newContext: false })); expect(mastery(w).mastered).toBe(false); });
+  it('requires sentence usage (fill or context, not only mc + recall)', () => {
+    const noSentence = word();
+    noSentence.evidence = [
+      evidence(noSentence, 0, 'mc', 'c0', 0),
+      evidence(noSentence, 1, 'recall', 'c1', 0),
+      evidence(noSentence, 2, 'recall', 'c2', 3),
+      evidence(noSentence, 3, 'recall', 'c3', 10),
+    ];
+    expect(mastery(noSentence).novel).toBe(false);
+    expect(mastery(noSentence).mastered).toBe(false);
+  });
   it('delayed failure demotes, neutral synonym does not demote, and new valid chain recovers Mastered', () => {
     const w = positive();
     // Neutral synonym after mastery does NOT demote
@@ -158,12 +228,11 @@ describe('Evidence-based mastery', () => {
     expect(mastery(w).mastered).toBe(false);
     expect(mastery(w).failed).toBe(true);
 
-    // Completing a fresh 1-2 / 3-5 / 7-14d chain after the failure restores Mastered
+    // Completing a fresh 2-5 / 6-14d chain after the failure restores Mastered
     w.evidence.push(
       evidence(w, 10, 'recall', 'c0', 35),
-      evidence(w, 11, 'fill', 'c1', 36),
-      evidence(w, 12, 'context', 'c2', 39),
-      evidence(w, 13, 'context', 'c3', 47),
+      evidence(w, 11, 'fill', 'c1', 38),
+      evidence(w, 12, 'context', 'c2', 45),
     );
     expect(mastery(w).failed).toBe(false);
     expect(mastery(w).mastered).toBe(true);
@@ -199,16 +268,16 @@ describe('Case-insensitive grading & incremental daily progress', () => {
     expect(todayBatchProgress([w1, w2], base).pct).toBeGreaterThan(0);
 
     w1.evidence.push(evidence(w1, 1, 'mc', 'c1', 0));
-    expect(todayWordProgress(w1, base)).toBe(0.2);
+    expect(todayWordProgress(w1, base)).toBe(0.33);
     expect(isMasteredToday(w1, base)).toBe(false);
-    expect(todayBatchProgress([w1, w2], base)).toEqual({ completed: 0, total: 2, pct: 10 });
+    expect(todayBatchProgress([w1, w2], base)).toEqual({ completed: 0, total: 2, pct: 17 });
 
-    for (let i = 2; i <= 5; i++) w1.evidence.push(evidence(w1, i, 'recall', `c${i}`, 0));
+    for (let i = 2; i <= 3; i++) w1.evidence.push(evidence(w1, i, 'recall', `c${i}`, 0));
     expect(isMasteredToday(w1, base)).toBe(true);
     expect(todayWordProgress(w1, base)).toBe(1);
     expect(todayBatchProgress([w1, w2], base)).toEqual({ completed: 1, total: 2, pct: 50 });
 
-    for (let i = 1; i <= 5; i++) w2.evidence = [...(w2.evidence || []), evidence(w2, i, 'recall', `d${i}`, 0)];
+    for (let i = 1; i <= 3; i++) w2.evidence = [...(w2.evidence || []), evidence(w2, i, 'recall', `d${i}`, 0)];
     expect(todayBatchProgress([w1, w2], base)).toEqual({ completed: 2, total: 2, pct: 100 });
   });
 

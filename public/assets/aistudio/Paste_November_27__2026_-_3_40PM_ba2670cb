@@ -1,0 +1,599 @@
+
+[
+  {
+    "word": "das Unternehmen",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Unternehmen",
+    "meaning": {
+      "greek": ["η επιχείρηση", "η εταιρεία", "το εγχείρημα"],
+      "english": ["company", "business", "undertaking"]
+    },
+    "usage": "Δηλώνει έναν οργανισμό που ασκεί οικονομική δραστηριότητα, αλλά και μια οργανωμένη προσπάθεια ή πρωτοβουλία.",
+    "examples": [
+      {"de": "Sie arbeitet seit fünf Jahren in einem internationalen Unternehmen.", "el": "Εργάζεται εδώ και πέντε χρόνια σε μια διεθνή επιχείρηση."},
+      {"de": "Das Unternehmen plant eine neue Investition.", "el": "Η επιχείρηση σχεδιάζει μια νέα επένδυση."}
+    ],
+    "etymology": "Σύνθετη λέξη από το unter (κάτω, υπό) και nehmen (παίρνω). Το nehmen προέρχεται από το παλαιό υψηλό γερμανικό neman. Η ιστορική σημασία της σύνθεσης εξελίχθηκε προς την έννοια της ανάληψης μιας υπόθεσης ή δραστηριότητας. Στη σύγχρονη γλώσσα Unternehmen σημαίνει κυρίως επιχείρηση ή εγχείρημα.",
+    "funFact": "Το ίδιο ουσιαστικό χρησιμοποιείται τόσο για μια εταιρεία όσο και για μια οργανωμένη προσπάθεια: ein riskantes Unternehmen.",
+    "synonyms": ["die Firma", "der Betrieb", "das Geschäft"],
+    "antonyms": [],
+    "exercise": {"sentence": "Das internationale ______ beschäftigt mehrere hundert Menschen.", "answer": "Unternehmen"},
+    "tags": ["Wirtschaft", "Arbeit", "Organisation"],
+    "stem": "nehm",
+    "prefixFamily": [
+      {"word": "nehmen", "meaning": "παίρνω, λαμβάνω"},
+      {"word": "übernehmen", "meaning": "αναλαμβάνω"},
+      {"word": "unternehmen", "meaning": "αναλαμβάνω, επιχειρώ"},
+      {"word": "die Übernahme", "meaning": "η ανάληψη, η εξαγορά"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "großartig",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["υπέροχος", "εξαιρετικός", "σπουδαίος", "μεγαλειώδης"],
+      "english": ["great", "magnificent", "marvellous"]
+    },
+    "usage": "Χρησιμοποιείται για να χαρακτηρίσει κάτι εξαιρετικό, εντυπωσιακό ή ιδιαίτερα αξιόλογο. Μπορεί να περιγράφει εμπειρίες, επιτεύγματα, ιδέες και ανθρώπους.",
+    "examples": [
+      {"de": "Wir hatten einen großartigen Abend zusammen.", "el": "Περάσαμε μια υπέροχη βραδιά μαζί."},
+      {"de": "Sie hat großartige Arbeit geleistet.", "el": "Έκανε εξαιρετική δουλειά."}
+    ],
+    "etymology": "Παράγωγη λέξη από το groß (μεγάλος) και το επίθημα -artig (με χαρακτήρα ή ιδιότητες). Κυριολεκτικά δηλώνει κάτι που έχει μεγαλειώδη χαρακτήρα. Το groß ανάγεται στο παλαιό υψηλό γερμανικό grōz.",
+    "funFact": "Το επίθημα -artig σχηματίζει επίθετα που δηλώνουν ομοιότητα ή χαρακτηριστικό, όπως eigenartig (ιδιόμορφος).",
+    "synonyms": ["hervorragend", "ausgezeichnet", "wunderbar"],
+    "antonyms": ["schlecht", "mittelmäßig"],
+    "exercise": {"sentence": "Der Film war wirklich ______.", "answer": "großartig"},
+    "tags": ["Bewertung", "Gefühle", "Alltag"],
+    "stem": "groß",
+    "prefixFamily": [
+      {"word": "die Größe", "meaning": "το μέγεθος, το μεγαλείο"},
+      {"word": "vergrößern", "meaning": "μεγεθύνω, αυξάνω"},
+      {"word": "vergrößert", "meaning": "μεγεθυμένος, αυξημένος"},
+      {"word": "großzügig", "meaning": "γενναιόδωρος, μεγαλόψυχος"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "hervorragend",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["εξαιρετικός", "άριστος", "διακεκριμένος", "ξεχωριστός"],
+      "english": ["excellent", "outstanding", "exceptional"]
+    },
+    "usage": "Χαρακτηρίζει κάτι ή κάποιον που ξεχωρίζει λόγω πολύ υψηλής ποιότητας ή επίδοσης. Χρησιμοποιείται συχνά για εργασία, αποτελέσματα, ικανότητες και υπηρεσίες.",
+    "examples": [
+      {"de": "Sie hat hervorragende Ergebnisse erzielt.", "el": "Πέτυχε εξαιρετικά αποτελέσματα."},
+      {"de": "Das Restaurant ist für seinen hervorragenden Service bekannt.", "el": "Το εστιατόριο είναι γνωστό για την εξαιρετική εξυπηρέτησή του."}
+    ],
+    "etymology": "Σχηματίζεται από το χωριζόμενο ρήμα hervor|ragen: hervor (προς τα έξω, μπροστά) και ragen (προεξέχω). Η αρχική εικόνα είναι κάτι που προεξέχει και ξεχωρίζει. Η μεταφορική σημασία είναι αυτός ή αυτό που διακρίνεται για την ποιότητά του.",
+    "funFact": "Το ρήμα hervorragen χρησιμοποιείται και κυριολεκτικά για κάτι που προεξέχει από μια επιφάνεια.",
+    "synonyms": ["ausgezeichnet", "erstklassig", "exzellent"],
+    "antonyms": ["mangelhaft", "mittelmäßig"],
+    "exercise": {"sentence": "Die Mitarbeiterin hat hervorragende Arbeit geleistet.", "answer": "hervorragende"},
+    "tags": ["Bewertung", "Qualität", "Beruf"],
+    "stem": "ragen",
+    "prefixFamily": [
+      {"word": "ragen", "meaning": "προεξέχω"},
+      {"word": "herausragen", "meaning": "ξεχωρίζω, προεξέχω"},
+      {"word": "überragen", "meaning": "υπερέχω, ξεπερνώ"},
+      {"word": "aufragen", "meaning": "υψώνομαι, ορθώνομαι"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "bedenklich",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["ανησυχητικός", "επίφοβος", "αμφιλεγόμενος", "που προκαλεί προβληματισμό"],
+      "english": ["questionable", "worrying", "concerning"]
+    },
+    "usage": "Χαρακτηρίζει κάτι που προκαλεί ανησυχία ή αμφιβολία και χρειάζεται προσεκτική εξέταση. Συχνά χρησιμοποιείται για καταστάσεις, εξελίξεις, συμπεριφορές και αποφάσεις.",
+    "examples": [
+      {"de": "Ich halte diese Entwicklung für bedenklich.", "el": "Θεωρώ αυτή την εξέλιξη ανησυχητική."},
+      {"de": "Sein Verhalten ist zunehmend bedenklich.", "el": "Η συμπεριφορά του γίνεται ολοένα πιο ανησυχητική."}
+    ],
+    "etymology": "Παράγωγο του bedenken (σκέφτομαι, εξετάζω, λαμβάνω υπόψη) με το επίθημα -lich. Το bedenken σχηματίζεται από be- και denken (σκέφτομαι). Η σημασία bedenklich συνδέεται με κάτι που απαιτεί σκέψη και προκαλεί επιφυλάξεις.",
+    "funFact": "Η έκφραση etwas für bedenklich halten σημαίνει θεωρώ κάτι ανησυχητικό ή προβληματικό.",
+    "synonyms": ["problematisch", "fragwürdig", "besorgniserregend"],
+    "antonyms": ["unbedenklich", "harmlos"],
+    "exercise": {"sentence": "Ich halte es für ______, dass niemand reagiert.", "answer": "bedenklich"},
+    "tags": ["Bewertung", "Probleme", "Gesellschaft"],
+    "stem": "denk",
+    "prefixFamily": [
+      {"word": "denken", "meaning": "σκέφτομαι"},
+      {"word": "bedenken", "meaning": "λαμβάνω υπόψη, εξετάζω"},
+      {"word": "das Bedenken", "meaning": "η επιφύλαξη, ο προβληματισμός"},
+      {"word": "unbedenklich", "meaning": "ακίνδυνος, χωρίς λόγο ανησυχίας"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "halten für",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["θεωρώ", "κρίνω", "έχω κάποιον ή κάτι ως"],
+      "english": ["consider", "regard as", "think of as"]
+    },
+    "usage": "Η σύνταξη halten + Akkusativ + für + Akkusativ χρησιμοποιείται για να εκφράσει προσωπική κρίση ή αξιολόγηση. Το ρήμα halten κλίνεται ανώμαλα.",
+    "examples": [
+      {"de": "Ich halte diese Entscheidung für richtig.", "el": "Θεωρώ αυτή την απόφαση σωστή."},
+      {"de": "Viele Menschen halten ihn für einen Experten.", "el": "Πολλοί άνθρωποι τον θεωρούν ειδικό."}
+    ],
+    "etymology": "Το halten προέρχεται από το παλαιό υψηλό γερμανικό haltan και συνδέεται ιστορικά με τη σημασία κρατώ ή διατηρώ. Στη σύνταξη halten für, η σημασία μεταφέρεται από το κρατώ κάτι ως κάτι στο θεωρώ ή αξιολογώ κάτι ως κάτι.",
+    "funFact": "Η δομή απαιτεί αιτιατική τόσο στο αντικείμενο του halten όσο και στο ουσιαστικό ή επίθετο που ακολουθεί το für.",
+    "synonyms": ["ansehen als", "betrachten als", "einstufen als"],
+    "antonyms": [],
+    "exercise": {"sentence": "Ich halte diese Lösung für sinnvoll.", "answer": "halte"},
+    "tags": ["Meinung", "Bewertung", "Grammatik"],
+    "stem": "halt",
+    "prefixFamily": [
+      {"word": "behalten", "meaning": "κρατώ, διατηρώ"},
+      {"word": "enthalten", "meaning": "περιέχω"},
+      {"word": "erhalten", "meaning": "λαμβάνω, διατηρώ"},
+      {"word": "aushalten", "meaning": "αντέχω"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Veränderung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Veränderungen",
+    "meaning": {
+      "greek": ["η αλλαγή", "η μεταβολή", "η τροποποίηση"],
+      "english": ["change", "alteration", "transformation"]
+    },
+    "usage": "Δηλώνει τη διαδικασία ή το αποτέλεσμα μιας αλλαγής σε μια κατάσταση, συμπεριφορά, δομή ή συνθήκη.",
+    "examples": [
+      {"de": "Eine berufliche Veränderung kann neue Möglichkeiten eröffnen.", "el": "Μια επαγγελματική αλλαγή μπορεί να ανοίξει νέες δυνατότητες."},
+      {"de": "Die Veränderung der Lebensbedingungen war deutlich spürbar.", "el": "Η αλλαγή των συνθηκών διαβίωσης ήταν αισθητή."}
+    ],
+    "etymology": "Παράγεται από το verändern (αλλάζω, μεταβάλλω) με το επίθημα -ung, που σχηματίζει ουσιαστικά δράσης ή αποτελέσματος. Το verändern αποτελείται από ver- και ändern (αλλάζω).",
+    "funFact": "Το επίθημα -ung σχηματίζει θηλυκά ουσιαστικά από ρήματα και ο πληθυντικός τους συνήθως τελειώνει σε -en.",
+    "synonyms": ["die Änderung", "der Wandel", "die Umgestaltung"],
+    "antonyms": ["die Beständigkeit", "die Stabilität"],
+    "exercise": {"sentence": "Die berufliche ______ fiel ihr zunächst schwer.", "answer": "Veränderung"},
+    "tags": ["Veränderung", "Leben", "Entwicklung"],
+    "stem": "änder",
+    "prefixFamily": [
+      {"word": "ändern", "meaning": "αλλάζω"},
+      {"word": "verändern", "meaning": "μεταβάλλω, αλλάζω"},
+      {"word": "abändern", "meaning": "τροποποιώ"},
+      {"word": "die Änderung", "meaning": "η αλλαγή, η τροποποίηση"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "wagen",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["τολμώ", "διακινδυνεύω", "παίρνω το ρίσκο"],
+      "english": ["dare", "venture", "risk"]
+    },
+    "usage": "Χρησιμοποιείται όταν κάποιος αποφασίζει να κάνει κάτι παρά τον φόβο, την αβεβαιότητα ή τον πιθανό κίνδυνο. Συχνά συντάσσεται με αιτιατική ή με zu + απαρέμφατο.",
+    "examples": [
+      {"de": "Sie wagte einen Neuanfang in einem anderen Land.", "el": "Τόλμησε μια νέα αρχή σε άλλη χώρα."},
+      {"de": "Er wagt es nicht, seine Meinung offen zu sagen.", "el": "Δεν τολμά να εκφράσει ανοιχτά τη γνώμη του."}
+    ],
+    "etymology": "Προέρχεται από το παλαιό υψηλό γερμανικό wagen και συνδέεται με την έννοια της έκθεσης σε κίνδυνο ή της ανάληψης ρίσκου. Η σημερινή σημασία διατηρεί αυτή την ιδέα της τόλμης απέναντι στην αβεβαιότητα.",
+    "funFact": "Η έκφραση etwas wagen δηλώνει ότι κάποιος αναλαμβάνει συνειδητά ένα ρίσκο.",
+    "synonyms": ["sich trauen", "riskieren", "sich überwinden"],
+    "antonyms": ["vermeiden", "zurückschrecken"],
+    "exercise": {"sentence": "Sie wollte etwas Neues ______.", "answer": "wagen"},
+    "tags": ["Mut", "Entscheidung", "Veränderung"],
+    "stem": "wag",
+    "prefixFamily": [
+      {"word": "gewagt", "meaning": "τολμηρός, ριψοκίνδυνος"},
+      {"word": "der Wagemut", "meaning": "η τόλμη"},
+      {"word": "waghalsig", "meaning": "παράτολμος, ριψοκίνδυνος"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Weg",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Wege",
+    "meaning": {
+      "greek": ["ο δρόμος", "η διαδρομή", "η πορεία", "ο τρόπος", "η μέθοδος"],
+      "english": ["way", "path", "route", "method"]
+    },
+    "usage": "Δηλώνει κυριολεκτικά μια διαδρομή ή ένα πέρασμα. Μεταφορικά περιγράφει την πορεία προς έναν στόχο, μια επιλογή ή μια μέθοδο επίτευξης.",
+    "examples": [
+      {"de": "Der Weg zum Erfolg ist selten einfach.", "el": "Ο δρόμος προς την επιτυχία σπάνια είναι εύκολος."},
+      {"de": "Wir müssen einen anderen Weg finden.", "el": "Πρέπει να βρούμε έναν διαφορετικό τρόπο."}
+    ],
+    "etymology": "Προέρχεται από το παλαιό υψηλό γερμανικό wec και το πρωτογερμανικό *wegaz, με βασική σημασία το πέρασμα ή τη διαδρομή. Η μεταφορική χρήση για τη μέθοδο ή την πορεία προς έναν στόχο αναπτύχθηκε από την κυριολεκτική έννοια.",
+    "funFact": "Η γερμανική έκφραση auf dem Weg sein σημαίνει κυριολεκτικά βρίσκομαι στον δρόμο και χρησιμοποιείται επίσης για μια διαδικασία που βρίσκεται σε εξέλιξη.",
+    "synonyms": ["der Pfad", "die Route", "die Methode"],
+    "antonyms": [],
+    "exercise": {"sentence": "Der ______ zu einem neuen Leben kann schwierig sein.", "answer": "Weg"},
+    "tags": ["Leben", "Entwicklung", "Ziele"],
+    "stem": "weg",
+    "prefixFamily": [
+      {"word": "der Umweg", "meaning": "η παράκαμψη"},
+      {"word": "der Wegweiser", "meaning": "η πινακίδα κατεύθυνσης"},
+      {"word": "der Ausgangsweg", "meaning": "η αρχική διαδρομή"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "gestalten",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["διαμορφώνω", "σχεδιάζω", "οργανώνω", "δημιουργώ"],
+      "english": ["shape", "design", "create", "organize"]
+    },
+    "usage": "Δηλώνει τη συνειδητή διαμόρφωση ή οργάνωση μιας κατάστασης, ενός χώρου, μιας διαδικασίας ή της ίδιας της ζωής.",
+    "examples": [
+      {"de": "Sie möchte ihr Leben selbst gestalten.", "el": "Θέλει να διαμορφώσει η ίδια τη ζωή της."},
+      {"de": "Die Stadt gestaltet den öffentlichen Raum neu.", "el": "Η πόλη αναδιαμορφώνει τον δημόσιο χώρο."}
+    ],
+    "etymology": "Προέρχεται από το παλαιό υψηλό γερμανικό gestalten, που συνδέεται με τη μορφή και τη διαμόρφωση. Η σύγχρονη σημασία περιλαμβάνει τόσο τη δημιουργία μιας μορφής όσο και τον σχεδιασμό μιας διαδικασίας ή κατάστασης.",
+    "funFact": "Το gestalten χρησιμοποιείται συχνά σε εκφράσεις όπως das Leben gestalten (διαμορφώνω τη ζωή) και die Zukunft gestalten (διαμορφώνω το μέλλον).",
+    "synonyms": ["formen", "entwerfen", "konzipieren"],
+    "antonyms": ["zerstören", "vernachlässigen"],
+    "exercise": {"sentence": "Jeder sollte seine Zukunft aktiv ______.", "answer": "gestalten"},
+    "tags": ["Gestaltung", "Leben", "Planung"],
+    "stem": "gestalt",
+    "prefixFamily": [
+      {"word": "die Gestalt", "meaning": "η μορφή, η φιγούρα"},
+      {"word": "gestaltlos", "meaning": "άμορφος"},
+      {"word": "umgestalten", "meaning": "αναδιαμορφώνω"},
+      {"word": "die Umgestaltung", "meaning": "η αναδιαμόρφωση"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "schwerfallen",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["δυσκολεύομαι", "μου είναι δύσκολο", "μου πέφτει βαρύ"],
+      "english": ["find difficult", "struggle with", "be hard for"]
+    },
+    "usage": "Χρησιμοποιείται για κάτι που απαιτεί μεγάλη προσπάθεια ή προκαλεί δυσκολία σε κάποιον. Το πρόσωπο που δυσκολεύεται βρίσκεται σε δοτική και αυτό που του είναι δύσκολο σε ονομαστική.",
+    "examples": [
+      {"de": "Der Abschied fiel ihr sehr schwer.", "el": "Ο αποχαιρετισμός τής ήταν πολύ δύσκολος."},
+      {"de": "Es fällt mir schwer, Entscheidungen zu treffen.", "el": "Δυσκολεύομαι να παίρνω αποφάσεις."}
+    ],
+    "etymology": "Σύνθετο ρήμα από schwer (βαρύς, δύσκολος) και fallen (πέφτω). Η σύνθεση μεταφέρει την εικόνα ενός βάρους που πέφτει πάνω σε κάποιον και κάνει μια ενέργεια δύσκολη.",
+    "funFact": "Το ρήμα σχηματίζει τους χρόνους με το βοηθητικό sein: es ist mir schwergefallen.",
+    "synonyms": ["Mühe bereiten", "Probleme machen", "nicht leicht sein"],
+    "antonyms": ["leichtfallen"],
+    "exercise": {"sentence": "Es ist mir schwergefallen, die Entscheidung zu treffen.", "answer": "schwergefallen"},
+    "tags": ["Schwierigkeiten", "Gefühle", "Grammatik"],
+    "stem": "fall",
+    "prefixFamily": [
+      {"word": "fallen", "meaning": "πέφτω"},
+      {"word": "auffallen", "meaning": "γίνομαι αντιληπτός, ξεχωρίζω"},
+      {"word": "einfallen", "meaning": "μου έρχεται μια ιδέα"},
+      {"word": "leichtfallen", "meaning": "μου είναι εύκολο"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "vertraut",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["οικείος", "γνώριμος", "εξοικειωμένος", "έμπιστος"],
+      "english": ["familiar", "known", "trusted"]
+    },
+    "usage": "Περιγράφει κάτι που είναι γνώριμο ή οικείο. Για πρόσωπα μπορεί να δηλώνει σχέση εμπιστοσύνης ή εξοικείωση με ένα θέμα, συνήθως με mit + Dativ.",
+    "examples": [
+      {"de": "Die Umgebung war ihr nicht mehr vertraut.", "el": "Το περιβάλλον δεν της ήταν πια οικείο."},
+      {"de": "Ich bin mit dieser Technik vertraut.", "el": "Είμαι εξοικειωμένος με αυτή την τεχνική."}
+    ],
+    "etymology": "Προέρχεται από το vertrauen (εμπιστεύομαι), το οποίο σχηματίζεται από το πρόθημα ver- και το trauen (εμπιστεύομαι, τολμώ). Η σημασία vertraut συνδέει την εξοικείωση με την εμπιστοσύνη και την οικειότητα.",
+    "funFact": "Η έκφραση mit etwas vertraut sein χρησιμοποιείται συχνά σε επαγγελματικά και εκπαιδευτικά συμφραζόμενα για την εξοικείωση με μια μέθοδο ή διαδικασία.",
+    "synonyms": ["bekannt", "gewohnt", "geläufig"],
+    "antonyms": ["fremd", "unbekannt"],
+    "exercise": {"sentence": "Sie ist mit den neuen Regeln bereits ______.", "answer": "vertraut"},
+    "tags": ["Beziehungen", "Erfahrung", "Alltag"],
+    "stem": "trau",
+    "prefixFamily": [
+      {"word": "trauen", "meaning": "εμπιστεύομαι, τολμώ"},
+      {"word": "vertrauen", "meaning": "εμπιστεύομαι"},
+      {"word": "das Vertrauen", "meaning": "η εμπιστοσύνη"},
+      {"word": "misstrauen", "meaning": "δυσπιστώ"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "einschlagen",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["παίρνω μια κατεύθυνση ή πορεία", "ακολουθώ έναν δρόμο", "καρφώνω ή χτυπώ μέσα"],
+      "english": ["take a direction", "embark on a path", "strike into"]
+    },
+    "usage": "Στην έκφραση einen Weg oder eine Richtung einschlagen σημαίνει επιλέγω και ακολουθώ μια πορεία. Σε κυριολεκτική χρήση μπορεί να σημαίνει χτυπώ ή εισχωρώ με χτύπημα.",
+    "examples": [
+      {"de": "Nach dem Studium schlug sie eine neue berufliche Richtung ein.", "el": "Μετά τις σπουδές της ακολούθησε μια νέα επαγγελματική κατεύθυνση."},
+      {"de": "Wir müssen einen anderen Weg einschlagen.", "el": "Πρέπει να ακολουθήσουμε έναν διαφορετικό δρόμο."}
+    ],
+    "etymology": "Σύνθετο χωριζόμενο ρήμα από ein- (μέσα) και schlagen (χτυπώ). Η κυριολεκτική σημασία αφορά την εισχώρηση με χτύπημα. Η μεταφορική χρήση einen Weg einschlagen περιγράφει την είσοδο σε μια συγκεκριμένη πορεία.",
+    "funFact": "Το schlagen είναι ανώμαλο ρήμα: schlägt, schlug, hat geschlagen. Στο einschlagen το πρόθημα χωρίζεται στην κύρια πρόταση.",
+    "synonyms": ["wählen", "beginnen", "einen Weg wählen"],
+    "antonyms": [],
+    "exercise": {"sentence": "Sie möchte beruflich eine neue Richtung ______.", "answer": "einschlagen"},
+    "tags": ["Entscheidung", "Beruf", "Lebensweg"],
+    "stem": "schlag",
+    "prefixFamily": [
+      {"word": "schlagen", "meaning": "χτυπώ"},
+      {"word": "aufschlagen", "meaning": "ανοίγω βιβλίο, χτυπώ προς τα πάνω"},
+      {"word": "vorschlagen", "meaning": "προτείνω"},
+      {"word": "zuschlagen", "meaning": "χτυπώ, κλείνω με δύναμη"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Grund",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Gründe",
+    "meaning": {
+      "greek": ["ο λόγος", "η αιτία", "η βάση", "το έδαφος"],
+      "english": ["reason", "cause", "basis", "ground"]
+    },
+    "usage": "Δηλώνει την αιτία για την οποία συμβαίνει κάτι ή τη βάση πάνω στην οποία στηρίζεται μια απόφαση ή άποψη. Στη σημασία του λόγου συντάσσεται συχνά με für + Akkusativ.",
+    "examples": [
+      {"de": "Was ist der Grund für deine Entscheidung?", "el": "Ποιος είναι ο λόγος της απόφασής σου;"},
+      {"de": "Aus diesem Grund möchte sie umziehen.", "el": "Για αυτόν τον λόγο θέλει να μετακομίσει."}
+    ],
+    "etymology": "Προέρχεται από το παλαιό υψηλό γερμανικό grunt και το πρωτογερμανικό *grunduz, με αρχική σημασία το έδαφος ή τον πυθμένα. Από την έννοια της βάσης αναπτύχθηκε η μεταφορική σημασία της αιτίας ή του λόγου.",
+    "funFact": "Η έκφραση aus diesem Grund σημαίνει για αυτόν τον λόγο και είναι ιδιαίτερα συχνή σε γραπτό και επίσημο λόγο.",
+    "synonyms": ["die Ursache", "das Motiv", "der Anlass"],
+    "antonyms": [],
+    "exercise": {"sentence": "Was ist der ______ für diese Veränderung?", "answer": "Grund"},
+    "tags": ["Begründung", "Entscheidung", "Ursache"],
+    "stem": "grund",
+    "prefixFamily": [
+      {"word": "begründen", "meaning": "αιτιολογώ, θεμελιώνω"},
+      {"word": "die Begründung", "meaning": "η αιτιολόγηση"},
+      {"word": "grundsätzlich", "meaning": "καταρχήν, θεμελιώδης"},
+      {"word": "grundlos", "meaning": "αδικαιολόγητος, χωρίς αιτία"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "vielfältig",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["ποικίλος", "πολυποίκιλος", "πολύμορφος", "πολυδιάστατος"],
+      "english": ["diverse", "varied", "multifaceted"]
+    },
+    "usage": "Χαρακτηρίζει κάτι που περιλαμβάνει πολλές διαφορετικές μορφές, επιλογές ή πλευρές. Χρησιμοποιείται για δραστηριότητες, δυνατότητες, εμπειρίες και κοινωνικές ή πολιτισμικές ομάδες.",
+    "examples": [
+      {"de": "Die Stadt bietet vielfältige Möglichkeiten.", "el": "Η πόλη προσφέρει ποικίλες δυνατότητες."},
+      {"de": "Sie hat vielfältige Interessen.", "el": "Έχει πολυποίκιλα ενδιαφέροντα."}
+    ],
+    "etymology": "Σύνθετο επίθετο από viel (πολύς) και faltig, που συνδέεται με το Falte (πτυχή). Η εικόνα των πολλών πτυχών αποδίδει μεταφορικά την ποικιλία και τις διαφορετικές όψεις ενός πράγματος.",
+    "funFact": "Το vielfältig χρησιμοποιείται συχνά σε επίσημο λόγο για να περιγράψει ένα ευρύ φάσμα δυνατοτήτων ή χαρακτηριστικών.",
+    "synonyms": ["abwechslungsreich", "facettenreich", "mannigfaltig"],
+    "antonyms": ["einseitig", "eintönig"],
+    "exercise": {"sentence": "Die Ausbildung eröffnet ______ berufliche Möglichkeiten.", "answer": "vielfältige"},
+    "tags": ["Vielfalt", "Möglichkeiten", "Gesellschaft"],
+    "stem": "falt",
+    "prefixFamily": [
+      {"word": "die Falte", "meaning": "η πτυχή, η ρυτίδα"},
+      {"word": "falten", "meaning": "διπλώνω"},
+      {"word": "entfalten", "meaning": "ξεδιπλώνω, αναπτύσσω"},
+      {"word": "die Entfaltung", "meaning": "η ανάπτυξη, η εξέλιξη"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Angst",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Ängste",
+    "meaning": {
+      "greek": ["ο φόβος", "η αγωνία", "η ανησυχία"],
+      "english": ["fear", "anxiety", "worry"]
+    },
+    "usage": "Δηλώνει έντονο συναίσθημα φόβου ή ανησυχίας απέναντι σε έναν κίνδυνο, μια κατάσταση ή κάτι άγνωστο. Συχνά συντάσσεται με vor + Dativ.",
+    "examples": [
+      {"de": "Viele Menschen haben Angst vor Veränderungen.", "el": "Πολλοί άνθρωποι φοβούνται τις αλλαγές."},
+      {"de": "Aus Angst vor dem Scheitern wagte er keinen Neuanfang.", "el": "Από φόβο για την αποτυχία δεν τόλμησε μια νέα αρχή."}
+    ],
+    "etymology": "Προέρχεται από το παλαιό υψηλό γερμανικό angust και συνδέεται με το λατινικό angustus (στενός), μέσω μιας παλαιότερης ινδοευρωπαϊκής ρίζας που δηλώνει το σφίξιμο ή τη στενότητα. Η σημασιολογική εξέλιξη συνδέει τη σωματική αίσθηση στενότητας με το συναίσθημα του φόβου.",
+    "funFact": "Η έκφραση Angst vor etwas haben συντάσσεται με δοτική μετά το vor.",
+    "synonyms": ["die Furcht", "die Sorge", "das Bangen"],
+    "antonyms": ["der Mut", "die Zuversicht"],
+    "exercise": {"sentence": "Sie hat große ______ vor der Prüfung.", "answer": "Angst"},
+    "tags": ["Gefühle", "Mut", "Sorgen"],
+    "stem": "angst",
+    "prefixFamily": [
+      {"word": "ängstlich", "meaning": "φοβισμένος, αγχώδης"},
+      {"word": "beängstigend", "meaning": "τρομακτικός, ανησυχητικός"},
+      {"word": "sich ängstigen", "meaning": "φοβάμαι, ανησυχώ"},
+      {"word": "die Angststörung", "meaning": "η αγχώδης διαταραχή"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Misserfolg",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Misserfolge",
+    "meaning": {
+      "greek": ["η αποτυχία", "το ανεπιτυχές αποτέλεσμα"],
+      "english": ["failure", "lack of success", "setback"]
+    },
+    "usage": "Δηλώνει ένα αποτέλεσμα που δεν ανταποκρίνεται στον επιδιωκόμενο στόχο ή στις προσδοκίες. Χρησιμοποιείται σε προσωπικά, επαγγελματικά και εκπαιδευτικά συμφραζόμενα.",
+    "examples": [
+      {"de": "Nach mehreren Misserfolgen gab sie nicht auf.", "el": "Μετά από αρκετές αποτυχίες δεν τα παράτησε."},
+      {"de": "Der Misserfolg des Projekts hatte finanzielle Folgen.", "el": "Η αποτυχία του έργου είχε οικονομικές συνέπειες."}
+    ],
+    "etymology": "Σύνθετη λέξη από miss- (λανθασμένος, ανεπιτυχής) και Erfolg (επιτυχία, αποτέλεσμα). Το Erfolg συνδέεται με το erfolgen (ακολουθώ, προκύπτω). Το miss- αντιστρέφει την αξιολογική σημασία και δηλώνει αποτυχία ή ανεπιτυχές αποτέλεσμα.",
+    "funFact": "Το πρόθημα miss- εμφανίζεται και σε λέξεις όπως Missverständnis (παρεξήγηση) και misslingen (αποτυγχάνω).",
+    "synonyms": ["das Scheitern", "die Niederlage", "der Rückschlag"],
+    "antonyms": ["der Erfolg", "der Durchbruch"],
+    "exercise": {"sentence": "Ein beruflicher ______ bedeutet nicht das Ende aller Möglichkeiten.", "answer": "Misserfolg"},
+    "tags": ["Erfolg", "Scheitern", "Beruf"],
+    "stem": "folg",
+    "prefixFamily": [
+      {"word": "der Erfolg", "meaning": "η επιτυχία"},
+      {"word": "erfolgen", "meaning": "πραγματοποιούμαι, ακολουθώ"},
+      {"word": "erfolgreich", "meaning": "επιτυχημένος"},
+      {"word": "erfolglos", "meaning": "ανεπιτυχής"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "hinterfragen",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["εξετάζω κριτικά", "αμφισβητώ", "θέτω υπό αμφισβήτηση"],
+      "english": ["question", "critically examine", "challenge"]
+    },
+    "usage": "Δηλώνει την κριτική εξέταση μιας άποψης, μιας απόφασης ή μιας κατάστασης, με σκοπό να διαπιστωθεί αν είναι σωστή ή δικαιολογημένη.",
+    "examples": [
+      {"de": "Man sollte seine eigenen Überzeugungen regelmäßig hinterfragen.", "el": "Θα πρέπει να εξετάζει κανείς τακτικά τις δικές του πεποιθήσεις."},
+      {"de": "Sie hinterfragte die Gründe für diese Entscheidung.", "el": "Αμφισβήτησε τους λόγους αυτής της απόφασης."}
+    ],
+    "etymology": "Σύνθετο ρήμα από hinter (πίσω) και fragen (ρωτώ). Η σύνθεση παραπέμπει μεταφορικά στο να αναζητά κανείς τι βρίσκεται πίσω από μια δήλωση ή απόφαση, εξετάζοντας τις υποκείμενες αιτίες και παραδοχές.",
+    "funFact": "Το hinterfragen χρησιμοποιείται συχνά στην εκπαίδευση και στην επιστήμη για την ανάπτυξη της κριτικής σκέψης.",
+    "synonyms": ["kritisch prüfen", "anzweifeln", "infrage stellen"],
+    "antonyms": ["akzeptieren", "hinnehmen"],
+    "exercise": {"sentence": "Es ist wichtig, gesellschaftliche Normen kritisch zu ______.", "answer": "hinterfragen"},
+    "tags": ["Kritisches Denken", "Meinung", "Gesellschaft"],
+    "stem": "frag",
+    "prefixFamily": [
+      {"word": "fragen", "meaning": "ρωτώ"},
+      {"word": "befragen", "meaning": "ανακρίνω, παίρνω συνέντευξη"},
+      {"word": "nachfragen", "meaning": "ρωτώ ξανά, ζητώ διευκρινίσεις"},
+      {"word": "die Nachfrage", "meaning": "η ζήτηση, η συμπληρωματική ερώτηση"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Pädagoge",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Pädagogen",
+    "meaning": {
+      "greek": ["ο παιδαγωγός", "ο εκπαιδευτικός"],
+      "english": ["educator", "pedagogue", "education specialist"]
+    },
+    "usage": "Δηλώνει τον άνδρα που ασχολείται επαγγελματικά με την εκπαίδευση, την αγωγή και την παιδαγωγική υποστήριξη παιδιών ή ενηλίκων.",
+    "examples": [
+      {"de": "Der Pädagoge arbeitet mit Jugendlichen aus verschiedenen Ländern.", "el": "Ο παιδαγωγός εργάζεται με νέους από διαφορετικές χώρες."},
+      {"de": "Ein guter Pädagoge berücksichtigt die Bedürfnisse jedes Kindes.", "el": "Ένας καλός παιδαγωγός λαμβάνει υπόψη τις ανάγκες κάθε παιδιού."}
+    ],
+    "etymology": "Δάνειο μέσω του λατινικού paedagogus από το αρχαίο ελληνικό παιδαγωγός: παῖς (παιδί) και ἄγω (οδηγώ). Στην αρχαιότητα ο παιδαγωγός ήταν ο συνοδός και επιτηρητής του παιδιού. Η σημερινή σημασία αφορά κυρίως τον επαγγελματία της αγωγής και της εκπαίδευσης.",
+    "funFact": "Η λέξη έχει άμεση ελληνική προέλευση και διατηρεί στο γερμανικό λεξιλόγιο τη σύνδεση με την αγωγή των παιδιών.",
+    "synonyms": ["der Erzieher", "der Lehrer", "der Bildungsexperte"],
+    "antonyms": [],
+    "exercise": {"sentence": "Der ______ entwickelte ein neues pädagogisches Konzept.", "answer": "Pädagoge"},
+    "tags": ["Bildung", "Beruf", "Erziehung"],
+    "stem": "pädagog",
+    "prefixFamily": [
+      {"word": "die Pädagogik", "meaning": "η παιδαγωγική"},
+      {"word": "pädagogisch", "meaning": "παιδαγωγικός"},
+      {"word": "der Pädagoge", "meaning": "ο παιδαγωγός"},
+      {"word": "die Pädagogin", "meaning": "η παιδαγωγός"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Pädagogin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Pädagoginnen",
+    "meaning": {
+      "greek": ["η παιδαγωγός", "η εκπαιδευτικός"],
+      "english": ["educator", "pedagogue", "education specialist"]
+    },
+    "usage": "Δηλώνει τη γυναίκα που ασχολείται επαγγελματικά με την εκπαίδευση, την αγωγή ή την παιδαγωγική υποστήριξη.",
+    "examples": [
+      {"de": "Die Pädagogin begleitet Kinder bei ihrer Entwicklung.", "el": "Η παιδαγωγός υποστηρίζει τα παιδιά στην ανάπτυξή τους."},
+      {"de": "Als erfahrene Pädagogin kennt sie verschiedene Lernmethoden.", "el": "Ως έμπειρη παιδαγωγός γνωρίζει διάφορες μεθόδους μάθησης."}
+    ],
+    "etymology": "Θηλυκός σχηματισμός του Pädagoge με το επίθημα -in, που δηλώνει γυναίκα επαγγελματία ή πρόσωπο. Η βάση Pädagoge προέρχεται από το αρχαίο ελληνικό παιδαγωγός, από τις λέξεις παῖς (παιδί) και ἄγω (οδηγώ).",
+    "funFact": "Το επίθημα -in χρησιμοποιείται συστηματικά στη γερμανική για τον σχηματισμό θηλυκών επαγγελματικών ονομασιών.",
+    "synonyms": ["die Erzieherin", "die Lehrerin", "die Bildungsexpertin"],
+    "antonyms": [],
+    "exercise": {"sentence": "Die ______ unterstützt die Kinder im Unterricht.", "answer": "Pädagogin"},
+    "tags": ["Bildung", "Beruf", "Erziehung"],
+    "stem": "pädagog",
+    "prefixFamily": [
+      {"word": "die Pädagogik", "meaning": "η παιδαγωγική"},
+      {"word": "pädagogisch", "meaning": "παιδαγωγικός"},
+      {"word": "der Pädagoge", "meaning": "ο παιδαγωγός"},
+      {"word": "pädagogisieren", "meaning": "παιδαγωγικοποιώ, προσεγγίζω παιδαγωγικά"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Großstadt",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Großstädte",
+    "meaning": {
+      "greek": ["η μεγαλούπολη", "η μεγάλη πόλη", "το αστικό κέντρο"],
+      "english": ["big city", "large city", "metropolis"]
+    },
+    "usage": "Δηλώνει μια πόλη με μεγάλο πληθυσμό και εκτεταμένες αστικές, οικονομικές και πολιτιστικές υποδομές.",
+    "examples": [
+      {"de": "Viele junge Menschen ziehen in eine Großstadt.", "el": "Πολλοί νέοι μετακομίζουν σε μια μεγαλούπολη."},
+      {"de": "Das Leben in der Großstadt bietet zahlreiche Möglichkeiten.", "el": "Η ζωή στη μεγαλούπολη προσφέρει πολλές δυνατότητες."}
+    ],
+    "etymology": "Σύνθετη λέξη από groß (μεγάλος) και die Stadt (πόλη). Το Stadt προέρχεται από το παλαιό υψηλό γερμανικό stat, που δήλωνε έναν τόπο ή οικισμό. Η σύνθεση περιγράφει κυριολεκτικά μια μεγάλη πόλη.",
+    "funFact": "Στη γερμανική διοικητική και στατιστική χρήση, ο όρος Großstadt συνδέεται συνήθως με πόλεις που έχουν τουλάχιστον 100.000 κατοίκους.",
+    "synonyms": ["die Metropole", "das Ballungszentrum"],
+    "antonyms": ["das Dorf", "die Kleinstadt"],
+    "exercise": {"sentence": "Das Leben in einer ______ kann sehr abwechslungsreich sein.", "answer": "Großstadt"},
+    "tags": ["Stadt", "Gesellschaft", "Leben"],
+    "stem": "stadt",
+    "prefixFamily": [
+      {"word": "die Stadt", "meaning": "η πόλη"},
+      {"word": "städtisch", "meaning": "αστικός"},
+      {"word": "die Innenstadt", "meaning": "το κέντρο της πόλης"},
+      {"word": "die Stadtplanung", "meaning": "ο πολεοδομικός σχεδιασμός"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  }
+]

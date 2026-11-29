@@ -1,0 +1,706 @@
+import { DAY, DEFAULT_META, type ProgressMeta, type Word } from "@/core/types";
+import { calendarDayDiff, clamp, dateStr, localDay, now } from "@/core/utils";
+import {
+  INTERVALS,
+  MASTERED_STAGE,
+  MASTERY_DELAYED_WINDOWS,
+  MASTERY_MIN_ACTIVE_ACTIVITIES,
+  MASTERY_MIN_ACTIVITIES,
+  MASTERY_MIN_CONTEXTS,
+  MASTERY_MIN_DAYS,
+  MASTERY_MIN_SUCCESSES,
+  MASTERY_RETAINED_DAYS,
+  MASTERY_RETAINED_MAINTENANCE_DAYS,
+  MASTERY_RETENTION_TARGET_DAYS,
+  MASTERY_TARGET_STEP_DAYS,
+  TODAY_WORD_PASS_TARGET,
+  type ApplyAnswerOptions,
+  type MasteryLevel,
+  type MasteryReport,
+  type MasteryScheduleStage,
+  type MasteryScheduleState,
+  type TodayWordStatus,
+  type WordAcquisitionState,
+  type WordHistorySummary,
+} from "@/modules/mastery-engine/model/constants";
+import {
+  canonicalContextKey,
+  dedupeEvidenceList,
+  isAcquired,
+  isActiveRecallSuccess,
+  isKnownOrAcquired,
+  isNonNeutralEvidence,
+  isPreviouslyKnown,
+  isRecognitionSuccess,
+  makeEvidence,
+  updatePreviouslyKnownOnAnswer,
+} from "@/modules/mastery-engine/services/evidence";
+
+export function mastery(word: Word): MasteryReport {
+  const all = [...(word.evidence || [])]
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .filter((e: any) => e && typeof e.timestamp === "number" && Number.isFinite(e.timestamp))
+    .sort((a, b) => a.timestamp - b.timestamp);
+  const meaningful = all.filter(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (e: any) =>
+      e.contextId &&
+      e.prompt &&
+      e.answer !== "" &&
+      e.sessionId &&
+      e.category !== "unscored" &&
+      !e.neutral &&
+      e.status !== "synonym",
+  );
+  // Repeating an identical prompt or simple fill/context duplicate cannot create a new context.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const contextKey = (e: any) => canonicalContextKey(word, e);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const active = meaningful.filter((e: any) => isActiveRecallSuccess(word, e));
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const graded = meaningful.filter((e: any) => isActiveRecallSuccess(word, e) || isRecognitionSuccess(e));
+  const activeContexts = new Set(active.map(contextKey).filter(Boolean)).size;
+  const contexts = new Set(graded.map(contextKey).filter(Boolean)).size;
+  // Key active successes by calendar day + game mode + context so same-day spam never double-counts,
+  // while genuine delayed recalls on Day 0, Day 3, and Day 10 each earn credit.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const successes = new Set(active.map((e: any) => `${localDay(e.timestamp)}:${e.mode}:${contextKey(e)}`)).size;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const activities = new Set(graded.map((e: any) => e.mode)).size;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const activeActivities = new Set(active.map((e: any) => e.mode)).size;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const days = new Set(active.map((e: any) => localDay(e.timestamp))).size;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const typed = active.some((e: any) => ["recall", "production"].includes(e.mode));
+  // Sentence production / cloze use (Lückentext or novel context sentence)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const novel = active.some((e: any) => ["fill", "context", "production"].includes(e.mode));
+  // Consecutive unassisted exact retrievals on different calendar days: ~3d (2–5d) and ~10d (6–14d after step 1).
+  const dated = active.filter(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (e: any, i: number) => !active.slice(0, i).some((p: any) => localDay(p.timestamp) === localDay(e.timestamp)),
+  );
+  let delayed = 0;
+  let chainEnd = 0;
+  for (let start = 0; start < dated.length; start++) {
+    let last = dated[start];
+    let n = 0;
+    for (const [lo, hi] of MASTERY_DELAYED_WINDOWS) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const next = dated.find((e: any) => {
+        if (e.timestamp <= last.timestamp) return false;
+        const diff = calendarDayDiff(last.timestamp, e.timestamp);
+        return diff >= lo && diff <= hi;
+      });
+      if (!next) break;
+      last = next;
+      n++;
+    }
+    if (n > delayed || (n === delayed && n === MASTERY_DELAYED_WINDOWS.length && last.timestamp > chainEnd)) {
+      delayed = n;
+      chainEnd = last.timestamp;
+    }
+  }
+  const latestFailure = all
+    .filter(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (e: any) =>
+        e.category === "recall/production" &&
+        e.correct === false &&
+        !e.neutral &&
+        e.status !== "synonym" &&
+        all.some(
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          (p: any) =>
+            p.timestamp < e.timestamp &&
+            calendarDayDiff(p.timestamp, e.timestamp) >= 1 &&
+            p.correct &&
+            p.exact,
+        ),
+    )
+    .at(-1);
+  const failed = !!latestFailure && latestFailure.timestamp >= chainEnd;
+  const requirements = {
+    contexts: contexts >= MASTERY_MIN_CONTEXTS,
+    successes: successes >= MASTERY_MIN_SUCCESSES,
+    activities: activities >= MASTERY_MIN_ACTIVITIES && activeActivities >= MASTERY_MIN_ACTIVE_ACTIVITIES,
+    days: days >= MASTERY_MIN_DAYS,
+    typed,
+    novel,
+    delayed: delayed >= MASTERY_DELAYED_WINDOWS.length,
+    review: !failed,
+  };
+  const mastered = Object.values(requirements).every(Boolean);
+  const retained =
+    mastered &&
+    active.some(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (e: any) => e.timestamp > chainEnd && calendarDayDiff(chainEnd, e.timestamp) >= MASTERY_RETAINED_DAYS,
+    ) &&
+    !failed;
+  const consolidating =
+    (activities >= MASTERY_MIN_ACTIVITIES && contexts >= MASTERY_MIN_CONTEXTS && active.length >= 1) ||
+    (successes >= MASTERY_MIN_SUCCESSES && activeContexts >= MASTERY_MIN_CONTEXTS);
+  const level: MasteryLevel = retained
+    ? "Retained"
+    : mastered
+      ? "Provisionally mastered"
+      : consolidating
+        ? "Consolidating"
+        : meaningful.length || word.learning?.timesSeen
+          ? "Learning"
+          : "New";
+  return {
+    level,
+    mastered,
+    contexts,
+    activeContexts,
+    successes,
+    activities,
+    days,
+    delayed,
+    typed,
+    novel,
+    failed,
+    requirements,
+  };
+}
+
+export function isMasteredThroughWortwerk(word: Word): boolean {
+  return !isPreviouslyKnown(word) && mastery(word).mastered;
+}
+
+/**
+ * Unambiguously distinguishes Known (`previously_known`), Acquired (`acquired`),
+ * and Mastered (`mastered` / `retained`) states without ever equating Acquired
+ * or Previously Known with evidence-earned Mastery.
+ *
+ * An Acquired word never becomes Mastered automatically, but CAN legitimately
+ * transition to Mastered / Retained once it earns full WortWerk evidence.
+ */
+export function wordAcquisitionStatus(word: Word): WordAcquisitionState {
+  const m = mastery(word);
+  if (!isPreviouslyKnown(word)) {
+    if (m.level === "Retained") return "retained";
+    if (m.mastered) return "mastered";
+  }
+  if (isAcquired(word)) return "acquired";
+  if (isPreviouslyKnown(word)) return "previously_known";
+  if (hasWorkedOnWord(word)) return "learning";
+  return "new";
+}
+
+/**
+ * Separates raw practice history (attempts, correct answers, distinct encounters,
+ * last review timestamp) from Mastery evaluation (verified active contexts,
+ * successful uses, and knowledge state).
+ */
+export function wordHistorySummary(word: Word): WordHistorySummary {
+  const all = dedupeEvidenceList(word?.evidence || []);
+  const nonNeutral = all.filter(isNonNeutralEvidence);
+  const scored = nonNeutral.filter(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (e: any) => e.category === "recognition" || e.category === "recall/production",
+  );
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const scoredCorrect = scored.filter((e: any) => e.correct === true).length;
+  const recordedAttempts = nonNeutral.length;
+  const legacySeen = Math.max(0, Number(word?.learning?.timesSeen) || 0);
+  const legacyCorrect = Math.max(0, Number(word?.learning?.timesCorrect) || 0);
+  const totalAttempts = Math.max(recordedAttempts, legacySeen);
+  const correctAnswers = scored.length > 0 ? scoredCorrect : recordedAttempts > 0 ? 0 : legacyCorrect;
+  const distinctEncounters = new Set(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    nonNeutral.map((e: any) => canonicalContextKey(word, e)).filter(Boolean),
+  ).size;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const totalSuccessfulUses = nonNeutral.filter((e: any) => isActiveRecallSuccess(word, e)).length;
+  const m = mastery(word);
+  const evidenceTimestamps = all
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .map((e: any) => Number(e?.timestamp) || 0)
+    .filter((ts) => Number.isFinite(ts) && ts > 0);
+  const latestTs = Math.max(Number(word?.learning?.lastReviewed) || 0, ...evidenceTimestamps);
+  return {
+    totalAttempts,
+    recordedAttempts,
+    scoredAttempts: scored.length,
+    correctAnswers,
+    distinctEncounters,
+    activeContexts: m.activeContexts,
+    successfulUses: m.successes,
+    totalSuccessfulUses,
+    knowledgeState: wordAcquisitionStatus(word),
+    lastReviewed: latestTs > 0 ? latestTs : null,
+  };
+}
+
+export function masteryScheduleState(word: Word, nowTs = Date.now()): MasteryScheduleState {
+  const m = mastery(word);
+  if (m.level === "Retained") {
+    return {
+      stage: "retained",
+      inWindow: false,
+      daysLeftInWindow: null,
+      recommendedDays: MASTERY_RETAINED_MAINTENANCE_DAYS,
+      chainStep: MASTERY_DELAYED_WINDOWS.length,
+    };
+  }
+
+  const all = [...(word?.evidence || [])]
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .filter((e: any) => e && typeof e.timestamp === "number" && Number.isFinite(e.timestamp))
+    .sort((a, b) => a.timestamp - b.timestamp);
+  const meaningful = all.filter(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (e: any) =>
+      e.contextId &&
+      e.prompt &&
+      e.answer !== "" &&
+      e.sessionId &&
+      e.category !== "unscored" &&
+      !e.neutral &&
+      e.status !== "synonym",
+  );
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const active = meaningful.filter((e: any) => isActiveRecallSuccess(word, e));
+  const dated = active.filter(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (e: any, i: number) => !active.slice(0, i).some((p: any) => localDay(p.timestamp) === localDay(e.timestamp)),
+  );
+
+  const latestFailure = all
+    .filter(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (e: any) =>
+        e.category === "recall/production" &&
+        e.correct === false &&
+        !e.neutral &&
+        e.status !== "synonym" &&
+        all.some(
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          (p: any) =>
+            p.timestamp < e.timestamp &&
+            calendarDayDiff(p.timestamp, e.timestamp) >= 1 &&
+            p.correct &&
+            p.exact,
+        ),
+    )
+    .at(-1);
+
+  if (m.mastered) {
+    let chainEnd = 0;
+    for (let start = 0; start < dated.length; start++) {
+      let last = dated[start];
+      let n = 0;
+      for (const [lo, hi] of MASTERY_DELAYED_WINDOWS) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const next = dated.find((e: any) => {
+          if (e.timestamp <= last.timestamp) return false;
+          const diff = calendarDayDiff(last.timestamp, e.timestamp);
+          return diff >= lo && diff <= hi;
+        });
+        if (!next) break;
+        last = next;
+        n++;
+      }
+      if (n === MASTERY_DELAYED_WINDOWS.length && last.timestamp > chainEnd) {
+        chainEnd = last.timestamp;
+      }
+    }
+    const elapsed = chainEnd ? Math.max(0, calendarDayDiff(chainEnd, nowTs)) : 0;
+    if (elapsed >= MASTERY_RETAINED_DAYS) {
+      return {
+        stage: "retention_ready",
+        inWindow: true,
+        daysLeftInWindow: null,
+        recommendedDays: 0,
+        chainStep: MASTERY_DELAYED_WINDOWS.length,
+      };
+    }
+    return {
+      stage: "awaiting_retention",
+      inWindow: false,
+      daysLeftInWindow: null,
+      recommendedDays: Math.max(1, MASTERY_RETENTION_TARGET_DAYS - elapsed),
+      chainStep: MASTERY_DELAYED_WINDOWS.length,
+    };
+  }
+
+  const failureCutoff = m.failed && latestFailure ? latestFailure.timestamp : -Infinity;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const candidateDated = dated.filter((e: any) => e.timestamp > failureCutoff);
+  if (!candidateDated.length) {
+    return {
+      stage: "needs_active",
+      inWindow: false,
+      daysLeftInWindow: null,
+      recommendedDays: 1,
+      chainStep: 0,
+    };
+  }
+
+  let best: { n: number; lastTs: number } | null = null;
+  for (let start = 0; start < candidateDated.length; start++) {
+    let last = candidateDated[start];
+    let n = 0;
+    for (const [lo, hi] of MASTERY_DELAYED_WINDOWS) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const next = candidateDated.find((e: any) => {
+        if (e.timestamp <= last.timestamp) return false;
+        const diff = calendarDayDiff(last.timestamp, e.timestamp);
+        return diff >= lo && diff <= hi;
+      });
+      if (!next) break;
+      last = next;
+      n++;
+    }
+    const elapsed = calendarDayDiff(last.timestamp, nowTs);
+    if (n < MASTERY_DELAYED_WINDOWS.length) {
+      const [, hi] = MASTERY_DELAYED_WINDOWS[n]!;
+      if (elapsed > hi) continue;
+    }
+    if (!best || n > best.n || (n === best.n && last.timestamp > best.lastTs)) {
+      best = { n, lastTs: last.timestamp };
+    }
+  }
+
+  if (!best) {
+    return {
+      stage: "needs_active",
+      inWindow: false,
+      daysLeftInWindow: null,
+      recommendedDays: 1,
+      chainStep: 0,
+    };
+  }
+
+  if (best.n >= MASTERY_DELAYED_WINDOWS.length) {
+    return {
+      stage: "needs_criteria",
+      inWindow: true,
+      daysLeftInWindow: null,
+      recommendedDays: 1,
+      chainStep: MASTERY_DELAYED_WINDOWS.length,
+    };
+  }
+
+  const [lo, hi] = MASTERY_DELAYED_WINDOWS[best.n]!;
+  const targetDays = MASTERY_TARGET_STEP_DAYS[best.n] ?? lo;
+  const elapsed = Math.max(0, calendarDayDiff(best.lastTs, nowTs));
+  const stage: MasteryScheduleStage =
+    best.n === 0 ? "awaiting_step_1" : best.n === 1 ? "awaiting_step_2" : "awaiting_step_3";
+
+  if (elapsed >= lo && elapsed <= hi) {
+    return {
+      stage,
+      inWindow: true,
+      daysLeftInWindow: hi - elapsed,
+      recommendedDays: 0,
+      chainStep: best.n,
+    };
+  }
+
+  return {
+    stage,
+    inWindow: false,
+    daysLeftInWindow: null,
+    recommendedDays: Math.max(1, targetDays - elapsed),
+    chainStep: best.n,
+  };
+}
+
+export function computeAlignedNextReview(
+  word: Word,
+  correct: boolean,
+  fallbackMs: number,
+  nowTs = Date.now(),
+): number {
+  if (!correct) return nowTs + DAY;
+  if (isKnownOrAcquired(word)) return nowTs + Math.max(DAY, fallbackMs);
+  const sched = masteryScheduleState(word, nowTs);
+  if (sched.inWindow && sched.recommendedDays === 0) {
+    return nowTs;
+  }
+  const alignedMs = sched.recommendedDays * DAY;
+  if (sched.stage === "retained") {
+    return nowTs + Math.max(alignedMs, fallbackMs);
+  }
+  return nowTs + alignedMs;
+}
+
+export function hasWorkedOnWord(word: Word): boolean {
+  if (!word) return false;
+  if (Array.isArray(word.evidence) && word.evidence.length > 0) return true;
+  const l = word.learning;
+  if (!l) return false;
+  return (
+    (Number(l.timesSeen) || 0) > 0 ||
+    (Number(l.lastReviewed) || 0) > 0 ||
+    (Number(l.nextReview) || 0) > 0
+  );
+}
+
+export function isUnworkedWord(word: Word): boolean {
+  if (!word || isKnownOrAcquired(word)) return false;
+  return !hasWorkedOnWord(word);
+}
+
+export function isScheduledReviewDue(word: Word, nowTs = Date.now()): boolean {
+  if (!word || isKnownOrAcquired(word)) return false;
+  if (!hasWorkedOnWord(word)) return false;
+  if (masteryScheduleState(word, nowTs).inWindow) return true;
+  const nr = Number(word?.learning?.nextReview) || 0;
+  if (nr > 0) return nr <= nowTs;
+  const evidenceTimestamps = Array.isArray(word.evidence)
+    ? word.evidence.map((e: { timestamp?: number }) => Number(e?.timestamp) || 0)
+    : [];
+  const lastTs = Math.max(Number(word?.learning?.lastReviewed) || 0, ...evidenceTimestamps);
+  return lastTs > 0 && calendarDayDiff(lastTs, nowTs) >= 1;
+}
+
+export function isDue(word: Word, nowTs = now()): boolean {
+  return isScheduledReviewDue(word, nowTs);
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function isCleanScoredPass(e: any): boolean {
+  return !!(e && e.correct && e.exact && !e.hintUsed);
+}
+
+export function todayWordStatus(word: Word, timestamp = Date.now()): TodayWordStatus {
+  const day = localDay(timestamp);
+  const scored = (word.evidence || [])
+    .filter(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (e: any) =>
+        !e?.neutral &&
+        e?.status !== "synonym" &&
+        localDay(e.timestamp) === day &&
+        ["recognition", "recall/production"].includes(e.category),
+    )
+    .slice()
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .sort((a: any, b: any) => (Number(a?.timestamp) || 0) - (Number(b?.timestamp) || 0));
+  const cleanPasses = scored.filter(isCleanScoredPass).length;
+  const activePasses = scored.filter(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (e: any) => e.category === "recall/production" && isCleanScoredPass(e),
+  ).length;
+  let streak = 0;
+  for (let i = scored.length - 1; i >= 0; i--) {
+    const ev = scored[i];
+    if (isCleanScoredPass(ev)) streak++;
+    else if (ev && ev.correct && ev.status === "near" && !ev.hintUsed) continue;
+    else break;
+  }
+  return {
+    attempts: scored.length,
+    pct: scored.length ? cleanPasses / scored.length : 0,
+    cleanPasses,
+    activePasses,
+    streak,
+    target: TODAY_WORD_PASS_TARGET,
+  };
+}
+
+export function todayAccuracy(word: Word, timestamp = Date.now()): { attempts: number; pct: number } {
+  const { attempts, pct } = todayWordStatus(word, timestamp);
+  return { attempts, pct };
+}
+
+export function isMasteredToday(word: Word, timestamp = Date.now()): boolean {
+  const t = todayWordStatus(word, timestamp);
+  if (t.activePasses < 1) return false;
+  return t.streak >= TODAY_WORD_PASS_TARGET || (t.attempts >= TODAY_WORD_PASS_TARGET && t.pct >= 0.9);
+}
+
+export function todayWordProgress(word: Word, timestamp = Date.now()): number {
+  if (isMasteredToday(word, timestamp)) return 1;
+  const t = todayWordStatus(word, timestamp);
+  if (t.attempts > 0) {
+    if (t.streak >= TODAY_WORD_PASS_TARGET && t.activePasses < 1) return 0.85;
+    if (t.streak > 0) {
+      return Math.min(0.85, Math.round((t.streak / TODAY_WORD_PASS_TARGET) * 100) / 100);
+    }
+    return 0.12;
+  }
+  const day = localDay(timestamp);
+  const exposedToday = (word.evidence || []).some(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (e: any) => localDay(e.timestamp) === day && e.category === "exposure" && e.selfRating !== "Nochmal",
+  );
+  return exposedToday ? 0.1 : 0;
+}
+
+export function todayBatchProgress(
+  words: Word[],
+  timestamp = Date.now(),
+): { completed: number; total: number; pct: number } {
+  const total = words.length;
+  const completed = words.filter((w) => isMasteredToday(w, timestamp)).length;
+  if (!total) return { completed: 0, total: 0, pct: 0 };
+  if (completed === total) return { completed, total, pct: 100 };
+  const sum = words.reduce((acc, w) => acc + todayWordProgress(w, timestamp), 0);
+  return { completed, total, pct: Math.min(99, Math.round((sum / total) * 100)) };
+}
+
+export function applyAnswer(
+  rawWord: Word,
+  correct: boolean,
+  boost = 1,
+  opts: ApplyAnswerOptions = {},
+): Word {
+  const word = rawWord;
+  const existingEvidence = Array.isArray(word.evidence) ? word.evidence : [];
+  const requestedId = opts.id != null && String(opts.id).trim() !== "" ? String(opts.id).trim() : null;
+  if (
+    requestedId &&
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    existingEvidence.some((e: any) => e && String(e.id) === requestedId)
+  ) {
+    return word;
+  }
+  const currentTs = opts.timestamp ?? now();
+  const isNeutral = !!(opts.neutral || opts.status === "synonym");
+  const entry = makeEvidence(word, correct, { ...opts, timestamp: currentTs });
+  const evidence = [...existingEvidence, entry];
+  if (isNeutral) return { ...word, evidence };
+  const learning = {
+    ...(word.learning || {
+      confidence: 0,
+      timesSeen: 0,
+      timesCorrect: 0,
+      nextReview: 0,
+      lastReviewed: 0,
+    }),
+  };
+  const nonNeutralCount = evidence.filter(isNonNeutralEvidence).length;
+  learning.timesSeen = Math.max((Number(learning.timesSeen) || 0) + 1, nonNeutralCount);
+  learning.lastReviewed = Math.max(Number(learning.lastReviewed) || 0, currentTs);
+  const today = dateStr(currentTs);
+  const isTyped = Boolean(
+    opts.typed || ["fill", "context", "recall", "production"].includes(String(opts.mode || "")),
+  );
+  if (isTyped) {
+    learning.typedSeen = (Number(learning.typedSeen) || 0) + 1;
+    if (correct && opts.exact) {
+      learning.typedCorrect = (Number(learning.typedCorrect) || 0) + 1;
+      const days = ((learning.typedDays || []) as string[]).filter((d) => d !== today);
+      days.push(today);
+      learning.typedDays = days.slice(-10);
+    }
+  }
+  if (correct) {
+    learning.timesCorrect = (Number(learning.timesCorrect) || 0) + 1;
+    const cur = learning.confidence || 0;
+    const nDays = (learning.typedDays || []).length;
+    const cap = nDays >= 2 ? MASTERED_STAGE : nDays === 1 ? 4 : 3;
+    learning.confidence = clamp(Math.min(cur + boost, Math.max(cap, cur)), 0, MASTERED_STAGE);
+    learning.nextReview = computeAlignedNextReview(
+      { ...word, learning, evidence },
+      true,
+      INTERVALS[learning.confidence] ?? DAY,
+      currentTs,
+    );
+  } else {
+    learning.confidence = clamp((learning.confidence || 0) - 1, 0, MASTERED_STAGE);
+    learning.nextReview = computeAlignedNextReview(
+      { ...word, learning, evidence },
+      false,
+      DAY,
+      currentTs,
+    );
+  }
+  return updatePreviouslyKnownOnAnswer({ ...word, learning, evidence }, correct, {
+    neutral: isNeutral,
+    status: opts.status,
+    exact: opts.exact,
+  });
+}
+
+/**
+ * Losslessly merges progress from a practice session update into the live vocabulary entry.
+ * Never drops previously recorded evidence entries or regresses monotonic repetition counters.
+ */
+export function mergeWordProgress(prevWord: Word, nextWord: Word): Word {
+  const mergedEvidence = dedupeEvidenceList(prevWord?.evidence || [], nextWord?.evidence || []);
+  const prevL = prevWord?.learning || {};
+  const nextL = nextWord?.learning || {};
+  const nonNeutralCount = mergedEvidence.filter(isNonNeutralEvidence).length;
+  const latestEvidenceTs = mergedEvidence.reduce(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (maxTs: number, e: any) => Math.max(maxTs, Number(e?.timestamp) || 0),
+    0,
+  );
+  const prevLast = Number(prevL.lastReviewed) || 0;
+  const nextLast = Number(nextL.lastReviewed) || 0;
+  const newerLearning = nextLast >= prevLast ? nextL : prevL;
+  const typedDays = Array.from(
+    new Set([
+      ...(Array.isArray(prevL.typedDays) ? prevL.typedDays : []),
+      ...(Array.isArray(nextL.typedDays) ? nextL.typedDays : []),
+    ]),
+  )
+    .sort()
+    .slice(-10);
+
+  const mergedLearning: Word = {
+    ...prevL,
+    ...nextL,
+    timesSeen: Math.max(Number(prevL.timesSeen) || 0, Number(nextL.timesSeen) || 0, nonNeutralCount),
+    timesCorrect: Math.max(Number(prevL.timesCorrect) || 0, Number(nextL.timesCorrect) || 0),
+    lastReviewed: Math.max(prevLast, nextLast, latestEvidenceTs),
+    confidence: newerLearning.confidence ?? nextL.confidence ?? prevL.confidence ?? 0,
+    nextReview: newerLearning.nextReview ?? nextL.nextReview ?? prevL.nextReview ?? 0,
+  };
+  if (prevL.typedSeen != null || nextL.typedSeen != null) {
+    mergedLearning.typedSeen = Math.max(Number(prevL.typedSeen) || 0, Number(nextL.typedSeen) || 0);
+  }
+  if (prevL.typedCorrect != null || nextL.typedCorrect != null) {
+    mergedLearning.typedCorrect = Math.max(
+      Number(prevL.typedCorrect) || 0,
+      Number(nextL.typedCorrect) || 0,
+    );
+  }
+  if (typedDays.length > 0) {
+    mergedLearning.typedDays = typedDays;
+  }
+
+  const merged: Word = {
+    ...prevWord,
+    learning: mergedLearning,
+    evidence: mergedEvidence,
+  };
+  if (prevWord.status === "previously_known" && nextWord.status == null) {
+    delete merged.status;
+    delete merged.previouslyKnownMistakes;
+  } else if (nextWord.previouslyKnownMistakes !== undefined) {
+    merged.previouslyKnownMistakes = nextWord.previouslyKnownMistakes;
+  }
+  return merged;
+}
+
+/**
+ * One-time fresh-start reset helper: clears learning/evidence progress
+ * while preserving vocabulary entries, settings, and deleted keys.
+ */
+export function applyFreshProgressReset(
+  vocab: Word[],
+  meta: ProgressMeta,
+): { vocab: Word[]; meta: ProgressMeta } {
+  const nextVocab = vocab.map((w) => {
+    const { evidence: _evidence, ...rest } = w;
+    return {
+      ...rest,
+      learning: { confidence: 0, timesSeen: 0, timesCorrect: 0, nextReview: 0 },
+    };
+  });
+  const nextMeta: ProgressMeta = {
+    ...DEFAULT_META,
+    newPerDay: meta.newPerDay ?? DEFAULT_META.newPerDay,
+    deletedKeys: meta.deletedKeys || [],
+  };
+  return { vocab: nextVocab, meta: nextMeta };
+}

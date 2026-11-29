@@ -1,0 +1,831 @@
+[
+  {
+    "word": "der Einfluss auf",
+    "type": "Nomenverbindung",
+    "cefr": "B2",
+    "article": "der",
+    "meaning": {
+      "greek": ["η επιρροή σε", "η επίδραση σε", "ο αντίκτυπος σε"],
+      "english": ["influence on", "impact on", "effect on"]
+    },
+    "usage": "Δηλώνει την επίδραση που ασκεί ένα πρόσωπο, γεγονός ή παράγοντας σε κάποιον ή κάτι. Συντάσσεται με auf + Akkusativ.",
+    "examples": [
+      {"de": "Die Medien haben großen Einfluss auf die öffentliche Meinung.", "el": "Τα μέσα ενημέρωσης ασκούν μεγάλη επιρροή στην κοινή γνώμη."},
+      {"de": "Seine Entscheidung hatte einen starken Einfluss auf meine Zukunft.", "el": "Η απόφασή του είχε μεγάλη επίδραση στο μέλλον μου."}
+    ],
+    "etymology": "Το Einfluss σχηματίζεται από ein- (μέσα) και Fluss (ροή), από το fließen (ρέω). Η αρχική εικόνα είναι η εισροή και μεταφορικά δηλώνει την επίδραση που ασκεί κάτι σε κάτι άλλο.",
+    "funFact": "Η συχνή δομή Einfluss auf etwas haben σημαίνει έχω επιρροή σε κάτι.",
+    "synonyms": ["die Wirkung auf", "die Auswirkung auf", "die Einwirkung auf"],
+    "antonyms": [],
+    "exercise": {"sentence": "Soziale Medien haben großen ______ auf Jugendliche.", "answer": "Einfluss"},
+    "tags": ["Einfluss", "Gesellschaft", "Kommunikation"],
+    "stem": "fluss",
+    "prefixFamily": [
+      {"word": "fließen", "meaning": "ρέω"},
+      {"word": "der Fluss", "meaning": "το ποτάμι, η ροή"},
+      {"word": "einfließen", "meaning": "εισρέω, λαμβάνομαι υπόψη"},
+      {"word": "der Zufluss", "meaning": "η εισροή"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Bedarf an",
+    "type": "Nomenverbindung",
+    "cefr": "B2",
+    "article": "der",
+    "meaning": {
+      "greek": ["η ανάγκη για", "η απαίτηση για", "η ζήτηση για"],
+      "english": ["need for", "demand for", "requirement for"]
+    },
+    "usage": "Δηλώνει την ποσότητα ή το είδος κάποιου πράγματος που είναι αναγκαίο. Συντάσσεται με an + Dativ.",
+    "examples": [
+      {"de": "Der Bedarf an qualifizierten Fachkräften steigt.", "el": "Η ανάγκη για εξειδικευμένο προσωπικό αυξάνεται."},
+      {"de": "In dieser Region gibt es einen großen Bedarf an Wohnraum.", "el": "Σε αυτή την περιοχή υπάρχει μεγάλη ανάγκη για κατοικίες."}
+    ],
+    "etymology": "Το Bedarf συνδέεται με το bedürfen (χρειάζομαι, έχω ανάγκη), το οποίο σχηματίζεται από το πρόθημα be- και το dürfen σε παλαιότερη σημασιολογική χρήση. Στη σύγχρονη γλώσσα δηλώνει την ανάγκη ή την απαιτούμενη ποσότητα.",
+    "funFact": "Η έκφραση Bedarf an etwas haben χρησιμοποιείται συχνά σε οικονομικά, επαγγελματικά και κοινωνικά συμφραζόμενα.",
+    "synonyms": ["das Bedürfnis nach", "die Nachfrage nach", "der Bedarf für"],
+    "antonyms": [],
+    "exercise": {"sentence": "Der ______ an Pflegekräften ist besonders hoch.", "answer": "Bedarf"},
+    "tags": ["Bedürfnisse", "Arbeit", "Wirtschaft"],
+    "stem": "dürf",
+    "prefixFamily": [
+      {"word": "bedürfen", "meaning": "χρειάζομαι, έχω ανάγκη"},
+      {"word": "das Bedürfnis", "meaning": "η ανάγκη"},
+      {"word": "bedürftig", "meaning": "ενδεής, που έχει ανάγκη"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Anspruch auf",
+    "type": "Nomenverbindung",
+    "cefr": "B2",
+    "article": "der",
+    "meaning": {
+      "greek": ["το δικαίωμα σε", "η αξίωση για", "η απαίτηση για"],
+      "english": ["entitlement to", "claim to", "right to"]
+    },
+    "usage": "Δηλώνει ένα δικαίωμα ή μια αξίωση που έχει κάποιος βάσει νόμου, συμφωνίας ή συγκεκριμένων προϋποθέσεων. Συντάσσεται με auf + Akkusativ.",
+    "examples": [
+      {"de": "Jeder Arbeitnehmer hat Anspruch auf bezahlten Urlaub.", "el": "Κάθε εργαζόμενος έχει δικαίωμα σε άδεια με αποδοχές."},
+      {"de": "Sie hat keinen Anspruch auf finanzielle Unterstützung.", "el": "Δεν έχει δικαίωμα σε οικονομική ενίσχυση."}
+    ],
+    "etymology": "Το Anspruch σχηματίζεται από an- και Spruch, που συνδέεται με το sprechen (μιλώ). Η λέξη εξελίχθηκε προς τη σημασία της επίσημης απαίτησης ή αξίωσης.",
+    "funFact": "Η φράση Anspruch auf etwas haben είναι ιδιαίτερα συχνή σε νομικά, εργασιακά και διοικητικά κείμενα.",
+    "synonyms": ["das Recht auf", "die Forderung nach", "die Berechtigung zu"],
+    "antonyms": [],
+    "exercise": {"sentence": "Alle Beschäftigten haben ______ auf eine faire Behandlung.", "answer": "Anspruch"},
+    "tags": ["Recht", "Arbeit", "Ansprüche"],
+    "stem": "sprech",
+    "prefixFamily": [
+      {"word": "sprechen", "meaning": "μιλώ"},
+      {"word": "ansprechen", "meaning": "απευθύνομαι σε, θίγω"},
+      {"word": "aussprechen", "meaning": "προφέρω, εκφράζω"},
+      {"word": "der Widerspruch", "meaning": "η αντίφαση, η ένσταση"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Einladung zu",
+    "type": "Nomenverbindung",
+    "cefr": "B1",
+    "article": "die",
+    "meaning": {
+      "greek": ["η πρόσκληση σε", "η πρόσκληση για"],
+      "english": ["invitation to", "invitation for"]
+    },
+    "usage": "Δηλώνει την πρόσκληση κάποιου να συμμετάσχει σε μια εκδήλωση, δραστηριότητα ή συνάντηση. Συντάσσεται με zu + Dativ.",
+    "examples": [
+      {"de": "Vielen Dank für die Einladung zu deiner Geburtstagsfeier.", "el": "Σε ευχαριστώ πολύ για την πρόσκληση στο πάρτι γενεθλίων σου."},
+      {"de": "Wir haben eine Einladung zu einer Hochzeit bekommen.", "el": "Λάβαμε μια πρόσκληση σε έναν γάμο."}
+    ],
+    "etymology": "Το Einladung παράγεται από το einladen (προσκαλώ) με το επίθημα -ung, που σχηματίζει ουσιαστικά δράσης ή αποτελέσματος. Το einladen αποτελείται από ein- και laden.",
+    "funFact": "Το Einladung zu χρησιμοποιείται για εκδηλώσεις και δραστηριότητες, ενώ το Einladung auf εμφανίζεται σε ορισμένες περιπτώσεις, όπως Einladung auf einen Kaffee.",
+    "synonyms": ["die Aufforderung zu", "die Bitte um Teilnahme"],
+    "antonyms": [],
+    "exercise": {"sentence": "Sie hat eine ______ zu einem Vorstellungsgespräch erhalten.", "answer": "Einladung"},
+    "tags": ["Kommunikation", "Veranstaltungen", "Alltag"],
+    "stem": "lad",
+    "prefixFamily": [
+      {"word": "laden", "meaning": "φορτώνω, προσκαλώ"},
+      {"word": "einladen", "meaning": "προσκαλώ"},
+      {"word": "ausladen", "meaning": "ξεφορτώνω, ανακαλώ πρόσκληση"},
+      {"word": "die Einladung", "meaning": "η πρόσκληση"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Zweifel an",
+    "type": "Nomenverbindung",
+    "cefr": "B2",
+    "article": "der",
+    "meaning": {
+      "greek": ["η αμφιβολία για", "η αμφισβήτηση της αξιοπιστίας ή ορθότητας"],
+      "english": ["doubt about", "doubt regarding", "skepticism about"]
+    },
+    "usage": "Δηλώνει αβεβαιότητα ή έλλειψη εμπιστοσύνης σχετικά με την ορθότητα, την αξιοπιστία ή την ύπαρξη κάποιου πράγματος. Συντάσσεται με an + Dativ.",
+    "examples": [
+      {"de": "Es gibt Zweifel an der Wirksamkeit dieser Methode.", "el": "Υπάρχουν αμφιβολίες για την αποτελεσματικότητα αυτής της μεθόδου."},
+      {"de": "Sie hat Zweifel an seiner Ehrlichkeit.", "el": "Έχει αμφιβολίες για την ειλικρίνειά του."}
+    ],
+    "etymology": "Το Zweifel προέρχεται από παλαιότερη γερμανική μορφή που συνδέεται με την έννοια του διπλού ή των δύο εναλλακτικών δυνατοτήτων. Η σημασία εξελίχθηκε προς την αμφιβολία ανάμεσα σε δύο ή περισσότερες εκδοχές.",
+    "funFact": "Η έκφραση keinen Zweifel an etwas haben σημαίνει δεν έχω καμία αμφιβολία για κάτι.",
+    "synonyms": ["die Skepsis gegenüber", "das Misstrauen gegenüber", "die Unsicherheit bezüglich"],
+    "antonyms": ["die Gewissheit", "die Überzeugung"],
+    "exercise": {"sentence": "Es bestehen erhebliche ______ an seiner Aussage.", "answer": "Zweifel"},
+    "tags": ["Gefühle", "Meinung", "Unsicherheit"],
+    "stem": "zweifel",
+    "prefixFamily": [
+      {"word": "zweifeln", "meaning": "αμφιβάλλω"},
+      {"word": "anzweifeln", "meaning": "αμφισβητώ"},
+      {"word": "zweifelhaft", "meaning": "αμφίβολος, αμφισβητήσιμος"},
+      {"word": "zweifellos", "meaning": "αναμφίβολα"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Wunsch nach",
+    "type": "Nomenverbindung",
+    "cefr": "B1",
+    "article": "der",
+    "meaning": {
+      "greek": ["η επιθυμία για", "η λαχτάρα για"],
+      "english": ["desire for", "wish for", "longing for"]
+    },
+    "usage": "Δηλώνει την επιθυμία ή την ανάγκη να αποκτήσει ή να βιώσει κάποιος κάτι. Συντάσσεται με nach + Dativ.",
+    "examples": [
+      {"de": "Der Wunsch nach einem besseren Leben ist verständlich.", "el": "Η επιθυμία για μια καλύτερη ζωή είναι κατανοητή."},
+      {"de": "Bei vielen Menschen wächst der Wunsch nach mehr Freiheit.", "el": "Σε πολλούς ανθρώπους μεγαλώνει η επιθυμία για περισσότερη ελευθερία."}
+    ],
+    "etymology": "Το Wunsch προέρχεται από το παλαιό υψηλό γερμανικό wunsc και συνδέεται ιστορικά με την επιθυμία και την ευχή.",
+    "funFact": "Η έκφραση auf eigenen Wunsch σημαίνει με δική του επιθυμία ή κατόπιν δικού του αιτήματος.",
+    "synonyms": ["das Verlangen nach", "die Sehnsucht nach", "das Bedürfnis nach"],
+    "antonyms": [],
+    "exercise": {"sentence": "Der ______ nach Veränderung wurde immer stärker.", "answer": "Wunsch"},
+    "tags": ["Wünsche", "Gefühle", "Leben"],
+    "stem": "wünsch",
+    "prefixFamily": [
+      {"word": "wünschen", "meaning": "εύχομαι, επιθυμώ"},
+      {"word": "sich etwas wünschen", "meaning": "εύχομαι κάτι για τον εαυτό μου"},
+      {"word": "wünschenswert", "meaning": "επιθυμητός"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "das Mittel gegen",
+    "type": "Nomenverbindung",
+    "cefr": "B1",
+    "article": "das",
+    "meaning": {
+      "greek": ["το μέσο κατά", "το φάρμακο για", "η λύση ενάντια σε"],
+      "english": ["remedy for", "means against", "solution to"]
+    },
+    "usage": "Δηλώνει ένα προϊόν, μέσο ή μέθοδο που χρησιμοποιείται για την αντιμετώπιση ενός προβλήματος, συμπτώματος ή ανεπιθύμητης κατάστασης. Συντάσσεται με gegen + Akkusativ.",
+    "examples": [
+      {"de": "Dieses Mittel hilft gegen Kopfschmerzen.", "el": "Αυτό το φάρμακο βοηθάει κατά του πονοκεφάλου."},
+      {"de": "Es gibt kein einfaches Mittel gegen Stress.", "el": "Δεν υπάρχει εύκολη λύση για την αντιμετώπιση του άγχους."}
+    ],
+    "etymology": "Το Mittel συνδέεται με το Mitte (μέση, κέντρο) και αρχικά δήλωνε κάτι που βρίσκεται στη μέση ή λειτουργεί ως ενδιάμεσο μέσο. Στη σύγχρονη γλώσσα δηλώνει εργαλείο, μέθοδο ή ουσία για έναν σκοπό.",
+    "funFact": "Το Mittel μπορεί να δηλώνει τόσο ένα φάρμακο όσο και ένα γενικό μέσο ή τρόπο αντιμετώπισης ενός προβλήματος.",
+    "synonyms": ["das Medikament gegen", "das Heilmittel gegen", "die Maßnahme gegen"],
+    "antonyms": [],
+    "exercise": {"sentence": "Welches ______ gibt es gegen diese Beschwerden?", "answer": "Mittel"},
+    "tags": ["Gesundheit", "Probleme", "Lösungen"],
+    "stem": "mittel",
+    "prefixFamily": [
+      {"word": "die Mitte", "meaning": "το μέσο, το κέντρο"},
+      {"word": "mittlerweile", "meaning": "στο μεταξύ, πλέον"},
+      {"word": "vermitteln", "meaning": "μεσολαβώ, μεταδίδω"},
+      {"word": "das Vermitteln", "meaning": "η διαμεσολάβηση"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Erwartung an",
+    "type": "Nomenverbindung",
+    "cefr": "B2",
+    "article": "die",
+    "meaning": {
+      "greek": ["η προσδοκία από", "η απαίτηση από", "η προσμονή για"],
+      "english": ["expectation of", "expectation from", "requirement of"]
+    },
+    "usage": "Δηλώνει αυτό που περιμένει κάποιος από ένα πρόσωπο, μια κατάσταση ή έναν θεσμό. Συντάσσεται με an + Akkusativ.",
+    "examples": [
+      {"de": "Die Erwartungen an die neue Regierung sind hoch.", "el": "Οι προσδοκίες από τη νέα κυβέρνηση είναι υψηλές."},
+      {"de": "Sie hat hohe Erwartungen an sich selbst.", "el": "Έχει υψηλές προσδοκίες από τον εαυτό της."}
+    ],
+    "etymology": "Το Erwartung παράγεται από το erwarten (περιμένω, προσδοκώ) με το επίθημα -ung. Το erwarten σχηματίζεται από er- και warten (περιμένω).",
+    "funFact": "Η δομή Erwartungen an jemanden haben χρησιμοποιείται συχνά όταν αναφερόμαστε σε απαιτήσεις ή προσδοκίες από κάποιο πρόσωπο.",
+    "synonyms": ["die Ansprüche an", "die Anforderungen an", "die Hoffnung auf"],
+    "antonyms": [],
+    "exercise": {"sentence": "Die ______ an die Qualität des Produkts sind sehr hoch.", "answer": "Erwartungen"},
+    "tags": ["Erwartungen", "Beruf", "Gesellschaft"],
+    "stem": "wart",
+    "prefixFamily": [
+      {"word": "warten", "meaning": "περιμένω"},
+      {"word": "erwarten", "meaning": "περιμένω, προσδοκώ"},
+      {"word": "die Erwartung", "meaning": "η προσδοκία"},
+      {"word": "unerwartet", "meaning": "απροσδόκητος"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Überblick über",
+    "type": "Nomenverbindung",
+    "cefr": "B2",
+    "article": "der",
+    "meaning": {
+      "greek": ["η συνολική εικόνα για", "η εποπτεία επί", "η γενική επισκόπηση"],
+      "english": ["overview of", "general view of", "understanding of"]
+    },
+    "usage": "Δηλώνει τη συνολική γνώση ή εικόνα που έχει κάποιος για ένα θέμα, μια κατάσταση ή ένα σύνολο πληροφοριών. Συντάσσεται με über + Akkusativ.",
+    "examples": [
+      {"de": "Ich habe den Überblick über meine Aufgaben verloren.", "el": "Έχασα τη συνολική εικόνα των υποχρεώσεών μου."},
+      {"de": "Der Bericht gibt einen Überblick über die aktuelle Situation.", "el": "Η έκθεση παρουσιάζει μια συνολική εικόνα της τρέχουσας κατάστασης."}
+    ],
+    "etymology": "Το Überblick σχηματίζεται από über (πάνω από) και Blick (βλέμμα). Η σύνθεση αποδίδει την εικόνα της θέασης ενός συνόλου από ψηλά και μεταφορικά σημαίνει συνολική εποπτεία.",
+    "funFact": "Η έκφραση den Überblick behalten σημαίνει διατηρώ τη συνολική εικόνα και τον έλεγχο μιας κατάστασης.",
+    "synonyms": ["die Übersicht über", "der Einblick in", "die Gesamtschau"],
+    "antonyms": [],
+    "exercise": {"sentence": "Sie hat einen guten ______ über die verschiedenen Aufgaben.", "answer": "Überblick"},
+    "tags": ["Organisation", "Wissen", "Arbeit"],
+    "stem": "blick",
+    "prefixFamily": [
+      {"word": "der Blick", "meaning": "το βλέμμα"},
+      {"word": "überblicken", "meaning": "εποπτεύω, έχω συνολική εικόνα"},
+      {"word": "der Ausblick", "meaning": "η θέα, η προοπτική"},
+      {"word": "der Rückblick", "meaning": "η αναδρομή"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Voraussetzung für",
+    "type": "Nomenverbindung",
+    "cefr": "B2",
+    "article": "die",
+    "meaning": {
+      "greek": ["η προϋπόθεση για", "ο απαραίτητος όρος για"],
+      "english": ["prerequisite for", "requirement for", "condition for"]
+    },
+    "usage": "Δηλώνει έναν όρο ή μια συνθήκη που πρέπει να υπάρχει ώστε να είναι δυνατή ή επιτυχής κάτι. Συντάσσεται με für + Akkusativ.",
+    "examples": [
+      {"de": "Gute Sprachkenntnisse sind eine wichtige Voraussetzung für diese Stelle.", "el": "Οι καλές γλωσσικές γνώσεις είναι σημαντική προϋπόθεση για αυτή τη θέση."},
+      {"de": "Vertrauen ist eine Voraussetzung für eine gute Zusammenarbeit.", "el": "Η εμπιστοσύνη είναι προϋπόθεση για μια καλή συνεργασία."}
+    ],
+    "etymology": "Το Voraussetzung σχηματίζεται από voraus- (εκ των προτέρων, μπροστά) και setzen (τοποθετώ). Κυριολεκτικά παραπέμπει σε κάτι που τίθεται εκ των προτέρων και αποτελεί βάση για κάτι άλλο.",
+    "funFact": "Η έκφραση unter der Voraussetzung, dass σημαίνει υπό την προϋπόθεση ότι.",
+    "synonyms": ["die Bedingung für", "die Grundlage für", "das Erfordernis für"],
+    "antonyms": [],
+    "exercise": {"sentence": "Gute Planung ist eine wichtige ______ für den Erfolg.", "answer": "Voraussetzung"},
+    "tags": ["Bedingungen", "Planung", "Erfolg"],
+    "stem": "setz",
+    "prefixFamily": [
+      {"word": "setzen", "meaning": "τοποθετώ, βάζω"},
+      {"word": "voraussetzen", "meaning": "προϋποθέτω"},
+      {"word": "die Voraussetzung", "meaning": "η προϋπόθεση"},
+      {"word": "festsetzen", "meaning": "καθορίζω, ορίζω"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Mangel an",
+    "type": "Nomenverbindung",
+    "cefr": "B2",
+    "article": "der",
+    "meaning": {
+      "greek": ["η έλλειψη", "η ανεπάρκεια", "η έλλειψη σε"],
+      "english": ["lack of", "shortage of", "deficiency in"]
+    },
+    "usage": "Δηλώνει ότι κάτι υπάρχει σε ανεπαρκή ποσότητα ή απουσιάζει. Συντάσσεται με an + Dativ.",
+    "examples": [
+      {"de": "Der Mangel an bezahlbarem Wohnraum ist ein großes Problem.", "el": "Η έλλειψη οικονομικά προσιτών κατοικιών είναι ένα μεγάλο πρόβλημα."},
+      {"de": "Viele Unternehmen leiden unter einem Mangel an Fachkräften.", "el": "Πολλές επιχειρήσεις αντιμετωπίζουν έλλειψη εξειδικευμένου προσωπικού."}
+    ],
+    "etymology": "Το Mangel προέρχεται από παλαιότερες γερμανικές μορφές που συνδέονται με την έλλειψη ή την ανεπάρκεια. Στη σύγχρονη γλώσσα δηλώνει την απουσία ή την ανεπαρκή ποσότητα κάποιου στοιχείου.",
+    "funFact": "Η έκφραση aus Mangel an etwas σημαίνει λόγω έλλειψης κάποιου πράγματος.",
+    "synonyms": ["der Mangel an", "das Fehlen von", "die Knappheit an"],
+    "antonyms": ["der Überfluss an", "die Fülle an"],
+    "exercise": {"sentence": "Der ______ an qualifizierten Arbeitskräften wird immer deutlicher.", "answer": "Mangel"},
+    "tags": ["Probleme", "Arbeit", "Wirtschaft"],
+    "stem": "mangel",
+    "prefixFamily": [
+      {"word": "mangeln", "meaning": "λείπω, είμαι ανεπαρκής"},
+      {"word": "mangelhaft", "meaning": "ελαττωματικός, ανεπαρκής"},
+      {"word": "der Mangel", "meaning": "η έλλειψη"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Umgang mit",
+    "type": "Nomenverbindung",
+    "cefr": "B2",
+    "article": "der",
+    "meaning": {
+      "greek": ["η αντιμετώπιση", "ο χειρισμός", "η συναναστροφή με"],
+      "english": ["handling of", "dealing with", "interaction with"]
+    },
+    "usage": "Δηλώνει τον τρόπο με τον οποίο κάποιος χειρίζεται ένα θέμα ή συμπεριφέρεται απέναντι σε πρόσωπα ή καταστάσεις. Συντάσσεται με mit + Dativ.",
+    "examples": [
+      {"de": "Der Umgang mit schwierigen Situationen erfordert Erfahrung.", "el": "Η αντιμετώπιση δύσκολων καταστάσεων απαιτεί εμπειρία."},
+      {"de": "Ein respektvoller Umgang mit anderen Menschen ist wichtig.", "el": "Η σεβαστή συμπεριφορά απέναντι στους άλλους ανθρώπους είναι σημαντική."}
+    ],
+    "etymology": "Το Umgang συνδέεται με το umgehen, που σχηματίζεται από um- και gehen (πηγαίνω). Η λέξη απέκτησε τη σημασία της συναναστροφής ή του τρόπου χειρισμού κάποιου πράγματος.",
+    "funFact": "Η έκφραση der Umgang mit Menschen περιγράφει τον τρόπο συμπεριφοράς και επικοινωνίας με άλλους ανθρώπους.",
+    "synonyms": ["die Handhabung von", "die Behandlung von", "die Auseinandersetzung mit"],
+    "antonyms": [],
+    "exercise": {"sentence": "Der richtige ______ mit Kritik ist nicht immer einfach.", "answer": "Umgang"},
+    "tags": ["Kommunikation", "Verhalten", "Alltag"],
+    "stem": "geh",
+    "prefixFamily": [
+      {"word": "gehen", "meaning": "πηγαίνω"},
+      {"word": "umgehen", "meaning": "χειρίζομαι, συναναστρέφομαι"},
+      {"word": "umgehen mit", "meaning": "χειρίζομαι, αντιμετωπίζω"},
+      {"word": "der Umgang", "meaning": "η συναναστροφή, ο χειρισμός"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "etwas wagen",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["τολμώ κάτι", "διακινδυνεύω κάτι", "παίρνω ένα ρίσκο"],
+      "english": ["dare to do something", "risk something", "venture something"]
+    },
+    "usage": "Χρησιμοποιείται όταν κάποιος αποφασίζει να κάνει κάτι παρά τον φόβο, την αβεβαιότητα ή τον πιθανό κίνδυνο. Το wagen συντάσσεται με αιτιατική ή με es + zu + απαρέμφατο.",
+    "examples": [
+      {"de": "Sie wagte einen Neuanfang in einem anderen Land.", "el": "Τόλμησε μια νέα αρχή σε μια άλλη χώρα."},
+      {"de": "Er wagt es nicht, seine Meinung offen zu sagen.", "el": "Δεν τολμά να εκφράσει ανοιχτά τη γνώμη του."}
+    ],
+    "etymology": "Το wagen προέρχεται από το παλαιό υψηλό γερμανικό wagen και συνδέεται με την έννοια της έκθεσης σε κίνδυνο ή της ανάληψης ρίσκου.",
+    "funFact": "Η έκφραση etwas wagen δηλώνει συνειδητή ανάληψη ρίσκου, ενώ sich etwas trauen δίνει συχνά μεγαλύτερη έμφαση στο προσωπικό θάρρος.",
+    "synonyms": ["riskieren", "sich trauen", "ein Risiko eingehen"],
+    "antonyms": ["vermeiden", "zurückschrecken"],
+    "exercise": {"sentence": "Manchmal muss man etwas Neues ______.", "answer": "wagen"},
+    "tags": ["Mut", "Entscheidung", "Veränderung"],
+    "stem": "wag",
+    "prefixFamily": [
+      {"word": "gewagt", "meaning": "τολμηρός, ριψοκίνδυνος"},
+      {"word": "der Wagemut", "meaning": "η τόλμη"},
+      {"word": "waghalsig", "meaning": "παράτολμος, ριψοκίνδυνος"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "vertraut",
+    "type": "Adjektiv",
+    "cefr": "B1",
+    "meaning": {
+      "greek": ["οικείος", "γνώριμος", "εξοικειωμένος", "έμπιστος"],
+      "english": ["familiar", "known", "trusted"]
+    },
+    "usage": "Περιγράφει κάτι που είναι γνώριμο ή οικείο. Για την εξοικείωση με ένα θέμα ή μια διαδικασία χρησιμοποιείται συχνά η σύνταξη mit + Dativ.",
+    "examples": [
+      {"de": "Die Umgebung war ihr nicht mehr vertraut.", "el": "Το περιβάλλον δεν της ήταν πια οικείο."},
+      {"de": "Ich bin mit dieser Technik vertraut.", "el": "Είμαι εξοικειωμένος με αυτή την τεχνική."}
+    ],
+    "etymology": "Το vertraut συνδέεται με το vertrauen (εμπιστεύομαι), το οποίο σχηματίζεται από ver- και trauen. Η σημασία του vertraut περιλαμβάνει την οικειότητα και την εξοικείωση.",
+    "funFact": "Η έκφραση mit etwas vertraut sein χρησιμοποιείται συχνά σε επαγγελματικά και εκπαιδευτικά συμφραζόμενα.",
+    "synonyms": ["bekannt", "geläufig", "gewohnt"],
+    "antonyms": ["fremd", "unbekannt"],
+    "exercise": {"sentence": "Ich bin mit den neuen Regeln bereits ______.", "answer": "vertraut"},
+    "tags": ["Erfahrung", "Beziehungen", "Alltag"],
+    "stem": "trau",
+    "prefixFamily": [
+      {"word": "trauen", "meaning": "εμπιστεύομαι, τολμώ"},
+      {"word": "vertrauen", "meaning": "εμπιστεύομαι"},
+      {"word": "das Vertrauen", "meaning": "η εμπιστοσύνη"},
+      {"word": "misstrauen", "meaning": "δυσπιστώ"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "Zweifel haben",
+    "type": "Verbverbindung",
+    "cefr": "B1",
+    "meaning": {
+      "greek": ["έχω αμφιβολίες", "αμφιβάλλω", "έχω επιφυλάξεις"],
+      "english": ["have doubts", "be uncertain", "have reservations"]
+    },
+    "usage": "Χρησιμοποιείται για να εκφράσει αβεβαιότητα ή έλλειψη εμπιστοσύνης σχετικά με κάτι. Συχνά ακολουθεί η πρόθεση an + Dativ ή η δευτερεύουσα πρόταση ob.",
+    "examples": [
+      {"de": "Ich habe Zweifel an seiner Entscheidung.", "el": "Έχω αμφιβολίες για την απόφασή του."},
+      {"de": "Sie hat Zweifel, ob dieser Plan funktionieren wird.", "el": "Έχει αμφιβολίες για το αν αυτό το σχέδιο θα λειτουργήσει."}
+    ],
+    "etymology": "Το Zweifel συνδέεται ιστορικά με την έννοια του διπλού ή των δύο εναλλακτικών δυνατοτήτων. Το haben είναι το ρήμα έχω και μαζί σχηματίζουν μια σταθερή έκφραση για την αμφιβολία.",
+    "funFact": "Η έκφραση keinen Zweifel daran haben, dass σημαίνει δεν έχω καμία αμφιβολία ότι.",
+    "synonyms": ["unsicher sein", "skeptisch sein", "Bedenken haben"],
+    "antonyms": ["überzeugt sein", "sicher sein"],
+    "exercise": {"sentence": "Ich ______ Zweifel daran, dass er die Wahrheit sagt.", "answer": "habe"},
+    "tags": ["Gefühle", "Meinung", "Unsicherheit"],
+    "stem": "zweifel",
+    "prefixFamily": [
+      {"word": "zweifeln", "meaning": "αμφιβάλλω"},
+      {"word": "anzweifeln", "meaning": "αμφισβητώ"},
+      {"word": "zweifelhaft", "meaning": "αμφίβολος"},
+      {"word": "zweifellos", "meaning": "αναμφίβολα"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "etwas nachvollziehen können",
+    "type": "Verbverbindung",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["μπορώ να κατανοήσω κάτι", "μπορώ να αντιληφθώ τη λογική κάποιου", "μπορώ να συμμεριστώ κάτι"],
+      "english": ["be able to understand something", "be able to follow someone's reasoning", "be able to relate to something"]
+    },
+    "usage": "Δηλώνει ότι κάποιος μπορεί να κατανοήσει τη λογική, τα κίνητρα ή τα συναισθήματα πίσω από μια πράξη ή άποψη. Το nachvollziehen είναι χωριζόμενο ρήμα και συντάσσεται με αιτιατική.",
+    "examples": [
+      {"de": "Ich kann deine Entscheidung gut nachvollziehen.", "el": "Μπορώ να κατανοήσω πλήρως την απόφασή σου."},
+      {"de": "Seine Reaktion war für mich nicht nachvollziehbar.", "el": "Η αντίδρασή του δεν ήταν κατανοητή για μένα."}
+    ],
+    "etymology": "Σύνθετο ρήμα από nach- (πίσω, ακολουθώντας) και vollziehen (εκτελώ, πραγματοποιώ). Μεταφορικά σημαίνει ακολουθώ νοητικά τη σκέψη ή τη συλλογιστική κάποιου.",
+    "funFact": "Το nachvollziehbar χρησιμοποιείται συχνά για να χαρακτηρίσει μια εξήγηση, απόφαση ή αντίδραση ως λογικά κατανοητή.",
+    "synonyms": ["verstehen", "begreifen", "mitvollziehen"],
+    "antonyms": ["missverstehen", "nicht verstehen"],
+    "exercise": {"sentence": "Ich kann gut ______, warum sie so reagiert hat.", "answer": "nachvollziehen"},
+    "tags": ["Kommunikation", "Verständnis", "Meinung"],
+    "stem": "zieh",
+    "prefixFamily": [
+      {"word": "ziehen", "meaning": "τραβώ"},
+      {"word": "vollziehen", "meaning": "εκτελώ, πραγματοποιώ"},
+      {"word": "nachvollziehen", "meaning": "κατανοώ τη λογική, παρακολουθώ νοητικά"},
+      {"word": "abziehen", "meaning": "αφαιρώ, αποσύρω"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "sich sehnen nach",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["λαχταρώ", "ποθώ", "νοσταλγώ", "επιθυμώ έντονα"],
+      "english": ["long for", "yearn for", "crave"]
+    },
+    "usage": "Εκφράζει έντονη συναισθηματική επιθυμία για ένα πρόσωπο, μια κατάσταση ή κάτι που λείπει. Είναι αυτοπαθές ρήμα και συντάσσεται με nach + Dativ.",
+    "examples": [
+      {"de": "Sie sehnt sich nach Ruhe und Freiheit.", "el": "Λαχταρά την ηρεμία και την ελευθερία."},
+      {"de": "Nach vielen Jahren im Ausland sehnt er sich nach seiner Heimat.", "el": "Μετά από πολλά χρόνια στο εξωτερικό νοσταλγεί την πατρίδα του."}
+    ],
+    "etymology": "Το sehnen συνδέεται με παλαιότερες γερμανικές μορφές που εξέφραζαν την έντονη επιθυμία ή τον πόθο. Η σύγχρονη αυτοπαθής χρήση δηλώνει συναισθηματική λαχτάρα.",
+    "funFact": "Η λέξη die Sehnsucht είναι ουσιαστικό που δηλώνει βαθιά επιθυμία ή νοσταλγία και συνδέεται άμεσα με το sich sehnen.",
+    "synonyms": ["sich wünschen", "sich verlangen nach", "sich nach etwas verzehren"],
+    "antonyms": ["sich abwenden von", "gleichgültig sein"],
+    "exercise": {"sentence": "Nach einem langen Arbeitstag sehnt sie sich ______ Ruhe.", "answer": "nach"},
+    "tags": ["Gefühle", "Wünsche", "Sehnsucht"],
+    "stem": "sehn",
+    "prefixFamily": [
+      {"word": "die Sehnsucht", "meaning": "η λαχτάρα, η νοσταλγία"},
+      {"word": "sehnsüchtig", "meaning": "γεμάτος λαχτάρα, νοσταλγικός"},
+      {"word": "sich sehnen", "meaning": "λαχταρώ, νοσταλγώ"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Anregung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Anregungen",
+    "meaning": {
+      "greek": ["το ερέθισμα", "η παρότρυνση", "η πρόταση", "η ιδέα"],
+      "english": ["suggestion", "stimulus", "inspiration", "impulse"]
+    },
+    "usage": "Δηλώνει μια ιδέα, πρόταση ή παρότρυνση που προκαλεί σκέψη, κινητοποιεί κάποιον ή συμβάλλει στην ανάπτυξη μιας δραστηριότητας.",
+    "examples": [
+      {"de": "Vielen Dank für die wertvollen Anregungen.", "el": "Σε ευχαριστώ πολύ για τις πολύτιμες ιδέες και προτάσεις."},
+      {"de": "Das Buch gab mir viele Anregungen für meine Arbeit.", "el": "Το βιβλίο μου έδωσε πολλά ερεθίσματα για τη δουλειά μου."}
+    ],
+    "etymology": "Το Anregung παράγεται από το anregen (παροτρύνω, διεγείρω, δίνω ερέθισμα) με το επίθημα -ung. Το anregen σχηματίζεται από an- και regen (κινώ, ενεργοποιώ).",
+    "funFact": "Η έκφραση eine Anregung geben σημαίνει δίνω μια ιδέα ή ένα ερέθισμα για περαιτέρω σκέψη.",
+    "synonyms": ["der Impuls", "die Inspiration", "der Vorschlag", "der Denkanstoß"],
+    "antonyms": [],
+    "exercise": {"sentence": "Der Vortrag gab mir eine interessante ______.", "answer": "Anregung"},
+    "tags": ["Ideen", "Kommunikation", "Entwicklung"],
+    "stem": "reg",
+    "prefixFamily": [
+      {"word": "regen", "meaning": "κινώ, ενεργοποιώ"},
+      {"word": "anregen", "meaning": "παροτρύνω, δίνω ερέθισμα"},
+      {"word": "aufregen", "meaning": "αναστατώνω, εκνευρίζω"},
+      {"word": "die Aufregung", "meaning": "η αναστάτωση, ο εκνευρισμός"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "sich eingesperrt fühlen",
+    "type": "Verbverbindung",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["νιώθω εγκλωβισμένος", "αισθάνομαι φυλακισμένος", "νιώθω περιορισμένος"],
+      "english": ["feel trapped", "feel imprisoned", "feel confined"]
+    },
+    "usage": "Περιγράφει την αίσθηση ότι κάποιος βρίσκεται περιορισμένος σε έναν χώρο, μια κατάσταση ή μια σχέση και δεν έχει αρκετή ελευθερία.",
+    "examples": [
+      {"de": "In ihrem alten Job fühlte sie sich eingesperrt.", "el": "Στην παλιά της δουλειά ένιωθε εγκλωβισμένη."},
+      {"de": "Manchmal fühle ich mich in dieser Stadt wie eingesperrt.", "el": "Μερικές φορές νιώθω σαν να είμαι εγκλωβισμένος σε αυτή την πόλη."}
+    ],
+    "etymology": "Το eingesperrt είναι η μετοχή του χωριζόμενου ρήματος einsperren, που σχηματίζεται από ein- (μέσα) και sperren (κλείνω, αποκλείω). Το fühlen δηλώνει την αίσθηση ή το συναίσθημα.",
+    "funFact": "Η έκφραση χρησιμοποιείται τόσο κυριολεκτικά για εγκλεισμό όσο και μεταφορικά για ψυχολογικούς ή κοινωνικούς περιορισμούς.",
+    "synonyms": ["sich gefangen fühlen", "sich eingeschränkt fühlen", "sich eingeengt fühlen"],
+    "antonyms": ["sich frei fühlen", "sich unabhängig fühlen"],
+    "exercise": {"sentence": "In dieser Situation fühle ich mich völlig ______.", "answer": "eingesperrt"},
+    "tags": ["Gefühle", "Freiheit", "Lebenssituation"],
+    "stem": "sperr",
+    "prefixFamily": [
+      {"word": "sperren", "meaning": "κλείνω, αποκλείω"},
+      {"word": "einsperren", "meaning": "φυλακίζω, κλείνω μέσα"},
+      {"word": "aussperren", "meaning": "αποκλείω έξω"},
+      {"word": "absperren", "meaning": "αποκλείω, φράζω"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Misserfolg",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Misserfolge",
+    "meaning": {
+      "greek": ["η αποτυχία", "το ανεπιτυχές αποτέλεσμα", "η αποτυχία επίτευξης ενός στόχου"],
+      "english": ["failure", "lack of success", "setback"]
+    },
+    "usage": "Δηλώνει ένα αποτέλεσμα που δεν ανταποκρίνεται στον επιδιωκόμενο στόχο ή στις προσδοκίες. Χρησιμοποιείται σε προσωπικά, επαγγελματικά και εκπαιδευτικά συμφραζόμενα.",
+    "examples": [
+      {"de": "Nach mehreren Misserfolgen gab sie nicht auf.", "el": "Μετά από αρκετές αποτυχίες δεν τα παράτησε."},
+      {"de": "Der Misserfolg des Projekts hatte finanzielle Folgen.", "el": "Η αποτυχία του έργου είχε οικονομικές συνέπειες."}
+    ],
+    "etymology": "Σύνθετη λέξη από miss- (λανθασμένος, ανεπιτυχής) και Erfolg (επιτυχία, αποτέλεσμα). Το Erfolg συνδέεται με το erfolgen (προκύπτω, ακολουθώ). Το miss- αντιστρέφει την αξιολογική σημασία και δηλώνει αποτυχία.",
+    "funFact": "Το πρόθημα miss- εμφανίζεται και σε λέξεις όπως Missverständnis (παρεξήγηση) και misslingen (αποτυγχάνω).",
+    "synonyms": ["das Scheitern", "die Niederlage", "der Rückschlag"],
+    "antonyms": ["der Erfolg", "der Durchbruch"],
+    "exercise": {"sentence": "Ein beruflicher ______ bedeutet nicht das Ende aller Möglichkeiten.", "answer": "Misserfolg"},
+    "tags": ["Erfolg", "Scheitern", "Beruf"],
+    "stem": "folg",
+    "prefixFamily": [
+      {"word": "der Erfolg", "meaning": "η επιτυχία"},
+      {"word": "erfolgen", "meaning": "πραγματοποιούμαι, ακολουθώ"},
+      {"word": "erfolgreich", "meaning": "επιτυχημένος"},
+      {"word": "erfolglos", "meaning": "ανεπιτυχής"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Hinweis",
+    "type": "Nomen",
+    "cefr": "B1",
+    "article": "der",
+    "plural": "die Hinweise",
+    "meaning": {
+      "greek": ["η υπόδειξη", "η επισήμανση", "η πληροφορία", "η ένδειξη"],
+      "english": ["indication", "hint", "notice", "piece of advice"]
+    },
+    "usage": "Δηλώνει μια πληροφορία ή επισήμανση που βοηθά κάποιον να κατανοήσει κάτι, να προσέξει κάτι ή να ενεργήσει σωστά. Συχνά χρησιμοποιείται με auf + Akkusativ.",
+    "examples": [
+      {"de": "Danke für den Hinweis auf den Fehler.", "el": "Ευχαριστώ για την επισήμανση του λάθους."},
+      {"de": "Die Polizei erhielt einen wichtigen Hinweis.", "el": "Η αστυνομία έλαβε μια σημαντική πληροφορία."}
+    ],
+    "etymology": "Το Hinweis σχηματίζεται από hin- (προς τα εκεί) και weisen (δείχνω, υποδεικνύω). Η λέξη δηλώνει κάτι που κατευθύνει την προσοχή προς μια πληροφορία ή ένα στοιχείο.",
+    "funFact": "Η έκφραση einen Hinweis auf etwas geben σημαίνει δίνω μια ένδειξη ή πληροφορία σχετικά με κάτι.",
+    "synonyms": ["der Tipp", "die Anmerkung", "die Information", "die Andeutung"],
+    "antonyms": [],
+    "exercise": {"sentence": "Vielen Dank für den hilfreichen ______.", "answer": "Hinweis"},
+    "tags": ["Kommunikation", "Information", "Alltag"],
+    "stem": "weis",
+    "prefixFamily": [
+      {"word": "weisen", "meaning": "δείχνω, υποδεικνύω"},
+      {"word": "hinweisen", "meaning": "επισημαίνω, υποδεικνύω"},
+      {"word": "verweisen", "meaning": "παραπέμπω"},
+      {"word": "nachweisen", "meaning": "αποδεικνύω"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "etwas verwirklichen",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["πραγματοποιώ κάτι", "υλοποιώ κάτι", "κάνω κάτι πραγματικότητα"],
+      "english": ["realize something", "make something happen", "put something into practice"]
+    },
+    "usage": "Δηλώνει τη μετατροπή μιας ιδέας, ενός σχεδίου ή ενός στόχου σε πραγματικότητα. Συντάσσεται με αιτιατική.",
+    "examples": [
+      {"de": "Sie möchte ihren Traum verwirklichen.", "el": "Θέλει να πραγματοποιήσει το όνειρό της."},
+      {"de": "Mit viel Arbeit konnten sie ihr Projekt verwirklichen.", "el": "Με πολλή δουλειά κατάφεραν να υλοποιήσουν το έργο τους."}
+    ],
+    "etymology": "Το verwirklichen παράγεται από το wirklich (πραγματικός) με το ρήμα -lichen. Το wirklich συνδέεται με το wirken (ενεργώ, επιδρώ), ενώ το ver- συμβάλλει στον σχηματισμό του ρήματος που δηλώνει την πραγμάτωση.",
+    "funFact": "Η έκφραση einen Traum verwirklichen είναι συχνή και σημαίνει κάνω ένα όνειρο πραγματικότητα.",
+    "synonyms": ["realisieren", "umsetzen", "in die Tat umsetzen"],
+    "antonyms": ["aufgeben", "verwerfen"],
+    "exercise": {"sentence": "Sie möchte ihren langjährigen Traum ______.", "answer": "verwirklichen"},
+    "tags": ["Ziele", "Träume", "Entwicklung"],
+    "stem": "wirk",
+    "prefixFamily": [
+      {"word": "wirken", "meaning": "ενεργώ, επιδρώ"},
+      {"word": "bewirken", "meaning": "προκαλώ, επιφέρω"},
+      {"word": "verwirklichen", "meaning": "πραγματοποιώ, υλοποιώ"},
+      {"word": "die Verwirklichung", "meaning": "η πραγμάτωση, η υλοποίηση"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "unter Druck stehen",
+    "type": "Verbverbindung",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["βρίσκομαι υπό πίεση", "δέχομαι πίεση", "αισθάνομαι πιεσμένος"],
+      "english": ["be under pressure", "be under stress", "face pressure"]
+    },
+    "usage": "Περιγράφει μια κατάσταση κατά την οποία κάποιος αντιμετωπίζει έντονες απαιτήσεις, χρονικούς περιορισμούς ή προσδοκίες από άλλους.",
+    "examples": [
+      {"de": "Viele Beschäftigte stehen unter großem Druck.", "el": "Πολλοί εργαζόμενοι βρίσκονται υπό μεγάλη πίεση."},
+      {"de": "Sie stand unter Druck, eine schnelle Entscheidung zu treffen.", "el": "Βρισκόταν υπό πίεση να πάρει μια γρήγορη απόφαση."}
+    ],
+    "etymology": "Το Druck προέρχεται από το drucken (πιέζω, τυπώνω) και συνδέεται με την έννοια της άσκησης δύναμης ή πίεσης. Η έκφραση unter Druck stehen χρησιμοποιεί την εικόνα της πίεσης που ασκείται πάνω σε κάποιον.",
+    "funFact": "Η έκφραση unter Zeitdruck stehen είναι ειδικότερη και σημαίνει βρίσκομαι υπό χρονική πίεση.",
+    "synonyms": ["unter Stress stehen", "stark belastet sein", "unter Spannung stehen"],
+    "antonyms": ["entspannt sein", "keinem Druck ausgesetzt sein"],
+    "exercise": {"sentence": "Vor der Prüfung stehen viele Studierende unter großem ______.", "answer": "Druck"},
+    "tags": ["Stress", "Arbeit", "Gefühle"],
+    "stem": "druck",
+    "prefixFamily": [
+      {"word": "drücken", "meaning": "πιέζω"},
+      {"word": "ausdrücken", "meaning": "εκφράζω"},
+      {"word": "unterdrücken", "meaning": "καταπιέζω"},
+      {"word": "der Ausdruck", "meaning": "η έκφραση"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "der Wendepunkt",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Wendepunkte",
+    "meaning": {
+      "greek": ["το σημείο καμπής", "η καθοριστική καμπή", "το σημείο αλλαγής πορείας"],
+      "english": ["turning point", "decisive moment", "point of change"]
+    },
+    "usage": "Δηλώνει μια χρονική στιγμή ή ένα γεγονός που σηματοδοτεί σημαντική αλλαγή στην εξέλιξη μιας κατάστασης ή της ζωής κάποιου.",
+    "examples": [
+      {"de": "Der Umzug nach Wien war ein Wendepunkt in ihrem Leben.", "el": "Η μετακόμιση στη Βιέννη ήταν ένα σημείο καμπής στη ζωή της."},
+      {"de": "Die Entscheidung markierte einen wichtigen Wendepunkt in seiner Karriere.", "el": "Η απόφαση σηματοδότησε μια σημαντική καμπή στην καριέρα του."}
+    ],
+    "etymology": "Σύνθετη λέξη από wenden (στρέφω, αλλάζω κατεύθυνση) και Punkt (σημείο). Κυριολεκτικά δηλώνει το σημείο στο οποίο αλλάζει η κατεύθυνση.",
+    "funFact": "Η έκφραση einen Wendepunkt markieren σημαίνει σηματοδοτώ μια καθοριστική αλλαγή.",
+    "synonyms": ["der Umbruch", "die Wende", "der Einschnitt"],
+    "antonyms": [],
+    "exercise": {"sentence": "Dieses Ereignis war ein entscheidender ______ in ihrem Leben.", "answer": "Wendepunkt"},
+    "tags": ["Veränderung", "Leben", "Entwicklung"],
+    "stem": "wend",
+    "prefixFamily": [
+      {"word": "wenden", "meaning": "στρέφω, αλλάζω κατεύθυνση"},
+      {"word": "abwenden", "meaning": "αποτρέπω, στρέφω αλλού"},
+      {"word": "anwenden", "meaning": "εφαρμόζω"},
+      {"word": "die Anwendung", "meaning": "η εφαρμογή"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "etwas hinterfragen",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["εξετάζω κριτικά", "αμφισβητώ", "θέτω υπό αμφισβήτηση"],
+      "english": ["question", "critically examine", "challenge"]
+    },
+    "usage": "Δηλώνει την κριτική εξέταση μιας άποψης, μιας απόφασης ή μιας κατάστασης, με σκοπό να διαπιστωθεί αν είναι σωστή ή δικαιολογημένη. Συντάσσεται με αιτιατική.",
+    "examples": [
+      {"de": "Man sollte seine eigenen Überzeugungen regelmäßig hinterfragen.", "el": "Θα πρέπει να εξετάζει κανείς τακτικά τις δικές του πεποιθήσεις."},
+      {"de": "Sie hinterfragte die Gründe für diese Entscheidung.", "el": "Εξέτασε κριτικά τους λόγους αυτής της απόφασης."}
+    ],
+    "etymology": "Σύνθετο ρήμα από hinter (πίσω) και fragen (ρωτώ). Μεταφορικά σημαίνει αναζητώ τι βρίσκεται πίσω από μια δήλωση ή απόφαση, εξετάζοντας τις υποκείμενες αιτίες και παραδοχές.",
+    "funFact": "Το hinterfragen χρησιμοποιείται συχνά στην εκπαίδευση και στην επιστήμη για την ανάπτυξη της κριτικής σκέψης.",
+    "synonyms": ["kritisch prüfen", "anzweifeln", "infrage stellen"],
+    "antonyms": ["akzeptieren", "hinnehmen"],
+    "exercise": {"sentence": "Es ist wichtig, gesellschaftliche Normen kritisch zu ______.", "answer": "hinterfragen"},
+    "tags": ["Kritisches Denken", "Meinung", "Gesellschaft"],
+    "stem": "frag",
+    "prefixFamily": [
+      {"word": "fragen", "meaning": "ρωτώ"},
+      {"word": "befragen", "meaning": "ανακρίνω, παίρνω συνέντευξη"},
+      {"word": "nachfragen", "meaning": "ρωτώ ξανά, ζητώ διευκρινίσεις"},
+      {"word": "die Nachfrage", "meaning": "η ζήτηση, η συμπληρωματική ερώτηση"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "erschöpft sein",
+    "type": "Adjektivische Verbindung",
+    "cefr": "B1",
+    "meaning": {
+      "greek": ["είμαι εξαντλημένος", "είμαι καταπονημένος", "έχω εξαντληθεί"],
+      "english": ["be exhausted", "be worn out", "be drained"]
+    },
+    "usage": "Περιγράφει έντονη σωματική ή ψυχική κόπωση. Το erschöpft χρησιμοποιείται ως κατηγορούμενο με το sein.",
+    "examples": [
+      {"de": "Nach dem langen Arbeitstag war ich völlig erschöpft.", "el": "Μετά τη μεγάλη εργάσιμη ημέρα ήμουν εντελώς εξαντλημένος."},
+      {"de": "Sie fühlt sich nach der Prüfung erschöpft.", "el": "Νιώθει εξαντλημένη μετά την εξέταση."}
+    ],
+    "etymology": "Το erschöpft είναι η μετοχή του erschöpfen, που συνδέεται με το schopfen και την έννοια της άντλησης ή αφαίρεσης. Η σημερινή σημασία δηλώνει ότι οι δυνάμεις ή τα αποθέματα κάποιου έχουν εξαντληθεί.",
+    "funFact": "Το erschöpft μπορεί να περιγράψει τόσο σωματική όσο και πνευματική ή συναισθηματική εξάντληση.",
+    "synonyms": ["ausgelaugt", "müde", "kraftlos", "überanstrengt"],
+    "antonyms": ["ausgeruht", "munter", "energiegeladen"],
+    "exercise": {"sentence": "Nach dem intensiven Training bin ich völlig ______.", "answer": "erschöpft"},
+    "tags": ["Gesundheit", "Gefühle", "Alltag"],
+    "stem": "schöpf",
+    "prefixFamily": [
+      {"word": "schöpfen", "meaning": "αντλώ, δημιουργώ"},
+      {"word": "ausschöpfen", "meaning": "εξαντλώ, αξιοποιώ πλήρως"},
+      {"word": "erschöpfen", "meaning": "εξαντλώ"},
+      {"word": "die Erschöpfung", "meaning": "η εξάντληση"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Einstellung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Einstellungen",
+    "meaning": {
+      "greek": ["η στάση", "η νοοτροπία", "η αντίληψη", "η ρύθμιση"],
+      "english": ["attitude", "mindset", "viewpoint", "setting"]
+    },
+    "usage": "Δηλώνει τον τρόπο με τον οποίο κάποιος σκέφτεται ή αντιμετωπίζει ένα θέμα, πρόσωπο ή κατάσταση. Σε τεχνικά συμφραζόμενα σημαίνει επίσης ρύθμιση.",
+    "examples": [
+      {"de": "Ihre positive Einstellung hilft ihr, Schwierigkeiten zu überwinden.", "el": "Η θετική της στάση τη βοηθά να ξεπερνά τις δυσκολίες."},
+      {"de": "Seine Einstellung zur Arbeit hat sich verändert.", "el": "Η στάση του απέναντι στην εργασία έχει αλλάξει."}
+    ],
+    "etymology": "Το Einstellung παράγεται από το einstellen με το επίθημα -ung. Το einstellen σχηματίζεται από ein- και stellen (τοποθετώ, στήνω). Η λέξη απέκτησε διαφορετικές σημασίες, μεταξύ άλλων τη στάση ή νοοτροπία και την τεχνική ρύθμιση.",
+    "funFact": "Η Einstellung έχει διαφορετικές σημασίες ανάλογα με τα συμφραζόμενα: στάση ζωής, ρύθμιση συσκευής ή πρόσληψη σε εργασία.",
+    "synonyms": ["die Haltung", "die Denkweise", "die Auffassung", "die Gesinnung"],
+    "antonyms": [],
+    "exercise": {"sentence": "Eine positive ______ kann den Umgang mit Problemen erleichtern.", "answer": "Einstellung"},
+    "tags": ["Meinung", "Persönlichkeit", "Verhalten"],
+    "stem": "stell",
+    "prefixFamily": [
+      {"word": "stellen", "meaning": "τοποθετώ, βάζω"},
+      {"word": "einstellen", "meaning": "ρυθμίζω, προσλαμβάνω"},
+      {"word": "verstellen", "meaning": "μετακινώ, αλλοιώνω, προσποιούμαι"},
+      {"word": "die Vorstellung", "meaning": "η Vorstellung, η παράσταση, η ιδέα"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  },
+  {
+    "word": "die Ernährung umstellen",
+    "type": "Verbverbindung",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["αλλάζω τη διατροφή μου", "αναπροσαρμόζω τις διατροφικές μου συνήθειες"],
+      "english": ["change one's diet", "adjust one's eating habits", "switch to a different diet"]
+    },
+    "usage": "Δηλώνει τη συνειδητή αλλαγή των διατροφικών συνηθειών ή του τρόπου διατροφής. Το umstellen είναι χωριζόμενο ρήμα και το αντικείμενο Ernährung βρίσκεται σε αιτιατική.",
+    "examples": [
+      {"de": "Aus gesundheitlichen Gründen musste sie ihre Ernährung umstellen.", "el": "Για λόγους υγείας έπρεπε να αλλάξει τη διατροφή της."},
+      {"de": "Wer seine Ernährung umstellen möchte, sollte schrittweise vorgehen.", "el": "Όποιος θέλει να αλλάξει τη διατροφή του, καλό είναι να προχωρήσει σταδιακά."}
+    ],
+    "etymology": "Το Ernährung παράγεται από το ernähren με το επίθημα -ung. Το ernähren συνδέεται με το nähren (τρέφω, συντηρώ). Το umstellen σχηματίζεται από um- και stellen (τοποθετώ), με μεταφορική σημασία την αλλαγή ή αναδιοργάνωση ενός συστήματος.",
+    "funFact": "Το umstellen χρησιμοποιείται και σε άλλες σταθερές εκφράσεις, όπως den Alltag umstellen (αλλάζω την καθημερινότητά μου) και den Betrieb umstellen (αναδιοργανώνω τη λειτουργία μιας επιχείρησης).",
+    "synonyms": ["die Essgewohnheiten ändern", "die Ernährung ändern", "seine Ernährungsweise anpassen"],
+    "antonyms": [],
+    "exercise": {"sentence": "Aus gesundheitlichen Gründen möchte er seine Ernährung ______.", "answer": "umstellen"},
+    "tags": ["Gesundheit", "Ernährung", "Veränderung"],
+    "stem": "stell",
+    "prefixFamily": [
+      {"word": "stellen", "meaning": "τοποθετώ, βάζω"},
+      {"word": "umstellen", "meaning": "αλλάζω, αναδιοργανώνω"},
+      {"word": "einstellen", "meaning": "ρυθμίζω, προσλαμβάνω"},
+      {"word": "verstellen", "meaning": "μετακινώ, αλλοιώνω"}
+    ],
+    "learning": {"confidence": 0, "timesSeen": 0, "timesCorrect": 0, "nextReview": 0},
+    "dateAdded": "2026-11-26"
+  }
+]

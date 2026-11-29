@@ -3,7 +3,7 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recha
 import { Flame, CheckCircle2, Target, RefreshCw } from "lucide-react";
 import {
   SENTENCE_CEFR_LEVELS,
-  SENTENCE_TYPES,
+  SENTENCE_ONLY_TYPES,
   SENTENCE_TYPE_LABELS,
   SENTENCE_STATUS_LABELS,
   computeSentenceStats,
@@ -11,8 +11,8 @@ import {
   type SentenceEntry,
   type SentenceMeta,
   type SentenceMasteryStatus,
-} from "@/lib/sentences-data";
-import { useAppLang } from "@/lib/i18n";
+} from "../services/sentence-engine";
+import { useAppLang } from "@/core/i18n";
 
 interface Props {
   sentences: SentenceEntry[];
@@ -43,10 +43,7 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
           Fortschritt
         </h1>
         <p className="mt-0.5 text-[13px] text-[#8B8680]">
-          {t(
-            "Ανεξάρτητα στατιστικά προτάσεων & εκφράσεων",
-            "Independent sentences & expressions statistics",
-          )}
+          {t("Ανεξάρτητα στατιστικά προτάσεων", "Independent sentence statistics")}
         </p>
       </div>
 
@@ -256,7 +253,7 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
             {t("Κατανομή ανά κατηγορία", "Breakdown by category")}
           </h2>
           <div className="mt-3 space-y-2">
-            {SENTENCE_TYPES.map((tp) => {
+            {SENTENCE_ONLY_TYPES.map((tp) => {
               const count = stats.byType[tp];
               const metaT = SENTENCE_TYPE_LABELS[tp];
               return (

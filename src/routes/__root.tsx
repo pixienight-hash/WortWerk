@@ -35,12 +35,34 @@ function NotFoundComponent() {
   );
 }
 
+function isModuleImportError(error: unknown): boolean {
+  const msg = error instanceof Error ? error.message : String(error ?? "");
+  return /Importing a module script failed|Failed to fetch dynamically imported module|error loading dynamically imported module|Outdated Optimize Dep/i.test(
+    msg,
+  );
+}
+
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const isChunkError = isModuleImportError(error);
+
   useEffect(() => {
+    if (isChunkError && typeof window !== "undefined") {
+      try {
+        const key = "wortwerk-module-reload-ts";
+        const last = Number(window.sessionStorage.getItem(key) || 0);
+        if (Date.now() - last > 10000) {
+          window.sessionStorage.setItem(key, String(Date.now()));
+          window.location.reload();
+          return;
+        }
+      } catch {
+        // Ignore sessionStorage errors and fall through to error reporting
+      }
+    }
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+  }, [error, isChunkError]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -54,6 +76,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
+              if (isChunkError && typeof window !== "undefined") {
+                window.location.reload();
+                return;
+              }
               router.invalidate();
               reset();
             }}
@@ -96,7 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
-        children: `(function(){var ext=/^(chrome|moz|safari-web?)-extension:\\/\\//;function isExtOnly(f,err){if(f&&ext.test(f))return true;var s=err&&typeof err.stack==="string"?err.stack:"";return /(chrome|moz|safari-web?)-extension:\\/\\//.test(s)&&s.indexOf(location.origin)===-1;}window.addEventListener("error",function(e){if(isExtOnly(e.filename,e.error)){e.preventDefault();e.stopImmediatePropagation();}},true);window.addEventListener("unhandledrejection",function(e){if(isExtOnly("",e.reason)){e.preventDefault();e.stopImmediatePropagation();}},true);})();`,
+        children: `(function(){var ext=/^(chrome|moz|safari-web?)-extension:\\/\\//;var modRe=/Importing a module script failed|Failed to fetch dynamically imported module|error loading dynamically imported module|Outdated Optimize Dep/i;function isExtOnly(f,err){if(f&&ext.test(f))return true;var s=err&&typeof err.stack==="string"?err.stack:"";return /(chrome|moz|safari-web?)-extension:\\/\\//.test(s)&&s.indexOf(location.origin)===-1;}function isOpaqueCrossOriginError(e){return e&&e.message==="Script error."&&!e.filename&&!e.error&&!e.lineno&&!e.colno;}function tryModuleReload(err){var m=err&&typeof err.message==="string"?err.message:String(err||"");if(!modRe.test(m))return false;try{var k="wortwerk-module-reload-ts";var last=Number(sessionStorage.getItem(k)||0);if(Date.now()-last>10000){sessionStorage.setItem(k,String(Date.now()));location.reload();return true;}}catch(_){}return false;}window.addEventListener("error",function(e){if(isExtOnly(e.filename,e.error)||isOpaqueCrossOriginError(e)){e.preventDefault();e.stopImmediatePropagation();return;}if(tryModuleReload(e.error||e.message)){e.preventDefault();e.stopImmediatePropagation();}},true);window.addEventListener("unhandledrejection",function(e){if(isExtOnly("",e.reason)){e.preventDefault();e.stopImmediatePropagation();return;}if(tryModuleReload(e.reason)){e.preventDefault();e.stopImmediatePropagation();}},true);})();`,
       },
     ],
   }),

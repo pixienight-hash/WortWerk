@@ -1,0 +1,1076 @@
+[
+  {
+    "word": "das Glatteis",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "",
+    "meaning": {
+      "greek": ["παγωμένο οδόστρωμα", "ολισθητικός πάγος", "πάγος που σχηματίζεται σε δρόμους ή επιφάνειες"],
+      "english": ["black ice", "slippery ice", "icy surface"]
+    },
+    "usage": "Χρησιμοποιείται για ένα λεπτό ή λείο στρώμα πάγου που κάνει το έδαφος, τους δρόμους και τα πεζοδρόμια ιδιαίτερα ολισθηρά. Χρησιμοποιείται επίσης μεταφορικά στην έκφραση sich auf Glatteis begeben, όταν κάποιος μπαίνει σε μια επικίνδυνη ή αβέβαιη κατάσταση.",
+    "examples": [
+      {
+        "de": "Wegen des Glatteises sind die Straßen heute besonders gefährlich.",
+        "el": "Εξαιτίας του πάγου οι δρόμοι είναι σήμερα ιδιαίτερα επικίνδυνοι."
+      },
+      {
+        "de": "Mit dieser Aussage begibst du dich auf juristisches Glatteis.",
+        "el": "Με αυτή τη δήλωση μπαίνεις σε επικίνδυνα νομικά νερά."
+      }
+    ],
+    "memoryHook": "Σύνδεσε το glatt (λείος, γλιστερός) με το Eis (πάγος): το Glatteis είναι ο λείος πάγος πάνω στον οποίο γλιστρά κανείς.",
+    "etymology": "Πρόκειται για σύνθετη λέξη από το επίθετο glatt (λείος, ομαλός) και το ουσιαστικό das Eis (πάγος). Το glatt ανάγεται σε παλαιότερες γερμανικές γλωσσικές μορφές με σημασίες σχετικές με την ομαλότητα και την επιφάνεια. Η σύνθεση περιγράφει κυριολεκτικά μια λεία παγωμένη επιφάνεια.",
+    "funFact": "Η έκφραση auf Glatteis führen σημαίνει μεταφορικά παραπλανώ κάποιον ή τον οδηγώ σε μια δύσκολη κατάσταση.",
+    "synonyms": ["Blitzeis", "Eisglätte"],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Wegen des ______ sollte man heute besonders vorsichtig fahren.",
+      "answer": "Glatteises"
+    },
+    "tags": ["Wetter", "Winter", "Verkehr", "Sicherheit"],
+    "stem": "glatt",
+    "prefixFamily": [
+      {
+        "word": "glatt",
+        "meaning": "λείος, ομαλός, χωρίς ανωμαλίες"
+      },
+      {
+        "word": "glätten",
+        "meaning": "λειαίνω, εξομαλύνω"
+      },
+      {
+        "word": "die Glätte",
+        "meaning": "η ολισθηρότητα, η λεία επιφάνεια"
+      },
+      {
+        "word": "glattgehen",
+        "meaning": "πηγαίνω ομαλά, εξελίσσομαι χωρίς προβλήματα"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "erschöpft",
+    "type": "Adjektiv",
+    "cefr": "B1",
+    "meaning": {
+      "greek": ["εξαντλημένος", "καταπονημένος", "εξουθενωμένος", "εξαντλημένος από σωματική ή ψυχική προσπάθεια"],
+      "english": ["exhausted", "worn out", "depleted"]
+    },
+    "usage": "Περιγράφει κάποιον που έχει καταναλώσει μεγάλο μέρος της σωματικής ή ψυχικής του ενέργειας και χρειάζεται ξεκούραση. Είναι επίσης ο παρακείμενος μετοχικός τύπος του erschöpfen και χρησιμοποιείται ως επίθετο. Σε διαφορετικά συμφραζόμενα μπορεί να περιγράψει και κάτι που έχει εξαντληθεί, όπως ένα απόθεμα ή ένας πόρος.",
+    "examples": [
+      {
+        "de": "Nach dem langen Arbeitstag war ich völlig erschöpft.",
+        "el": "Μετά από τη μεγάλη εργάσιμη ημέρα ήμουν εντελώς εξαντλημένος."
+      },
+      {
+        "de": "Die natürlichen Ressourcen sind in dieser Region fast erschöpft.",
+        "el": "Οι φυσικοί πόροι έχουν σχεδόν εξαντληθεί σε αυτή την περιοχή."
+      }
+    ],
+    "memoryHook": "Σύνδεσε το erschöpft με την κατάσταση στην οποία έχεις χρησιμοποιήσει σχεδόν όλη σου την ενέργεια ή ένα διαθέσιμο απόθεμα.",
+    "etymology": "Προέρχεται από το ρήμα erschöpfen, το οποίο σχηματίζεται με το πρόθημα er- και τη βάση schöpfen (αντλώ, βγάζω με κουτάλα). Η ιστορική σημασία της βάσης συνδέεται με την άντληση υγρού από ένα δοχείο. Η σημερινή μεταφορική σημασία του erschöpfen αφορά την πλήρη άντληση ή εξάντληση δυνάμεων και πόρων.",
+    "funFact": "Το erschöpft μπορεί να περιγράψει τόσο έναν άνθρωπο όσο και έναν πόρο. Έτσι, η ίδια λέξη χρησιμοποιείται για τη σωματική εξάντληση και για την εξάντληση φυσικών αποθεμάτων.",
+    "synonyms": ["müde", "ausgelaugt", "kraftlos", "abgeschlagen"],
+    "antonyms": ["ausgeruht", "munter", "fit", "erholt"],
+    "exercise": {
+      "sentence": "Nach zehn Stunden Arbeit fühlte sie sich völlig ______.",
+      "answer": "erschöpft"
+    },
+    "tags": ["Gefühle", "Gesundheit", "Körper", "Arbeit"],
+    "stem": "schöpf",
+    "prefixFamily": [
+      {
+        "word": "erschöpfen",
+        "meaning": "εξαντλώ, εξουθενώνω"
+      },
+      {
+        "word": "die Erschöpfung",
+        "meaning": "η εξάντληση"
+      },
+      {
+        "word": "ausschöpfen",
+        "meaning": "αξιοποιώ πλήρως, εξαντλώ ένα απόθεμα ή μια δυνατότητα"
+      },
+      {
+        "word": "schöpfen",
+        "meaning": "αντλώ, βγάζω με κουτάλα· επίσης αντλώ έμπνευση ή δύναμη"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "fehlen",
+    "type": "Verb",
+    "cefr": "A2",
+    "meaning": {
+      "greek": ["λείπω", "απουσιάζω", "μου λείπει κάτι", "υστερώ σε κάτι", "παρουσιάζω έλλειψη"],
+      "english": ["to be missing", "to be absent", "to lack", "to be lacking"]
+    },
+    "usage": "Χρησιμοποιείται όταν ένα πρόσωπο ή αντικείμενο απουσιάζει ή όταν κάποιος δεν έχει κάτι που χρειάζεται. Στη σύνταξη jemandem fehlt etwas, το πρόσωπο που αισθάνεται την έλλειψη βρίσκεται σε Dativ και το πράγμα που λείπει σε Nominativ. Η μορφή fehlt είναι ο τρίτος ενικός ενεστώτας του fehlen.",
+    "examples": [
+      {
+        "de": "Mir fehlt heute die Energie, um Sport zu machen.",
+        "el": "Μου λείπει σήμερα η ενέργεια για να γυμναστώ."
+      },
+      {
+        "de": "Er fehlt seit drei Tagen in der Schule.",
+        "el": "Απουσιάζει από το σχολείο εδώ και τρεις ημέρες."
+      }
+    ],
+    "memoryHook": "Θυμήσου τη δομή Mir fehlt etwas: αυτό που λείπει είναι το υποκείμενο, ενώ το πρόσωπο που αισθάνεται την έλλειψη μπαίνει σε Dativ.",
+    "etymology": "Το fehlen ανάγεται σε παλαιότερες γερμανικές μορφές, όπως το μέσο υψηλό γερμανικό vēlen και το παλαιό υψηλό γερμανικό fēlen. Η ιστορική του σημασία συνδέεται με την έλλειψη και την απουσία. Δεν προέρχεται από κάποιο σύγχρονο παραγωγικό γερμανικό πρόθημα.",
+    "funFact": "Η γερμανική σύνταξη Mir fehlt die Zeit διαφέρει από την ελληνική έκφραση «μου λείπει ο χρόνος»: στα γερμανικά το die Zeit είναι το γραμματικό υποκείμενο σε Nominativ.",
+    "synonyms": ["mangeln", "abwesend sein", "nicht vorhanden sein"],
+    "antonyms": ["vorhanden sein", "anwesend sein", "genügen"],
+    "exercise": {
+      "sentence": "Mir ______ noch die Erfahrung für diese Aufgabe.",
+      "answer": "fehlt"
+    },
+    "tags": ["Alltag", "Abwesenheit", "Mangel", "Grammatik"],
+    "stem": "fehl",
+    "prefixFamily": [
+      {
+        "word": "der Fehler",
+        "meaning": "το λάθος, το σφάλμα"
+      },
+      {
+        "word": "fehlerhaft",
+        "meaning": "ελαττωματικός, λανθασμένος"
+      },
+      {
+        "word": "fehlerfrei",
+        "meaning": "χωρίς λάθη"
+      },
+      {
+        "word": "das Fehlverhalten",
+        "meaning": "η ανάρμοστη ή λανθασμένη συμπεριφορά"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "zustimmen",
+    "type": "Verb",
+    "cefr": "B1",
+    "meaning": {
+      "greek": ["συμφωνώ", "συμφωνώ με κάποιον", "συναινώ", "αποδέχομαι μια άποψη ή πρόταση"],
+      "english": ["to agree", "to consent", "to approve"]
+    },
+    "usage": "Χρησιμοποιείται όταν κάποιος συμφωνεί με μια άποψη, πρόταση ή απόφαση. Είναι χωριζόμενο ρήμα και συντάσσεται με Dativ: jemandem zustimmen. Στον απλό ενεστώτα το πρόθημα zu αποσπάται, ενώ στο απαρέμφατο παραμένει ενωμένο.",
+    "examples": [
+      {
+        "de": "Ich stimme dir in diesem Punkt vollkommen zu.",
+        "el": "Συμφωνώ απόλυτα μαζί σου σε αυτό το σημείο."
+      },
+      {
+        "de": "Der Vorstand hat dem Vorschlag zugestimmt.",
+        "el": "Το διοικητικό συμβούλιο συμφώνησε με την πρόταση."
+      }
+    ],
+    "memoryHook": "Σύνδεσε το zustimmen με το stimmen (έχω δίκιο, ισχύω) και θυμήσου ότι το zu αποσπάται στην κύρια πρόταση: Ich stimme zu.",
+    "etymology": "Σχηματίζεται από το χωριζόμενο πρόθημα zu- και το ρήμα stimmen. Το stimmen ανάγεται στο παλαιό υψηλό γερμανικό stimman και συνδέεται ιστορικά με τη φωνή και τον ήχο. Η σημασία του zustimmen εξελίχθηκε προς την έννοια της συμφωνίας με μια άποψη ή θέση.",
+    "funFact": "Το zustimmen συντάσσεται με Dativ και όχι με Akkusativ. Λέμε Ich stimme dir zu και όχι Ich stimme dich zu.",
+    "synonyms": ["einverstanden sein", "beipflichten", "befürworten"],
+    "antonyms": ["widersprechen", "ablehnen", "dagegen sein"],
+    "exercise": {
+      "sentence": "Ich kann deinem Vorschlag nur ______.",
+      "answer": "zustimmen"
+    },
+    "tags": ["Meinung", "Kommunikation", "Diskussion", "Zustimmung"],
+    "stem": "stimm",
+    "prefixFamily": [
+      {
+        "word": "stimmen",
+        "meaning": "ισχύω, συμφωνώ, ψηφίζω"
+      },
+      {
+        "word": "die Zustimmung",
+        "meaning": "η συμφωνία, η συγκατάθεση"
+      },
+      {
+        "word": "abstimmen",
+        "meaning": "ψηφίζω, συντονίζω"
+      },
+      {
+        "word": "bestimmen",
+        "meaning": "καθορίζω, ορίζω"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "differenzieren",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["διακρίνω", "διαφοροποιώ", "κάνω διάκριση", "διαχωρίζω με ακρίβεια"],
+      "english": ["to differentiate", "to distinguish", "to make distinctions"]
+    },
+    "usage": "Χρησιμοποιείται όταν διακρίνουμε δύο ή περισσότερα πράγματα με βάση τις διαφορές τους ή όταν διαφοροποιούμε μια προσέγγιση, μια ανάλυση ή μια διαδικασία. Μπορεί να χρησιμοποιηθεί και αντανακλαστικά: sich differenzieren, όταν κάτι διαφοροποιείται.",
+    "examples": [
+      {
+        "de": "Man muss zwischen Fakten und Meinungen differenzieren.",
+        "el": "Πρέπει να διακρίνει κανείς τα γεγονότα από τις απόψεις."
+      },
+      {
+        "de": "Die Lehrerin versucht, ihren Unterricht stärker zu differenzieren.",
+        "el": "Η εκπαιδευτικός προσπαθεί να διαφοροποιήσει περισσότερο τη διδασκαλία της."
+      }
+    ],
+    "memoryHook": "Σύνδεσε το differenzieren με τη Differenz (διαφορά): όταν διαφοροποιείς, εντοπίζεις ή δημιουργείς διαφορές.",
+    "etymology": "Πρόκειται για λόγιο δάνειο που ανάγεται στο λατινικό differentiare, από το differentia (διαφορά), το οποίο συνδέεται με το differre (διαφέρω, διαφέρω μεταξύ μου). Η λέξη πέρασε στις νεότερες ευρωπαϊκές γλώσσες μέσω της επιστημονικής και λόγιας ορολογίας.",
+    "funFact": "Στην παιδαγωγική, ο όρος Differenzierung χρησιμοποιείται ιδιαίτερα για την προσαρμογή της διδασκαλίας στις διαφορετικές ανάγκες και δυνατότητες των μαθητών.",
+    "synonyms": ["unterscheiden", "abgrenzen", "nuancieren"],
+    "antonyms": ["gleichsetzen", "vereinheitlichen", "verallgemeinern"],
+    "exercise": {
+      "sentence": "In einer wissenschaftlichen Analyse muss man genau zwischen Ursache und Wirkung ______.",
+      "answer": "differenzieren"
+    },
+    "tags": ["Wissenschaft", "Analyse", "Bildung", "Unterschiede"],
+    "stem": "differenz",
+    "prefixFamily": [
+      {
+        "word": "die Differenz",
+        "meaning": "η διαφορά, η απόκλιση"
+      },
+      {
+        "word": "differenziert",
+        "meaning": "διαφοροποιημένος, λεπτομερής"
+      },
+      {
+        "word": "die Differenzierung",
+        "meaning": "η διαφοροποίηση, η διάκριση"
+      },
+      {
+        "word": "differenziell",
+        "meaning": "διαφορικός, σχετικός με τη διαφοροποίηση ή τη διαφορά"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "widersprechen",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["αντιλέγω", "διαφωνώ", "αντικρούω", "έρχομαι σε αντίθεση με κάτι"],
+      "english": ["to contradict", "to disagree", "to object"]
+    },
+    "usage": "Χρησιμοποιείται όταν κάποιος εκφράζει αντίθετη άποψη ή όταν μια δήλωση, ένα γεγονός ή ένα στοιχείο έρχεται σε αντίθεση με κάτι άλλο. Είναι αχώριστο ρήμα και συντάσσεται με Dativ: jemandem widersprechen. Ο αόριστος είναι widersprach και ο παρακείμενος hat widersprochen.",
+    "examples": [
+      {
+        "de": "Ich muss dir leider widersprechen.",
+        "el": "Δυστυχώς πρέπει να διαφωνήσω μαζί σου."
+      },
+      {
+        "de": "Seine Aussagen widersprechen den vorliegenden Beweisen.",
+        "el": "Οι δηλώσεις του έρχονται σε αντίθεση με τα διαθέσιμα αποδεικτικά στοιχεία."
+      }
+    ],
+    "memoryHook": "Το wider- σημαίνει εδώ «ενάντια». Το widersprechen είναι κυριολεκτικά σαν να μιλάς ενάντια σε όσα λέει κάποιος.",
+    "etymology": "Σχηματίζεται από το wider- (ενάντια, απέναντι) και το sprechen (μιλώ). Το wider ανάγεται σε παλαιότερες γερμανικές μορφές με σημασία σχετική με την αντίθεση. Η σύνθεση περιγράφει την πράξη του να μιλά κανείς ενάντια σε μια δήλωση ή άποψη.",
+    "funFact": "Το widersprechen είναι αχώριστο ρήμα. Η μετοχή του παρακειμένου είναι widersprochen και όχι gewidersprochen.",
+    "synonyms": ["entgegnen", "dagegenhalten", "Einspruch erheben"],
+    "antonyms": ["zustimmen", "beipflichten", "bestätigen"],
+    "exercise": {
+      "sentence": "Ich möchte dir in diesem Punkt nicht ______.",
+      "answer": "widersprechen"
+    },
+    "tags": ["Diskussion", "Meinung", "Kommunikation", "Konflikt"],
+    "stem": "sprech",
+    "prefixFamily": [
+      {
+        "word": "sprechen",
+        "meaning": "μιλώ, ομιλώ"
+      },
+      {
+        "word": "die Sprache",
+        "meaning": "η γλώσσα"
+      },
+      {
+        "word": "der Widerspruch",
+        "meaning": "η αντίφαση, η αντίρρηση"
+      },
+      {
+        "word": "widersprüchlich",
+        "meaning": "αντιφατικός, ασυνεπής"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "auswandern",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["μεταναστεύω από τη χώρα μου", "εγκαταλείπω τη χώρα μου για να εγκατασταθώ σε άλλη", "αποδημώ"],
+      "english": ["to emigrate", "to move abroad", "to leave one's country"]
+    },
+    "usage": "Χρησιμοποιείται όταν κάποιος εγκαταλείπει τη χώρα καταγωγής ή διαμονής του για να εγκατασταθεί μόνιμα ή μακροχρόνια σε άλλη χώρα. Είναι χωριζόμενο ρήμα. Το aus- δηλώνει κίνηση προς τα έξω. Η αντίστοιχη έννοια από την πλευρά της χώρας υποδοχής εκφράζεται με το einwandern.",
+    "examples": [
+      {
+        "de": "Meine Großeltern sind vor vielen Jahren nach Deutschland ausgewandert.",
+        "el": "Οι παππούδες μου μετανάστευσαν στη Γερμανία πριν από πολλά χρόνια."
+      },
+      {
+        "de": "Immer mehr junge Menschen überlegen, aus ihrem Heimatland auszuwandern.",
+        "el": "Όλο και περισσότεροι νέοι σκέφτονται να μεταναστεύσουν από την πατρίδα τους."
+      }
+    ],
+    "memoryHook": "Το aus σημαίνει «έξω» και το wandern «μετακινούμαι»: auswandern σημαίνει φεύγω από τη χώρα μου για να ζήσω αλλού.",
+    "etymology": "Σχηματίζεται από το χωριζόμενο πρόθημα aus- και το ρήμα wandern. Το wandern ανάγεται σε παλαιότερες γερμανικές μορφές και συνδέεται με την περιπλάνηση και τη μετακίνηση. Η σύνθεση auswandern απέκτησε τη συγκεκριμένη σημασία της μετανάστευσης προς το εξωτερικό.",
+    "funFact": "Η διάκριση auswandern και einwandern εξαρτάται από την οπτική γωνία: auswandern σημαίνει φεύγω από μια χώρα, ενώ einwandern σημαίνει εισέρχομαι σε μια άλλη ως μετανάστης.",
+    "synonyms": ["emigrieren", "ins Ausland ziehen", "das Land verlassen"],
+    "antonyms": ["einwandern", "zurückkehren", "heimkehren"],
+    "exercise": {
+      "sentence": "Viele Menschen möchten aus wirtschaftlichen Gründen ins Ausland ______.",
+      "answer": "auswandern"
+    },
+    "tags": ["Migration", "Ausland", "Gesellschaft", "Leben"],
+    "stem": "wander",
+    "prefixFamily": [
+      {
+        "word": "wandern",
+        "meaning": "περπατώ, περιπλανιέμαι, μετακινούμαι"
+      },
+      {
+        "word": "einwandern",
+        "meaning": "μεταναστεύω σε μια χώρα"
+      },
+      {
+        "word": "die Auswanderung",
+        "meaning": "η μετανάστευση από μια χώρα"
+      },
+      {
+        "word": "der Auswanderer",
+        "meaning": "ο μετανάστης που εγκαταλείπει τη χώρα του"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "einwandern",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["μεταναστεύω σε μια χώρα", "εισέρχομαι σε μια χώρα ως μετανάστης", "εγκαθίσταμαι σε ξένη χώρα"],
+      "english": ["to immigrate", "to move into a country", "to settle in a country"]
+    },
+    "usage": "Χρησιμοποιείται όταν κάποιος εγκαθίσταται σε μια χώρα διαφορετική από εκείνη από την οποία προέρχεται. Είναι χωριζόμενο ρήμα: το ein- αποσπάται στην κύρια πρόταση. Συχνά εμφανίζεται μαζί με την πρόθεση in και Akkusativ όταν δηλώνεται ο προορισμός: in ein Land einwandern.",
+    "examples": [
+      {
+        "de": "Seine Eltern sind in den 1990er-Jahren nach Österreich eingewandert.",
+        "el": "Οι γονείς του μετανάστευσαν στην Αυστρία τη δεκαετία του 1990."
+      },
+      {
+        "de": "Viele Menschen wandern in der Hoffnung auf ein besseres Leben ein.",
+        "el": "Πολλοί άνθρωποι μεταναστεύουν με την ελπίδα μιας καλύτερης ζωής."
+      }
+    ],
+    "memoryHook": "Το ein σημαίνει «μέσα»: einwandern είναι η είσοδος σε μια χώρα για εγκατάσταση.",
+    "etymology": "Σχηματίζεται από το χωριζόμενο πρόθημα ein- (μέσα, προς το εσωτερικό) και το wandern (μετακινούμαι, περιπλανιέμαι). Η σύνθεση δηλώνει τη μετακίνηση προς το εσωτερικό μιας χώρας και απέκτησε τη σημερινή σημασία της μετανάστευσης προς αυτή.",
+    "funFact": "Στη γερμανική γλώσσα, η ίδια μετακίνηση περιγράφεται διαφορετικά ανάλογα με τη χώρα αναφοράς: κάποιος kann aus Griechenland auswandern und nach Österreich einwandern.",
+    "synonyms": ["immigrieren", "ins Land ziehen", "sich als Einwanderer niederlassen"],
+    "antonyms": ["auswandern", "emigrieren", "das Land verlassen"],
+    "exercise": {
+      "sentence": "Viele Familien sind in den letzten Jahren nach Österreich ______.",
+      "answer": "eingewandert"
+    },
+    "tags": ["Migration", "Gesellschaft", "Ausland", "Integration"],
+    "stem": "wander",
+    "prefixFamily": [
+      {
+        "word": "wandern",
+        "meaning": "περπατώ, περιπλανιέμαι, μετακινούμαι"
+      },
+      {
+        "word": "auswandern",
+        "meaning": "μεταναστεύω από μια χώρα"
+      },
+      {
+        "word": "die Einwanderung",
+        "meaning": "η μετανάστευση προς μια χώρα"
+      },
+      {
+        "word": "der Einwanderer",
+        "meaning": "ο μετανάστης που εγκαθίσταται σε μια χώρα"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "emigrieren",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["μεταναστεύω από τη χώρα μου", "εγκαταλείπω τη χώρα μου", "αποδημώ"],
+      "english": ["to emigrate", "to leave one's country"]
+    },
+    "usage": "Χρησιμοποιείται κυρίως σε επίσημα, επιστημονικά και κοινωνικά συμφραζόμενα για τη μετανάστευση από τη χώρα καταγωγής ή διαμονής προς μια άλλη. Δίνει έμφαση στην αναχώρηση από τη χώρα προέλευσης. Συνδέεται σημασιολογικά με το auswandern, αλλά έχει πιο λόγιο χαρακτήρα.",
+    "examples": [
+      {
+        "de": "Viele Menschen emigrierten im 19. Jahrhundert aus Europa nach Amerika.",
+        "el": "Πολλοί άνθρωποι μετανάστευσαν από την Ευρώπη στην Αμερική τον 19ο αιώνα."
+      },
+      {
+        "de": "Sie beschloss, wegen der politischen Situation zu emigrieren.",
+        "el": "Αποφάσισε να μεταναστεύσει εξαιτίας της πολιτικής κατάστασης."
+      }
+    ],
+    "memoryHook": "Το emigrieren συνδέεται με το auswandern: σκέψου την κίνηση έξω από τη χώρα προέλευσης.",
+    "etymology": "Προέρχεται από το λατινικό emigrare, που σχηματίζεται από το e-/ex- (έξω) και το migrare (μετακινούμαι, φεύγω). Η λέξη πέρασε στις ευρωπαϊκές γλώσσες μέσω της λόγιας παράδοσης και διατήρησε τη σημασία της αναχώρησης από μια χώρα για εγκατάσταση αλλού.",
+    "funFact": "Οι όροι Emigration και Immigration περιγράφουν την ίδια μετακίνηση από δύο διαφορετικές οπτικές: την έξοδο από τη χώρα προέλευσης και την είσοδο στη χώρα υποδοχής.",
+    "synonyms": ["auswandern", "das Heimatland verlassen", "ins Ausland ziehen"],
+    "antonyms": ["immigrieren", "einwandern", "zurückkehren"],
+    "exercise": {
+      "sentence": "Aus politischen Gründen musste die Familie in ein anderes Land ______.",
+      "answer": "emigrieren"
+    },
+    "tags": ["Migration", "Politik", "Gesellschaft", "Ausland"],
+    "stem": "migr",
+    "prefixFamily": [
+      {
+        "word": "die Emigration",
+        "meaning": "η μετανάστευση από τη χώρα προέλευσης"
+      },
+      {
+        "word": "der Emigrant",
+        "meaning": "ο μετανάστης που εγκαταλείπει τη χώρα του"
+      },
+      {
+        "word": "migrieren",
+        "meaning": "μεταναστεύω, μετακινούμαι"
+      },
+      {
+        "word": "immigrieren",
+        "meaning": "μεταναστεύω προς μια χώρα"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "immigrieren",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["μεταναστεύω σε μια χώρα", "εισέρχομαι σε μια χώρα ως μετανάστης", "εγκαθίσταμαι σε ξένη χώρα"],
+      "english": ["to immigrate", "to move into a country", "to settle in a country"]
+    },
+    "usage": "Χρησιμοποιείται κυρίως σε επίσημα και επιστημονικά συμφραζόμενα για την εγκατάσταση κάποιου σε μια χώρα διαφορετική από εκείνη της προέλευσής του. Δίνει έμφαση στην είσοδο στη χώρα υποδοχής. Είναι σημασιολογικά αντίστοιχο του einwandern, αλλά έχει πιο λόγιο χαρακτήρα.",
+    "examples": [
+      {
+        "de": "Seine Familie ist vor zwanzig Jahren nach Deutschland immigriert.",
+        "el": "Η οικογένειά του μετανάστευσε στη Γερμανία πριν από είκοσι χρόνια."
+      },
+      {
+        "de": "Die Zahl der Menschen, die in dieses Land immigrieren, ist gestiegen.",
+        "el": "Ο αριθμός των ανθρώπων που μεταναστεύουν σε αυτή τη χώρα έχει αυξηθεί."
+      }
+    ],
+    "memoryHook": "Το im- συνδέεται με την έννοια του «μέσα»: immigrieren σημαίνει εισέρχομαι σε μια χώρα ως μετανάστης.",
+    "etymology": "Προέρχεται από το λατινικό immigrāre, που σχηματίζεται από το in- (μέσα, προς το εσωτερικό) και το migrāre (μετακινούμαι). Η λατινική λέξη περιέγραφε την εγκατάσταση σε έναν νέο τόπο και πέρασε στις νεότερες ευρωπαϊκές γλώσσες με τη σημασία της μετανάστευσης προς μια χώρα.",
+    "funFact": "Στην επιστημονική ορολογία, οι όροι Immigration και Emigration χρησιμοποιούνται συχνά για να περιγράψουν τις δύο πλευρές της διεθνούς μεταναστευτικής κίνησης.",
+    "synonyms": ["einwandern", "ins Land ziehen", "sich in einem Land niederlassen"],
+    "antonyms": ["emigrieren", "auswandern", "das Land verlassen"],
+    "exercise": {
+      "sentence": "Viele Menschen möchten nach Kanada ______.",
+      "answer": "immigrieren"
+    },
+    "tags": ["Migration", "Gesellschaft", "Ausland", "Integration"],
+    "stem": "migr",
+    "prefixFamily": [
+      {
+        "word": "die Immigration",
+        "meaning": "η μετανάστευση προς μια χώρα"
+      },
+      {
+        "word": "der Immigrant",
+        "meaning": "ο μετανάστης που εισέρχεται σε μια χώρα"
+      },
+      {
+        "word": "migrieren",
+        "meaning": "μεταναστεύω, μετακινούμαι"
+      },
+      {
+        "word": "emigrieren",
+        "meaning": "μεταναστεύω από τη χώρα μου"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "fliehen",
+    "type": "Verb",
+    "cefr": "B1",
+    "meaning": {
+      "greek": ["διαφεύγω", "τρέπομαι σε φυγή", "φεύγω για να αποφύγω κίνδυνο", "καταφεύγω κάπου για να σωθώ"],
+      "english": ["to flee", "to escape", "to run away"]
+    },
+    "usage": "Χρησιμοποιείται όταν κάποιος εγκαταλείπει γρήγορα έναν τόπο για να αποφύγει κίνδυνο, απειλή, δίωξη ή άλλη δυσάρεστη κατάσταση. Είναι ανώμαλο ρήμα: fliehen – floh – ist geflohen. Μπορεί να συνταχθεί με vor + Dativ όταν δηλώνεται από τι φεύγει κάποιος.",
+    "examples": [
+      {
+        "de": "Die Menschen mussten vor dem Krieg fliehen.",
+        "el": "Οι άνθρωποι αναγκάστηκαν να φύγουν για να γλιτώσουν από τον πόλεμο."
+      },
+      {
+        "de": "Der Täter floh nach dem Überfall vom Tatort.",
+        "el": "Ο δράστης διέφυγε από τον τόπο της επίθεσης μετά τη ληστεία."
+      }
+    ],
+    "memoryHook": "Σύνδεσε το fliehen με την άμεση ανάγκη διαφυγής από έναν κίνδυνο: φεύγω για να σωθώ.",
+    "etymology": "Ανάγεται στο παλαιό υψηλό γερμανικό fliohan και στο μέσο υψηλό γερμανικό vliehen, με σημασία σχετική με τη φυγή και τη διαφυγή. Ανήκει στην παλαιά γερμανική λεξιλογική οικογένεια που συνδέεται με την απομάκρυνση από έναν κίνδυνο.",
+    "funFact": "Το fliehen σχηματίζει τον παρακείμενο με sein: Die Menschen sind geflohen. Ο τύπος floh είναι ο αόριστος και geflohen η μετοχή παρακειμένου.",
+    "synonyms": ["flüchten", "entkommen", "davonlaufen", "die Flucht ergreifen"],
+    "antonyms": ["bleiben", "sich stellen", "standhalten"],
+    "exercise": {
+      "sentence": "Viele Menschen mussten vor den Kämpfen aus ihrer Heimat ______.",
+      "answer": "fliehen"
+    },
+    "tags": ["Flucht", "Gefahr", "Krieg", "Migration"],
+    "stem": "flieh",
+    "prefixFamily": [
+      {
+        "word": "die Flucht",
+        "meaning": "η φυγή, η διαφυγή"
+      },
+      {
+        "word": "der Flüchtling",
+        "meaning": "ο πρόσφυγας, ο φυγάς"
+      },
+      {
+        "word": "flüchtig",
+        "meaning": "φυγάς, παροδικός, φευγαλέος"
+      },
+      {
+        "word": "flüchten",
+        "meaning": "διαφεύγω, καταφεύγω κάπου για ασφάλεια"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "flüchten",
+    "type": "Verb",
+    "cefr": "B1",
+    "meaning": {
+      "greek": ["φεύγω για να σωθώ", "διαφεύγω", "καταφεύγω κάπου", "αναζητώ καταφύγιο"],
+      "english": ["to flee", "to escape", "to take refuge"]
+    },
+    "usage": "Χρησιμοποιείται όταν κάποιος εγκαταλείπει έναν επικίνδυνο ή δυσάρεστο τόπο και αναζητά ασφάλεια αλλού. Συχνά δίνει έμφαση στη διαδικασία της φυγής ή στην αναζήτηση καταφυγίου. Μπορεί να συνταχθεί με vor + Dativ για τον κίνδυνο και nach ή in για τον προορισμό.",
+    "examples": [
+      {
+        "de": "Die Familie flüchtete vor den Unruhen in ein Nachbarland.",
+        "el": "Η οικογένεια κατέφυγε σε μια γειτονική χώρα για να γλιτώσει από τις ταραχές."
+      },
+      {
+        "de": "Nach dem Unfall flüchtete der Fahrer vom Unfallort.",
+        "el": "Μετά το ατύχημα ο οδηγός διέφυγε από τον τόπο του ατυχήματος."
+      }
+    ],
+    "memoryHook": "Σκέψου το flüchten ως φυγή με κατεύθυνση προς την ασφάλεια: απομακρύνομαι από τον κίνδυνο και αναζητώ καταφύγιο.",
+    "etymology": "Συνδέεται ιστορικά με το fliehen και την παλαιότερη γερμανική λεξιλογική οικογένεια της φυγής. Η σημερινή μορφή flüchten είναι παράγωγη και συνδέεται μορφολογικά με το ουσιαστικό die Flucht και το επίθετο flüchtig.",
+    "funFact": "Τα fliehen και flüchten είναι πολύ κοντινά συνώνυμα, αλλά το flüchten χρησιμοποιείται συχνά όταν τονίζεται η αναζήτηση καταφυγίου ή ο προορισμός της φυγής.",
+    "synonyms": ["fliehen", "entkommen", "sich in Sicherheit bringen", "die Flucht ergreifen"],
+    "antonyms": ["bleiben", "ausharren", "sich stellen"],
+    "exercise": {
+      "sentence": "Die Bewohner mussten vor dem Feuer aus ihren Häusern ______.",
+      "answer": "flüchten"
+    },
+    "tags": ["Flucht", "Sicherheit", "Gefahr", "Migration"],
+    "stem": "flucht",
+    "prefixFamily": [
+      {
+        "word": "die Flucht",
+        "meaning": "η φυγή, η διαφυγή"
+      },
+      {
+        "word": "der Flüchtling",
+        "meaning": "ο πρόσφυγας, ο φυγάς"
+      },
+      {
+        "word": "flüchtig",
+        "meaning": "φυγάς, παροδικός, φευγαλέος"
+      },
+      {
+        "word": "die Zuflucht",
+        "meaning": "το καταφύγιο, ο τόπος προστασίας"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "kehren",
+    "type": "Verb",
+    "cefr": "B1",
+    "meaning": {
+      "greek": ["σκουπίζω με σκούπα", "στρέφω", "γυρίζω", "κατευθύνω κάτι προς μια κατεύθυνση"],
+      "english": ["to sweep", "to turn", "to direct"]
+    },
+    "usage": "Χρησιμοποιείται κυρίως με τη σημασία σκουπίζω με σκούπα, αλλά και με τη σημασία στρέφω ή κατευθύνω κάτι. Στην έκφραση sich jemandem oder etwas zuwenden υπάρχει συγγενική σημασιολογική ιδέα της στροφής προς κάτι. Για την επιστροφή χρησιμοποιούνται συχνά σύνθετα ρήματα όπως zurückkehren και wiederkehren.",
+    "examples": [
+      {
+        "de": "Jeden Morgen kehrt der Hausmeister den Hof.",
+        "el": "Κάθε πρωί ο επιστάτης σκουπίζει την αυλή."
+      },
+      {
+        "de": "Sie kehrte den Blick zum Fenster.",
+        "el": "Έστρεψε το βλέμμα της προς το παράθυρο."
+      }
+    ],
+    "memoryHook": "Θυμήσου τις δύο βασικές εικόνες του kehren: κινώ τη σκούπα πάνω στο έδαφος και στρέφω κάτι προς μια κατεύθυνση.",
+    "etymology": "Το kehren ανάγεται στο παλαιό υψηλό γερμανικό kēren και στο μέσο υψηλό γερμανικό kēren, με σημασίες σχετικές με τη στροφή και την αλλαγή κατεύθυνσης. Η σημασία του σκουπίζω συνδέεται με την κίνηση της σκούπας πάνω στην επιφάνεια.",
+    "funFact": "Το zurückkehren σημαίνει επιστρέφω, ενώ το kehren μόνο του χρησιμοποιείται συχνά για το σκούπισμα. Η προσθήκη προθήματος αλλάζει ουσιαστικά τη σημασία του ρήματος.",
+    "synonyms": ["fegen", "wenden", "drehen"],
+    "antonyms": ["liegen lassen", "stehen lassen"],
+    "exercise": {
+      "sentence": "Der Hausmeister muss den Gehweg vor dem Eingang ______.",
+      "answer": "kehren"
+    },
+    "tags": ["Haushalt", "Reinigung", "Bewegung", "Alltag"],
+    "stem": "kehr",
+    "prefixFamily": [
+      {
+        "word": "umkehren",
+        "meaning": "γυρίζω πίσω, αντιστρέφω την κατεύθυνση"
+      },
+      {
+        "word": "zurückkehren",
+        "meaning": "επιστρέφω"
+      },
+      {
+        "word": "wiederkehren",
+        "meaning": "επανέρχομαι, επαναλαμβάνομαι"
+      },
+      {
+        "word": "die Umkehr",
+        "meaning": "η επιστροφή, η αντιστροφή της πορείας"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "die Lebensbedingung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Lebensbedingungen",
+    "meaning": {
+      "greek": ["συνθήκη ζωής", "συνθήκη διαβίωσης", "όρος διαβίωσης", "συνθήκες κάτω από τις οποίες ζει ένας άνθρωπος ή ένας οργανισμός"],
+      "english": ["living condition", "life condition", "conditions of life"]
+    },
+    "usage": "Χρησιμοποιείται κυρίως στον πληθυντικό Lebensbedingungen για να περιγράψει τις κοινωνικές, οικονομικές, πολιτικές, περιβαλλοντικές ή υλικές συνθήκες μέσα στις οποίες ζουν άνθρωποι ή οργανισμοί. Εμφανίζεται συχνά σε κοινωνικές επιστήμες, πολιτική, βιολογία και συζητήσεις για την ποιότητα ζωής.",
+    "examples": [
+      {
+        "de": "Viele Menschen verlassen ihre Heimat wegen der schlechten Lebensbedingungen.",
+        "el": "Πολλοί άνθρωποι εγκαταλείπουν την πατρίδα τους εξαιτίας των κακών συνθηκών διαβίωσης."
+      },
+      {
+        "de": "Die Lebensbedingungen in den Städten haben sich in den letzten Jahrzehnten verändert.",
+        "el": "Οι συνθήκες ζωής στις πόλεις έχουν αλλάξει τις τελευταίες δεκαετίες."
+      }
+    ],
+    "memoryHook": "Η λέξη αποτελείται από Leben (ζωή) και Bedingungen (συνθήκες): περιγράφει τους όρους μέσα στους οποίους εξελίσσεται η ζωή.",
+    "etymology": "Πρόκειται για σύνθετη λέξη από το Leben (ζωή) και το Bedingung (συνθήκη, όρος). Το Bedingung προέρχεται από το ρήμα bedingen, το οποίο συνδέεται ιστορικά με το dingen και παλαιότερες σημασίες σχετικές με όρους και συμφωνίες. Η σύγχρονη σύνθεση δηλώνει τους όρους και τις συνθήκες της ζωής.",
+    "funFact": "Στον πληθυντικό Lebensbedingungen χρησιμοποιείται συχνά ως καθιερωμένος όρος σε κοινωνικές και περιβαλλοντικές μελέτες, για παράδειγμα στις εκφράσεις bessere Lebensbedingungen και schwierige Lebensbedingungen.",
+    "synonyms": ["Lebensumstände", "Lebensverhältnisse", "Existenzbedingungen"],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Viele Familien kämpfen täglich mit schwierigen ______.",
+      "answer": "Lebensbedingungen"
+    },
+    "tags": ["Gesellschaft", "Leben", "Umwelt", "Soziales"],
+    "stem": "beding",
+    "prefixFamily": [
+      {
+        "word": "die Bedingung",
+        "meaning": "η προϋπόθεση, ο όρος, η συνθήκη"
+      },
+      {
+        "word": "bedingen",
+        "meaning": "καθορίζω, προϋποθέτω, συνεπάγομαι"
+      },
+      {
+        "word": "bedingt",
+        "meaning": "υπό όρους, εξαρτημένος από κάτι"
+      },
+      {
+        "word": "unbedingt",
+        "meaning": "οπωσδήποτε, ανεπιφύλακτα"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "der Vorfahr",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Vorfahren",
+    "meaning": {
+      "greek": ["πρόγονος", "προπάτορας", "άτομο από προηγούμενες γενιές μιας οικογένειας ή ενός λαού"],
+      "english": ["ancestor", "forefather", "progenitor"]
+    },
+    "usage": "Χρησιμοποιείται για ένα πρόσωπο από προηγούμενη γενιά μιας οικογένειας, μιας κοινότητας ή ενός λαού. Στον πληθυντικό Vorfahren αναφέρεται στους προγόνους. Μπορεί να χρησιμοποιηθεί και σε βιολογικά ή εξελικτικά συμφραζόμενα για παλαιότερες μορφές οργανισμών.",
+    "examples": [
+      {
+        "de": "Unsere Vorfahren lebten unter ganz anderen Bedingungen.",
+        "el": "Οι πρόγονοί μας ζούσαν κάτω από εντελώς διαφορετικές συνθήκες."
+      },
+      {
+        "de": "Viele Menschen interessieren sich für die Geschichte ihrer Vorfahren.",
+        "el": "Πολλοί άνθρωποι ενδιαφέρονται για την ιστορία των προγόνων τους."
+      }
+    ],
+    "memoryHook": "Το vor σημαίνει «μπροστά» ή «πριν» και το fahren συνδέεται με την κίνηση: οι Vorfahren είναι όσοι προηγήθηκαν στις προηγούμενες γενιές.",
+    "etymology": "Σχηματίζεται από το vor- (πριν, μπροστά) και το fahren. Η λέξη συνδέεται μορφολογικά με την ιδέα εκείνων που προηγήθηκαν. Η σημερινή σημασία της είναι οι πρόγονοι, δηλαδή τα μέλη προηγούμενων γενεών. Η σύνθεση δεν πρέπει να ερμηνεύεται ως κυριολεκτική περιγραφή ανθρώπων που οδηγούσαν μπροστά.",
+    "funFact": "Η λέξη Vorfahren μπορεί να προκαλέσει σύγχυση επειδή γράφεται με κεφαλαίο όταν είναι ουσιαστικό και σημαίνει «πρόγονοι», ενώ το vorfahren ως ρήμα σημαίνει «προχωρώ με όχημα προς τα εμπρός» ή «σταματώ με όχημα μπροστά σε κάποιο σημείο».",
+    "synonyms": ["die Ahnen", "die Vorväter", "die Vorfahren früherer Generationen"],
+    "antonyms": ["die Nachkommen", "die Nachfahren"],
+    "exercise": {
+      "sentence": "Unsere ______ kamen ursprünglich aus einem kleinen Dorf.",
+      "answer": "Vorfahren"
+    },
+    "tags": ["Familie", "Geschichte", "Herkunft", "Generationen"],
+    "stem": "fahr",
+    "prefixFamily": [
+      {
+        "word": "fahren",
+        "meaning": "οδηγώ, μετακινούμαι με όχημα"
+      },
+      {
+        "word": "der Fahrer",
+        "meaning": "ο οδηγός"
+      },
+      {
+        "word": "die Vorfahrin",
+        "meaning": "η πρόγονος"
+      },
+      {
+        "word": "vorfahren",
+        "meaning": "προχωρώ με όχημα προς τα εμπρός, σταματώ μπροστά σε κάποιο σημείο"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "das Fernweh",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "",
+    "meaning": {
+      "greek": ["λαχτάρα για μακρινούς τόπους", "έντονη επιθυμία για ταξίδια", "νοσταλγία για μέρη που δεν έχει επισκεφθεί κανείς"],
+      "english": ["wanderlust", "longing for distant places", "yearning to travel"]
+    },
+    "usage": "Περιγράφει την έντονη επιθυμία να ταξιδέψει κανείς, να γνωρίσει μακρινούς τόπους ή να απομακρυνθεί από το οικείο περιβάλλον. Συχνά εκφράζει μια συναισθηματική λαχτάρα για το άγνωστο και το μακρινό. Είναι το σημασιολογικό αντίθετο του Heimweh.",
+    "examples": [
+      {
+        "de": "Wenn ich die Fotos vom Meer sehe, bekomme ich sofort Fernweh.",
+        "el": "Όταν βλέπω φωτογραφίες από τη θάλασσα, με πιάνει αμέσως λαχτάρα να ταξιδέψω."
+      },
+      {
+        "de": "Nach einem langen Winter verspürt sie großes Fernweh.",
+        "el": "Μετά από έναν μακρύ χειμώνα αισθάνεται έντονη επιθυμία να ταξιδέψει μακριά."
+      }
+    ],
+    "memoryHook": "Το fern σημαίνει «μακριά» και το Weh «πόνος»: το Fernweh είναι ο συναισθηματικός πόνος ή η λαχτάρα για μακρινούς τόπους.",
+    "etymology": "Πρόκειται για σύνθετη λέξη από το επίθετο fern (μακρινός) και το ουσιαστικό das Weh (πόνος, οδύνη). Δημιουργήθηκε κατ' αναλογία προς το Heimweh, αντικαθιστώντας την έννοια του οικείου σπιτιού με εκείνη του μακρινού τόπου. Το Weh ανάγεται σε παλαιότερες γερμανικές μορφές που δήλωναν πόνο ή οδύνη.",
+    "funFact": "Το Fernweh λειτουργεί ως σημασιολογικό αντίθετο του Heimweh: το ένα εκφράζει τη λαχτάρα για το μακρινό, ενώ το άλλο τη νοσταλγία για το σπίτι.",
+    "synonyms": ["die Reiselust", "das Reisefieber", "die Wanderlust"],
+    "antonyms": ["das Heimweh", "die Sesshaftigkeit"],
+    "exercise": {
+      "sentence": "Wenn sie an ferne Länder denkt, bekommt sie sofort ______.",
+      "answer": "Fernweh"
+    },
+    "tags": ["Reisen", "Gefühle", "Sehnsucht", "Ausland"],
+    "stem": "weh",
+    "prefixFamily": [
+      {
+        "word": "das Heimweh",
+        "meaning": "η νοσταλγία για το σπίτι ή την πατρίδα"
+      },
+      {
+        "word": "das Weh",
+        "meaning": "ο πόνος, η οδύνη"
+      },
+      {
+        "word": "weh tun",
+        "meaning": "πονάω, προκαλώ πόνο"
+      },
+      {
+        "word": "fern",
+        "meaning": "μακρινός, μακριά"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "das Heimweh",
+    "type": "Nomen",
+    "cefr": "B1",
+    "article": "das",
+    "plural": "",
+    "meaning": {
+      "greek": ["νοσταλγία για το σπίτι", "νοσταλγία για την πατρίδα", "λαχτάρα για το οικείο περιβάλλον"],
+      "english": ["homesickness", "longing for home", "nostalgia for home"]
+    },
+    "usage": "Περιγράφει το συναίσθημα που βιώνει κάποιος όταν βρίσκεται μακριά από το σπίτι, την οικογένεια, την πατρίδα ή το οικείο περιβάλλον του και επιθυμεί να επιστρέψει. Χρησιμοποιείται συχνά σε περιπτώσεις μετακόμισης, μετανάστευσης, σπουδών ή παρατεταμένης απουσίας.",
+    "examples": [
+      {
+        "de": "Nach den ersten Wochen im Ausland hatte sie starkes Heimweh.",
+        "el": "Μετά τις πρώτες εβδομάδες στο εξωτερικό ένιωθε έντονη νοσταλγία για το σπίτι της."
+      },
+      {
+        "de": "Viele Kinder bekommen Heimweh, wenn sie zum ersten Mal allein verreisen.",
+        "el": "Πολλά παιδιά νοσταλγούν το σπίτι τους όταν ταξιδεύουν μόνα τους για πρώτη φορά."
+      }
+    ],
+    "memoryHook": "Το Heim σημαίνει «σπίτι» και το Weh «πόνος»: το Heimweh είναι ο συναισθηματικός πόνος που νιώθεις όταν σου λείπει το σπίτι.",
+    "etymology": "Πρόκειται για σύνθετη λέξη από το Heim (σπίτι, οικία) και το Weh (πόνος, οδύνη). Η σύνθεση αποδίδει κυριολεκτικά τον πόνο που προκαλεί η απουσία από το σπίτι. Το Weh ανάγεται σε παλαιότερες γερμανικές μορφές με σημασία σχετική με τον πόνο.",
+    "funFact": "Το Heimweh χρησιμοποιείται και για τη νοσταλγία προς την πατρίδα ή το οικείο περιβάλλον, όχι μόνο για την κυριολεκτική κατοικία.",
+    "synonyms": ["die Sehnsucht nach Hause", "die Heimatsehnsucht"],
+    "antonyms": ["das Fernweh", "die Reiselust"],
+    "exercise": {
+      "sentence": "Obwohl sie gerne reist, bekommt sie manchmal ______.",
+      "answer": "Heimweh"
+    },
+    "tags": ["Gefühle", "Familie", "Heimat", "Sehnsucht"],
+    "stem": "heim",
+    "prefixFamily": [
+      {
+        "word": "das Heim",
+        "meaning": "το σπίτι, η κατοικία, ο οίκος"
+      },
+      {
+        "word": "heimisch",
+        "meaning": "οικείος, ντόπιος, που αισθάνεται σαν στο σπίτι του"
+      },
+      {
+        "word": "die Heimat",
+        "meaning": "η πατρίδα, ο τόπος καταγωγής"
+      },
+      {
+        "word": "heimkehren",
+        "meaning": "επιστρέφω στην πατρίδα ή στο σπίτι"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "sich niederlassen",
+    "type": "Verb",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["εγκαθίσταμαι", "εγκαθιστώ τη μόνιμη κατοικία μου", "εγκαθίσταμαι επαγγελματικά", "εδρεύω"],
+      "english": ["to settle down", "to establish oneself", "to set up residence", "to establish a practice"]
+    },
+    "usage": "Χρησιμοποιείται κυρίως ως αντανακλαστικό ρήμα όταν κάποιος εγκαθίσταται μόνιμα ή για μεγάλο χρονικό διάστημα σε έναν τόπο. Μπορεί επίσης να δηλώνει επαγγελματική εγκατάσταση, όπως όταν ένας γιατρός ή μια επιχείρηση αποκτά έδρα σε μια πόλη. Είναι χωριζόμενο ρήμα: Er lässt sich in Wien nieder. Στον παρακείμενο χρησιμοποιείται το hat sich niedergelassen.",
+    "examples": [
+      {
+        "de": "Nach vielen Jahren im Ausland ließ sie sich in Wien nieder.",
+        "el": "Μετά από πολλά χρόνια στο εξωτερικό εγκαταστάθηκε στη Βιέννη."
+      },
+      {
+        "de": "Der Arzt hat sich in einer kleinen Stadt niedergelassen.",
+        "el": "Ο γιατρός εγκαταστάθηκε επαγγελματικά σε μια μικρή πόλη."
+      }
+    ],
+    "memoryHook": "Το nieder δηλώνει κίνηση προς τα κάτω και το lassen αφήνω: η εικόνα είναι ότι αφήνεις τον εαυτό σου να εγκατασταθεί σε έναν τόπο.",
+    "etymology": "Σχηματίζεται από το χωριζόμενο στοιχείο nieder- (κάτω, προς τα κάτω) και το ρήμα lassen (αφήνω). Η σημερινή αντανακλαστική χρήση sich niederlassen εξελίχθηκε από την ιδέα της εγκατάστασης ή της παραμονής σε έναν τόπο. Η μεταφορική σημασία αφορά τη μόνιμη κατοικία ή επαγγελματική έδρα.",
+    "funFact": "Στα γερμανικά χρησιμοποιείται συχνά η έκφραση sich als Arzt in einer Stadt niederlassen, δηλαδή εγκαθίσταμαι επαγγελματικά ως γιατρός σε μια πόλη.",
+    "synonyms": ["sich ansiedeln", "sich etablieren", "sesshaft werden", "sich festsetzen"],
+    "antonyms": ["weiterziehen", "wegziehen", "abreisen"],
+    "exercise": {
+      "sentence": "Nach ihrem Studium möchte sie sich in Österreich ______.",
+      "answer": "niederlassen"
+    },
+    "tags": ["Wohnen", "Migration", "Beruf", "Leben"],
+    "stem": "lass",
+    "prefixFamily": [
+      {
+        "word": "lassen",
+        "meaning": "αφήνω, επιτρέπω"
+      },
+      {
+        "word": "die Niederlassung",
+        "meaning": "η εγκατάσταση, το υποκατάστημα, η επαγγελματική έδρα"
+      },
+      {
+        "word": "niedergelassen",
+        "meaning": "εγκατεστημένος, με μόνιμη έδρα"
+      },
+      {
+        "word": "zulassen",
+        "meaning": "επιτρέπω, αποδέχομαι, εγκρίνω"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  },
+  {
+    "word": "hin- und hergerissen",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "meaning": {
+      "greek": ["διχασμένος", "διχασμένος ανάμεσα σε δύο επιλογές", "τραβηγμένος προς αντίθετες κατευθύνσεις", "συναισθηματικά μπερδεμένος"],
+      "english": ["torn", "conflicted", "torn between two options", "divided"]
+    },
+    "usage": "Χρησιμοποιείται για να περιγράψει κάποιον που δυσκολεύεται να αποφασίσει επειδή έχει αντικρουόμενα συναισθήματα, επιθυμίες ή υποχρεώσεις. Συχνά συντάσσεται με zwischen + Dativ: zwischen zwei Möglichkeiten hin- und hergerissen sein. Η έκφραση λειτουργεί ως επίθετο.",
+    "examples": [
+      {
+        "de": "Ich bin hin- und hergerissen zwischen meiner Karriere und meinem Privatleben.",
+        "el": "Είμαι διχασμένος ανάμεσα στην καριέρα μου και την προσωπική μου ζωή."
+      },
+      {
+        "de": "Sie war hin- und hergerissen und konnte sich nicht entscheiden.",
+        "el": "Ήταν διχασμένη και δεν μπορούσε να αποφασίσει."
+      }
+    ],
+    "memoryHook": "Φαντάσου κάποιον να τραβιέται ταυτόχρονα προς δύο αντίθετες κατευθύνσεις: αυτή είναι η εικόνα του hin- und hergerissen.",
+    "etymology": "Η έκφραση σχηματίζεται από τα hin- και her- (προς τα εκεί και προς τα εδώ) και το gerissen, τη μετοχή παρακειμένου του reißen (σκίζω, τραβώ απότομα). Η μεταφορική σημασία περιγράφει κάποιον που αισθάνεται σαν να τον τραβούν προς αντίθετες κατευθύνσεις.",
+    "funFact": "Η έκφραση χρησιμοποιείται πολύ συχνά σε προσωπικά και επαγγελματικά συμφραζόμενα, ιδιαίτερα όταν κάποιος βρίσκεται ανάμεσα σε δύο εξίσου σημαντικές επιλογές.",
+    "synonyms": ["zwiegespalten", "unentschlossen", "innerlich zerrissen", "ambivalent"],
+    "antonyms": ["entschlossen", "eindeutig", "überzeugt"],
+    "exercise": {
+      "sentence": "Sie ist zwischen zwei beruflichen Möglichkeiten völlig ______.",
+      "answer": "hin- und hergerissen"
+    },
+    "tags": ["Gefühle", "Entscheidung", "Konflikt", "Persönlichkeit"],
+    "stem": "reiß",
+    "prefixFamily": [
+      {
+        "word": "reißen",
+        "meaning": "σκίζω, τραβώ απότομα"
+      },
+      {
+        "word": "zerreißen",
+        "meaning": "σκίζω σε κομμάτια, διαλύω"
+      },
+      {
+        "word": "hinreißen",
+        "meaning": "συγκλονίζω, ενθουσιάζω έντονα"
+      },
+      {
+        "word": "der Riss",
+        "meaning": "το σκίσιμο, η ρωγμή"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-11-27"
+  }
+]

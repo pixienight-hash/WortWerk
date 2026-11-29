@@ -1,0 +1,347 @@
+{
+  "id": "b2cat-module-1",
+  "name": "Module 1",
+  "createdAt": 1795791600000,
+  "words": [
+    {
+      "word": "der Einfluss",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Bedarf an",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "der Anspruch auf",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "die Einladung zu",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "der Zweifel an",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "der Wunsch nach",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "das Mittel gegen",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "die Erwartung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Überblick über",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "die Voraussetzung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Mangel",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Umgang mit",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "Zweifel haben",
+      "type": "Verbverbindung"
+    },
+    {
+      "word": "etwas nachvollziehen können",
+      "type": "Verbverbindung"
+    },
+    {
+      "word": "sich sehnen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Anregung",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich eingesperrt fühlen",
+      "type": "Verbverbindung"
+    },
+    {
+      "word": "der Misserfolg",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Hinweis",
+      "type": "Nomen"
+    },
+    {
+      "word": "verwirklichen",
+      "type": "Verb"
+    },
+    {
+      "word": "unter Druck stehen",
+      "type": "Verbverbindung"
+    },
+    {
+      "word": "der Wendepunkt",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Einstellung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Ernährung umstellen",
+      "type": "Verbverbindung"
+    },
+    {
+      "word": "die Begeisterung (nur Sg.) für + Akk.",
+      "type": "Nomen"
+    },
+    {
+      "word": "verbunden mit + Dat.",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Welle",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Ausbildung",
+      "type": "Nomen"
+    },
+    {
+      "word": "eingesperrt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Mut (nur Sg.)",
+      "type": "Nomen"
+    },
+    {
+      "word": "zusammennehmen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Lebensunterhalt (nur Sg.)",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Nähe zu + Dat. (nur Sg.)",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Unternehmensberater",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Unternehmensberaterin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Führungsposition",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Druck (nur Sg.)",
+      "type": "Nomen"
+    },
+    {
+      "word": "überleben",
+      "type": "Verb"
+    },
+    {
+      "word": "der Schock (nur Sg.)",
+      "type": "Nomen"
+    },
+    {
+      "word": "entscheidend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "meditieren",
+      "type": "Verb"
+    },
+    {
+      "word": "bewusst",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "umstellen",
+      "type": "Verb"
+    },
+    {
+      "word": "ankommen",
+      "type": "Verb"
+    },
+    {
+      "word": "jdn. / sich anlügen",
+      "type": "Verb"
+    },
+    {
+      "word": "etw. zugeben",
+      "type": "Verb"
+    },
+    {
+      "word": "zusammenhängen mit + Dat.",
+      "type": "Verb"
+    },
+    {
+      "word": "das Unternehmen",
+      "type": "Nomen"
+    },
+    {
+      "word": "großartig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "hervorragend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "bedenklich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "halten für",
+      "type": "Verb"
+    },
+    {
+      "word": "die Veränderung",
+      "type": "Nomen"
+    },
+    {
+      "word": "wagen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Weg",
+      "type": "Nomen"
+    },
+    {
+      "word": "gestalten",
+      "type": "Verb"
+    },
+    {
+      "word": "schwerfallen",
+      "type": "Verb"
+    },
+    {
+      "word": "vertraut",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "einschlagen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Grund",
+      "type": "Nomen"
+    },
+    {
+      "word": "vielfältig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Angst",
+      "type": "Nomen"
+    },
+    {
+      "word": "hinterfragen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Pädagoge",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Pädagogin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Großstadt",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Glatteis",
+      "type": "Nomen"
+    },
+    {
+      "word": "erschöpft",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "fehlen",
+      "type": "Verb"
+    },
+    {
+      "word": "zustimmen",
+      "type": "Verb"
+    },
+    {
+      "word": "differenzieren",
+      "type": "Verb"
+    },
+    {
+      "word": "widersprechen",
+      "type": "Verb"
+    },
+    {
+      "word": "auswandern",
+      "type": "Verb"
+    },
+    {
+      "word": "einwandern",
+      "type": "Verb"
+    },
+    {
+      "word": "emigrieren",
+      "type": "Verb"
+    },
+    {
+      "word": "immigrieren",
+      "type": "Verb"
+    },
+    {
+      "word": "fliehen",
+      "type": "Verb"
+    },
+    {
+      "word": "flüchten",
+      "type": "Verb"
+    },
+    {
+      "word": "kehren",
+      "type": "Verb"
+    },
+    {
+      "word": "die Lebensbedingung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Vorfahr",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Fernweh",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Heimweh",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich niederlassen",
+      "type": "Verb"
+    },
+    {
+      "word": "hin- und hergerissen",
+      "type": "Adjektiv"
+    }
+  ]
+}
