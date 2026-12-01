@@ -30,7 +30,8 @@ import { FlashcardQ } from "@/modules/games-practice/components/games/FlashcardQ
 import { selectRecallPrompt } from "@/modules/games-practice/services/question-builder";
 import { WordDetailSheet } from "@/modules/vocabulary/components/WordDetailSheet";
 import { WordFamilyModal } from "@/modules/word-families/components/WordFamilyModal";
-import { hydrateVocabCollection, normalizeEntry } from "@/modules/vocabulary/services/normalize";
+import { hydrateVocabCollection, normalizeEntry, safeMerge } from "@/modules/vocabulary/services/normalize";
+import { parseImport } from "@/modules/vocabulary/services/import-parser";
 import {
   buildSentenceQuestion,
   normalizeSentenceEntry,
@@ -349,20 +350,122 @@ describe("Flashcard & Vocabulary English Localization Audit", () => {
     expect(hasGreekText(ep.container.textContent || "")).toBe(false);
     ep.unmount();
 
-    // Secondary meaning is empty in EN and populated in EL
+    // Secondary meaning is empty in both EN and EL so English translations only appear in EN mode
     expect(sentenceSecondaryMeaning(sentenceItems[0], "en")).toBe("");
-    expect(sentenceSecondaryMeaning(sentenceItems[0], "el")).toBe(sentenceItems[0]!.meaning.en);
+    expect(sentenceSecondaryMeaning(sentenceItems[0], "el")).toBe("");
   });
 
-  it("confirms 100% English localization coverage on curated base corpus (455 words), zero EN Greek leakage across all 533 words, and 100% coverage on sentences.json (24 entries)", () => {
+  it("shows English translations from imported JSON ONLY in EN mode and never in EL mode, and merges cleanly", () => {
+    const rawJson = JSON.stringify([
+      {
+        word: "die Zuverlässigkeit",
+        type: "Nomen",
+        cefr: "B2",
+        article: "die",
+        meaning: {
+          greek: ["αξιοπιστία"],
+          english: ["reliability", "dependability"],
+        },
+        usage: "Χρησιμοποιείται για πρόσωπα και συστήματα.",
+        usageEn: "Used for both people and technical systems.",
+        memoryHook: "Κάποιος στον οποίο μπορείς να βασιστείς.",
+        memoryHookEn: "Someone you can rely (verlassen) on.",
+        etymology: "Από το επίθετο zuverlässig.",
+        etymologyEn: "From the adjective zuverlässig (reliable).",
+        funFactEn: "English-only note that must stay hidden in Greek mode.",
+        examples: [
+          {
+            de: "Ihre Zuverlässigkeit wird im Team sehr geschätzt.",
+            el: "Η αξιοπιστία της εκτιμάται πολύ στην ομάδα.",
+            en: "Her reliability is highly valued in the team.",
+          },
+          {
+            de: "Die Zuverlässigkeit der Daten ist entscheidend.",
+            english: "The reliability of the data is crucial.",
+          },
+        ],
+      },
+    ]);
+
+    const parsed = parseImport(rawJson);
+    expect(parsed.vocab).toHaveLength(1);
+    const imported = parsed.vocab[0]!;
+
+    // Greek mode (EL): Greek appears, NO English translations or English-only fields appear
+    expect(wordPrimaryMeanings(imported, "el")).toEqual(["αξιοπιστία"]);
+    expect(wordSecondaryMeanings(imported, "el")).toEqual([]);
+    expect(wordFunFact(imported, "el")).toBe("");
+    expect(exampleTranslation(imported.examples[1], "el")).toBe("");
+
+    const elCard = renderWithLang("el", <WordCardBack word={imported} />);
+    const elCardText = elCard.container.textContent || "";
+    expect(elCardText).toContain("αξιοπιστία");
+    expect(elCardText).toContain("Η αξιοπιστία της εκτιμάται πολύ στην ομάδα.");
+    expect(elCardText).not.toContain("reliability");
+    expect(elCardText).not.toContain("dependability");
+    expect(elCardText).not.toContain("Her reliability is highly valued");
+    expect(elCardText).not.toContain("The reliability of the data is crucial.");
+    expect(elCardText).not.toContain("English-only note");
+    elCard.unmount();
+
+    const elSheet = renderWithLang(
+      "el",
+      <WordDetailSheet word={imported} vocab={[imported]} onClose={() => {}} />,
+    );
+    const elSheetText = document.body.textContent || "";
+    expect(elSheetText).toContain("αξιοπιστία");
+    expect(elSheetText).not.toContain("reliability");
+    expect(elSheetText).not.toContain("dependability");
+    expect(elSheetText).not.toContain("English-only note");
+    elSheet.unmount();
+
+    // English mode (EN): All imported English translations appear cleanly with zero Greek
+    const enCard = renderWithLang("en", <WordCardBack word={imported} />);
+    const enCardText = enCard.container.textContent || "";
+    expect(enCardText).toContain("reliability · dependability");
+    expect(enCardText).toContain("Used for both people and technical systems.");
+    expect(enCardText).toContain("Her reliability is highly valued in the team.");
+    expect(enCardText).toContain("The reliability of the data is crucial.");
+    expect(enCardText).toContain("English-only note that must stay hidden in Greek mode.");
+    expect(hasGreekText(enCardText)).toBe(false);
+    enCard.unmount();
+
+    // Merging English fields into an existing Greek-only word enriches examples without duplicating them
+    const existingGreekOnly = normalizeEntry({
+      word: "die Zuverlässigkeit",
+      type: "Nomen",
+      cefr: "B2",
+      article: "die",
+      meaning: { greek: ["αξιοπιστία"], english: [] },
+      examples: [
+        {
+          de: "Ihre Zuverlässigkeit wird im Team sehr geschätzt.",
+          el: "Η αξιοπιστία της εκτιμάται πολύ στην ομάδα.",
+        },
+      ],
+      learning: { confidence: 3, timesSeen: 5, timesCorrect: 4, nextReview: 9999999 },
+    });
+    const merged = safeMerge(existingGreekOnly, imported);
+    expect(merged.meaning.greek).toEqual(["αξιοπιστία"]);
+    expect(merged.meaning.english).toEqual(["reliability", "dependability"]);
+    expect(merged.examples).toHaveLength(2);
+    expect(merged.examples[0]).toEqual({
+      de: "Ihre Zuverlässigkeit wird im Team sehr geschätzt.",
+      el: "Η αξιοπιστία της εκτιμάται πολύ στην ομάδα.",
+      en: "Her reliability is highly valued in the team.",
+    });
+    expect(merged.learning).toEqual(existingGreekOnly.learning);
+  });
+
+  it("confirms 100% English localization coverage on curated base corpus (455 words), zero EN Greek leakage across all 572 words, and 100% coverage on sentences.json (24 entries)", () => {
     const allVocab = vocabSeed as Word[];
-    expect(allVocab).toHaveLength(533);
+    expect(allVocab).toHaveLength(572);
 
     const baseAudit = auditVocabEnglishLocalization(allVocab.slice(0, 455));
     expect(baseAudit.totalWords).toBe(455);
     expect(baseAudit.affectedWords).toBe(0);
 
-    // Every single word across the entire 533-word corpus (including newly imported Module 1 words)
+    // Every single word across the entire 572-word corpus (including newly imported Module 1 & Module 2 words)
     // must have clean English primary meaning and ZERO Greek leakage in EN mode.
     for (const w of allVocab) {
       expect(wordPrimaryMeanings(w, "en").length, `${w.word} EN meaning`).toBeGreaterThan(0);

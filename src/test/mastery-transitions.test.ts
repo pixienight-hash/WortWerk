@@ -807,11 +807,11 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
   });
 
   describe("Full vocabulary corpus reachability & safe seed enrichment", () => {
-    it("allows all 533 seed words (including all 116 B2 words) to reach Mastered and Retained using only real exercises and examples", () => {
+    it("allows all 572 seed words (including all 146 B2 words) to reach Mastered and Retained using only real exercises and examples", () => {
       const words = (VOCAB_SEED as Record<string, unknown>[]).map(normalizeEntry);
-      expect(words).toHaveLength(533);
+      expect(words).toHaveLength(572);
       const b2Words = words.filter(isB2Word);
-      expect(b2Words).toHaveLength(116);
+      expect(b2Words).toHaveLength(146);
 
       for (const w of words) {
         expect(hasFillExercise(w), `Missing Fill exercise for ${w.word}`).toBe(true);

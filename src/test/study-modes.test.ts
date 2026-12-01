@@ -388,7 +388,7 @@ describe("B2 JSON import -> today's full goal -> smooth mastery path", () => {
     // First time: primary Greek prompt
     expect(selectRecallPrompt(w, "el")).toEqual({ prompt: "πρόκληση", cueLabel: null });
 
-    // After exact active recall on Greek prompt, switches to English meaning cue for a distinct context
+    // After exact active recall on Greek prompt, stays in Greek (usage cue) and never leaks EN cue in EL mode
     const afterGreek: Word = {
       ...w,
       evidence: [
@@ -405,7 +405,12 @@ describe("B2 JSON import -> today's full goal -> smooth mastery path", () => {
         }),
       ],
     };
-    expect(selectRecallPrompt(afterGreek, "el")).toEqual({ prompt: "challenge", cueLabel: "EN" });
+    expect(selectRecallPrompt(afterGreek, "el")).toEqual({
+      prompt: "Μια απαιτητική κατάσταση που δοκιμάζει τις ικανότητες",
+      cueLabel: "Χρήση",
+    });
+    // English translation appears when switched to EN mode
+    expect(selectRecallPrompt(w, "en")).toEqual({ prompt: "challenge", cueLabel: null });
   });
 
   it("accepts inline German article typed in context mode and preserves streak on near answers", () => {

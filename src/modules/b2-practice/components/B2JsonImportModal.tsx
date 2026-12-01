@@ -214,8 +214,8 @@ export function B2JsonImportModal({
             </div>
             <div style={{ fontSize: 11.5, color: "#6B655B", marginTop: 2 }}>
               {t(
-                "Χρησιμοποιεί το ίδιο WortWerk JSON format (Code für Worte) — χωρίς πεδίο κατηγορίας στο JSON.",
-                "Uses the exact WortWerk JSON format (Code für Worte) — no category field needed in JSON.",
+                "Ίδιο WortWerk JSON format — χωρίς πεδίο κατηγορίας. Οι αγγλικές μεταφράσεις (meaning.english, examples[].en, usageEn) εμφανίζονται μόνο στην έκδοση EN.",
+                "Exact WortWerk JSON format — no category field needed. English translations (meaning.english, examples[].en, usageEn) appear only in EN mode.",
               )}
             </div>
           </div>

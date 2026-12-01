@@ -85,7 +85,8 @@ function pickLocalizedField(elRaw: string | undefined, enRaw: string | undefined
     if (!en && el && !hasGreekText(el)) return el;
     return "";
   }
-  return el || en;
+  // In Greek mode, never fall back to English-only fields — English translations belong strictly to EN mode.
+  return el;
 }
 
 export interface WordLike {
@@ -133,17 +134,16 @@ export function wordPrimaryMeanings(word: WordLike | null | undefined, lang: App
   if (lang === "en") {
     return english;
   }
-  return greek.length > 0 ? greek : (word?.meaning?.english || []).filter(Boolean);
+  return greek;
 }
 
-export function wordSecondaryMeanings(word: WordLike | null | undefined, lang: AppLang): string[] {
-  const greek = (word?.meaning?.greek || []).filter(Boolean);
-  const english = (word?.meaning?.english || []).filter(Boolean);
-  if (lang === "en") {
-    // Do not display Greek translations by default when app language is English.
-    return [];
-  }
-  return greek.length > 0 ? english : [];
+export function wordSecondaryMeanings(
+  _word: WordLike | null | undefined,
+  _lang: AppLang,
+): string[] {
+  // Keep Greek and English modes strictly separated:
+  // English translations appear ONLY in EN mode, and Greek translations appear ONLY in EL mode.
+  return [];
 }
 
 export function wordUsage(word: WordLike | null | undefined, lang: AppLang): string {
@@ -221,13 +221,12 @@ export function sentencePrimaryMeaning(
 }
 
 export function sentenceSecondaryMeaning(
-  entry: SentenceMeaningLike | null | undefined,
-  lang: AppLang,
+  _entry: SentenceMeaningLike | null | undefined,
+  _lang: AppLang,
 ): string {
-  const el = entry?.meaning?.el?.trim() || "";
-  const en = entry?.meaning?.en?.trim() || "";
-  if (lang === "en") return "";
-  return el && en ? en : "";
+  // Keep Greek and English modes strictly separated:
+  // English sentence/expression translations appear ONLY in EN mode.
+  return "";
 }
 
 export function sentenceUsage(

@@ -36,12 +36,54 @@ const SEPARABLE_PREFIXES = [
   "ab", "an", "um", "zu",
 ] as const;
 
+const CONJUGATION_SKIP_WORDS = new Set([
+  "haben", "sein", "werden", "wird", "wurde", "wurden", "sich", "etwas",
+  "jemand", "jemandem", "jemanden", "oder", "auch", "nicht", "mehr", "sehr",
+  "nach", "über", "unter", "durch", "gegen", "ohne", "eine", "einen", "einem",
+  "einer", "eines", "dies", "diese", "dieser", "dieses", "diesem", "diesen",
+  "beim", "mich", "dich", "euch", "alle", "alles",
+]);
+
+function extractConjugationFallbacks(word: Word): string[] {
+  const forms: string[] = [];
+  const seen = new Set<string>();
+  const add = (token: string) => {
+    const clean = token.trim();
+    if (clean.length < 4) return;
+    const lower = clean.toLocaleLowerCase("de");
+    if (CONJUGATION_SKIP_WORDS.has(lower) || seen.has(lower)) return;
+    seen.add(lower);
+    forms.push(clean);
+  };
+
+  if (typeof word?.exercise?.answer === "string") {
+    const ans = word.exercise.answer.trim();
+    if (/^[A-Za-zÄÖÜäöüß]+(?:\s+[A-Za-zÄÖÜäöüß]+)?$/.test(ans) && ans.length >= 4) {
+      add(ans);
+    }
+  }
+
+  const usageSources = [word?.usage, word?.usageEn].filter(
+    (s): s is string => typeof s === "string" && s.length > 0,
+  );
+  for (const src of usageSources) {
+    const conjMatch = src.match(/(?:Κλίση|Konjugation|Conjugation)\s*:\s*([^.;\n]+)/i);
+    if (!conjMatch || !conjMatch[1]) continue;
+    const tokens = conjMatch[1].match(/[A-Za-zÄÖÜäöüß]{4,}/g) || [];
+    for (const tok of tokens) {
+      add(tok);
+    }
+  }
+
+  return forms;
+}
+
 function buildSingleBareMatchers(bare: string): RegExp[] {
   if (!bare) return [];
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pats: RegExp[] = [
     new RegExp(
-      `(?<![A-Za-zÄÖÜäöüß])(${esc(bare)}(?:e|en|er|es|em|n|s|t|st|te|ten)?)(?![A-Za-zÄÖÜäöüß])`,
+      `(?<![A-Za-zÄÖÜäöüß])(${esc(bare)}(?:e|en|er|es|em|n|nen|s|t|st|te|ten)?)(?![A-Za-zÄÖÜäöüß])`,
       "i",
     ),
   ];
@@ -61,6 +103,13 @@ function buildSingleBareMatchers(bare: string): RegExp[] {
           pats.push(
             new RegExp(
               `(?<![A-Za-zÄÖÜäöüß])(${esc(prefix)}(?:ge${esc(rest)}(?:t|et|en|e|er|es|em)?|zu${esc(rest)}en))(?![A-Za-zÄÖÜäöüß])`,
+              "i",
+            ),
+          );
+          // Finite base verb in main clause when separable prefix appears later in the sentence
+          pats.push(
+            new RegExp(
+              `(?<![A-Za-zÄÖÜäöüß])(${esc(rest)}(?:e|st|est|t|et|en|te|ten|test|tet|ete|eten)?)(?![A-Za-zÄÖÜäöüß])(?=.*(?<![A-Za-zÄÖÜäöüß])${esc(prefix)}(?![A-Za-zÄÖÜäöüß]))`,
               "i",
             ),
           );
@@ -84,8 +133,30 @@ function buildSingleBareMatchers(bare: string): RegExp[] {
               "i",
             ),
           );
+          pats.push(
+            new RegExp(
+              `(?<![A-Za-zÄÖÜäöüß])(${esc(rest)}(?:e|st|t|n|te|ten|et|ete|eten)?)(?![A-Za-zÄÖÜäöüß])(?=.*(?<![A-Za-zÄÖÜäöüß])${esc(prefix)}(?![A-Za-zÄÖÜäöüß]))`,
+              "i",
+            ),
+          );
           break;
         }
+      }
+    }
+  } else {
+    // Multi-word verbal phrase (e.g. "zur Verfügung stellen", "Beratung anbieten", "zu Hause fühlen"):
+    // when conjugated in V2 word order, match the non-verb complement as fallback.
+    const parts = bare.split(/\s+/).filter(Boolean);
+    const lastWord = parts[parts.length - 1] || "";
+    if (parts.length >= 2 && /[a-zäöüß]{3,}(?:en|n)$/i.test(lastWord)) {
+      const complement = parts.slice(0, -1).join(" ").trim();
+      if (complement.length >= 4 && !CONJUGATION_SKIP_WORDS.has(complement.toLocaleLowerCase("de"))) {
+        pats.push(
+          new RegExp(
+            `(?<![A-Za-zÄÖÜäöüß])(${esc(complement)}(?:e|en|er|es|em|n|s)?)(?![A-Za-zÄÖÜäöüß])`,
+            "i",
+          ),
+        );
       }
     }
   }
@@ -123,12 +194,20 @@ function buildContextMatchers(word: Word): RegExp[] {
     pats.push(...buildSingleBareMatchers(v));
   }
   if (word?.plural && typeof word.plural === "string") {
-    const pl = word.plural.replace(/^(die|der|das)\s+/i, "").trim();
-    if (pl.length >= 3 && !pl.startsWith("-") && !pl.includes(" ")) {
+    const pluralVariants = word.plural
+      .split("/")
+      .map((p) => p.replace(/^(die|der|das)\s+/i, "").trim())
+      .filter((pl) => pl.length >= 3 && !pl.startsWith("-") && !pl.includes(" "));
+    for (const pl of pluralVariants) {
       pats.push(
         new RegExp(`(?<![A-Za-zÄÖÜäöüß])(${esc(pl)}(?:n|s|en)?)(?![A-Za-zÄÖÜäöüß])`, "i"),
       );
     }
+  }
+  for (const form of extractConjugationFallbacks(word)) {
+    pats.push(
+      new RegExp(`(?<![A-Za-zÄÖÜäöüß])(${esc(form)})(?![A-Za-zÄÖÜäöüß])`, "i"),
+    );
   }
   return pats;
 }

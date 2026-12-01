@@ -126,8 +126,11 @@ export function normalizeEntry(raw: Word): Word {
   const rawMeaning =
     w.meaning && typeof w.meaning === "object" && !Array.isArray(w.meaning) ? w.meaning : {};
   const fallbackGreek =
-    typeof w.meaning === "string" ? w.meaning : (w.meaning_el ?? w.greek ?? w.translation);
-  const fallbackEnglish = w.meaning_en ?? w.english;
+    typeof w.meaning === "string"
+      ? w.meaning
+      : (w.meaning_el ?? w.meaningEl ?? w.greek ?? w.translation);
+  const fallbackEnglish =
+    w.meaning_en ?? w.meaningEn ?? w.english ?? w.translation_en ?? w.translationEn;
   w.meaning = {
     ...rawMeaning,
     greek: list(rawMeaning.greek ?? rawMeaning.el ?? fallbackGreek),
@@ -153,13 +156,44 @@ export function normalizeEntry(raw: Word): Word {
       w[field] = clone(w[alias]);
     }
   }
-  if (!w.examples && w.example_de) {
+  if (Array.isArray(w.examples)) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    w.examples = w.examples.map((ex: any) => {
+      if (!ex || typeof ex !== "object") return ex;
+      const nextEx = { ...ex };
+      if (!nextEx.el && typeof nextEx.greek === "string" && nextEx.greek.trim()) {
+        nextEx.el = nextEx.greek.trim();
+      }
+      if (!nextEx.en && typeof nextEx.english === "string" && nextEx.english.trim()) {
+        nextEx.en = nextEx.english.trim();
+      }
+      return nextEx;
+    });
+  } else if (!w.examples && w.example_de) {
     const enList = list(w.example_en);
     w.examples = list(w.example_de).map((de: Word, i: number) => ({
       de,
       el: list(w.example_el)[i] || "",
       ...(enList[i] ? { en: enList[i] } : {}),
     }));
+  }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const normalizeFamilyItem = (item: any) => {
+    if (!item || typeof item !== "object") return item;
+    if (!item.meaningEn && typeof item.meaning_en === "string" && item.meaning_en.trim()) {
+      return { ...item, meaningEn: item.meaning_en.trim() };
+    }
+    return item;
+  };
+  if (Array.isArray(w.prefixFamily)) {
+    w.prefixFamily = w.prefixFamily.map(normalizeFamilyItem);
+  }
+  if (w.family && typeof w.family === "object") {
+    for (const grp of ["verbs", "nouns", "adjectives"] as const) {
+      if (Array.isArray(w.family[grp])) {
+        w.family[grp] = w.family[grp].map(normalizeFamilyItem);
+      }
+    }
   }
   const isSentenceExpression =
     w.type === "Ausdruck" && w.word.split(/\s+/).length >= 4 && /[.!?]|,/.test(w.word);
@@ -231,6 +265,38 @@ export function safeMerge(a: Word, b: Word, restore = false): Word {
     for (const k of Object.keys(a)) {
       if (typeof a[k] === "string" && a[k]) out[k] = a[k];
     }
+  }
+  if (Array.isArray(a.examples) && Array.isArray(b.examples)) {
+    const existingExamples = clone(a.examples);
+    const seenKeys = new Set(
+      existingExamples
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .map((e: any) => (typeof e?.de === "string" ? normalizedWord(e.de) : ""))
+        .filter(Boolean),
+    );
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const mergedExamples = existingExamples.map((ex: any) => {
+      if (typeof ex?.de !== "string") return ex;
+      const exKey = normalizedWord(ex.de);
+      const match = b.examples.find(
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        (be: any) => typeof be?.de === "string" && normalizedWord(be.de) === exKey,
+      );
+      if (!match) return ex;
+      const patch: Record<string, string> = {};
+      if (!ex.target && match.target) patch["target"] = match.target;
+      if (!ex.el && match.el) patch["el"] = match.el;
+      if (!ex.en && match.en) patch["en"] = match.en;
+      return Object.keys(patch).length ? { ...ex, ...patch } : ex;
+    });
+    for (const be of b.examples) {
+      const key = typeof be?.de === "string" ? normalizedWord(be.de) : "";
+      if (key && !seenKeys.has(key)) {
+        seenKeys.add(key);
+        mergedExamples.push(clone(be));
+      }
+    }
+    out.examples = mergedExamples;
   }
   out.id = a.id || b.id;
   out.word = a.word;

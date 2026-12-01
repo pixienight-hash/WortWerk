@@ -780,10 +780,10 @@ export function AddWordModal({
 
         {mode === "json" && (
           <>
-            <div style={{ fontSize: 12, color: "#8B8680", marginTop: 12 }}>
+            <div style={{ fontSize: 12, color: "#8B8680", marginTop: 12, lineHeight: 1.5 }}>
               {t(
-                "Επικόλλησε ή ανέβασε αρχείο JSON (μία λέξη ή λίστα λέξεων).",
-                "Paste or upload a JSON file (a single word object or an array of words).",
+                "Επικόλλησε ή ανέβασε αρχείο JSON (μία λέξη ή λίστα λέξεων). Οι αγγλικές μεταφράσεις (meaning.english, examples[].en, usageEn κ.ά.) εμφανίζονται μόνο στην αγγλική έκδοση (EN).",
+                "Paste or upload a JSON file (a single word object or an array of words). English translations (meaning.english, examples[].en, usageEn, etc.) are shown only in English mode (EN).",
               )}
             </div>
             <input
