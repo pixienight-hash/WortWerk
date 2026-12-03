@@ -1,8 +1,177 @@
 {
   "id": "b2cat-module-2",
   "name": "Module 2",
+  "description": "B2 Module 2 — Migration, Gesellschaft, Integration & Alltag",
   "createdAt": 1796115600000,
   "words": [
+    {
+      "word": "der Beitrag",
+      "type": "Nomen"
+    },
+    {
+      "word": "erforschen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Urgroßvater",
+      "type": "Nomen"
+    },
+    {
+      "word": "wirtschaftlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "emigrieren",
+      "type": "Verb"
+    },
+    {
+      "word": "der Migrationshintergrund",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Gastarbeiter / die Gastarbeiterin",
+      "type": "Nomen"
+    },
+    {
+      "word": "einwandern",
+      "type": "Verb"
+    },
+    {
+      "word": "ehemalig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "fliehen",
+      "type": "Verb"
+    },
+    {
+      "word": "das Asyl",
+      "type": "Nomen"
+    },
+    {
+      "word": "zurückkehren",
+      "type": "Verb"
+    },
+    {
+      "word": "die Heimat",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Staatsbürgerschaft",
+      "type": "Nomen"
+    },
+    {
+      "word": "nachweisen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Vorfahr",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Spätaussiedler / die Spätaussiedlerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Lebensbedingung",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Fernweh",
+      "type": "Nomen"
+    },
+    {
+      "word": "aufbrechen",
+      "type": "Verb"
+    },
+    {
+      "word": "sich niederlassen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Flüchtling",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich zu Hause fühlen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Kontakt",
+      "type": "Nomen"
+    },
+    {
+      "word": "überwinden",
+      "type": "Verb"
+    },
+    {
+      "word": "die Tradition",
+      "type": "Nomen"
+    },
+    {
+      "word": "pflegen",
+      "type": "Verb"
+    },
+    {
+      "word": "hin- und hergerissen",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Erfahrung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Nachfahre / die Nachfahrin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Schutz",
+      "type": "Nomen"
+    },
+    {
+      "word": "beherrschen",
+      "type": "Verb"
+    },
+    {
+      "word": "sich heimisch fühlen",
+      "type": "Verb"
+    },
+    {
+      "word": "der/die Einheimische",
+      "type": "Nomen"
+    },
+    {
+      "word": "knüpfen",
+      "type": "Verb"
+    },
+    {
+      "word": "beibringen",
+      "type": "Verb"
+    },
+    {
+      "word": "zurücklassen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Lage",
+      "type": "Nomen"
+    },
+    {
+      "word": "heutzutage",
+      "type": "Adverb"
+    },
+    {
+      "word": "beitragen zu",
+      "type": "Verb"
+    },
+    {
+      "word": "der Staatsbürger / die Staatsbürgerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "liegen in",
+      "type": "Verb"
+    },
     {
       "word": "werten",
       "type": "Verb"
@@ -36,175 +205,55 @@
       "type": "Nomen"
     },
     {
-      "word": "nachweisen",
-      "type": "Verb"
-    },
-    {
-      "word": "der Beitrag",
-      "type": "Nomen"
-    },
-    {
-      "word": "erforschen",
-      "type": "Verb"
-    },
-    {
-      "word": "der Urgroßvater",
-      "type": "Nomen"
-    },
-    {
-      "word": "wirtschaftlich",
-      "type": "Adjektiv"
-    },
-    {
-      "word": "der Migrationshintergrund",
-      "type": "Nomen"
-    },
-    {
-      "word": "der Gastarbeiter / die Gastarbeiterin",
-      "type": "Nomen"
-    },
-    {
-      "word": "ehemalig",
-      "type": "Adjektiv"
-    },
-    {
-      "word": "das Asyl",
-      "type": "Nomen"
-    },
-    {
-      "word": "zurückkehren",
-      "type": "Verb"
-    },
-    {
-      "word": "die Heimat",
-      "type": "Nomen"
-    },
-    {
-      "word": "die Staatsbürgerschaft",
-      "type": "Nomen"
-    },
-    {
-      "word": "der Spätaussiedler / die Spätaussiedlerin",
-      "type": "Nomen"
-    },
-    {
-      "word": "aufbrechen",
-      "type": "Verb"
-    },
-    {
-      "word": "der Flüchtling",
-      "type": "Nomen"
-    },
-    {
-      "word": "sich zu Hause fühlen",
-      "type": "Verb"
-    },
-    {
-      "word": "der Kontakt",
-      "type": "Nomen"
-    },
-    {
-      "word": "überwinden",
-      "type": "Verb"
-    },
-    {
-      "word": "die Tradition",
-      "type": "Nomen"
-    },
-    {
-      "word": "pflegen",
-      "type": "Verb"
-    },
-    {
-      "word": "der Nachfahre / die Nachfahrin",
-      "type": "Nomen"
-    },
-    {
-      "word": "der Schutz",
-      "type": "Nomen"
-    },
-    {
-      "word": "sich heimisch fühlen",
-      "type": "Verb"
-    },
-    {
-      "word": "der/die Einheimische",
-      "type": "Nomen"
-    },
-    {
-      "word": "knüpfen",
-      "type": "Verb"
-    },
-    {
-      "word": "beibringen",
-      "type": "Verb"
-    },
-    {
-      "word": "zurücklassen",
-      "type": "Verb"
-    },
-    {
-      "word": "heutzutage",
-      "type": "Adverb"
-    },
-    {
-      "word": "beitragen zu",
-      "type": "Verb"
-    },
-    {
-      "word": "der Staatsbürger / die Staatsbürgerin",
-      "type": "Nomen"
-    },
-    {
-      "word": "liegen in",
-      "type": "Verb"
-    },
-    {
       "word": "die Begeisterung (nur Sg.) für + Akk.",
       "type": "Nomen"
     },
     {
-      "word": "emigrieren",
+      "word": "verraten",
       "type": "Verb"
     },
     {
-      "word": "einwandern",
+      "word": "wahlweise",
+      "type": "Adverb"
+    },
+    {
+      "word": "sich aufhalten",
       "type": "Verb"
     },
     {
-      "word": "fliehen",
-      "type": "Verb"
-    },
-    {
-      "word": "der Vorfahr",
+      "word": "das Stammlokal",
       "type": "Nomen"
     },
     {
-      "word": "die Lebensbedingung",
-      "type": "Nomen"
-    },
-    {
-      "word": "das Fernweh",
-      "type": "Nomen"
-    },
-    {
-      "word": "sich niederlassen",
+      "word": "Heiratsantrag machen",
       "type": "Verb"
     },
     {
-      "word": "hin- und hergerissen",
-      "type": "Adjektiv"
-    },
-    {
-      "word": "die Erfahrung",
+      "word": "die Rutsche",
       "type": "Nomen"
     },
     {
-      "word": "beherrschen",
+      "word": "bummeln",
       "type": "Verb"
     },
     {
-      "word": "die Lage",
+      "word": "die Gasse",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Leitung",
+      "type": "Nomen"
+    },
+    {
+      "word": "ablegen",
+      "type": "Verb"
+    },
+    {
+      "word": "hetzen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Sicht",
       "type": "Nomen"
     }
   ]

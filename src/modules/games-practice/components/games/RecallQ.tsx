@@ -5,7 +5,6 @@ import { Pill } from "@/core/ui";
 import { now } from "@/core/utils";
 import type { Word } from "@/core/types";
 import type { OnAnswerFn, PracticeQuestionItem } from "../../model/types";
-import { extractLeadingGermanArticle } from "../../services/article-evaluation";
 import { diagnoseTyped, makeHint, typedBorder } from "../../services/grading";
 import { selectRecallPrompt } from "../../services/question-builder";
 import { HintBar } from "./HintBar";
@@ -62,9 +61,11 @@ export function RecallQ({ item, onAnswer, onRecord, onNext, allWords, testMode =
     }
     const ok = resStatus === "exact" || resStatus === "near" || resStatus === "hinted";
     const exactOk = resStatus === "exact" && !hint && !item.helpUsed;
-    const normWordArt = /^(der|die|das)$/i.test(String(w.article || "").trim())
-      ? String(w.article).trim().toLowerCase()
-      : "";
+    const articleOk =
+      resStatus !== "article" &&
+      diagDetail?.status !== "article" &&
+      diagDetail?.reason !== "article_missing" &&
+      diagDetail?.reason !== "article_wrong";
     return {
       ok,
       boost: exactOk ? 1 : 0,
@@ -77,7 +78,7 @@ export function RecallQ({ item, onAnswer, onRecord, onNext, allWords, testMode =
         prompt: item.type === "recall" ? promptText : w.exercise?.sentence || promptText,
         answer: value,
         hintUsed: hint || !!item.helpUsed,
-        articleCorrect: !normWordArt || extractLeadingGermanArticle(value) === normWordArt,
+        articleCorrect: articleOk,
         responseTime: now() - questionStart.current,
         newContext: !!item.newContext,
       },

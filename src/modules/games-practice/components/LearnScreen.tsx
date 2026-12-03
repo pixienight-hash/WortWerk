@@ -4,7 +4,7 @@ import { useAppLang, wordPrimaryMeanings } from "@/core/i18n";
 import { useAppContext } from "@/core/navigation";
 import { Pill } from "@/core/ui";
 import { DAY, dateStr, localDay, now, trueShuffle } from "@/core/utils";
-import type { PracticeGame, PracticeScope, ProgressMeta, Word } from "@/core/types";
+import type { DailyPlanStepId, PracticeGame, PracticeScope, ProgressMeta, Word } from "@/core/types";
 import {
   isKnownOrAcquired,
   isMasteredToday,
@@ -19,6 +19,7 @@ import {
   getMasteryTestPool,
   HEUTE_LERNEN_BONUS_STEP,
   HEUTE_LERNEN_GOAL_OPTIONS,
+  HEUTE_LERNEN_WAVE_SIZE,
   nextStreak,
   pickMasteryTestWords,
   resolveDailyWordGoal,
@@ -36,6 +37,13 @@ function filterByPracticeScope(vocab: Word[], scope: PracticeScope): Word[] {
   return [...(vocab || [])];
 }
 
+export interface PendingPlanLaunch {
+  step: DailyPlanStepId;
+  words: Word[];
+  label?: string | null;
+  nonce: number;
+}
+
 export interface LearnScreenProps {
   vocab: Word[];
   updateVocab: (updater: (prev: Word[]) => Word[]) => void;
@@ -43,6 +51,8 @@ export interface LearnScreenProps {
   updateMeta: (next: ProgressMeta) => void;
   autoStartDaily?: boolean;
   onAutoStartConsumed?: () => void;
+  pendingPlanLaunch?: PendingPlanLaunch | null;
+  onPlanLaunchConsumed?: () => void;
   practiceScope?: PracticeScope;
   setPracticeScope?: (scope: PracticeScope) => void;
   b2VocabOverride?: Word[] | undefined;
@@ -61,6 +71,8 @@ export function LearnScreen({
   updateMeta,
   autoStartDaily = false,
   onAutoStartConsumed,
+  pendingPlanLaunch = null,
+  onPlanLaunchConsumed,
   practiceScope = "all",
   setPracticeScope,
   b2VocabOverride,
@@ -74,6 +86,7 @@ export function LearnScreen({
   const [customWords, setCustomWords] = useState<Word[] | null>(null);
   const [result, setResult] = useState<VocabSessionResult | null>(null);
   const [showIntensive, setShowIntensive] = useState(false);
+  const [customIntensive, setCustomIntensive] = useState<{ words: Word[]; label: string | null } | null>(null);
   const [intensiveKey, setIntensiveKey] = useState(0);
   const [testWords, setTestWords] = useState<Word[] | null>(null);
   const [note, setNote] = useState("");
@@ -223,7 +236,43 @@ export function LearnScreen({
   }
 
   useEffect(() => {
+    if (pendingPlanLaunch && !mode && !result && !showIntensive && !testWords) {
+      setNote("");
+      if (pendingPlanLaunch.step === "reviews") {
+        if (pendingPlanLaunch.words.length > 0) {
+          setCustomIntensive({
+            words: pendingPlanLaunch.words,
+            label: pendingPlanLaunch.label ?? t("Επαναλήψεις", "Reviews"),
+          });
+          setIntensiveKey((k) => k + 1);
+          setShowIntensive(true);
+        }
+      } else if (pendingPlanLaunch.step === "newWords") {
+        setCustomIntensive(null);
+        if (pendingPlanLaunch.words.length > 0) {
+          setCustomIntensive({
+            words: pendingPlanLaunch.words,
+            label: pendingPlanLaunch.label ?? activeScopeLabel,
+          });
+          setIntensiveKey((k) => k + 1);
+          setShowIntensive(true);
+        } else if (heutePlan.remaining.length > 0) {
+          setIntensiveKey((k) => k + 1);
+          setShowIntensive(true);
+        }
+      } else if (pendingPlanLaunch.step === "masteryBoost") {
+        if (pendingPlanLaunch.words.length > 0) {
+          setTestWords(pendingPlanLaunch.words);
+        }
+      }
+      onPlanLaunchConsumed?.();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingPlanLaunch?.nonce]);
+
+  useEffect(() => {
     if (autoStartDaily && !mode && !result && !showIntensive) {
+      setCustomIntensive(null);
       if (heutePlan.remaining.length > 0) {
         setNote("");
         setShowIntensive(true);
@@ -315,7 +364,24 @@ export function LearnScreen({
       { xp: (meta.xp || 0) + xp },
       { correct: res.masteredCount, total: res.total, xp, kind: "intensive", durationMs: res.elapsedMs || 0 },
     );
+    setCustomIntensive(null);
     setShowIntensive(false);
+  }
+
+  function advanceWaveAndContinue(completedRes: IntensiveSessionResult) {
+    const xp = completedRes.masteredCount * 15;
+    sessionMeta(
+      { xp: (meta.xp || 0) + xp },
+      {
+        correct: completedRes.masteredCount,
+        total: completedRes.total,
+        xp,
+        kind: "intensive",
+        durationMs: completedRes.elapsedMs || 0,
+      },
+    );
+    setIntensiveKey((k) => k + 1);
+    setShowIntensive(true);
   }
 
   function registerTest(res: TestSessionResult) {
@@ -353,14 +419,42 @@ export function LearnScreen({
     );
 
   if (showIntensive) {
+    const isWaveMode =
+      !customIntensive &&
+      heuteAllModule &&
+      heutePlan.words.length > HEUTE_LERNEN_WAVE_SIZE;
+    const waveWords = isWaveMode
+      ? heutePlan.remaining.slice(0, HEUTE_LERNEN_WAVE_SIZE)
+      : customIntensive
+        ? customIntensive.words
+        : heutePlan.words;
+    const totalWaves = isWaveMode
+      ? Math.max(1, Math.ceil(heutePlan.words.length / HEUTE_LERNEN_WAVE_SIZE))
+      : 1;
+    const currentWave = isWaveMode
+      ? Math.min(totalWaves, Math.floor(heutePlan.completed.length / HEUTE_LERNEN_WAVE_SIZE) + 1)
+      : 1;
+    const nextWaveCount = isWaveMode
+      ? Math.min(HEUTE_LERNEN_WAVE_SIZE, Math.max(0, heutePlan.remaining.length - waveWords.length))
+      : 0;
     return (
       <IntensiveSession
-        key={`${practiceScope}-${b2CategoryLabel || "all"}-${intensiveKey}-${effectiveHeuteGoal}`}
-        initialWords={heutePlan.words}
+        key={`${practiceScope}-${b2CategoryLabel || "all"}-${intensiveKey}-${effectiveHeuteGoal}-${customIntensive ? "custom" : "plan"}`}
+        initialWords={waveWords}
         distractorPool={distractorPool}
-        scopeLabel={activeScopeLabel}
-        canAddBonus={canAddHeuteBonus}
+        scopeLabel={customIntensive ? customIntensive.label : activeScopeLabel}
+        canAddBonus={!customIntensive && !isWaveMode && canAddHeuteBonus}
         onAddBonus={addBonusAndContinue}
+        waveInfo={
+          isWaveMode
+            ? {
+                current: currentWave,
+                total: totalWaves,
+                nextWaveCount,
+                onNextWave: advanceWaveAndContinue,
+              }
+            : null
+        }
         onUpdateWords={(updated) => {
           const byId = new Map(updated.map((u) => [String(u.id), u]));
           updateVocab((prev) =>
@@ -371,7 +465,10 @@ export function LearnScreen({
           );
         }}
         onFinish={registerIntensiveSession}
-        onExit={() => setShowIntensive(false)}
+        onExit={() => {
+          setCustomIntensive(null);
+          setShowIntensive(false);
+        }}
       />
     );
   }
@@ -639,15 +736,20 @@ export function LearnScreen({
           </div>
           <div style={{ fontSize: 12.5, color: "#57524A", marginTop: 4, lineHeight: 1.5 }}>
             {heutePlan.remaining.length > 0
-              ? heutePlan.addedTodayCount > 0
+              ? heuteAllModule && heutePlan.words.length > HEUTE_LERNEN_WAVE_SIZE
                 ? t(
-                    `Περιλαμβάνει και τις ${heutePlan.addedTodayCount} νέες σημερινές λέξεις (${heutePlan.words.length} σύνολο) — 3 συνεχόμενες σωστές ανά λέξη (τουλάχιστον 1 γραπτή) για ομαλή πορεία προς την κατάκτηση.`,
-                    `Includes all ${heutePlan.addedTodayCount} words added today (${heutePlan.words.length} total) — 3 consecutive correct per word (at least 1 typed) for a smooth path to mastery.`,
+                    `Όλη η ενότητα (${heutePlan.words.length} λέξεις) σε άνετα κύματα των ${HEUTE_LERNEN_WAVE_SIZE} λέξεων — γρήγορος κύκλος 1–2 βημάτων ανά λέξη.`,
+                    `Full module (${heutePlan.words.length} words) in smooth waves of ${HEUTE_LERNEN_WAVE_SIZE} words — fast 1–2 step cycle per word.`,
                   )
-                : t(
-                    `Στόχος ${heutePlan.words.length} λέξεις (~10–15′) — 3 συνεχόμενες σωστές ανά λέξη (τουλάχιστον 1 γραπτή).`,
-                    `Target ${heutePlan.words.length} words (~10–15 min) — 3 consecutive correct per word (at least 1 typed).`,
-                  )
+                : heutePlan.addedTodayCount > 0
+                  ? t(
+                      `Προτεραιότητα στις ${heutePlan.addedTodayCount} νέες σημερινές λέξεις (${heutePlan.words.length} σύνολο, ~10–15′) — γρήγορος κύκλος με 1 γραπτή άσκηση ανά λέξη.`,
+                      `Prioritizes ${heutePlan.addedTodayCount} words added today (${heutePlan.words.length} total, ~10–15 min) — fast cycle with 1 typed check per word.`,
+                    )
+                  : t(
+                      `Στόχος ${heutePlan.words.length} λέξεις (~10–15′) — Gut/Super + 1 γραπτή άσκηση ανά λέξη.`,
+                      `Target ${heutePlan.words.length} words (~10–15 min) — Gut/Super + 1 typed exercise per word.`,
+                    )
               : t(
                   "Ο σημερινός στόχος του Heute lernen ολοκληρώθηκε!",
                   "Today's Heute lernen goal is complete!",

@@ -171,23 +171,23 @@ describe('Evidence-based mastery', () => {
     expect(mastery(tooEarlyStep1).delayed).toBeLessThan(2);
     expect(mastery(tooEarlyStep1).mastered).toBe(false);
 
-    // Outside first window (+6d > 5d) -> fails
-    const tooLateStep1 = word();
-    tooLateStep1.evidence = [0, 6, 13].map((day, i) => evidence(tooLateStep1, i, ['recall', 'fill', 'context'][i]!, `c${i}`, day));
-    expect(mastery(tooLateStep1).delayed).toBeLessThan(2);
-    expect(mastery(tooLateStep1).mastered).toBe(false);
+    // Open-ended first window (+6d >= 2d) -> succeeds!
+    const lateStep1 = word();
+    lateStep1.evidence = [0, 6, 13].map((day, i) => evidence(lateStep1, i, ['recall', 'fill', 'context'][i]!, `c${i}`, day));
+    expect(mastery(lateStep1).delayed).toBe(2);
+    expect(mastery(lateStep1).mastered).toBe(true);
 
-    // Outside second window (+5d < 6d) -> fails
+    // Outside second window (+4d < 5d) -> fails
     const tooEarlyStep2 = word();
-    tooEarlyStep2.evidence = [0, 3, 8].map((day, i) => evidence(tooEarlyStep2, i, ['recall', 'fill', 'context'][i]!, `c${i}`, day));
+    tooEarlyStep2.evidence = [0, 3, 7].map((day, i) => evidence(tooEarlyStep2, i, ['recall', 'fill', 'context'][i]!, `c${i}`, day));
     expect(mastery(tooEarlyStep2).delayed).toBeLessThan(2);
     expect(mastery(tooEarlyStep2).mastered).toBe(false);
 
-    // Outside second window (+15d > 14d) -> fails
-    const tooLateStep2 = word();
-    tooLateStep2.evidence = [0, 3, 18].map((day, i) => evidence(tooLateStep2, i, ['recall', 'fill', 'context'][i]!, `c${i}`, day));
-    expect(mastery(tooLateStep2).delayed).toBeLessThan(2);
-    expect(mastery(tooLateStep2).mastered).toBe(false);
+    // Open-ended second window (+15d >= 5d) -> succeeds!
+    const lateStep2 = word();
+    lateStep2.evidence = [0, 3, 18].map((day, i) => evidence(lateStep2, i, ['recall', 'fill', 'context'][i]!, `c${i}`, day));
+    expect(mastery(lateStep2).delayed).toBe(2);
+    expect(mastery(lateStep2).mastered).toBe(true);
   });
   it('requires exact spelling, unaided retrieval, Recall typed, and article', () => {
     for (const patch of [{ exact: false }, { hintUsed: true }, { articleCorrect: false }]) {
@@ -268,9 +268,9 @@ describe('Case-insensitive grading & incremental daily progress', () => {
     expect(todayBatchProgress([w1, w2], base).pct).toBeGreaterThan(0);
 
     w1.evidence.push(evidence(w1, 1, 'mc', 'c1', 0));
-    expect(todayWordProgress(w1, base)).toBe(0.33);
+    expect(todayWordProgress(w1, base)).toBe(0.65);
     expect(isMasteredToday(w1, base)).toBe(false);
-    expect(todayBatchProgress([w1, w2], base)).toEqual({ completed: 0, total: 2, pct: 17 });
+    expect(todayBatchProgress([w1, w2], base)).toEqual({ completed: 0, total: 2, pct: 33 });
 
     for (let i = 2; i <= 3; i++) w1.evidence.push(evidence(w1, i, 'recall', `c${i}`, 0));
     expect(isMasteredToday(w1, base)).toBe(true);

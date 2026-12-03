@@ -12,6 +12,7 @@ import {
   type Word,
 } from "@/core";
 import {
+  B2_DEFAULT_CATEGORY_SEEDS,
   B2CategoriesProvider,
   EMPTY_B2_CATEGORY_STORE,
   assignWordsToB2Category,
@@ -58,17 +59,17 @@ const MODULE2_EXISTING_MATCHED_WORDS = [
   "die Lage",
 ] as const;
 
-describe("B2 Module 1 & Module 2 Import & Category Seeding", () => {
+describe("B2 Seeded Modules Import & Auto-Discovered Category Seeding", () => {
   beforeEach(() => {
     window.localStorage.clear();
   });
 
-  it("contains exactly 572 deduplicated seed words (455 base + 78 Module 1 + 39 Module 2) with zero duplicate canonical IDs", () => {
+  it("contains deduplicated seed words (>= 572) with zero duplicate canonical IDs and zero category fields on Word objects", () => {
     const normalized = (VOCAB_SEED as Word[]).map(normalizeEntry);
-    expect(normalized).toHaveLength(572);
+    expect(normalized.length).toBeGreaterThanOrEqual(572);
 
     const ids = normalized.map((w) => String(w.id));
-    expect(new Set(ids).size).toBe(572);
+    expect(new Set(ids).size).toBe(normalized.length);
 
     // Every existing matched word across Module 1 & Module 2 appears exactly once (no duplicate created for variants)
     for (const existingWord of [
@@ -87,25 +88,28 @@ describe("B2 Module 1 & Module 2 Import & Category Seeding", () => {
     }
   });
 
-  it("links all 85 Module 1 words (78 new + 7 existing) and all 51 Module 2 words (39 new + 12 existing) via ensureSeededB2Categories with valid Fill and Context exercises", () => {
+  it("auto-discovers and links all seeded B2 modules (including Module 1 and Module 2) with valid Fill, Context, and EN data", () => {
     const normalized = (VOCAB_SEED as Word[]).map(normalizeEntry);
+    expect(B2_DEFAULT_CATEGORY_SEEDS.length).toBeGreaterThanOrEqual(2);
     expect(MODULE1_SEED.name).toBe("Module 1");
-    expect(MODULE1_SEED.words).toHaveLength(85);
+    expect(MODULE1_SEED.words.length).toBeGreaterThanOrEqual(85);
     expect(MODULE2_SEED.name).toBe("Module 2");
-    expect(MODULE2_SEED.words).toHaveLength(51);
+    expect(MODULE2_SEED.words).toHaveLength(63);
 
     const seeded = ensureSeededB2Categories(EMPTY_B2_CATEGORY_STORE, normalized);
     expect(seeded.changed).toBe(true);
-    expect(seeded.store.categories).toHaveLength(2);
-    expect(seeded.store.categories.map((c) => c.name)).toEqual(["Module 1", "Module 2"]);
+    expect(seeded.store.categories).toHaveLength(B2_DEFAULT_CATEGORY_SEEDS.length);
+    expect(seeded.store.categories.map((c) => c.name)).toEqual(
+      B2_DEFAULT_CATEGORY_SEEDS.map((s) => s.name),
+    );
 
     const mod1Cat = seeded.store.categories.find((c) => c.name === "Module 1")!;
     const mod2Cat = seeded.store.categories.find((c) => c.name === "Module 2")!;
 
     const module1Words = filterVocabByB2Category(normalized, seeded.store, mod1Cat.id);
     const module2Words = filterVocabByB2Category(normalized, seeded.store, mod2Cat.id);
-    expect(module1Words).toHaveLength(85);
-    expect(module2Words).toHaveLength(51);
+    expect(module1Words).toHaveLength(MODULE1_SEED.words.length);
+    expect(module2Words).toHaveLength(MODULE2_SEED.words.length);
 
     // All 7 existing canonical words are linked inside Module 1
     const module1NormSet = new Set(module1Words.map((w) => normalizedWord(w.word)));
@@ -119,20 +123,25 @@ describe("B2 Module 1 & Module 2 Import & Category Seeding", () => {
       expect(module2NormSet.has(normalizedWord(existingWord))).toBe(true);
     }
 
-    // All Module 1 and Module 2 words have valid Fill exercises, >= 2 Context examples, and clean English meanings
-    for (const w of [...module1Words, ...module2Words]) {
-      expect(hasFillExercise(w), `Missing Fill exercise for ${w.word}`).toBe(true);
-      expect(
-        findAllContextExamples(w).length,
-        `Expected >= 2 Context examples for ${w.word}`,
-      ).toBeGreaterThanOrEqual(2);
-      expect(wordPrimaryMeanings(w, "en").length, `Missing EN meaning for ${w.word}`).toBeGreaterThan(0);
-      expect(hasGreekText(wordPrimaryMeanings(w, "en").join(" "))).toBe(false);
-      for (const syn of w.synonyms || []) {
-        expect(hasGreekText(localizeInlineNote(syn, "en"))).toBe(false);
-      }
-      for (const ant of w.antonyms || []) {
-        expect(hasGreekText(localizeInlineNote(ant, "en"))).toBe(false);
+    // Every single auto-discovered seeded module resolves 100% of its words with valid Fill, Context, and EN data
+    for (const seed of B2_DEFAULT_CATEGORY_SEEDS) {
+      const cat = seeded.store.categories.find((c) => c.id === seed.id)!;
+      const catWords = filterVocabByB2Category(normalized, seeded.store, cat.id);
+      expect(catWords, `Unresolved words in ${seed.name}`).toHaveLength(seed.words.length);
+      for (const w of catWords) {
+        expect(hasFillExercise(w), `Missing Fill exercise for ${w.word}`).toBe(true);
+        expect(
+          findAllContextExamples(w).length,
+          `Expected >= 2 Context examples for ${w.word}`,
+        ).toBeGreaterThanOrEqual(2);
+        expect(wordPrimaryMeanings(w, "en").length, `Missing EN meaning for ${w.word}`).toBeGreaterThan(0);
+        expect(hasGreekText(wordPrimaryMeanings(w, "en").join(" "))).toBe(false);
+        for (const syn of w.synonyms || []) {
+          expect(hasGreekText(localizeInlineNote(syn, "en"))).toBe(false);
+        }
+        for (const ant of w.antonyms || []) {
+          expect(hasGreekText(localizeInlineNote(ant, "en"))).toBe(false);
+        }
       }
     }
 
@@ -141,7 +150,7 @@ describe("B2 Module 1 & Module 2 Import & Category Seeding", () => {
     expect(again.changed).toBe(false);
   });
 
-  it("reuses an existing Module 1 category without duplicating it, adds Module 2 cleanly, keeps existing memberships, and leaves other categories untouched", () => {
+  it("reuses an existing Module 1 category without duplicating it, adds remaining seeded modules cleanly, keeps existing memberships, and leaves other categories untouched", () => {
     const normalized = (VOCAB_SEED as Word[]).map(normalizeEntry);
     const customWord = normalized[0]!;
     const otherCatWord = normalized[1]!;
@@ -159,8 +168,8 @@ describe("B2 Module 1 & Module 2 Import & Category Seeding", () => {
 
     const res = ensureSeededB2Categories(initialStore, normalized);
     expect(res.changed).toBe(true);
-    // 3 categories: custom other + reused Module 1 + newly seeded Module 2 (no duplicate "Module 1")
-    expect(res.store.categories).toHaveLength(3);
+    // Custom category + all seeded categories (with Module 1 reused rather than duplicated)
+    expect(res.store.categories).toHaveLength(1 + B2_DEFAULT_CATEGORY_SEEDS.length);
     // Other category is completely untouched
     expect(getCategoryWordIds(res.store, cOther.category.id)).toEqual([String(otherCatWord.id)]);
     // Existing Module 1 kept its ID, description, custom word, and gained all 85 Module 1 canonical words
@@ -168,10 +177,10 @@ describe("B2 Module 1 & Module 2 Import & Category Seeding", () => {
     expect(reused.description).toBe("User existing Module 1");
     const mod1Ids = getCategoryWordIds(res.store, reused.id);
     expect(mod1Ids).toContain(String(customWord.id));
-    expect(mod1Ids.length).toBe(86);
-    // Module 2 was added alongside with all 51 canonical words
+    expect(mod1Ids.length).toBe(MODULE1_SEED.words.length + 1);
+    // Module 2 was added alongside with all its canonical words
     const mod2 = res.store.categories.find((c) => c.name === "Module 2")!;
-    expect(getCategoryWordIds(res.store, mod2.id)).toHaveLength(51);
+    expect(getCategoryWordIds(res.store, mod2.id)).toHaveLength(MODULE2_SEED.words.length);
   });
 
   it("preserves existing stored user Mastery/evidence on matched words during hydration and links their exact canonical IDs to Module 1 and Module 2", () => {
@@ -200,7 +209,7 @@ describe("B2 Module 1 & Module 2 Import & Category Seeding", () => {
     });
 
     const hydrated = hydrateVocabCollection(storedVocab, VOCAB_SEED as Word[], []);
-    expect(hydrated.vocab).toHaveLength(572);
+    expect(hydrated.vocab).toHaveLength((VOCAB_SEED as Word[]).length);
 
     for (const target of trackedTargets) {
       const before = storedVocab.find((w) => w.word === target)!;
@@ -224,30 +233,32 @@ describe("B2 Module 1 & Module 2 Import & Category Seeding", () => {
     expect(wordAcquisitionStatus(mod2Words.find((w) => w.word === "das Fernweh")!)).toBe("mastered");
   });
 
-  it("respects explicit deletion of Module 1 or Module 2 without re-creating it on subsequent loads", () => {
+  it("respects explicit deletion of seeded modules without re-creating them on subsequent loads", () => {
     const normalized = (VOCAB_SEED as Word[]).map(normalizeEntry);
     const seeded = ensureSeededB2Categories(EMPTY_B2_CATEGORY_STORE, normalized);
+    const totalSeeds = B2_DEFAULT_CATEGORY_SEEDS.length;
     const mod1Id = seeded.store.categories.find((c) => c.name === "Module 1")!.id;
     const mod2Id = seeded.store.categories.find((c) => c.name === "Module 2")!.id;
 
     const afterDeleteMod1 = deleteB2Category(seeded.store, mod1Id);
-    expect(afterDeleteMod1.categories.map((c) => c.name)).toEqual(["Module 2"]);
+    expect(afterDeleteMod1.categories).toHaveLength(totalSeeds - 1);
+    expect(afterDeleteMod1.categories.some((c) => c.id === mod1Id)).toBe(false);
     expect(afterDeleteMod1.dismissedSeedIds).toContain(mod1Id);
 
     const rehydrated1 = ensureSeededB2Categories(afterDeleteMod1, normalized);
     expect(rehydrated1.changed).toBe(false);
-    expect(rehydrated1.store.categories.map((c) => c.name)).toEqual(["Module 2"]);
+    expect(rehydrated1.store.categories).toHaveLength(totalSeeds - 1);
 
-    const afterDeleteBoth = deleteB2Category(rehydrated1.store, mod2Id);
-    expect(afterDeleteBoth.categories).toHaveLength(0);
-    expect(afterDeleteBoth.dismissedSeedIds).toContain(mod2Id);
+    const afterDeleteMod2 = deleteB2Category(rehydrated1.store, mod2Id);
+    expect(afterDeleteMod2.categories).toHaveLength(totalSeeds - 2);
+    expect(afterDeleteMod2.dismissedSeedIds).toContain(mod2Id);
 
-    const rehydrated2 = ensureSeededB2Categories(afterDeleteBoth, normalized);
+    const rehydrated2 = ensureSeededB2Categories(afterDeleteMod2, normalized);
     expect(rehydrated2.changed).toBe(false);
-    expect(rehydrated2.store.categories).toHaveLength(0);
+    expect(rehydrated2.store.categories).toHaveLength(totalSeeds - 2);
   });
 
-  it("auto-hydrates both Module 1 and Module 2 inside B2CategoriesProvider when enableDefaultSeeds is true", async () => {
+  it("auto-hydrates all seeded modules inside B2CategoriesProvider when enableDefaultSeeds is true", async () => {
     const normalized = (VOCAB_SEED as Word[]).map(normalizeEntry);
     let latestState: ReturnType<typeof useB2Categories> | null = null;
 
@@ -264,14 +275,13 @@ describe("B2 Module 1 & Module 2 Import & Category Seeding", () => {
 
     await waitFor(() => {
       expect(latestState?.loaded).toBe(true);
-      expect(latestState?.categories.some((c) => c.name === "Module 1")).toBe(true);
-      expect(latestState?.categories.some((c) => c.name === "Module 2")).toBe(true);
+      expect(latestState?.categories).toHaveLength(B2_DEFAULT_CATEGORY_SEEDS.length);
     });
 
     const mod1 = latestState!.categories.find((c) => c.name === "Module 1")!;
     const mod2 = latestState!.categories.find((c) => c.name === "Module 2")!;
-    expect(getCategoryWordIds(latestState!.store, mod1.id)).toHaveLength(85);
-    expect(getCategoryWordIds(latestState!.store, mod2.id)).toHaveLength(51);
+    expect(getCategoryWordIds(latestState!.store, mod1.id)).toHaveLength(MODULE1_SEED.words.length);
+    expect(getCategoryWordIds(latestState!.store, mod2.id)).toHaveLength(MODULE2_SEED.words.length);
     const saved = window.localStorage.getItem(STORAGE_KEYS.B2_CATEGORIES);
     expect(saved).toContain("Module 1");
     expect(saved).toContain("Module 2");

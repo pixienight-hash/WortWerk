@@ -43,11 +43,11 @@ export function FillQ({ item, onAnswer, onRecord, onNext, testMode = false }: Fi
         sentence,
         target,
         word: w,
-        requireContextArticle: item.type === "context",
+        requireContextArticle: false,
         explicitArticlePractice: item.explicitArticlePractice,
         expectedCase: item.expectedCase,
       }),
-    [sentence, target, w, item.type, item.explicitArticlePractice, item.expectedCase],
+    [sentence, target, w, item.explicitArticlePractice, item.expectedCase],
   );
 
   useEffect(() => {
@@ -98,7 +98,7 @@ export function FillQ({ item, onAnswer, onRecord, onNext, testMode = false }: Fi
       target,
       sentence,
       contextArticle: articleValue,
-      requireContextArticle: item.type === "context",
+      requireContextArticle: false,
       explicitArticlePractice: item.explicitArticlePractice,
       expectedCase: item.expectedCase,
     });

@@ -1,15 +1,24 @@
 import { STORAGE_KEYS, storeGet, storeSet } from "@/core/storage";
 import { hash, normalizedWord, pos } from "@/core/utils";
 import type { Word } from "@/core/types";
-import B2_MODULE1_SEED from "@/data/b2-module1-seed.json";
-import B2_MODULE2_SEED from "@/data/b2-module2-seed.json";
 import type { B2Category, B2CategorySeedDefinition, B2CategoryStoreData } from "../model/types";
 import { filterVocabByPracticeScope } from "./b2-analytics";
 
-export const B2_DEFAULT_CATEGORY_SEEDS: B2CategorySeedDefinition[] = [
-  B2_MODULE1_SEED as B2CategorySeedDefinition,
-  B2_MODULE2_SEED as B2CategorySeedDefinition,
-];
+const MODULE_SEED_FILES = import.meta.glob<B2CategorySeedDefinition>(
+  "../../../data/b2-module*-seed.json",
+  { eager: true, import: "default" },
+);
+
+export const B2_DEFAULT_CATEGORY_SEEDS: B2CategorySeedDefinition[] = Object.values(
+  MODULE_SEED_FILES,
+)
+  .filter((seed): seed is B2CategorySeedDefinition => Boolean(seed?.id && seed?.name))
+  .sort((a, b) => {
+    const ta = typeof a.createdAt === "number" ? a.createdAt : 0;
+    const tb = typeof b.createdAt === "number" ? b.createdAt : 0;
+    if (ta !== tb) return ta - tb;
+    return a.id.localeCompare(b.id, "en");
+  });
 
 const SEEDED_CATEGORY_IDS = new Set(B2_DEFAULT_CATEGORY_SEEDS.map((s) => s.id));
 

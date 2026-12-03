@@ -4,6 +4,7 @@ import {
   INTERVALS,
   MASTERED_STAGE,
   MASTERY_DELAYED_WINDOWS,
+  MASTERY_LONG_GAP_DAYS,
   MASTERY_MIN_ACTIVE_ACTIVITIES,
   MASTERY_MIN_ACTIVITIES,
   MASTERY_MIN_CONTEXTS,
@@ -81,27 +82,6 @@ export function mastery(word: Word): MasteryReport {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (e: any, i: number) => !active.slice(0, i).some((p: any) => localDay(p.timestamp) === localDay(e.timestamp)),
   );
-  let delayed = 0;
-  let chainEnd = 0;
-  for (let start = 0; start < dated.length; start++) {
-    let last = dated[start];
-    let n = 0;
-    for (const [lo, hi] of MASTERY_DELAYED_WINDOWS) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const next = dated.find((e: any) => {
-        if (e.timestamp <= last.timestamp) return false;
-        const diff = calendarDayDiff(last.timestamp, e.timestamp);
-        return diff >= lo && diff <= hi;
-      });
-      if (!next) break;
-      last = next;
-      n++;
-    }
-    if (n > delayed || (n === delayed && n === MASTERY_DELAYED_WINDOWS.length && last.timestamp > chainEnd)) {
-      delayed = n;
-      chainEnd = last.timestamp;
-    }
-  }
   const latestFailure = all
     .filter(
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -120,7 +100,52 @@ export function mastery(word: Word): MasteryReport {
         ),
     )
     .at(-1);
-  const failed = !!latestFailure && latestFailure.timestamp >= chainEnd;
+
+  const failureCutoff = latestFailure ? latestFailure.timestamp : -Infinity;
+  const postFailureDated = dated.filter((e: { timestamp: number }) => e.timestamp > failureCutoff);
+  let delayed = 0;
+  let completedChainEnd = 0;
+  let earliestPostFailureChainEnd = Number.POSITIVE_INFINITY;
+  for (let start = 0; start < postFailureDated.length; start++) {
+    let last = postFailureDated[start];
+    let n = 0;
+    for (const [lo, hi] of MASTERY_DELAYED_WINDOWS) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const next = postFailureDated.find((e: any) => {
+        if (e.timestamp <= last.timestamp) return false;
+        const diff = calendarDayDiff(last.timestamp, e.timestamp);
+        return diff >= lo && diff <= hi;
+      });
+      if (!next) break;
+      last = next;
+      n++;
+    }
+    if (n > delayed) {
+      delayed = n;
+    }
+    if (n === MASTERY_DELAYED_WINDOWS.length) {
+      completedChainEnd = Math.max(completedChainEnd, last.timestamp);
+      earliestPostFailureChainEnd = Math.min(earliestPostFailureChainEnd, last.timestamp);
+    }
+  }
+
+  // Long-Gap Fast Mastery: if the learner cleanly recalls the word in a typed active exercise
+  // at least MASTERY_LONG_GAP_DAYS (14d) after a prior clean active day (with no failure in between
+  // or afterwards), that strong long-term retrieval earns Mastery directly.
+  let earliestLongGapEnd = Number.POSITIVE_INFINITY;
+  if (postFailureDated.length >= 2) {
+    const firstTs = postFailureDated[0]!.timestamp;
+    const hit = postFailureDated.find(
+      (e: { timestamp: number }) => calendarDayDiff(firstTs, e.timestamp) >= MASTERY_LONG_GAP_DAYS,
+    );
+    if (hit) earliestLongGapEnd = hit.timestamp;
+  }
+  const longGapFastMastered = Number.isFinite(earliestLongGapEnd) && typed;
+  if (longGapFastMastered) {
+    completedChainEnd = Math.max(completedChainEnd, postFailureDated[postFailureDated.length - 1]!.timestamp);
+  }
+
+  const failed = !!latestFailure && latestFailure.timestamp >= completedChainEnd;
   const requirements = {
     contexts: contexts >= MASTERY_MIN_CONTEXTS,
     successes: successes >= MASTERY_MIN_SUCCESSES,
@@ -128,15 +153,18 @@ export function mastery(word: Word): MasteryReport {
     days: days >= MASTERY_MIN_DAYS,
     typed,
     novel,
-    delayed: delayed >= MASTERY_DELAYED_WINDOWS.length,
+    delayed: delayed >= MASTERY_DELAYED_WINDOWS.length || longGapFastMastered,
     review: !failed,
   };
-  const mastered = Object.values(requirements).every(Boolean);
+  const mastered = Object.values(requirements).every(Boolean) || (longGapFastMastered && !failed);
+  const masteryEarnedAt = Math.min(earliestPostFailureChainEnd, earliestLongGapEnd);
+  const retentionAnchor = Number.isFinite(masteryEarnedAt) ? masteryEarnedAt : completedChainEnd;
   const retained =
     mastered &&
+    retentionAnchor > 0 &&
     active.some(
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (e: any) => e.timestamp > chainEnd && calendarDayDiff(chainEnd, e.timestamp) >= MASTERY_RETAINED_DAYS,
+      (e: any) => e.timestamp > retentionAnchor && calendarDayDiff(retentionAnchor, e.timestamp) >= MASTERY_RETAINED_DAYS,
     ) &&
     !failed;
   const consolidating =
@@ -290,13 +318,15 @@ export function masteryScheduleState(word: Word, nowTs = Date.now()): MasterySch
     .at(-1);
 
   if (m.mastered) {
-    let chainEnd = 0;
-    for (let start = 0; start < dated.length; start++) {
-      let last = dated[start];
+    const cutoff = latestFailure ? latestFailure.timestamp : -Infinity;
+    const postDated = dated.filter((e: { timestamp: number }) => e.timestamp > cutoff);
+    let earliestMastery = Number.POSITIVE_INFINITY;
+    for (let start = 0; start < postDated.length; start++) {
+      let last = postDated[start];
       let n = 0;
       for (const [lo, hi] of MASTERY_DELAYED_WINDOWS) {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        const next = dated.find((e: any) => {
+        const next = postDated.find((e: any) => {
           if (e.timestamp <= last.timestamp) return false;
           const diff = calendarDayDiff(last.timestamp, e.timestamp);
           return diff >= lo && diff <= hi;
@@ -305,11 +335,23 @@ export function masteryScheduleState(word: Word, nowTs = Date.now()): MasterySch
         last = next;
         n++;
       }
-      if (n === MASTERY_DELAYED_WINDOWS.length && last.timestamp > chainEnd) {
-        chainEnd = last.timestamp;
+      if (n === MASTERY_DELAYED_WINDOWS.length) {
+        earliestMastery = Math.min(earliestMastery, last.timestamp);
       }
     }
-    const elapsed = chainEnd ? Math.max(0, calendarDayDiff(chainEnd, nowTs)) : 0;
+    if (postDated.length >= 2) {
+      const firstTs = postDated[0]!.timestamp;
+      const longHit = postDated.find(
+        (e: { timestamp: number }) => calendarDayDiff(firstTs, e.timestamp) >= MASTERY_LONG_GAP_DAYS,
+      );
+      if (longHit) earliestMastery = Math.min(earliestMastery, longHit.timestamp);
+    }
+    const anchorTs = Number.isFinite(earliestMastery)
+      ? earliestMastery
+      : postDated.length > 0
+        ? postDated[postDated.length - 1]!.timestamp
+        : 0;
+    const elapsed = anchorTs ? Math.max(0, calendarDayDiff(anchorTs, nowTs)) : 0;
     if (elapsed >= MASTERY_RETAINED_DAYS) {
       return {
         stage: "retention_ready",
@@ -396,7 +438,8 @@ export function masteryScheduleState(word: Word, nowTs = Date.now()): MasterySch
     return {
       stage,
       inWindow: true,
-      daysLeftInWindow: hi - elapsed,
+      daysLeftInWindow: Number.isFinite(hi) ? hi - elapsed : null,
+      elapsedInWindow: Math.max(0, elapsed - lo),
       recommendedDays: 0,
       chainStep: best.n,
     };
@@ -465,8 +508,13 @@ export function isDue(word: Word, nowTs = now()): boolean {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function isCleanScoredPass(e: any): boolean {
-  return !!(e && e.correct && e.exact && !e.hintUsed);
+function isTodayLenientPass(e: any): boolean {
+  if (!e || e.hintUsed) return false;
+  if (e.correct && (e.exact || e.status === "near")) return true;
+  // In Heute lernen, typing the right German word with a wrong article shows clear correction
+  // without trapping the learner in a loop; long-term Mastery still requires exact article.
+  if (e.category === "recall/production" && e.status === "article") return true;
+  return false;
 }
 
 export function todayWordStatus(word: Word, timestamp = Date.now()): TodayWordStatus {
@@ -483,16 +531,15 @@ export function todayWordStatus(word: Word, timestamp = Date.now()): TodayWordSt
     .slice()
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     .sort((a: any, b: any) => (Number(a?.timestamp) || 0) - (Number(b?.timestamp) || 0));
-  const cleanPasses = scored.filter(isCleanScoredPass).length;
+  const cleanPasses = scored.filter(isTodayLenientPass).length;
   const activePasses = scored.filter(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (e: any) => e.category === "recall/production" && isCleanScoredPass(e),
+    (e: any) => e.category === "recall/production" && isTodayLenientPass(e),
   ).length;
   let streak = 0;
   for (let i = scored.length - 1; i >= 0; i--) {
     const ev = scored[i];
-    if (isCleanScoredPass(ev)) streak++;
-    else if (ev && ev.correct && ev.status === "near" && !ev.hintUsed) continue;
+    if (isTodayLenientPass(ev)) streak++;
     else break;
   }
   return {
@@ -510,28 +557,114 @@ export function todayAccuracy(word: Word, timestamp = Date.now()): { attempts: n
   return { attempts, pct };
 }
 
+/**
+ * Returns true when the user explicitly rated a flashcard "Super" today and has
+ * not failed any graded check or tapped "Nochmal" on this word afterwards today.
+ */
+export function isSuperFastTrackedToday(word: Word, timestamp = Date.now()): boolean {
+  const day = localDay(timestamp);
+  const todayEvents = (word.evidence || [])
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .filter((e: any) => e && typeof e.timestamp === "number" && localDay(e.timestamp) === day)
+    .slice()
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .sort((a: any, b: any) => (Number(a?.timestamp) || 0) - (Number(b?.timestamp) || 0));
+
+  let fastTracked = false;
+  for (const ev of todayEvents) {
+    if (ev.neutral || ev.status === "synonym") continue;
+    if (ev.category === "exposure") {
+      if (ev.selfRating === "Super") fastTracked = true;
+      else if (ev.selfRating === "Nochmal") fastTracked = false;
+      continue;
+    }
+    if (["recognition", "recall/production"].includes(ev.category)) {
+      if (!isTodayLenientPass(ev)) fastTracked = false;
+    }
+  }
+  return fastTracked;
+}
+
+/**
+ * Returns true when the user rated a flashcard "Gut" today and has not missed
+ * a graded check or tapped "Nochmal" afterwards today.
+ * Allows graduating today's cycle with 1 typed active check instead of 3+ touches.
+ */
+export function isFlashcardGutToday(word: Word, timestamp = Date.now()): boolean {
+  const day = localDay(timestamp);
+  const todayEvents = (word.evidence || [])
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .filter((e: any) => e && typeof e.timestamp === "number" && localDay(e.timestamp) === day)
+    .slice()
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .sort((a: any, b: any) => (Number(a?.timestamp) || 0) - (Number(b?.timestamp) || 0));
+
+  let gut = false;
+  for (const ev of todayEvents) {
+    if (ev.neutral || ev.status === "synonym") continue;
+    if (ev.category === "exposure") {
+      if (ev.selfRating === "Gut") gut = true;
+      else if (ev.selfRating === "Nochmal") gut = false;
+      continue;
+    }
+    if (["recognition", "recall/production"].includes(ev.category)) {
+      if (!isTodayLenientPass(ev)) gut = false;
+    }
+  }
+  return gut;
+}
+
+/**
+ * Returns true when the word already has at least one clean active-recall pass
+ * on an earlier calendar day (i.e. returning spaced-repetition word, not a first-day word).
+ */
+export function hasPriorDayActiveSuccess(word: Word, timestamp = Date.now()): boolean {
+  const day = localDay(timestamp);
+  return (word.evidence || []).some(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (e: any) =>
+      e &&
+      typeof e.timestamp === "number" &&
+      localDay(e.timestamp) !== day &&
+      isActiveRecallSuccess(word, e),
+  );
+}
+
 export function isMasteredToday(word: Word, timestamp = Date.now()): boolean {
   const t = todayWordStatus(word, timestamp);
   if (t.activePasses < 1) return false;
+  if (
+    t.streak >= 1 &&
+    (isSuperFastTrackedToday(word, timestamp) ||
+      isFlashcardGutToday(word, timestamp) ||
+      hasPriorDayActiveSuccess(word, timestamp))
+  ) {
+    return true;
+  }
   return t.streak >= TODAY_WORD_PASS_TARGET || (t.attempts >= TODAY_WORD_PASS_TARGET && t.pct >= 0.9);
 }
 
 export function todayWordProgress(word: Word, timestamp = Date.now()): number {
   if (isMasteredToday(word, timestamp)) return 1;
   const t = todayWordStatus(word, timestamp);
+  const superFast = isSuperFastTrackedToday(word, timestamp);
+  const gutFast = isFlashcardGutToday(word, timestamp);
   if (t.attempts > 0) {
     if (t.streak >= TODAY_WORD_PASS_TARGET && t.activePasses < 1) return 0.85;
     if (t.streak > 0) {
-      return Math.min(0.85, Math.round((t.streak / TODAY_WORD_PASS_TARGET) * 100) / 100);
+      const base = Math.min(0.85, Math.round((t.streak / TODAY_WORD_PASS_TARGET) * 100) / 100);
+      return superFast || gutFast ? Math.max(0.65, base) : Math.max(0.55, base);
     }
-    return 0.12;
+    return 0.15;
   }
+  if (superFast) return 0.5;
+  if (gutFast) return 0.45;
   const day = localDay(timestamp);
   const exposedToday = (word.evidence || []).some(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (e: any) => localDay(e.timestamp) === day && e.category === "exposure" && e.selfRating !== "Nochmal",
   );
-  return exposedToday ? 0.1 : 0;
+  return exposedToday ? 0.2 : 0;
 }
 
 export function todayBatchProgress(

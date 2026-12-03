@@ -209,7 +209,6 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
 
     wrap(<FillQ item={item} onRecord={onRecord} onNext={onNext} />, openDetail);
 
-    fireEvent.change(screen.getByLabelText("Άρθρο"), { target: { value: "die" } });
     fireEvent.change(screen.getByPlaceholderText(/Antwort eingeben/i), {
       target: { value: "Entscheidung" },
     });

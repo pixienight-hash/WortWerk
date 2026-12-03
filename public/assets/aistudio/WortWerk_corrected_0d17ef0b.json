@@ -1,0 +1,691 @@
+[
+  {
+    "word": "verraten",
+    "type": "Verb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "προδίδω",
+        "αποκαλύπτω",
+        "μαρτυρώ, φανερώνω ένα μυστικό"
+      ],
+      "english": [
+        "to betray",
+        "to reveal",
+        "to give away"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er hat seinen besten Freund verraten.",
+        "el": "Πρόδωσε τον καλύτερό του φίλο.",
+        "en": "He betrayed his best friend."
+      },
+      {
+        "de": "Bitte verrate niemandem mein Geheimnis.",
+        "el": "Σε παρακαλώ, μην αποκαλύψεις σε κανέναν το μυστικό μου.",
+        "en": "Please do not reveal my secret to anyone."
+      },
+      {
+        "de": "Sein Gesicht verriet seine Enttäuschung.",
+        "el": "Το πρόσωπό του φανέρωνε την απογοήτευσή του.",
+        "en": "His face revealed his disappointment."
+      }
+    ],
+    "etymology": "Σχηματίζεται από το αχώριστο πρόθημα ver- και το ρήμα raten. Ιστορικά, το παλαιό γερμανικό rātan συνδεόταν με την παροχή συμβουλής ή την ερμηνεία. Η σημερινή σημασία του verraten έχει εξελιχθεί προς την αποκάλυψη και την προδοσία. Το ver- εδώ δεν έχει τη σημασία της αποτυχίας που εμφανίζεται σε άλλα ρήματα.",
+    "funFact": "Η φράση Das verrät schon alles χρησιμοποιείται όταν μια λεπτομέρεια αποκαλύπτει από μόνη της όσα χρειάζεται να γνωρίζουμε.",
+    "synonyms": [
+      "preisgeben",
+      "offenbaren",
+      "betrügen"
+    ],
+    "antonyms": [
+      "verschweigen",
+      "verbergen",
+      "bewahren"
+    ],
+    "exercise": {
+      "sentence": "Er hat mir das Geheimnis ______.",
+      "answer": "verraten"
+    },
+    "tags": [
+      "Kommunikation",
+      "Vertrauen",
+      "Geheimnisse",
+      "Emotionen"
+    ],
+    "stem": "rat",
+    "prefixFamily": [
+      {
+        "word": "raten",
+        "meaning": "συμβουλεύω ή μαντεύω"
+      },
+      {
+        "word": "erraten",
+        "meaning": "μαντεύω σωστά, βρίσκω με εικασία"
+      },
+      {
+        "word": "beraten",
+        "meaning": "συμβουλεύω, παρέχω συμβουλές"
+      }
+    ]
+  },
+  {
+    "word": "wahlweise",
+    "type": "Adverb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κατ' επιλογή",
+        "εναλλακτικά",
+        "είτε το ένα είτε το άλλο, ανάλογα με την επιλογή"
+      ],
+      "english": [
+        "optionally",
+        "alternatively",
+        "as an option"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie können wahlweise bar oder mit Karte bezahlen.",
+        "el": "Μπορείτε να πληρώσετε είτε με μετρητά είτε με κάρτα.",
+        "en": "You can pay either in cash or by card."
+      },
+      {
+        "de": "Das Zimmer ist wahlweise mit Frühstück oder Halbpension buchbar.",
+        "el": "Το δωμάτιο μπορεί να κρατηθεί κατ' επιλογή με πρωινό ή ημιδιατροφή.",
+        "en": "The room can be booked with either breakfast or half board."
+      }
+    ],
+    "etymology": "Σχηματίζεται από το ουσιαστικό die Wahl και το επίθημα -weise, το οποίο δημιουργεί επιρρήματα που δηλώνουν τρόπο ή οπτική. Το Wahl προέρχεται από το παλαιό υψηλογερμανικό wala και συνδέεται με την επιλογή.",
+    "funFact": "Το επίθημα -weise εμφανίζεται σε πολλά γερμανικά επιρρήματα, όπως beispielsweise (για παράδειγμα) και teilweise (εν μέρει).",
+    "synonyms": [
+      "wahlfrei",
+      "alternativ",
+      "gegebenenfalls"
+    ],
+    "antonyms": [
+      "verpflichtend",
+      "zwingend"
+    ],
+    "exercise": {
+      "sentence": "Sie können ______ zwischen zwei Menüs wählen.",
+      "answer": "wahlweise"
+    },
+    "tags": [
+      "Auswahl",
+      "Alltag",
+      "Möglichkeiten",
+      "Kommunikation"
+    ],
+    "stem": "wahl",
+    "prefixFamily": [
+      {
+        "word": "auswählen",
+        "meaning": "επιλέγω ανάμεσα σε διάφορες δυνατότητες"
+      },
+      {
+        "word": "abwählen",
+        "meaning": "καταψηφίζω ή αφαιρώ μια επιλογή"
+      },
+      {
+        "word": "die Wahlfreiheit",
+        "meaning": "ελευθερία επιλογής"
+      }
+    ]
+  },
+  {
+    "word": "sich aufhalten",
+    "type": "Verb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "βρίσκομαι, παραμένω σε έναν τόπο",
+        "καθυστερώ κάποιον ή κάτι",
+        "απασχολούμαι με κάτι, ασχολούμαι"
+      ],
+      "english": [
+        "to stay",
+        "to be located",
+        "to delay",
+        "to occupy oneself with"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Während meines Aufenthalts in Wien hielt ich mich oft im Stadtzentrum auf.",
+        "el": "Κατά τη διάρκεια της παραμονής μου στη Βιέννη βρισκόμουν συχνά στο κέντρο της πόλης.",
+        "en": "During my stay in Vienna, I often spent time in the city center."
+      },
+      {
+        "de": "Wir dürfen uns nicht zu lange aufhalten.",
+        "el": "Δεν πρέπει να καθυστερήσουμε πολύ.",
+        "en": "We must not stay too long."
+      },
+      {
+        "de": "Der Regen hielt uns nicht davon ab, spazieren zu gehen.",
+        "el": "Η βροχή δεν μας εμπόδισε να πάμε βόλτα.",
+        "en": "The rain did not stop us from going for a walk."
+      }
+    ],
+    "etymology": "Σύνθετο ρήμα από το auf- και το halten. Το halten προέρχεται από το παλαιό υψηλογερμανικό haltan και συνδέεται με την έννοια του κρατώ. Το aufhalten απέκτησε διαφορετικές σημασίες, όπως σταματώ, καθυστερώ και παραμένω σε έναν τόπο.",
+    "funFact": "Το ουσιαστικό der Aufenthalt σημαίνει παραμονή ή διαμονή και χρησιμοποιείται πολύ συχνά σε επίσημα και καθημερινά συμφραζόμενα, π.χ. Aufenthaltstitel (τίτλος διαμονής).",
+    "synonyms": [
+      "sich befinden",
+      "verweilen",
+      "bleiben"
+    ],
+    "antonyms": [
+      "weitergehen",
+      "abreisen",
+      "fortfahren"
+    ],
+    "exercise": {
+      "sentence": "Wo hältst du dich gerade ______?",
+      "answer": "auf"
+    },
+    "tags": [
+      "Aufenthalt",
+      "Orte",
+      "Alltag",
+      "Trennbare Verben"
+    ],
+    "stem": "halt",
+    "prefixFamily": [
+      {
+        "word": "anhalten",
+        "meaning": "σταματώ ή διαρκώ"
+      },
+      {
+        "word": "behalten",
+        "meaning": "κρατώ, διατηρώ"
+      },
+      {
+        "word": "enthalten",
+        "meaning": "περιέχω"
+      },
+      {
+        "word": "verhalten",
+        "meaning": "συμπεριφέρομαι"
+      }
+    ]
+  },
+  {
+    "word": "das Stammlokal",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Stammlokale",
+    "meaning": {
+      "greek": [
+        "στέκι",
+        "το συνηθισμένο μαγαζί ή εστιατόριο που επισκέπτεται κανείς τακτικά"
+      ],
+      "english": [
+        "regular place",
+        "favorite local pub",
+        "usual restaurant"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Dieses Café ist seit Jahren unser Stammlokal.",
+        "el": "Αυτό το καφέ είναι εδώ και χρόνια το στέκι μας.",
+        "en": "This café has been our regular hangout for years."
+      },
+      {
+        "de": "Nach der Arbeit treffen wir uns oft in unserem Stammlokal.",
+        "el": "Μετά τη δουλειά συναντιόμαστε συχνά στο στέκι μας.",
+        "en": "After work, we often meet at our usual place."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από der Stamm και das Lokal. Το Stamm ανάγεται στο παλαιό υψηλογερμανικό stam και αρχικά δήλωνε τον κορμό ή τον κορμό ενός δέντρου, ενώ αργότερα απέκτησε σημασίες όπως οικογενειακή καταγωγή και σταθερή ομάδα. Το Lokal προέρχεται μέσω γαλλικών από το λατινικό localis, σχετικό με τον τόπο.",
+    "funFact": "Η λέξη Stamm- χρησιμοποιείται σε σύνθετα που δηλώνουν κάτι σταθερό ή τακτικό, όπως Stammkunde (μόνιμος πελάτης) και Stammgast (τακτικός επισκέπτης).",
+    "synonyms": [
+      "das Stammlokal",
+      "das Lieblingslokal",
+      "die Stammkneipe"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Jeden Freitag treffen wir uns in unserem ______.",
+      "answer": "Stammlokal"
+    },
+    "tags": [
+      "Gastronomie",
+      "Freizeit",
+      "Soziale Kontakte",
+      "Alltag"
+    ],
+    "stem": "stamm",
+    "prefixFamily": [
+      {
+        "word": "der Stammgast",
+        "meaning": "τακτικός πελάτης ή επισκέπτης"
+      },
+      {
+        "word": "der Stammkunde",
+        "meaning": "μόνιμος πελάτης"
+      },
+      {
+        "word": "die Stammkneipe",
+        "meaning": "το συνηθισμένο στέκι σε μπαρ ή ταβέρνα"
+      }
+    ]
+  },
+  {
+    "word": "Heiratsantrag machen",
+    "type": "Verb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κάνω πρόταση γάμου",
+        "ζητώ κάποιον σε γάμο"
+      ],
+      "english": [
+        "to propose marriage",
+        "to make a marriage proposal"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er hat seiner Freundin einen Heiratsantrag gemacht.",
+        "el": "Έκανε πρόταση γάμου στην κοπέλα του.",
+        "en": "He proposed to his girlfriend."
+      },
+      {
+        "de": "Sie möchte ihm an einem besonderen Ort einen Heiratsantrag machen.",
+        "el": "Θέλει να του κάνει πρόταση γάμου σε ένα ξεχωριστό μέρος.",
+        "en": "She wants to propose to him in a special place."
+      }
+    ],
+    "etymology": "Το Heiratsantrag είναι σύνθετο ουσιαστικό από die Heirat και der Antrag. Το Heirat προέρχεται από το παλαιό υψηλογερμανικό hīrāt, που δήλωνε τον γάμο ή τη συζυγική ένωση. Το Antrag σχηματίζεται από το an- και το ουσιαστικό Antrag, που συνδέεται με το ρήμα beantragen και το tragen.",
+    "funFact": "Στα γερμανικά η πρόταση γάμου εκφράζεται με το jemanden um die Hand bitten ή με το jemandem einen Heiratsantrag machen.",
+    "synonyms": [
+      "jemanden um die Hand bitten",
+      "einen Heiratsantrag stellen"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Er möchte seiner Freundin einen Heiratsantrag ______.",
+      "answer": "machen"
+    },
+    "tags": [
+      "Beziehungen",
+      "Liebe",
+      "Partnerschaft",
+      "Feste"
+    ],
+    "stem": "heirat",
+    "prefixFamily": [
+      {
+        "word": "heiraten",
+        "meaning": "παντρεύομαι"
+      },
+      {
+        "word": "die Heirat",
+        "meaning": "ο γάμος ως πράξη σύναψης γάμου"
+      },
+      {
+        "word": "verheiratet",
+        "meaning": "παντρεμένος"
+      }
+    ]
+  },
+  {
+    "word": "die Rutsche",
+    "type": "Nomen",
+    "cefr": "A2",
+    "article": "die",
+    "plural": "die Rutschen",
+    "meaning": {
+      "greek": [
+        "τσουλήθρα",
+        "ολισθητήρας",
+        "κεκλιμένη επιφάνεια για ολίσθηση"
+      ],
+      "english": [
+        "slide",
+        "chute",
+        "sliding surface"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Kinder spielen auf der Rutsche.",
+        "el": "Τα παιδιά παίζουν στην τσουλήθρα.",
+        "en": "The children are playing on the slide."
+      },
+      {
+        "de": "Die Pakete werden über eine Rutsche transportiert.",
+        "el": "Τα δέματα μεταφέρονται μέσω ενός ολισθητήρα.",
+        "en": "The packages are transported along a chute."
+      }
+    ],
+    "etymology": "Συνδέεται μορφολογικά με το ρήμα rutschen, που σημαίνει γλιστρώ ή ολισθαίνω. Η λέξη ανήκει στην ίδια λεξική οικογένεια με το ουσιαστικό der Rutsch.",
+    "funFact": "Στην καθημερινή γερμανική γλώσσα χρησιμοποιείται η έκφραση einen guten Rutsch wünschen, ιδιαίτερα πριν από την Πρωτοχρονιά, με την ευχή για ομαλή μετάβαση στο νέο έτος.",
+    "synonyms": [
+      "die Kinderrutsche",
+      "der Gleitschacht"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Die Kinder rutschen auf der ______.",
+      "answer": "Rutsche"
+    },
+    "tags": [
+      "Freizeit",
+      "Kinder",
+      "Spielplatz",
+      "Alltag"
+    ],
+    "stem": "rutsch",
+    "prefixFamily": [
+      {
+        "word": "rutschen",
+        "meaning": "γλιστρώ, ολισθαίνω"
+      },
+      {
+        "word": "der Rutsch",
+        "meaning": "η ολίσθηση, η γρήγορη μετακίνηση"
+      },
+      {
+        "word": "ausrutschen",
+        "meaning": "γλιστρώ και χάνω την ισορροπία μου"
+      }
+    ]
+  },
+  {
+    "word": "bummeln",
+    "type": "Verb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κάνω βόλτα χωρίς βιασύνη",
+        "περιφέρομαι χαλαρά",
+        "χαζεύω στις βιτρίνες",
+        "καθυστερώ, χρονοτριβώ"
+      ],
+      "english": [
+        "to stroll",
+        "to wander around",
+        "to window-shop",
+        "to dawdle"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Am Samstag bummeln wir durch die Altstadt.",
+        "el": "Το Σάββατο κάνουμε χαλαρή βόλτα στην παλιά πόλη.",
+        "en": "On Saturday, we are strolling through the old town."
+      },
+      {
+        "de": "Sie bummelt gerne durch die Geschäfte.",
+        "el": "Της αρέσει να χαζεύει στα καταστήματα.",
+        "en": "She enjoys browsing the shops."
+      },
+      {
+        "de": "Beeil dich, du darfst heute nicht bummeln!",
+        "el": "Βιάσου, σήμερα δεν πρέπει να καθυστερείς!",
+        "en": "Hurry up, you must not dawdle today!"
+      }
+    ],
+    "etymology": "Η ακριβής ιστορική προέλευση του bummeln δεν είναι απολύτως σαφής. Στη σύγχρονη γερμανική γλώσσα δηλώνει χαλαρή μετακίνηση ή αργοπορία.",
+    "funFact": "Η έκφραση einen Stadtbummel machen σημαίνει κάνω βόλτα στην πόλη, συχνά με στάσεις σε καταστήματα και καφέ.",
+    "synonyms": [
+      "schlendern",
+      "spazieren",
+      "trödeln"
+    ],
+    "antonyms": [
+      "eilen",
+      "sich beeilen",
+      "hetzen"
+    ],
+    "exercise": {
+      "sentence": "Am Wochenende gehen wir durch die Stadt ______.",
+      "answer": "bummeln"
+    },
+    "tags": [
+      "Freizeit",
+      "Einkaufen",
+      "Stadt",
+      "Alltag"
+    ],
+    "stem": "bummel",
+    "prefixFamily": [
+      {
+        "word": "der Bummel",
+        "meaning": "η χαλαρή βόλτα"
+      },
+      {
+        "word": "der Stadtbummel",
+        "meaning": "η βόλτα στην πόλη"
+      }
+    ]
+  },
+  {
+    "word": "die Gasse",
+    "type": "Nomen",
+    "cefr": "A2",
+    "article": "die",
+    "plural": "die Gassen",
+    "meaning": {
+      "greek": [
+        "στενό δρομάκι",
+        "σοκάκι",
+        "μικρός και συχνά στενός δρόμος"
+      ],
+      "english": [
+        "narrow street",
+        "alley",
+        "lane"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Wir spazierten durch die engen Gassen der Altstadt.",
+        "el": "Περπατήσαμε στα στενά σοκάκια της παλιάς πόλης.",
+        "en": "We walked through the narrow alleyways of the old town."
+      },
+      {
+        "de": "In dieser kleinen Gasse gibt es viele traditionelle Geschäfte.",
+        "el": "Σε αυτό το μικρό σοκάκι υπάρχουν πολλά παραδοσιακά καταστήματα.",
+        "en": "There are many traditional shops in this little alley."
+      }
+    ],
+    "etymology": "Προέρχεται από το παλαιό υψηλογερμανικό gazza, το οποίο δήλωνε στενό δρόμο ή πέρασμα. Η λέξη συνδέεται ιστορικά με παλαιότερες γερμανικές μορφές που περιέγραφαν στενούς χώρους διέλευσης.",
+    "funFact": "Η λέξη Gasse εμφανίζεται συχνά σε ονομασίες δρόμων στη Γερμανία και στην Αυστρία, ιδιαίτερα σε ιστορικά κέντρα πόλεων.",
+    "synonyms": [
+      "die Gasse",
+      "der Durchgang",
+      "die Seitenstraße"
+    ],
+    "antonyms": [
+      "die Hauptstraße",
+      "die Allee"
+    ],
+    "exercise": {
+      "sentence": "Die kleinen Cafés liegen in einer engen ______.",
+      "answer": "Gasse"
+    },
+    "tags": [
+      "Stadt",
+      "Orte",
+      "Architektur",
+      "Reisen"
+    ],
+    "stem": "gass",
+    "prefixFamily": [
+      {
+        "word": "das Gässchen",
+        "meaning": "το μικρό σοκάκι"
+      }
+    ]
+  },
+  {
+    "word": "die Leitung",
+    "type": "Nomen",
+    "cefr": "B1",
+    "article": "die",
+    "plural": "die Leitungen",
+    "meaning": {
+      "greek": [
+        "διεύθυνση",
+        "διοίκηση",
+        "ηγεσία",
+        "σωλήνας",
+        "αγωγός",
+        "γραμμή τηλεφώνου ή ηλεκτρικού ρεύματος"
+      ],
+      "english": [
+        "management",
+        "leadership",
+        "direction",
+        "pipe",
+        "cable",
+        "line"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Veranstaltung steht unter der Leitung einer erfahrenen Managerin.",
+        "el": "Η εκδήλωση βρίσκεται υπό τη διεύθυνση μιας έμπειρης μάνατζερ.",
+        "en": "The event is under the direction of an experienced manager."
+      },
+      {
+        "de": "Die Wasserleitung muss repariert werden.",
+        "el": "Ο σωλήνας νερού πρέπει να επισκευαστεί.",
+        "en": "The water pipe needs to be repaired."
+      },
+      {
+        "de": "Die Telefonleitung ist gerade besetzt.",
+        "el": "Η τηλεφωνική γραμμή είναι αυτή τη στιγμή κατειλημμένη.",
+        "en": "The phone line is busy right now."
+      }
+    ],
+    "etymology": "Παράγεται από το ρήμα leiten με το επίθημα -ung, το οποίο σχηματίζει ουσιαστικά που δηλώνουν πράξη, διαδικασία ή αποτέλεσμα. Το leiten ανάγεται στο παλαιό υψηλογερμανικό lītan και συνδέεται με την έννοια της καθοδήγησης.",
+    "funFact": "Η φράση unter der Leitung von χρησιμοποιείται ευρέως σε επαγγελματικά και ακαδημαϊκά περιβάλλοντα για να δηλώσει ποιος έχει την ευθύνη ή τον συντονισμό.",
+    "synonyms": [
+      "die Führung",
+      "die Leitungsebene",
+      "die Direktion"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das Projekt steht unter der ______ von Frau Müller.",
+      "answer": "Leitung"
+    },
+    "tags": [
+      "Beruf",
+      "Management",
+      "Technik",
+      "Kommunikation"
+    ],
+    "stem": "leit",
+    "prefixFamily": [
+      {
+        "word": "leiten",
+        "meaning": "καθοδηγώ, διευθύνω"
+      },
+      {
+        "word": "anleiten",
+        "meaning": "καθοδηγώ κάποιον βήμα προς βήμα"
+      },
+      {
+        "word": "ableiten",
+        "meaning": "παράγω, συνάγω ή εκτρέπω"
+      },
+      {
+        "word": "einleiten",
+        "meaning": "εισάγω, ξεκινώ μια διαδικασία"
+      }
+    ]
+  },
+  {
+    "word": "ablegen",
+    "type": "Verb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "βγάζω ή αφαιρώ ένα ρούχο",
+        "ακουμπώ ή αποθέτω κάτι",
+        "δίνω ή εξετάζομαι σε εξέταση",
+        "αποβάλλω μια συνήθεια ή συμπεριφορά"
+      ],
+      "english": [
+        "to take off",
+        "to put down",
+        "to take an exam",
+        "to give up a habit"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bitte legen Sie Ihren Mantel ab.",
+        "el": "Παρακαλώ, βγάλτε το παλτό σας.",
+        "en": "Please take off your coat."
+      },
+      {
+        "de": "Sie hat die Prüfung erfolgreich abgelegt.",
+        "el": "Έδωσε με επιτυχία τις εξετάσεις.",
+        "en": "She passed the exam."
+      },
+      {
+        "de": "Er hat diese schlechte Gewohnheit abgelegt.",
+        "el": "Έχει αποβάλει αυτή την κακή συνήθεια.",
+        "en": "He has given up this bad habit."
+      }
+    ],
+    "etymology": "Σύνθετο χωριζόμενο ρήμα από το πρόθημα ab- και το ρήμα legen (τοποθετώ, βάζω). Οι επιμέρους σημασίες έχουν εξελιχθεί από την ιδέα του να αφήνω ή να απομακρύνω κάτι.",
+    "funFact": "Η έκφραση eine Prüfung ablegen είναι καθιερωμένος τρόπος να πούμε ότι κάποιος δίνει ή συμμετέχει σε εξετάσεις.",
+    "synonyms": [
+      "ausziehen",
+      "niederlegen",
+      "absolvieren"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Sie hat gestern ihre letzte Prüfung ______.",
+      "answer": "abgelegt"
+    },
+    "tags": [
+      "Alltag",
+      "Kleidung",
+      "Prüfung",
+      "Gewohnheiten"
+    ],
+    "stem": "leg",
+    "prefixFamily": [
+      {
+        "word": "legen",
+        "meaning": "τοποθετώ, βάζω"
+      },
+      {
+        "word": "anlegen",
+        "meaning": "τοποθετώ ή δημιουργώ"
+      },
+      {
+        "word": "auflegen",
+        "meaning": "ακουμπώ πάνω ή τοποθετώ"
+      },
+      {
+        "word": "niederlegen",
+        "meaning": "αποθέτω, καταθέτω"
+      }
+    ]
+  }
+]

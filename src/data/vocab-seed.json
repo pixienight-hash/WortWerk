@@ -38902,22 +38902,23 @@
         "to rate"
       ]
     },
-    "usage": "Χρησιμοποιείται όταν αξιολογούμε, κρίνουμε ή αποτιμούμε κάτι βάσει συγκεκριμένων κριτηρίων. Η μορφή werte είναι ο ενεστώτας πρώτου ενικού προσώπου (ich werte). Συντάσσεται συχνά με Akkusativ. Η έκφραση etwas positiv oder negativ werten σημαίνει αξιολογώ κάτι θετικά ή αρνητικά.",
     "examples": [
       {
-        "de": "Ich werte die Ergebnisse der Umfrage sorgfältig aus.",
-        "el": "Αξιολογώ προσεκτικά τα αποτελέσματα της έρευνας."
+        "de": "Ich werte seine Aussage als Hinweis auf ein größeres Problem.",
+        "el": "Ερμηνεύω τη δήλωσή του ως ένδειξη ενός μεγαλύτερου προβλήματος.",
+        "en": "I interpret his statement as an indication of a larger problem."
       },
       {
         "de": "Diese Entscheidung wird von vielen Menschen positiv gewertet.",
-        "el": "Αυτή η απόφαση αξιολογείται θετικά από πολλούς ανθρώπους."
+        "el": "Αυτή η απόφαση αξιολογείται θετικά από πολλούς ανθρώπους.",
+        "en": "Many people view this decision positively."
       },
       {
         "de": "Man sollte Menschen nicht nur nach ihrem Aussehen werten.",
-        "el": "Δεν θα πρέπει να κρίνουμε τους ανθρώπους μόνο από την εμφάνισή τους."
+        "el": "Δεν θα πρέπει να κρίνουμε τους ανθρώπους μόνο από την εμφάνισή τους.",
+        "en": "One should not judge people solely by their appearance."
       }
     ],
-    "memoryHook": "Σύνδεσε το werten με το der Wert (η αξία): όταν αξιολογώ κάτι, προσδιορίζω την αξία ή τη σημασία του.",
     "etymology": "Το ρήμα προέρχεται από το ουσιαστικό Wert (αξία, αξία ενός πράγματος) και το ρηματικό επίθημα -en. Η σημασία του συνδέεται με την απόδοση αξίας και την αξιολόγηση.",
     "funFact": "Η έκφραση etwas als positiv oder negativ werten χρησιμοποιείται συχνά σε συζητήσεις, αναλύσεις και δημοσιογραφικά κείμενα για την αξιολόγηση γεγονότων και αποφάσεων.",
     "synonyms": [
@@ -38982,22 +38983,23 @@
         "included"
       ]
     },
-    "usage": "Περιγράφει ένα άτομο ή ένα στοιχείο που αποτελεί μέρος ενός ευρύτερου συνόλου. Χρησιμοποιείται ιδιαίτερα σε κοινωνικά, εκπαιδευτικά και επαγγελματικά συμφραζόμενα. Η μορφή integriert είναι επίσης η μετοχή Partizip II του ρήματος integrieren.",
     "examples": [
       {
         "de": "Viele Menschen möchten vollständig in die Gesellschaft integriert werden.",
-        "el": "Πολλοί άνθρωποι θέλουν να ενταχθούν πλήρως στην κοινωνία."
+        "el": "Πολλοί άνθρωποι θέλουν να ενταχθούν πλήρως στην κοινωνία.",
+        "en": "Many people want to be fully integrated into society."
       },
       {
         "de": "Interkulturelle Themen sind fest in den Unterricht integriert.",
-        "el": "Τα διαπολιτισμικά θέματα είναι σταθερά ενσωματωμένα στη διδασκαλία."
+        "el": "Τα διαπολιτισμικά θέματα είναι σταθερά ενσωματωμένα στη διδασκαλία.",
+        "en": "Intercultural topics are firmly integrated into the curriculum."
       },
       {
         "de": "Sie fühlt sich gut in ihr neues Team integriert.",
-        "el": "Αισθάνεται καλά ενταγμένη στη νέα της ομάδα."
+        "el": "Αισθάνεται καλά ενταγμένη στη νέα της ομάδα.",
+        "en": "She feels well integrated into her new team."
       }
     ],
-    "memoryHook": "Σκέψου το integriert ως κάτι που έχει γίνει μέρος ενός συνόλου και δεν βρίσκεται πλέον έξω από αυτό.",
     "etymology": "Προέρχεται από το ρήμα integrieren, το οποίο ανάγεται στο λατινικό integrare (καθιστώ πλήρες, αποκαθιστώ). Η λατινική βάση integer σημαίνει ακέραιος ή πλήρης.",
     "funFact": "Στα γερμανικά η φράση in die Gesellschaft integriert sein αναφέρεται στην κοινωνική ένταξη και χρησιμοποιείται συχνά σε συζητήσεις για τη μετανάστευση και την εκπαίδευση.",
     "synonyms": [
@@ -39059,22 +39061,23 @@
         "cross-cultural education"
       ]
     },
-    "usage": "Αναφέρεται στην εκπαιδευτική διαδικασία που βοηθά τους ανθρώπους να κατανοούν διαφορετικούς πολιτισμούς, να αναπτύσσουν σεβασμό προς τη διαφορετικότητα και να επικοινωνούν χωρίς προκαταλήψεις. Χρησιμοποιείται σε σχολικά, κοινωνικά και παιδαγωγικά συμφραζόμενα. Είναι σύνθετη ονοματική έκφραση και συνήθως χρησιμοποιείται στον ενικό ως αφηρημένη έννοια.",
     "examples": [
       {
         "de": "Interkulturelle Bildung spielt eine wichtige Rolle in einer vielfältigen Gesellschaft.",
-        "el": "Η διαπολιτισμική εκπαίδευση διαδραματίζει σημαντικό ρόλο σε μια πολυπολιτισμική κοινωνία."
+        "el": "Η διαπολιτισμική εκπαίδευση διαδραματίζει σημαντικό ρόλο σε μια πολυπολιτισμική κοινωνία.",
+        "en": "Intercultural education plays an important role in a diverse society."
       },
       {
         "de": "Schulen sollten interkulturelle Bildung stärker fördern.",
-        "el": "Τα σχολεία θα πρέπει να προωθούν περισσότερο τη διαπολιτισμική εκπαίδευση."
+        "el": "Τα σχολεία θα πρέπει να προωθούν περισσότερο τη διαπολιτισμική εκπαίδευση.",
+        "en": "Schools should promote intercultural education more strongly."
       },
       {
         "de": "Durch interkulturelle Bildung lernen Kinder, andere Perspektiven zu verstehen.",
-        "el": "Μέσω της διαπολιτισμικής εκπαίδευσης τα παιδιά μαθαίνουν να κατανοούν διαφορετικές οπτικές."
+        "el": "Μέσω της διαπολιτισμικής εκπαίδευσης τα παιδιά μαθαίνουν να κατανοούν διαφορετικές οπτικές.",
+        "en": "Through intercultural education, children learn to understand different perspectives."
       }
     ],
-    "memoryHook": "Interkulturell σημαίνει ανάμεσα σε διαφορετικούς πολιτισμούς και Bildung σημαίνει εκπαίδευση ή μόρφωση.",
     "etymology": "Πρόκειται για σύνθετη έκφραση. Το inter- προέρχεται από το λατινικό inter (ανάμεσα, μεταξύ), το Kultur ανάγεται στο λατινικό cultura (καλλιέργεια, πολιτισμός) και το Bildung σχηματίζεται από το γερμανικό bilden (διαμορφώνω, μορφώνω).",
     "funFact": "Η διαπολιτισμική εκπαίδευση δεν αφορά μόνο τη γνώση άλλων πολιτισμών, αλλά και την ανάπτυξη της ικανότητας να αναγνωρίζουμε τις δικές μας πολιτισμικές αντιλήψεις και προκαταλήψεις.",
     "synonyms": [
@@ -39134,22 +39137,23 @@
         "to supply"
       ]
     },
-    "usage": "Σημαίνει ότι κάποιος παρέχει κάτι σε ένα άλλο άτομο ή σε έναν οργανισμό ώστε να μπορεί να χρησιμοποιηθεί. Συντάσσεται συνήθως με Akkusativ για το αντικείμενο που παρέχεται και Dativ για τον αποδέκτη: jemandem etwas zur Verfügung stellen. Το stellen κλίνεται κανονικά, ενώ το zur Verfügung παραμένει σταθερό μέρος της έκφρασης.",
     "examples": [
       {
         "de": "Die Schule stellt den Schülerinnen und Schülern kostenlose Lernmaterialien zur Verfügung.",
-        "el": "Το σχολείο διαθέτει δωρεάν εκπαιδευτικό υλικό στους μαθητές."
+        "el": "Το σχολείο διαθέτει δωρεάν εκπαιδευτικό υλικό στους μαθητές.",
+        "en": "The school provides students with free learning materials."
       },
       {
         "de": "Das Unternehmen stellt seinen Mitarbeitern moderne Computer zur Verfügung.",
-        "el": "Η εταιρεία παρέχει στους εργαζομένους της σύγχρονους υπολογιστές."
+        "el": "Η εταιρεία παρέχει στους εργαζομένους της σύγχρονους υπολογιστές.",
+        "en": "The company provides its employees with modern computers."
       },
       {
         "de": "Die Stadt stellt zusätzliche Mittel für Bildungsprojekte zur Verfügung.",
-        "el": "Η πόλη διαθέτει επιπλέον κονδύλια για εκπαιδευτικά προγράμματα."
+        "el": "Η πόλη διαθέτει επιπλέον κονδύλια για εκπαιδευτικά προγράμματα.",
+        "en": "The city is making additional funds available for educational projects."
       }
     ],
-    "memoryHook": "Η έκφραση σημαίνει κυριολεκτικά ότι θέτω κάτι στη διάθεση κάποιου, ώστε να μπορεί να το χρησιμοποιήσει.",
     "etymology": "Πρόκειται για σταθερή γερμανική έκφραση που σχηματίζεται από το zur (zu + der), το ουσιαστικό Verfügung και το ρήμα stellen. Το Verfügung συνδέεται με το verfügen (έχω εξουσία διάθεσης, αποφασίζω για κάτι).",
     "funFact": "Η παθητική μορφή zur Verfügung gestellt werden είναι πολύ συχνή σε επίσημα και επαγγελματικά κείμενα, για παράδειγμα: Die Unterlagen werden online zur Verfügung gestellt.",
     "synonyms": [
@@ -39216,22 +39220,23 @@
         "to offer consultation"
       ]
     },
-    "usage": "Η έκφραση Beratung anbieten είναι η φυσική και καθιερωμένη διατύπωση για την προσφορά συμβουλευτικών υπηρεσιών. Η διατύπωση Beratung stellen δεν αποτελεί συνηθισμένο γερμανικό συνδυασμό λέξεων. Το anbieten συντάσσεται με Akkusativ: jemandem eine Beratung anbieten.",
     "examples": [
       {
         "de": "Die Beratungsstelle bietet kostenlose Beratung für Familien an.",
-        "el": "Το συμβουλευτικό κέντρο προσφέρει δωρεάν συμβουλευτική σε οικογένειες."
+        "el": "Το συμβουλευτικό κέντρο προσφέρει δωρεάν συμβουλευτική σε οικογένειες.",
+        "en": "The counseling center offers free advice to families."
       },
       {
         "de": "Viele Schulen bieten Eltern eine individuelle Beratung an.",
-        "el": "Πολλά σχολεία προσφέρουν στους γονείς εξατομικευμένη συμβουλευτική."
+        "el": "Πολλά σχολεία προσφέρουν στους γονείς εξατομικευμένη συμβουλευτική.",
+        "en": "Many schools offer parents individual counseling."
       },
       {
         "de": "Das Unternehmen bietet seinen Mitarbeitern psychologische Beratung an.",
-        "el": "Η εταιρεία προσφέρει ψυχολογική συμβουλευτική στους εργαζομένους της."
+        "el": "Η εταιρεία προσφέρει ψυχολογική συμβουλευτική στους εργαζομένους της.",
+        "en": "The company offers its employees psychological counseling."
       }
     ],
-    "memoryHook": "Beratung σημαίνει συμβουλευτική και anbieten σημαίνει προσφέρω. Μαζί: προσφέρω συμβουλευτική υποστήριξη.",
     "etymology": "Το Beratung προέρχεται από το beraten, που σχηματίζεται από το πρόθημα be- και το ρήμα raten (συμβουλεύω). Το anbieten αποτελείται από το πρόθημα an- και το bieten (προσφέρω).",
     "funFact": "Στα γερμανικά χρησιμοποιούνται διαφορετικές εκφράσεις ανάλογα με το είδος της συμβουλευτικής: eine Beratung anbieten (προσφέρω συμβουλευτική), jemanden beraten (συμβουλεύω κάποιον) και sich beraten lassen (ζητώ συμβουλή).",
     "synonyms": [
@@ -39290,22 +39295,23 @@
         "equality of opportunity"
       ]
     },
-    "usage": "Αναφέρεται στην αρχή σύμφωνα με την οποία όλοι οι άνθρωποι πρέπει να έχουν τις ίδιες δυνατότητες πρόσβασης στην εκπαίδευση, στην εργασία και στην κοινωνική συμμετοχή, ανεξάρτητα από την κοινωνική ή προσωπική τους προέλευση. Χρησιμοποιείται συχνά σε πολιτικά, κοινωνικά και εκπαιδευτικά συμφραζόμενα.",
     "examples": [
       {
         "de": "Chancengleichheit im Bildungssystem ist eine wichtige Voraussetzung für soziale Gerechtigkeit.",
-        "el": "Η ισότητα ευκαιριών στο εκπαιδευτικό σύστημα αποτελεί σημαντική προϋπόθεση για την κοινωνική δικαιοσύνη."
+        "el": "Η ισότητα ευκαιριών στο εκπαιδευτικό σύστημα αποτελεί σημαντική προϋπόθεση για την κοινωνική δικαιοσύνη.",
+        "en": "Equal opportunities in the education system are an important prerequisite for social justice."
       },
       {
         "de": "Alle Kinder sollten unabhängig von ihrer Herkunft die gleichen Chancen haben.",
-        "el": "Όλα τα παιδιά θα πρέπει να έχουν ίσες ευκαιρίες ανεξάρτητα από την καταγωγή τους."
+        "el": "Όλα τα παιδιά θα πρέπει να έχουν ίσες ευκαιρίες ανεξάρτητα από την καταγωγή τους.",
+        "en": "All children should have the same opportunities regardless of their background."
       },
       {
         "de": "Die Regierung möchte die Chancengleichheit auf dem Arbeitsmarkt verbessern.",
-        "el": "Η κυβέρνηση θέλει να βελτιώσει την ισότητα ευκαιριών στην αγορά εργασίας."
+        "el": "Η κυβέρνηση θέλει να βελτιώσει την ισότητα ευκαιριών στην αγορά εργασίας.",
+        "en": "The government wants to improve equal opportunities in the labor market."
       }
     ],
-    "memoryHook": "Chance σημαίνει ευκαιρία και Gleichheit σημαίνει ισότητα. Chancengleichheit είναι η ισότητα των ευκαιριών.",
     "etymology": "Σύνθετη λέξη από Chance και Gleichheit. Το Chance προέρχεται μέσω της γαλλικής γλώσσας από το λατινικό cadentia (πτώση, έκβαση), ενώ Gleichheit σχηματίζεται από gleich (ίσος) και το επίθημα -heit.",
     "funFact": "Η Chancengleichheit αποτελεί βασική έννοια στις εκπαιδευτικές και κοινωνικές πολιτικές, ιδιαίτερα στις συζητήσεις για την πρόσβαση όλων των παιδιών σε ποιοτική εκπαίδευση.",
     "synonyms": [
@@ -39373,22 +39379,23 @@
         "numerical value"
       ]
     },
-    "usage": "Χρησιμοποιείται για να περιγράψει την οικονομική ή προσωπική αξία ενός πράγματος, τη σημασία μιας κατάστασης ή μια ηθική και κοινωνική αρχή. Στον πληθυντικό die Werte αναφέρεται συχνά σε ηθικές, κοινωνικές ή πολιτισμικές αξίες. Συχνές εκφράσεις είναι Wert auf etwas legen (δίνω σημασία σε κάτι) και von großem Wert sein (έχω μεγάλη αξία).",
     "examples": [
       {
         "de": "Respekt und Toleranz sind wichtige Werte in einer demokratischen Gesellschaft.",
-        "el": "Ο σεβασμός και η ανεκτικότητα είναι σημαντικές αξίες σε μια δημοκρατική κοινωνία."
+        "el": "Ο σεβασμός και η ανεκτικότητα είναι σημαντικές αξίες σε μια δημοκρατική κοινωνία.",
+        "en": "Respect and tolerance are important values in a democratic society."
       },
       {
         "de": "Viele Menschen legen großen Wert auf Bildung.",
-        "el": "Πολλοί άνθρωποι δίνουν μεγάλη σημασία στην εκπαίδευση."
+        "el": "Πολλοί άνθρωποι δίνουν μεγάλη σημασία στην εκπαίδευση.",
+        "en": "Many people place great importance on education."
       },
       {
         "de": "Der Wert dieser Immobilie ist in den letzten Jahren gestiegen.",
-        "el": "Η αξία αυτού του ακινήτου έχει αυξηθεί τα τελευταία χρόνια."
+        "el": "Η αξία αυτού του ακινήτου έχει αυξηθεί τα τελευταία χρόνια.",
+        "en": "The value of this property has increased in recent years."
       }
     ],
-    "memoryHook": "Σκέψου το Wert ως την αξία ενός αντικειμένου ή μιας αρχής. Στον πληθυντικό Werte χρησιμοποιείται πολύ συχνά για τις αξίες που καθοδηγούν τη συμπεριφορά μας.",
     "etymology": "Προέρχεται από την παλαιά υψηλή γερμανική μορφή werd και τη γερμανική γλωσσική ρίζα που συνδέεται με την έννοια της αξίας και του πολύτιμου. Συγγενεύει ιστορικά με το αγγλικό worth.",
     "funFact": "Η έκφραση Wert auf etwas legen είναι ιδιαίτερα συχνή στη γερμανική καθημερινή και επαγγελματική γλώσσα και σημαίνει ότι θεωρούμε κάτι σημαντικό.",
     "synonyms": [
@@ -39457,22 +39464,23 @@
         "dealing with"
       ]
     },
-    "usage": "Αναφέρεται στη διαδικασία αντιμετώπισης και διαχείρισης μιας δύσκολης κατάστασης, ενός προβλήματος ή μιας απαιτητικής εργασίας. Χρησιμοποιείται συχνά σε κοινωνικά, ψυχολογικά, εκπαιδευτικά και επαγγελματικά συμφραζόμενα. Συνηθισμένοι συνδυασμοί είναι die Bewältigung einer Krise, die Bewältigung von Problemen και die Bewältigung des Alltags.",
     "examples": [
       {
         "de": "Die Bewältigung der Krise erfordert gemeinsame Anstrengungen.",
-        "el": "Η αντιμετώπιση της κρίσης απαιτεί κοινές προσπάθειες."
+        "el": "Η αντιμετώπιση της κρίσης απαιτεί κοινές προσπάθειες.",
+        "en": "Overcoming the crisis requires a joint effort."
       },
       {
         "de": "Viele Menschen brauchen Unterstützung bei der Bewältigung persönlicher Probleme.",
-        "el": "Πολλοί άνθρωποι χρειάζονται υποστήριξη στην αντιμετώπιση προσωπικών προβλημάτων."
+        "el": "Πολλοί άνθρωποι χρειάζονται υποστήριξη στην αντιμετώπιση προσωπικών προβλημάτων.",
+        "en": "Many people need support in coping with personal problems."
       },
       {
         "de": "Die Bewältigung des Alltags kann für Familien eine große Herausforderung sein.",
-        "el": "Η διαχείριση της καθημερινότητας μπορεί να αποτελεί μεγάλη πρόκληση για τις οικογένειες."
+        "el": "Η διαχείριση της καθημερινότητας μπορεί να αποτελεί μεγάλη πρόκληση για τις οικογένειες.",
+        "en": "Managing everyday life can be a major challenge for families."
       }
     ],
-    "memoryHook": "Σύνδεσε τη Bewältigung με το να καταφέρνω να περάσω μέσα από μια δυσκολία και να την αντιμετωπίσω αποτελεσματικά.",
     "etymology": "Σχηματίζεται από το ρήμα bewältigen και το επίθημα -ung, το οποίο δημιουργεί ουσιαστικά που δηλώνουν διαδικασία ή αποτέλεσμα μιας ενέργειας. Το bewältigen συνδέεται με τη σημασία του κατορθώνω να διαχειριστώ ή να ξεπεράσω κάτι δύσκολο.",
     "funFact": "Η λέξη χρησιμοποιείται ιδιαίτερα στην ψυχολογία στην έκφραση Stressbewältigung, δηλαδή διαχείριση του άγχους.",
     "synonyms": [
@@ -39533,22 +39541,23 @@
         "to verify"
       ]
     },
-    "usage": "Χρησιμοποιείται όταν αποδεικνύουμε κάτι με στοιχεία, έγγραφα, αποτελέσματα ή επιστημονικά δεδομένα. Είναι χωριζόμενο ρήμα (trennbares Verb): ich weise nach, du weist nach, Partizip II: nachgewiesen. Συντάσσεται συχνά με Akkusativ για αυτό που αποδεικνύεται και μπορεί να χρησιμοποιηθεί με dass-Satz.",
     "examples": [
       {
         "de": "Die Wissenschaftler konnten einen Zusammenhang zwischen den beiden Faktoren nachweisen.",
-        "el": "Οι επιστήμονες κατάφεραν να αποδείξουν μια σχέση μεταξύ των δύο παραγόντων."
+        "el": "Οι επιστήμονες κατάφεραν να αποδείξουν μια σχέση μεταξύ των δύο παραγόντων.",
+        "en": "The scientists were able to demonstrate a connection between the two factors."
       },
       {
         "de": "Sie muss ihre Deutschkenntnisse durch ein Zertifikat nachweisen.",
-        "el": "Πρέπει να αποδείξει τις γνώσεις της στα γερμανικά μέσω ενός πιστοποιητικού."
+        "el": "Πρέπει να αποδείξει τις γνώσεις της στα γερμανικά μέσω ενός πιστοποιητικού.",
+        "en": "She has to prove her knowledge of German with a certificate."
       },
       {
         "de": "Die Studie weist nach, dass Bewegung die Gesundheit positiv beeinflusst.",
-        "el": "Η μελέτη αποδεικνύει ότι η σωματική δραστηριότητα επηρεάζει θετικά την υγεία."
+        "el": "Η μελέτη αποδεικνύει ότι η σωματική δραστηριότητα επηρεάζει θετικά την υγεία.",
+        "en": "The study demonstrates that physical activity has a positive effect on health."
       }
     ],
-    "memoryHook": "Σκέψου το nachweisen ως το να παρουσιάζω στοιχεία που δείχνουν ότι κάτι ισχύει.",
     "etymology": "Σχηματίζεται από το nach (πίσω, σύμφωνα με, εκ των υστέρων) και το weisen (δείχνω, υποδεικνύω). Η σύνθεση εκφράζει την έννοια του να δείχνω με στοιχεία ή να τεκμηριώνω κάτι.",
     "funFact": "Το nachweisen χρησιμοποιείται πολύ συχνά σε επίσημες διαδικασίες, για παράδειγμα: einen Wohnsitz nachweisen (αποδεικνύω τον τόπο κατοικίας) ή Berufserfahrung nachweisen (τεκμηριώνω επαγγελματική εμπειρία).",
     "synonyms": [
@@ -39617,18 +39626,18 @@
         "fee"
       ]
     },
-    "usage": "Δηλώνει τη συμβολή κάποιου σε ένα κοινό έργο ή αποτέλεσμα. Στα μέσα ενημέρωσης σημαίνει άρθρο, ρεπορτάζ ή τηλεοπτική/ραδιοφωνική παρουσίαση. Επίσης χρησιμοποιείται για οικονομική εισφορά.",
     "examples": [
       {
         "de": "Jeder kann einen Beitrag zum Umweltschutz leisten.",
-        "el": "Ο καθένας μπορεί να συμβάλει στην προστασία του περιβάλλοντος."
+        "el": "Ο καθένας μπορεί να συμβάλει στην προστασία του περιβάλλοντος.",
+        "en": "Everyone can contribute to environmental protection."
       },
       {
         "de": "Ich habe einen interessanten Beitrag über Migration gelesen.",
-        "el": "Διάβασα ένα ενδιαφέρον άρθρο για τη μετανάστευση."
+        "el": "Διάβασα ένα ενδιαφέρον άρθρο για τη μετανάστευση.",
+        "en": "I read an interesting article about migration."
       }
     ],
-    "memoryHook": "Το leisten einen Beitrag σημαίνει προσφέρω τη δική μου συμβολή.",
     "etymology": "Σχηματίζεται από το πρόθημα bei- και το ρήμα tragen (φέρω). Η αρχική ιδέα είναι ότι κάποιος φέρνει ή προσθέτει κάτι σε ένα κοινό σύνολο.",
     "funFact": "Η φράση einen Beitrag leisten είναι ιδιαίτερα συχνή σε κοινωνικά, πολιτικά και περιβαλλοντικά θέματα.",
     "synonyms": [
@@ -39693,18 +39702,18 @@
         "to explore"
       ]
     },
-    "usage": "Δηλώνει τη συστηματική και συχνά επιστημονική διερεύνηση ενός θέματος, μιας περιοχής ή ενός φαινομένου. Είναι πιο εξειδικευμένο από το untersuchen σε ορισμένα συμφραζόμενα.",
     "examples": [
       {
         "de": "Wissenschaftler erforschen die Ursachen des Klimawandels.",
-        "el": "Οι επιστήμονες ερευνούν τις αιτίες της κλιματικής αλλαγής."
+        "el": "Οι επιστήμονες ερευνούν τις αιτίες της κλιματικής αλλαγής.",
+        "en": "Scientists are researching the causes of climate change."
       },
       {
         "de": "Die Region wurde bisher kaum erforscht.",
-        "el": "Η περιοχή έχει ερευνηθεί ελάχιστα μέχρι σήμερα."
+        "el": "Η περιοχή έχει ερευνηθεί ελάχιστα μέχρι σήμερα.",
+        "en": "The region has barely been explored so far."
       }
     ],
-    "memoryHook": "Το erforschen συνδέεται με τη Forschung, δηλαδή την έρευνα.",
     "etymology": "Σχηματίζεται από το αχώριστο πρόθημα er- και το forschen (ερευνώ). Το er- συχνά δηλώνει την επίτευξη ενός αποτελέσματος ή την ολοκλήρωση μιας διαδικασίας.",
     "funFact": "Το ουσιαστικό die Forschung χρησιμοποιείται ευρύτατα για την επιστημονική έρευνα.",
     "synonyms": [
@@ -39762,18 +39771,18 @@
         "great-grandfather"
       ]
     },
-    "usage": "Ο πατέρας του παππού ή της γιαγιάς κάποιου. Το πρόθημα Ur- δηλώνει μία προηγούμενη γενιά στην οικογενειακή γραμμή.",
     "examples": [
       {
         "de": "Mein Urgroßvater kam aus Griechenland.",
-        "el": "Ο προπάππους μου καταγόταν από την Ελλάδα."
+        "el": "Ο προπάππους μου καταγόταν από την Ελλάδα.",
+        "en": "My great-grandfather came from Greece."
       },
       {
         "de": "Ich habe ein Foto meines Urgroßvaters gefunden.",
-        "el": "Βρήκα μια φωτογραφία του προπάππου μου."
+        "el": "Βρήκα μια φωτογραφία του προπάππου μου.",
+        "en": "I found a photograph of my great-grandfather."
       }
     ],
-    "memoryHook": "Großvater είναι ο παππούς· Urgroßvater είναι ο πατέρας του παππού.",
     "etymology": "Σύνθετη λέξη από Ur- (αρχικός, πρόγονος) και Großvater (παππούς). Το Ur- χρησιμοποιείται για να δηλώσει μία γενιά πιο πίσω.",
     "funFact": "Το ίδιο πρόθημα εμφανίζεται και στα Urgroßmutter, Urgroßeltern και Urgroßenkel.",
     "synonyms": [],
@@ -39832,18 +39841,18 @@
         "cost-effective"
       ]
     },
-    "usage": "Αναφέρεται στην οικονομία, στην επιχειρηματική δραστηριότητα ή στην αποδοτική χρήση πόρων. Η σημασία εξαρτάται από τα συμφραζόμενα: wirtschaftliche Entwicklung = οικονομική ανάπτυξη, wirtschaftlich arbeiten = λειτουργώ αποδοτικά.",
     "examples": [
       {
         "de": "Die wirtschaftliche Lage des Landes hat sich verbessert.",
-        "el": "Η οικονομική κατάσταση της χώρας έχει βελτιωθεί."
+        "el": "Η οικονομική κατάσταση της χώρας έχει βελτιωθεί.",
+        "en": "The country's economic situation has improved."
       },
       {
         "de": "Das Projekt ist wirtschaftlich nicht sinnvoll.",
-        "el": "Το έργο δεν είναι οικονομικά συμφέρον."
+        "el": "Το έργο δεν είναι οικονομικά συμφέρον.",
+        "en": "The project is not economically viable."
       }
     ],
-    "memoryHook": "Σύνδεσέ το με die Wirtschaft, δηλαδή την οικονομία.",
     "etymology": "Παράγεται από το ουσιαστικό die Wirtschaft με το επίθημα -lich, που σχηματίζει επίθετα.",
     "funFact": "Η λέξη Wirtschaft μπορεί να σημαίνει οικονομία, επιχείρηση ή, σε ορισμένα συμφραζόμενα, πανδοχείο/ταβέρνα.",
     "synonyms": [
@@ -39905,18 +39914,18 @@
         "migrant background"
       ]
     },
-    "usage": "Χρησιμοποιείται για να περιγράψει ότι ένα άτομο ή η οικογένειά του έχει ιστορικό μετανάστευσης. Είναι κυρίως κοινωνιολογικός και στατιστικός όρος. Συνήθης έκφραση: einen Migrationshintergrund haben.",
     "examples": [
       {
         "de": "Viele Kinder mit Migrationshintergrund wachsen mehrsprachig auf.",
-        "el": "Πολλά παιδιά με μεταναστευτική καταγωγή μεγαλώνουν σε πολυγλωσσικό περιβάλλον."
+        "el": "Πολλά παιδιά με μεταναστευτική καταγωγή μεγαλώνουν σε πολυγλωσσικό περιβάλλον.",
+        "en": "Many children with a migration background grow up speaking several languages."
       },
       {
         "de": "Sie hat einen griechischen Migrationshintergrund.",
-        "el": "Έχει ελληνική μεταναστευτική καταγωγή."
+        "el": "Έχει ελληνική μεταναστευτική καταγωγή.",
+        "en": "She has a Greek migration background."
       }
     ],
-    "memoryHook": "Hintergrund είναι το υπόβαθρο· Migrationshintergrund είναι το υπόβαθρο που σχετίζεται με τη μετανάστευση.",
     "etymology": "Σύνθετη λέξη από Migration και Hintergrund. Το Migration προέρχεται από το λατινικό migratio, από το migrare (μετακινούμαι).",
     "funFact": "Ο όρος χρησιμοποιείται συχνά σε δημογραφικές έρευνες και εκπαιδευτικές στατιστικές.",
     "synonyms": [
@@ -39975,18 +39984,18 @@
         "migrant worker"
       ]
     },
-    "usage": "Ιστορικός και κοινωνικός όρος για εργαζομένους που προσκλήθηκαν ή μετανάστευσαν σε μια χώρα για εργασία. Στη Γερμανία συνδέεται ιδιαίτερα με τα προγράμματα πρόσληψης εργατικού δυναμικού των δεκαετιών 1950–1970.",
     "examples": [
       {
         "de": "Viele Gastarbeiter kamen in den 1960er-Jahren nach Deutschland.",
-        "el": "Πολλοί φιλοξενούμενοι εργαζόμενοι ήρθαν στη Γερμανία τη δεκαετία του 1960."
+        "el": "Πολλοί φιλοξενούμενοι εργαζόμενοι ήρθαν στη Γερμανία τη δεκαετία του 1960.",
+        "en": "Many guest workers came to Germany in the 1960s."
       },
       {
         "de": "Die Gastarbeiterinnen leisteten einen wichtigen Beitrag zur Wirtschaft.",
-        "el": "Οι γυναίκες μετανάστριες εργαζόμενες συνέβαλαν σημαντικά στην οικονομία."
+        "el": "Οι γυναίκες μετανάστριες εργαζόμενες συνέβαλαν σημαντικά στην οικονομία.",
+        "en": "The women guest workers made an important contribution to the economy."
       }
     ],
-    "memoryHook": "Gast + Arbeiter: εργαζόμενος που αντιμετωπιζόταν αρχικά ως προσωρινός επισκέπτης.",
     "etymology": "Σύνθετη λέξη από Gast (επισκέπτης/φιλοξενούμενος) και Arbeiter (εργαζόμενος).",
     "funFact": "Ο όρος συνδέεται με τις συμφωνίες πρόσληψης εργατικού δυναμικού που υπέγραψε η Δυτική Γερμανία με χώρες όπως η Τουρκία, η Ελλάδα και η Ιταλία.",
     "synonyms": [
@@ -40048,18 +40057,18 @@
         "ex-"
       ]
     },
-    "usage": "Χαρακτηρίζει κάποιον ή κάτι που είχε μια ιδιότητα, θέση ή σχέση στο παρελθόν, αλλά δεν την έχει πλέον.",
     "examples": [
       {
         "de": "Er ist ein ehemaliger Mitarbeiter der Firma.",
-        "el": "Είναι πρώην εργαζόμενος της εταιρείας."
+        "el": "Είναι πρώην εργαζόμενος της εταιρείας.",
+        "en": "He is a former employee of the company."
       },
       {
         "de": "Die ehemalige Hauptstadt liegt im Osten des Landes.",
-        "el": "Η πρώην πρωτεύουσα βρίσκεται στα ανατολικά της χώρας."
+        "el": "Η πρώην πρωτεύουσα βρίσκεται στα ανατολικά της χώρας.",
+        "en": "The former capital is in the east of the country."
       }
     ],
-    "memoryHook": "Ehemalig = κάτι που ίσχυε κάποτε, αλλά όχι απαραίτητα σήμερα.",
     "etymology": "Συνδέεται με το παλαιότερο γερμανικό ehedem (παλαιότερα, κάποτε) και το επίθημα -ig.",
     "funFact": "Χρησιμοποιείται συχνά πριν από επαγγελματικούς τίτλους: ehemaliger Präsident, ehemalige Lehrerin.",
     "synonyms": [
@@ -40115,18 +40124,18 @@
         "refuge"
       ]
     },
-    "usage": "Στο μεταναστευτικό και νομικό πλαίσιο δηλώνει την προστασία που μπορεί να ζητήσει κάποιος όταν κινδυνεύει να διωχθεί στη χώρα του. Συνήθης έκφραση: Asyl beantragen.",
     "examples": [
       {
         "de": "Sie hat in Österreich Asyl beantragt.",
-        "el": "Υπέβαλε αίτηση ασύλου στην Αυστρία."
+        "el": "Υπέβαλε αίτηση ασύλου στην Αυστρία.",
+        "en": "She applied for asylum in Austria."
       },
       {
         "de": "Menschen, die verfolgt werden, können um Asyl ersuchen.",
-        "el": "Άνθρωποι που διώκονται μπορούν να ζητήσουν άσυλο."
+        "el": "Άνθρωποι που διώκονται μπορούν να ζητήσουν άσυλο.",
+        "en": "People who are persecuted can seek asylum."
       }
     ],
-    "memoryHook": "Asyl beantragen = υποβάλλω αίτηση για άσυλο.",
     "etymology": "Προέρχεται από το ελληνικό ἄσυλον, που δήλωνε τόπο ή κατάσταση όπου κάποιος δεν μπορούσε να συλληφθεί ή να υποστεί βία.",
     "funFact": "Η γερμανική λέξη διατηρεί άμεση ιστορική σύνδεση με την αρχαία ελληνική έννοια του ασύλου.",
     "synonyms": [
@@ -40186,18 +40195,19 @@
         "to come back"
       ]
     },
-    "usage": "Δηλώνει την επιστροφή σε έναν τόπο, μια χώρα ή μια προηγούμενη κατάσταση. Συχνά συντάσσεται με nach + Dativ για χώρες και πόλεις χωρίς άρθρο ή με in + Akkusativ για κλειστό χώρο.",
     "examples": [
       {
         "de": "Nach vielen Jahren kehrte sie nach Griechenland zurück.",
-        "el": "Ύστερα από πολλά χρόνια επέστρεψε στην Ελλάδα."
+        "el": "Ύστερα από πολλά χρόνια επέστρεψε στην Ελλάδα.",
+        "en": "After many years, she returned to Greece.",
+        "target": "kehrte"
       },
       {
         "de": "Er möchte bald zu seiner Familie zurückkehren.",
-        "el": "Θέλει σύντομα να επιστρέψει στην οικογένειά του."
+        "el": "Θέλει σύντομα να επιστρέψει στην οικογένειά του.",
+        "en": "He wants to return to his family soon."
       }
     ],
-    "memoryHook": "Zurück δηλώνει κίνηση προς τα πίσω· zurückkehren = επιστρέφω.",
     "etymology": "Σύνθετο ρήμα από zurück και kehren (στρέφομαι, επιστρέφω). Το zurück είναι χωριζόμενο πρόθημα.",
     "funFact": "Στον Perfekt σχηματίζεται με sein: ist zurückgekehrt.",
     "synonyms": [
@@ -40262,18 +40272,18 @@
         "native place"
       ]
     },
-    "usage": "Δηλώνει τον τόπο καταγωγής ή τον τόπο με τον οποίο κάποιος αισθάνεται βαθιά συνδεδεμένος. Δεν ταυτίζεται πάντα με τη χώρα υπηκοότητας.",
     "examples": [
       {
         "de": "Viele Menschen vermissen ihre Heimat.",
-        "el": "Πολλοί άνθρωποι νοσταλγούν την πατρίδα τους."
+        "el": "Πολλοί άνθρωποι νοσταλγούν την πατρίδα τους.",
+        "en": "Many people miss their homeland."
       },
       {
         "de": "In Österreich hat sie eine neue Heimat gefunden.",
-        "el": "Στην Αυστρία βρήκε μια νέα πατρίδα."
+        "el": "Στην Αυστρία βρήκε μια νέα πατρίδα.",
+        "en": "She has found a new home in Austria."
       }
     ],
-    "memoryHook": "Heimat είναι ο τόπος όπου αισθάνεσαι ότι ανήκεις.",
     "etymology": "Προέρχεται από παλαιότερες γερμανικές μορφές που συνδέονται με το Heim (σπίτι) και το επίθημα -at.",
     "funFact": "Η Heimat μπορεί να είναι ένας τόπος, μια περιοχή ή ακόμη και μια κοινότητα, όχι αποκλειστικά μια χώρα.",
     "synonyms": [
@@ -40333,18 +40343,18 @@
         "nationality"
       ]
     },
-    "usage": "Δηλώνει τη νομική ιδιότητα του πολίτη ενός κράτους και τα δικαιώματα και τις υποχρεώσεις που απορρέουν από αυτή. Συνήθης έκφραση: die Staatsbürgerschaft annehmen.",
     "examples": [
       {
         "de": "Sie hat die österreichische Staatsbürgerschaft angenommen.",
-        "el": "Απέκτησε την αυστριακή υπηκοότητα."
+        "el": "Απέκτησε την αυστριακή υπηκοότητα.",
+        "en": "She acquired Austrian citizenship."
       },
       {
         "de": "Die Staatsbürgerschaft ist mit bestimmten Rechten verbunden.",
-        "el": "Η υπηκοότητα συνδέεται με συγκεκριμένα δικαιώματα."
+        "el": "Η υπηκοότητα συνδέεται με συγκεκριμένα δικαιώματα.",
+        "en": "Citizenship comes with certain rights."
       }
     ],
-    "memoryHook": "Staat = κράτος, Bürger = πολίτης, Bürgerschaft = ιδιότητα του πολίτη.",
     "etymology": "Σύνθετη λέξη από Staat (κράτος) και Bürgerschaft (ιδιότητα ή σύνολο πολιτών), που προέρχεται από Bürger.",
     "funFact": "Στη νομική γλώσσα η Staatsbürgerschaft διακρίνεται από την απλή κατοικία σε μια χώρα.",
     "synonyms": [
@@ -40404,18 +40414,18 @@
         "ethnic German resettler"
       ]
     },
-    "usage": "Ειδικός γερμανικός νομικός και ιστορικός όρος για άτομα γερμανικής καταγωγής που εγκαταστάθηκαν στη Γερμανία, κυρίως από χώρες της Ανατολικής Ευρώπης και της πρώην Σοβιετικής Ένωσης, βάσει σχετικών νομοθετικών ρυθμίσεων.",
     "examples": [
       {
         "de": "Viele Spätaussiedler kamen in den 1990er-Jahren nach Deutschland.",
-        "el": "Πολλοί επαναπατρισθέντες γερμανικής καταγωγής ήρθαν στη Γερμανία τη δεκαετία του 1990."
+        "el": "Πολλοί επαναπατρισθέντες γερμανικής καταγωγής ήρθαν στη Γερμανία τη δεκαετία του 1990.",
+        "en": "Many ethnic German resettlers came to Germany in the 1990s."
       },
       {
         "de": "Die Spätaussiedlerin erhielt Unterstützung bei der Integration.",
-        "el": "Η γυναίκα γερμανικής καταγωγής που επαναπατρίστηκε έλαβε υποστήριξη για την ένταξή της."
+        "el": "Η γυναίκα γερμανικής καταγωγής που επαναπατρίστηκε έλαβε υποστήριξη για την ένταξή της.",
+        "en": "The woman resettler of German descent received support with integration."
       }
     ],
-    "memoryHook": "Spät + Aussiedler: άτομο που εγκαθίσταται στη Γερμανία σε μεταγενέστερη περίοδο, λόγω γερμανικής καταγωγής.",
     "etymology": "Σύνθετη λέξη από spät (αργά, μεταγενέστερα) και Aussiedler, από το aussiedeln (μετεγκαθιστώ ή εγκαθίσταμαι σε άλλη περιοχή).",
     "funFact": "Ο όρος έχει συγκεκριμένη νομική σημασία στη Γερμανία και δεν είναι γενικό συνώνυμο του μετανάστη.",
     "synonyms": [],
@@ -40476,18 +40486,19 @@
         "to dismantle"
       ]
     },
-    "usage": "Ως χωριζόμενο ρήμα σημαίνει κυρίως ξεκινώ ή αναχωρώ. Μπορεί επίσης να σημαίνει παραβιάζω/ανοίγω κάτι με δύναμη ή, μεταφορικά, ανατρέπω παγιωμένες δομές. Κλίση: bricht auf, brach auf, ist aufgebrochen.",
     "examples": [
       {
         "de": "Wir brechen morgen früh nach Wien auf.",
-        "el": "Αναχωρούμε αύριο νωρίς για τη Βιέννη."
+        "el": "Αναχωρούμε αύριο νωρίς για τη Βιέννη.",
+        "en": "We are setting off for Vienna early tomorrow.",
+        "target": "brechen"
       },
       {
         "de": "Die Polizei musste die Tür aufbrechen.",
-        "el": "Η αστυνομία χρειάστηκε να παραβιάσει την πόρτα."
+        "el": "Η αστυνομία χρειάστηκε να παραβιάσει την πόρτα.",
+        "en": "The police had to break the door open."
       }
     ],
-    "memoryHook": "Aufbrechen μπορεί να σημαίνει ξεκινώ για κάπου ή ανοίγω κάτι με δύναμη.",
     "etymology": "Σύνθετο χωριζόμενο ρήμα από auf- και brechen (σπάζω). Η σημασία της αναχώρησης συνδέεται μεταφορικά με το ξεκίνημα μιας πορείας.",
     "funFact": "Για την αναχώρηση χρησιμοποιείται με sein στον Perfekt: ist aufgebrochen. Για το άνοιγμα μιας πόρτας χρησιμοποιείται με haben: hat die Tür aufgebrochen.",
     "synonyms": [
@@ -40551,18 +40562,18 @@
         "fugitive"
       ]
     },
-    "usage": "Δηλώνει άτομο που εγκαταλείπει τον τόπο διαμονής του εξαιτίας πολέμου, δίωξης ή σοβαρού κινδύνου. Στη νομική γλώσσα η ιδιότητα του αναγνωρισμένου πρόσφυγα έχει συγκεκριμένα κριτήρια.",
     "examples": [
       {
         "de": "Viele Flüchtlinge suchen Schutz in anderen Ländern.",
-        "el": "Πολλοί πρόσφυγες αναζητούν προστασία σε άλλες χώρες."
+        "el": "Πολλοί πρόσφυγες αναζητούν προστασία σε άλλες χώρες.",
+        "en": "Many refugees seek protection in other countries."
       },
       {
         "de": "Die Flüchtlinge erhielten Unterstützung bei ihrer Ankunft.",
-        "el": "Οι πρόσφυγες έλαβαν υποστήριξη κατά την άφιξή τους."
+        "el": "Οι πρόσφυγες έλαβαν υποστήριξη κατά την άφιξή τους.",
+        "en": "The refugees received support upon their arrival."
       }
     ],
-    "memoryHook": "Flüchtling συνδέεται με fliehen, δηλαδή φεύγω για να σωθώ.",
     "etymology": "Παράγεται από το ρήμα fliehen με το επίθημα -ling, που σχηματίζει ουσιαστικά για πρόσωπα.",
     "funFact": "Στη γερμανική δημόσια συζήτηση ο όρος Flüchtling χρησιμοποιείται ευρέως, ενώ σε επίσημα νομικά κείμενα συναντάται και το Geflüchtete.",
     "synonyms": [
@@ -40621,18 +40632,18 @@
         "to feel comfortable"
       ]
     },
-    "usage": "Περιγράφει το αίσθημα οικειότητας και ασφάλειας σε έναν τόπο ή μέσα σε μια ομάδα. Δεν αναφέρεται απαραίτητα στην πραγματική κατοικία.",
     "examples": [
       {
         "de": "In meiner neuen Stadt fühle ich mich schon zu Hause.",
-        "el": "Στη νέα μου πόλη αισθάνομαι ήδη σαν στο σπίτι μου."
+        "el": "Στη νέα μου πόλη αισθάνομαι ήδη σαν στο σπίτι μου.",
+        "en": "I already feel at home in my new city."
       },
       {
         "de": "Bei dieser Familie habe ich mich sofort zu Hause gefühlt.",
-        "el": "Σε αυτή την οικογένεια ένιωσα αμέσως οικεία."
+        "el": "Σε αυτή την οικογένεια ένιωσα αμέσως οικεία.",
+        "en": "I felt at home with this family right away."
       }
     ],
-    "memoryHook": "Η έκφραση δεν σημαίνει ότι βρίσκομαι στο σπίτι μου, αλλά ότι νιώθω σαν να είμαι.",
     "etymology": "Σταθερή έκφραση με το ρήμα fühlen (αισθάνομαι) και το zu Hause (στο σπίτι).",
     "funFact": "Το zu Hause γράφεται χωριστά όταν δηλώνει τον τόπο κατοικίας ή το αίσθημα του σπιτιού.",
     "synonyms": [
@@ -40698,18 +40709,18 @@
         "acquaintance"
       ]
     },
-    "usage": "Δηλώνει την επικοινωνία ή τη σχέση μεταξύ ανθρώπων. Η έκφραση Kontakt nach + Dativ χρησιμοποιείται για επαφή με ανθρώπους ή τόπους σε άλλη χώρα ή περιοχή.",
     "examples": [
       {
         "de": "Sie hat heute keinen Kontakt mehr nach Bosnien.",
-        "el": "Σήμερα δεν έχει πια επαφή με τη Βοσνία."
+        "el": "Σήμερα δεν έχει πια επαφή με τη Βοσνία.",
+        "en": "She is no longer in contact with Bosnia."
       },
       {
         "de": "Der Kontakt zu alten Freunden ist wichtig.",
-        "el": "Η επαφή με παλιούς φίλους είναι σημαντική."
+        "el": "Η επαφή με παλιούς φίλους είναι σημαντική.",
+        "en": "Keeping in touch with old friends is important."
       }
     ],
-    "memoryHook": "Kontakt halten = διατηρώ επαφή.",
     "etymology": "Προέρχεται από το λατινικό contactus, από το contingere (αγγίζω, έρχομαι σε επαφή).",
     "funFact": "Στα γερμανικά χρησιμοποιείται τόσο το Kontakt zu jemandem όσο και το Kontakt mit jemandem.",
     "synonyms": [
@@ -40774,18 +40785,19 @@
         "to get over"
       ]
     },
-    "usage": "Χρησιμοποιείται για την υπέρβαση δυσκολιών, φόβων, εμποδίων ή προσωπικών αδυναμιών. Κλίση: überwindet, überwand, hat überwunden.",
     "examples": [
       {
         "de": "Sie musste viele Schwierigkeiten überwinden.",
-        "el": "Έπρεπε να ξεπεράσει πολλές δυσκολίες."
+        "el": "Έπρεπε να ξεπεράσει πολλές δυσκολίες.",
+        "en": "She had to overcome many difficulties."
       },
       {
         "de": "Er hat seine Angst vor dem Sprechen überwunden.",
-        "el": "Ξεπέρασε τον φόβο του να μιλά."
+        "el": "Ξεπέρασε τον φόβο του να μιλά.",
+        "en": "He overcame his fear of speaking.",
+        "target": "überwunden"
       }
     ],
-    "memoryHook": "Überwinden = περνώ πάνω από ένα εμπόδιο και το ξεπερνώ.",
     "etymology": "Σχηματίζεται από το πρόθημα über- και το παλαιότερο ρήμα winden (στρέφω, περιστρέφω). Η σημερινή σημασία είναι μεταφορική.",
     "funFact": "Το Partizip II είναι überwunden, χωρίς ge-, επειδή το über- είναι αχώριστο πρόθημα σε αυτό το ρήμα.",
     "synonyms": [
@@ -40849,18 +40861,18 @@
         "custom"
       ]
     },
-    "usage": "Δηλώνει συνήθειες, αξίες, πρακτικές ή τελετουργίες που μεταδίδονται μέσα στον χρόνο από γενιά σε γενιά.",
     "examples": [
       {
         "de": "In meiner Familie gibt es viele alte Traditionen.",
-        "el": "Στην οικογένειά μου υπάρχουν πολλές παλιές παραδόσεις."
+        "el": "Στην οικογένειά μου υπάρχουν πολλές παλιές παραδόσεις.",
+        "en": "There are many old traditions in my family."
       },
       {
         "de": "Die Tradition wird von Generation zu Generation weitergegeben.",
-        "el": "Η παράδοση μεταδίδεται από γενιά σε γενιά."
+        "el": "Η παράδοση μεταδίδεται από γενιά σε γενιά.",
+        "en": "The tradition is passed down from generation to generation."
       }
     ],
-    "memoryHook": "Tradition είναι κάτι που παραδίδεται από τις προηγούμενες γενιές.",
     "etymology": "Προέρχεται από το λατινικό traditio (παράδοση, μεταβίβαση), από το tradere (παραδίδω).",
     "funFact": "Η λέξη συνδέεται ιστορικά με την ιδέα της μεταβίβασης γνώσης, πρακτικών και εθίμων.",
     "synonyms": [
@@ -40923,18 +40935,18 @@
         "to observe"
       ]
     },
-    "usage": "Σημαίνει φροντίζω ανθρώπους ή πράγματα, αλλά και διατηρώ ενεργά σχέσεις, συνήθειες και παραδόσεις. Η έκφραση Traditionen pflegen σημαίνει διατηρώ και συνεχίζω τις παραδόσεις.",
     "examples": [
       {
         "de": "Viele Familien pflegen ihre Traditionen.",
-        "el": "Πολλές οικογένειες διατηρούν τις παραδόσεις τους."
+        "el": "Πολλές οικογένειες διατηρούν τις παραδόσεις τους.",
+        "en": "Many families maintain their traditions."
       },
       {
         "de": "Sie pflegt den Kontakt zu ihren Freunden.",
-        "el": "Διατηρεί την επαφή με τους φίλους της."
+        "el": "Διατηρεί την επαφή με τους φίλους της.",
+        "en": "She keeps in touch with her friends."
       }
     ],
-    "memoryHook": "Pflegen δεν σημαίνει μόνο φροντίζω κάποιον, αλλά και διατηρώ κάτι ζωντανό.",
     "etymology": "Προέρχεται από παλαιότερες γερμανικές μορφές που συνδέονται με τη φροντίδα και τη μέριμνα.",
     "funFact": "Στα γερμανικά λέμε Beziehungen pflegen και Kontakte pflegen για τη διατήρηση σχέσεων και επαφών.",
     "synonyms": [
@@ -40997,18 +41009,18 @@
         "offspring"
       ]
     },
-    "usage": "Δηλώνει άτομο που κατάγεται από κάποιον πρόγονο ή ανήκει σε μεταγενέστερη γενιά. Είναι το αντίθετο του Vorfahr.",
     "examples": [
       {
         "de": "Die Nachfahren der Einwanderer leben heute in vielen Ländern.",
-        "el": "Οι απόγονοι των μεταναστών ζουν σήμερα σε πολλές χώρες."
+        "el": "Οι απόγονοι των μεταναστών ζουν σήμερα σε πολλές χώρες.",
+        "en": "The descendants of the immigrants live in many countries today."
       },
       {
         "de": "Sie ist eine Nachfahrin einer bekannten Familie.",
-        "el": "Είναι απόγονος μιας γνωστής οικογένειας."
+        "el": "Είναι απόγονος μιας γνωστής οικογένειας.",
+        "en": "She is a descendant of a well-known family."
       }
     ],
-    "memoryHook": "Nach- δηλώνει αυτό που έρχεται μετά· Nachfahren είναι όσοι έρχονται μετά τους προγόνους.",
     "etymology": "Σύνθετη λέξη από nach- (μετά) και fahren. Η σημερινή σημασία δηλώνει εκείνους που ακολουθούν στη γενεαλογική γραμμή.",
     "funFact": "Συχνά χρησιμοποιείται στον πληθυντικό Nachfahren, ενώ Nachkommen είναι επίσης πολύ συνηθισμένο.",
     "synonyms": [
@@ -41073,18 +41085,18 @@
         "safety"
       ]
     },
-    "usage": "Δηλώνει την προστασία από κίνδυνο, απειλή ή βλάβη. Χρησιμοποιείται σε εκφράσεις όπως Schutz finden, unter Schutz stehen και Schutz bieten.",
     "examples": [
       {
         "de": "Die Flüchtlinge suchen Schutz vor Gewalt.",
-        "el": "Οι πρόσφυγες αναζητούν προστασία από τη βία."
+        "el": "Οι πρόσφυγες αναζητούν προστασία από τη βία.",
+        "en": "The refugees are seeking protection from violence."
       },
       {
         "de": "Kinder brauchen Schutz und Sicherheit.",
-        "el": "Τα παιδιά χρειάζονται προστασία και ασφάλεια."
+        "el": "Τα παιδιά χρειάζονται προστασία και ασφάλεια.",
+        "en": "Children need protection and security."
       }
     ],
-    "memoryHook": "Schutz finden = βρίσκω προστασία ή καταφύγιο.",
     "etymology": "Προέρχεται από το γερμανικό ρήμα schützen (προστατεύω), που συνδέεται με παλαιότερες γερμανικές μορφές με τη σημασία της κάλυψης και της προστασίας.",
     "funFact": "Το ουσιαστικό εμφανίζεται σε πολλές σύνθετες λέξεις, όπως Datenschutz και Umweltschutz.",
     "synonyms": [
@@ -41150,18 +41162,18 @@
         "to feel that one belongs"
       ]
     },
-    "usage": "Περιγράφει το αίσθημα ότι κάποιος έχει εξοικειωθεί με έναν τόπο και αισθάνεται ότι ανήκει σε αυτόν. Είναι κοντά στο sich zu Hause fühlen, με έμφαση στην οικειότητα και το αίσθημα του ανήκειν.",
     "examples": [
       {
         "de": "Nach einigen Jahren fühlte sie sich in Österreich heimisch.",
-        "el": "Ύστερα από μερικά χρόνια ένιωθε στην Αυστρία σαν να ήταν στον τόπο της."
+        "el": "Ύστερα από μερικά χρόνια ένιωθε στην Αυστρία σαν να ήταν στον τόπο της.",
+        "en": "After a few years, she felt at home in Austria."
       },
       {
         "de": "Es dauert manchmal lange, bis man sich in einer neuen Umgebung heimisch fühlt.",
-        "el": "Μερικές φορές χρειάζεται πολύς χρόνος μέχρι να νιώσει κανείς οικεία σε ένα νέο περιβάλλον."
+        "el": "Μερικές φορές χρειάζεται πολύς χρόνος μέχρι να νιώσει κανείς οικεία σε ένα νέο περιβάλλον.",
+        "en": "It sometimes takes a long time to feel at home in a new environment."
       }
     ],
-    "memoryHook": "Heimisch συνδέεται με το Heim και τη Heimat: οικείος, σαν στο σπίτι ή στην πατρίδα.",
     "etymology": "Παράγεται από το Heim (σπίτι) με το επίθημα -isch, που σχηματίζει επίθετα.",
     "funFact": "Η έκφραση χρησιμοποιείται συχνά σε συζητήσεις για ένταξη και μετανάστευση.",
     "synonyms": [
@@ -41224,18 +41236,18 @@
         "native inhabitant"
       ]
     },
-    "usage": "Ουσιαστικοποιημένο επίθετο που δηλώνει άτομο που κατάγεται ή ζει από παλιά σε μια συγκεκριμένη περιοχή. Κλίνεται όπως το επίθετο: ein Einheimischer, eine Einheimische, die Einheimischen.",
     "examples": [
       {
         "de": "Die Einheimischen kennen die besten Wege.",
-        "el": "Οι ντόπιοι γνωρίζουν τα καλύτερα μονοπάτια."
+        "el": "Οι ντόπιοι γνωρίζουν τα καλύτερα μονοπάτια.",
+        "en": "The locals know the best routes."
       },
       {
         "de": "Als Einheimische kann sie viele Tipps geben.",
-        "el": "Ως ντόπια μπορεί να δώσει πολλές συμβουλές."
+        "el": "Ως ντόπια μπορεί να δώσει πολλές συμβουλές.",
+        "en": "As a local, she can offer many tips."
       }
     ],
-    "memoryHook": "Einheimisch = από τον ίδιο τόπο, από το ίδιο Heim.",
     "etymology": "Σύνθετο επίθετο από ein- και heimisch. Ουσιαστικοποιείται με κεφαλαίο αρχικό γράμμα.",
     "funFact": "Το Einheimische μπορεί να αναφέρεται τόσο σε άνδρες όσο και σε γυναίκες, ανάλογα με το άρθρο και την κατάληξη.",
     "synonyms": [
@@ -41301,18 +41313,18 @@
         "to forge"
       ]
     },
-    "usage": "Κυριολεκτικά σημαίνει δένω κόμπο. Μεταφορικά χρησιμοποιείται σε εκφράσεις όπως Kontakte knüpfen και Beziehungen knüpfen, δηλαδή δημιουργώ νέες επαφές ή σχέσεις.",
     "examples": [
       {
         "de": "Auf der Veranstaltung konnte sie viele neue Kontakte knüpfen.",
-        "el": "Στην εκδήλωση μπόρεσε να δημιουργήσει πολλές νέες επαφές."
+        "el": "Στην εκδήλωση μπόρεσε να δημιουργήσει πολλές νέες επαφές.",
+        "en": "At the event, she was able to make many new contacts."
       },
       {
         "de": "Die beiden Familien haben enge Beziehungen geknüpft.",
-        "el": "Οι δύο οικογένειες ανέπτυξαν στενές σχέσεις."
+        "el": "Οι δύο οικογένειες ανέπτυξαν στενές σχέσεις.",
+        "en": "The two families formed close ties."
       }
     ],
-    "memoryHook": "Όπως δένω δύο άκρες με κόμπο, έτσι μεταφορικά συνδέω ανθρώπους.",
     "etymology": "Προέρχεται από παλαιότερες γερμανικές μορφές που δήλωναν το δέσιμο και τον σχηματισμό κόμπου.",
     "funFact": "Η φράση Kontakte knüpfen είναι πολύ συχνή σε επαγγελματικά και κοινωνικά συμφραζόμενα.",
     "synonyms": [
@@ -41378,18 +41390,18 @@
         "to impart"
       ]
     },
-    "usage": "Σημαίνει διδάσκω κάτι σε κάποιον. Συντάσσεται με Dativ για το πρόσωπο και Akkusativ για αυτό που διδάσκεται: jemandem etwas beibringen. Κλίση: bringt bei, brachte bei, hat beigebracht.",
     "examples": [
       {
         "de": "Meine Mutter hat mir Griechisch beigebracht.",
-        "el": "Η μητέρα μου μού έμαθε ελληνικά."
+        "el": "Η μητέρα μου μού έμαθε ελληνικά.",
+        "en": "My mother taught me Greek."
       },
       {
         "de": "Kannst du mir beibringen, wie man das macht?",
-        "el": "Μπορείς να μου μάθεις πώς γίνεται αυτό;"
+        "el": "Μπορείς να μου μάθεις πώς γίνεται αυτό;",
+        "en": "Can you teach me how to do that?"
       }
     ],
-    "memoryHook": "Jemandem etwas beibringen: διδάσκω κάτι σε κάποιον.",
     "etymology": "Σύνθετο χωριζόμενο ρήμα από bei- και bringen (φέρνω). Η σημασία του εξελίχθηκε προς το μεταφέρω γνώση σε κάποιον.",
     "funFact": "Στην πρόταση Ich bringe es dir bei, το bei μπαίνει στο τέλος επειδή το ρήμα είναι χωριζόμενο.",
     "synonyms": [
@@ -41451,18 +41463,18 @@
         "to abandon"
       ]
     },
-    "usage": "Δηλώνει ότι κάποιος φεύγει και αφήνει πίσω του ανθρώπους, αντικείμενα ή μια προηγούμενη ζωή. Κλίση: lässt zurück, ließ zurück, hat zurückgelassen.",
     "examples": [
       {
         "de": "Viele Menschen mussten ihre Häuser und ihr Eigentum zurücklassen.",
-        "el": "Πολλοί άνθρωποι αναγκάστηκαν να αφήσουν πίσω τα σπίτια και την περιουσία τους."
+        "el": "Πολλοί άνθρωποι αναγκάστηκαν να αφήσουν πίσω τα σπίτια και την περιουσία τους.",
+        "en": "Many people had to leave their homes and possessions behind."
       },
       {
         "de": "Sie wollte ihre Familie nicht zurücklassen.",
-        "el": "Δεν ήθελε να αφήσει πίσω την οικογένειά της."
+        "el": "Δεν ήθελε να αφήσει πίσω την οικογένειά της.",
+        "en": "She did not want to leave her family behind."
       }
     ],
-    "memoryHook": "Zurück = πίσω, lassen = αφήνω: αφήνω κάτι πίσω μου.",
     "etymology": "Σύνθετο χωριζόμενο ρήμα από zurück και lassen.",
     "funFact": "Συχνά χρησιμοποιείται σε αφηγήσεις προσφυγιάς και μετανάστευσης για όσα αναγκάζεται κάποιος να εγκαταλείψει.",
     "synonyms": [
@@ -41527,18 +41539,18 @@
         "today"
       ]
     },
-    "usage": "Αναφέρεται στη σύγχρονη εποχή και χρησιμοποιείται για να συγκρίνει το παρόν με το παρελθόν.",
     "examples": [
       {
         "de": "Heutzutage leben viele Menschen in mehreren Ländern.",
-        "el": "Σήμερα πολλοί άνθρωποι ζουν σε περισσότερες από μία χώρες."
+        "el": "Σήμερα πολλοί άνθρωποι ζουν σε περισσότερες από μία χώρες.",
+        "en": "Nowadays, many people live in more than one country."
       },
       {
         "de": "Heutzutage ist es einfacher, mit Menschen im Ausland in Kontakt zu bleiben.",
-        "el": "Στις μέρες μας είναι ευκολότερο να διατηρεί κανείς επαφή με ανθρώπους στο εξωτερικό."
+        "el": "Στις μέρες μας είναι ευκολότερο να διατηρεί κανείς επαφή με ανθρώπους στο εξωτερικό.",
+        "en": "Nowadays, it is easier to stay in touch with people abroad."
       }
     ],
-    "memoryHook": "Heutzutage = στη σημερινή εποχή, σε αντίθεση με früher.",
     "etymology": "Σχηματίστηκε από heute (σήμερα) και Tage (ημέρες), με την παλαιότερη σημασία των ημερών που διανύουμε.",
     "funFact": "Συχνά τοποθετείται στην αρχή της πρότασης και τότε το ρήμα ακολουθεί αμέσως: Heutzutage leben viele Menschen ...",
     "synonyms": [
@@ -41599,18 +41611,19 @@
         "to help bring about"
       ]
     },
-    "usage": "Σημαίνει ότι κάποιος ή κάτι βοηθά να επιτευχθεί ένα αποτέλεσμα. Συντάσσεται με zu + Dativ. Κλίση: trägt bei, trug bei, hat beigetragen.",
     "examples": [
       {
         "de": "Bildung trägt zu einer besseren Zukunft bei.",
-        "el": "Η εκπαίδευση συμβάλλει σε ένα καλύτερο μέλλον."
+        "el": "Η εκπαίδευση συμβάλλει σε ένα καλύτερο μέλλον.",
+        "en": "Education contributes to a better future.",
+        "target": "trägt"
       },
       {
         "de": "Jeder kann zum Erfolg des Projekts beitragen.",
-        "el": "Ο καθένας μπορεί να συμβάλει στην επιτυχία του έργου."
+        "el": "Ο καθένας μπορεί να συμβάλει στην επιτυχία του έργου.",
+        "en": "Everyone can contribute to the project's success."
       }
     ],
-    "memoryHook": "Zu + Dativ: zu einer Lösung, zu einem Erfolg, zu einer Verbesserung beitragen.",
     "etymology": "Σύνθετο χωριζόμενο ρήμα από bei- και tragen (φέρω). Κυριολεκτικά προσθέτω κάτι σε ένα σύνολο.",
     "funFact": "Το Partizip II είναι beigetragen. Η πρόθεση zu απαιτεί πάντα Dativ.",
     "synonyms": [
@@ -41674,18 +41687,18 @@
         "national"
       ]
     },
-    "usage": "Δηλώνει άτομο που έχει τη νομική ιδιότητα του πολίτη ενός κράτους και απολαμβάνει τα σχετικά δικαιώματα και υποχρεώσεις.",
     "examples": [
       {
         "de": "Jeder Staatsbürger hat bestimmte Rechte und Pflichten.",
-        "el": "Κάθε πολίτης έχει συγκεκριμένα δικαιώματα και υποχρεώσεις."
+        "el": "Κάθε πολίτης έχει συγκεκριμένα δικαιώματα και υποχρεώσεις.",
+        "en": "Every citizen has specific rights and responsibilities."
       },
       {
         "de": "Die Staatsbürgerinnen können an der Wahl teilnehmen.",
-        "el": "Οι πολίτισσες μπορούν να συμμετέχουν στις εκλογές."
+        "el": "Οι πολίτισσες μπορούν να συμμετέχουν στις εκλογές.",
+        "en": "Women citizens can take part in the election."
       }
     ],
-    "memoryHook": "Staat + Bürger = πολίτης ενός κράτους.",
     "etymology": "Σύνθετη λέξη από Staat (κράτος) και Bürger (πολίτης), με το Bürger να συνδέεται ιστορικά με το Burg (κάστρο/οχυρωμένος οικισμός).",
     "funFact": "Η λέξη Staatsbürger αναφέρεται στη νομική ιδιότητα του πολίτη, ενώ Einwohner δηλώνει απλώς τον κάτοικο μιας περιοχής.",
     "synonyms": [
@@ -41752,18 +41765,18 @@
         "to be due to"
       ]
     },
-    "usage": "Με τοπική σημασία δηλώνει πού βρίσκεται κάτι και συντάσσεται με Dativ όταν δηλώνεται στατική θέση. Με αφηρημένη σημασία δηλώνει πού έγκειται η αιτία ή η ουσία ενός ζητήματος: Die Ursache liegt in ... Κλίση: liegt, lag, hat gelegen.",
     "examples": [
       {
         "de": "Die Ursache des Problems liegt in der Vergangenheit.",
-        "el": "Η αιτία του προβλήματος βρίσκεται στο παρελθόν."
+        "el": "Η αιτία του προβλήματος βρίσκεται στο παρελθόν.",
+        "en": "The cause of the problem lies in the past."
       },
       {
         "de": "Die Stadt liegt in einem schönen Tal.",
-        "el": "Η πόλη βρίσκεται σε μια όμορφη κοιλάδα."
+        "el": "Η πόλη βρίσκεται σε μια όμορφη κοιλάδα.",
+        "en": "The city is situated in a beautiful valley."
       }
     ],
-    "memoryHook": "Liegen in + Dativ δηλώνει στατική θέση ή το σημείο στο οποίο έγκειται κάτι.",
     "etymology": "Προέρχεται από παλαιότερες γερμανικές μορφές που δήλωναν την κατάκλιση ή την τοποθέτηση σε οριζόντια θέση. Η αφηρημένη σημασία εξελίχθηκε από την έννοια του «βρίσκομαι».",
     "funFact": "Το liegen είναι ισχυρό ρήμα: liegt, lag, hat gelegen. Διακρίνεται από το legen, που δηλώνει τοποθετώ κάτι.",
     "synonyms": [
@@ -41798,6 +41811,918 @@
       {
         "word": "die Grundlage",
         "meaning": "θεμέλιο, βάση"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-12-01"
+  },
+  {
+    "word": "verraten",
+    "type": "Verb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "προδίδω",
+        "αποκαλύπτω",
+        "μαρτυρώ, φανερώνω ένα μυστικό"
+      ],
+      "english": [
+        "to betray",
+        "to reveal",
+        "to give away"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er hat seinen besten Freund verraten.",
+        "el": "Πρόδωσε τον καλύτερό του φίλο.",
+        "en": "He betrayed his best friend."
+      },
+      {
+        "de": "Bitte verrate niemandem mein Geheimnis.",
+        "el": "Σε παρακαλώ, μην αποκαλύψεις σε κανέναν το μυστικό μου.",
+        "en": "Please do not reveal my secret to anyone."
+      },
+      {
+        "de": "Sein Gesicht verriet seine Enttäuschung.",
+        "el": "Το πρόσωπό του φανέρωνε την απογοήτευσή του.",
+        "en": "His face revealed his disappointment."
+      }
+    ],
+    "etymology": "Σχηματίζεται από το αχώριστο πρόθημα ver- και το ρήμα raten. Ιστορικά, το παλαιό γερμανικό rātan συνδεόταν με την παροχή συμβουλής ή την ερμηνεία. Η σημερινή σημασία του verraten έχει εξελιχθεί προς την αποκάλυψη και την προδοσία. Το ver- εδώ δεν έχει τη σημασία της αποτυχίας που εμφανίζεται σε άλλα ρήματα.",
+    "funFact": "Η φράση Das verrät schon alles χρησιμοποιείται όταν μια λεπτομέρεια αποκαλύπτει από μόνη της όσα χρειάζεται να γνωρίζουμε.",
+    "synonyms": [
+      "preisgeben",
+      "offenbaren",
+      "betrügen"
+    ],
+    "antonyms": [
+      "verschweigen",
+      "verbergen",
+      "bewahren"
+    ],
+    "exercise": {
+      "sentence": "Er hat mir das Geheimnis ______.",
+      "answer": "verraten"
+    },
+    "tags": [
+      "Kommunikation",
+      "Vertrauen",
+      "Geheimnisse",
+      "Emotionen"
+    ],
+    "stem": "rat",
+    "prefixFamily": [
+      {
+        "word": "raten",
+        "meaning": "συμβουλεύω ή μαντεύω"
+      },
+      {
+        "word": "erraten",
+        "meaning": "μαντεύω σωστά, βρίσκω με εικασία"
+      },
+      {
+        "word": "beraten",
+        "meaning": "συμβουλεύω, παρέχω συμβουλές"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-12-01"
+  },
+  {
+    "word": "wahlweise",
+    "type": "Adverb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κατ' επιλογή",
+        "εναλλακτικά",
+        "είτε το ένα είτε το άλλο, ανάλογα με την επιλογή"
+      ],
+      "english": [
+        "optionally",
+        "alternatively",
+        "as an option"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie können wahlweise bar oder mit Karte bezahlen.",
+        "el": "Μπορείτε να πληρώσετε είτε με μετρητά είτε με κάρτα.",
+        "en": "You can pay either in cash or by card."
+      },
+      {
+        "de": "Das Zimmer ist wahlweise mit Frühstück oder Halbpension buchbar.",
+        "el": "Το δωμάτιο μπορεί να κρατηθεί κατ' επιλογή με πρωινό ή ημιδιατροφή.",
+        "en": "The room can be booked with either breakfast or half board."
+      }
+    ],
+    "etymology": "Σχηματίζεται από το ουσιαστικό die Wahl και το επίθημα -weise, το οποίο δημιουργεί επιρρήματα που δηλώνουν τρόπο ή οπτική. Το Wahl προέρχεται από το παλαιό υψηλογερμανικό wala και συνδέεται με την επιλογή.",
+    "funFact": "Το επίθημα -weise εμφανίζεται σε πολλά γερμανικά επιρρήματα, όπως beispielsweise (για παράδειγμα) και teilweise (εν μέρει).",
+    "synonyms": [
+      "wahlfrei",
+      "alternativ",
+      "gegebenenfalls"
+    ],
+    "antonyms": [
+      "verpflichtend",
+      "zwingend"
+    ],
+    "exercise": {
+      "sentence": "Sie können ______ zwischen zwei Menüs wählen.",
+      "answer": "wahlweise"
+    },
+    "tags": [
+      "Auswahl",
+      "Alltag",
+      "Möglichkeiten",
+      "Kommunikation"
+    ],
+    "stem": "wahl",
+    "prefixFamily": [
+      {
+        "word": "auswählen",
+        "meaning": "επιλέγω ανάμεσα σε διάφορες δυνατότητες"
+      },
+      {
+        "word": "abwählen",
+        "meaning": "καταψηφίζω ή αφαιρώ μια επιλογή"
+      },
+      {
+        "word": "die Wahlfreiheit",
+        "meaning": "ελευθερία επιλογής"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-12-01"
+  },
+  {
+    "word": "sich aufhalten",
+    "type": "Verb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "βρίσκομαι, παραμένω σε έναν τόπο",
+        "καθυστερώ κάποιον ή κάτι",
+        "απασχολούμαι με κάτι, ασχολούμαι"
+      ],
+      "english": [
+        "to stay",
+        "to be located",
+        "to delay",
+        "to occupy oneself with"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Während meines Aufenthalts in Wien hielt ich mich oft im Stadtzentrum auf.",
+        "el": "Κατά τη διάρκεια της παραμονής μου στη Βιέννη βρισκόμουν συχνά στο κέντρο της πόλης.",
+        "en": "During my stay in Vienna, I often spent time in the city center.",
+        "target": "hielt"
+      },
+      {
+        "de": "Wir dürfen uns nicht zu lange aufhalten.",
+        "el": "Δεν πρέπει να καθυστερήσουμε πολύ.",
+        "en": "We must not stay too long."
+      },
+      {
+        "de": "Der Regen hielt uns nicht davon ab, spazieren zu gehen.",
+        "el": "Η βροχή δεν μας εμπόδισε να πάμε βόλτα.",
+        "en": "The rain did not stop us from going for a walk."
+      }
+    ],
+    "etymology": "Σύνθετο ρήμα από το auf- και το halten. Το halten προέρχεται από το παλαιό υψηλογερμανικό haltan και συνδέεται με την έννοια του κρατώ. Το aufhalten απέκτησε διαφορετικές σημασίες, όπως σταματώ, καθυστερώ και παραμένω σε έναν τόπο.",
+    "funFact": "Το ουσιαστικό der Aufenthalt σημαίνει παραμονή ή διαμονή και χρησιμοποιείται πολύ συχνά σε επίσημα και καθημερινά συμφραζόμενα, π.χ. Aufenthaltstitel (τίτλος διαμονής).",
+    "synonyms": [
+      "sich befinden",
+      "verweilen",
+      "bleiben"
+    ],
+    "antonyms": [
+      "weitergehen",
+      "abreisen",
+      "fortfahren"
+    ],
+    "exercise": {
+      "sentence": "Wo hältst du dich gerade ______?",
+      "answer": "auf"
+    },
+    "tags": [
+      "Aufenthalt",
+      "Orte",
+      "Alltag",
+      "Trennbare Verben"
+    ],
+    "stem": "halt",
+    "prefixFamily": [
+      {
+        "word": "anhalten",
+        "meaning": "σταματώ ή διαρκώ"
+      },
+      {
+        "word": "behalten",
+        "meaning": "κρατώ, διατηρώ"
+      },
+      {
+        "word": "enthalten",
+        "meaning": "περιέχω"
+      },
+      {
+        "word": "verhalten",
+        "meaning": "συμπεριφέρομαι"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-12-01"
+  },
+  {
+    "word": "das Stammlokal",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Stammlokale",
+    "meaning": {
+      "greek": [
+        "στέκι",
+        "το συνηθισμένο μαγαζί ή εστιατόριο που επισκέπτεται κανείς τακτικά"
+      ],
+      "english": [
+        "regular place",
+        "favorite local pub",
+        "usual restaurant"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Dieses Café ist seit Jahren unser Stammlokal.",
+        "el": "Αυτό το καφέ είναι εδώ και χρόνια το στέκι μας.",
+        "en": "This café has been our regular hangout for years."
+      },
+      {
+        "de": "Nach der Arbeit treffen wir uns oft in unserem Stammlokal.",
+        "el": "Μετά τη δουλειά συναντιόμαστε συχνά στο στέκι μας.",
+        "en": "After work, we often meet at our usual place."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από der Stamm και das Lokal. Το Stamm ανάγεται στο παλαιό υψηλογερμανικό stam και αρχικά δήλωνε τον κορμό ή τον κορμό ενός δέντρου, ενώ αργότερα απέκτησε σημασίες όπως οικογενειακή καταγωγή και σταθερή ομάδα. Το Lokal προέρχεται μέσω γαλλικών από το λατινικό localis, σχετικό με τον τόπο.",
+    "funFact": "Η λέξη Stamm- χρησιμοποιείται σε σύνθετα που δηλώνουν κάτι σταθερό ή τακτικό, όπως Stammkunde (μόνιμος πελάτης) και Stammgast (τακτικός επισκέπτης).",
+    "synonyms": [
+      "das Stammlokal",
+      "das Lieblingslokal",
+      "die Stammkneipe"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Jeden Freitag treffen wir uns in unserem ______.",
+      "answer": "Stammlokal"
+    },
+    "tags": [
+      "Gastronomie",
+      "Freizeit",
+      "Soziale Kontakte",
+      "Alltag"
+    ],
+    "stem": "stamm",
+    "prefixFamily": [
+      {
+        "word": "der Stammgast",
+        "meaning": "τακτικός πελάτης ή επισκέπτης"
+      },
+      {
+        "word": "der Stammkunde",
+        "meaning": "μόνιμος πελάτης"
+      },
+      {
+        "word": "die Stammkneipe",
+        "meaning": "το συνηθισμένο στέκι σε μπαρ ή ταβέρνα"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-12-01"
+  },
+  {
+    "word": "Heiratsantrag machen",
+    "type": "Verb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κάνω πρόταση γάμου",
+        "ζητώ κάποιον σε γάμο"
+      ],
+      "english": [
+        "to propose marriage",
+        "to make a marriage proposal"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er hat seiner Freundin einen Heiratsantrag gemacht.",
+        "el": "Έκανε πρόταση γάμου στην κοπέλα του.",
+        "en": "He proposed to his girlfriend."
+      },
+      {
+        "de": "Sie möchte ihm an einem besonderen Ort einen Heiratsantrag machen.",
+        "el": "Θέλει να του κάνει πρόταση γάμου σε ένα ξεχωριστό μέρος.",
+        "en": "She wants to propose to him in a special place."
+      }
+    ],
+    "etymology": "Το Heiratsantrag είναι σύνθετο ουσιαστικό από die Heirat και der Antrag. Το Heirat προέρχεται από το παλαιό υψηλογερμανικό hīrāt, που δήλωνε τον γάμο ή τη συζυγική ένωση. Το Antrag σχηματίζεται από το an- και το ουσιαστικό Antrag, που συνδέεται με το ρήμα beantragen και το tragen.",
+    "funFact": "Στα γερμανικά η πρόταση γάμου εκφράζεται με το jemanden um die Hand bitten ή με το jemandem einen Heiratsantrag machen.",
+    "synonyms": [
+      "jemanden um die Hand bitten",
+      "einen Heiratsantrag stellen"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Er möchte seiner Freundin einen Heiratsantrag ______.",
+      "answer": "machen"
+    },
+    "tags": [
+      "Beziehungen",
+      "Liebe",
+      "Partnerschaft",
+      "Feste"
+    ],
+    "stem": "heirat",
+    "prefixFamily": [
+      {
+        "word": "heiraten",
+        "meaning": "παντρεύομαι"
+      },
+      {
+        "word": "die Heirat",
+        "meaning": "ο γάμος ως πράξη σύναψης γάμου"
+      },
+      {
+        "word": "verheiratet",
+        "meaning": "παντρεμένος"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-12-01"
+  },
+  {
+    "word": "die Rutsche",
+    "type": "Nomen",
+    "cefr": "A2",
+    "article": "die",
+    "plural": "die Rutschen",
+    "meaning": {
+      "greek": [
+        "τσουλήθρα",
+        "ολισθητήρας",
+        "κεκλιμένη επιφάνεια για ολίσθηση"
+      ],
+      "english": [
+        "slide",
+        "chute",
+        "sliding surface"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Kinder spielen auf der Rutsche.",
+        "el": "Τα παιδιά παίζουν στην τσουλήθρα.",
+        "en": "The children are playing on the slide."
+      },
+      {
+        "de": "Die Pakete werden über eine Rutsche transportiert.",
+        "el": "Τα δέματα μεταφέρονται μέσω ενός ολισθητήρα.",
+        "en": "The packages are transported along a chute."
+      }
+    ],
+    "etymology": "Συνδέεται μορφολογικά με το ρήμα rutschen, που σημαίνει γλιστρώ ή ολισθαίνω. Η λέξη ανήκει στην ίδια λεξική οικογένεια με το ουσιαστικό der Rutsch.",
+    "funFact": "Στην καθημερινή γερμανική γλώσσα χρησιμοποιείται η έκφραση einen guten Rutsch wünschen, ιδιαίτερα πριν από την Πρωτοχρονιά, με την ευχή για ομαλή μετάβαση στο νέο έτος.",
+    "synonyms": [
+      "die Kinderrutsche",
+      "der Gleitschacht"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Die Kinder rutschen auf der ______.",
+      "answer": "Rutsche"
+    },
+    "tags": [
+      "Freizeit",
+      "Kinder",
+      "Spielplatz",
+      "Alltag"
+    ],
+    "stem": "rutsch",
+    "prefixFamily": [
+      {
+        "word": "rutschen",
+        "meaning": "γλιστρώ, ολισθαίνω"
+      },
+      {
+        "word": "der Rutsch",
+        "meaning": "η ολίσθηση, η γρήγορη μετακίνηση"
+      },
+      {
+        "word": "ausrutschen",
+        "meaning": "γλιστρώ και χάνω την ισορροπία μου"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-12-01"
+  },
+  {
+    "word": "bummeln",
+    "type": "Verb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κάνω βόλτα χωρίς βιασύνη",
+        "περιφέρομαι χαλαρά",
+        "χαζεύω στις βιτρίνες",
+        "καθυστερώ, χρονοτριβώ"
+      ],
+      "english": [
+        "to stroll",
+        "to wander around",
+        "to window-shop",
+        "to dawdle"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Am Samstag bummeln wir durch die Altstadt.",
+        "el": "Το Σάββατο κάνουμε χαλαρή βόλτα στην παλιά πόλη.",
+        "en": "On Saturday, we are strolling through the old town."
+      },
+      {
+        "de": "Sie bummelt gerne durch die Geschäfte.",
+        "el": "Της αρέσει να χαζεύει στα καταστήματα.",
+        "en": "She enjoys browsing the shops."
+      },
+      {
+        "de": "Beeil dich, du darfst heute nicht bummeln!",
+        "el": "Βιάσου, σήμερα δεν πρέπει να καθυστερείς!",
+        "en": "Hurry up, you must not dawdle today!"
+      }
+    ],
+    "etymology": "Η ακριβής ιστορική προέλευση του bummeln δεν είναι απολύτως σαφής. Στη σύγχρονη γερμανική γλώσσα δηλώνει χαλαρή μετακίνηση ή αργοπορία.",
+    "funFact": "Η έκφραση einen Stadtbummel machen σημαίνει κάνω βόλτα στην πόλη, συχνά με στάσεις σε καταστήματα και καφέ.",
+    "synonyms": [
+      "schlendern",
+      "spazieren",
+      "trödeln"
+    ],
+    "antonyms": [
+      "eilen",
+      "sich beeilen",
+      "hetzen"
+    ],
+    "exercise": {
+      "sentence": "Am Wochenende gehen wir durch die Stadt ______.",
+      "answer": "bummeln"
+    },
+    "tags": [
+      "Freizeit",
+      "Einkaufen",
+      "Stadt",
+      "Alltag"
+    ],
+    "stem": "bummel",
+    "prefixFamily": [
+      {
+        "word": "der Bummel",
+        "meaning": "η χαλαρή βόλτα"
+      },
+      {
+        "word": "der Stadtbummel",
+        "meaning": "η βόλτα στην πόλη"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-12-01"
+  },
+  {
+    "word": "die Gasse",
+    "type": "Nomen",
+    "cefr": "A2",
+    "article": "die",
+    "plural": "die Gassen",
+    "meaning": {
+      "greek": [
+        "στενό δρομάκι",
+        "σοκάκι",
+        "μικρός και συχνά στενός δρόμος"
+      ],
+      "english": [
+        "narrow street",
+        "alley",
+        "lane"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Wir spazierten durch die engen Gassen der Altstadt.",
+        "el": "Περπατήσαμε στα στενά σοκάκια της παλιάς πόλης.",
+        "en": "We walked through the narrow alleyways of the old town."
+      },
+      {
+        "de": "In dieser kleinen Gasse gibt es viele traditionelle Geschäfte.",
+        "el": "Σε αυτό το μικρό σοκάκι υπάρχουν πολλά παραδοσιακά καταστήματα.",
+        "en": "There are many traditional shops in this little alley."
+      }
+    ],
+    "etymology": "Προέρχεται από το παλαιό υψηλογερμανικό gazza, το οποίο δήλωνε στενό δρόμο ή πέρασμα. Η λέξη συνδέεται ιστορικά με παλαιότερες γερμανικές μορφές που περιέγραφαν στενούς χώρους διέλευσης.",
+    "funFact": "Η λέξη Gasse εμφανίζεται συχνά σε ονομασίες δρόμων στη Γερμανία και στην Αυστρία, ιδιαίτερα σε ιστορικά κέντρα πόλεων.",
+    "synonyms": [
+      "die Gasse",
+      "der Durchgang",
+      "die Seitenstraße"
+    ],
+    "antonyms": [
+      "die Hauptstraße",
+      "die Allee"
+    ],
+    "exercise": {
+      "sentence": "Die kleinen Cafés liegen in einer engen ______.",
+      "answer": "Gasse"
+    },
+    "tags": [
+      "Stadt",
+      "Orte",
+      "Architektur",
+      "Reisen"
+    ],
+    "stem": "gass",
+    "prefixFamily": [
+      {
+        "word": "das Gässchen",
+        "meaning": "το μικρό σοκάκι"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-12-01"
+  },
+  {
+    "word": "die Leitung",
+    "type": "Nomen",
+    "cefr": "B1",
+    "article": "die",
+    "plural": "die Leitungen",
+    "meaning": {
+      "greek": [
+        "διεύθυνση",
+        "διοίκηση",
+        "ηγεσία",
+        "σωλήνας",
+        "αγωγός",
+        "γραμμή τηλεφώνου ή ηλεκτρικού ρεύματος"
+      ],
+      "english": [
+        "management",
+        "leadership",
+        "direction",
+        "pipe",
+        "cable",
+        "line"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Veranstaltung steht unter der Leitung einer erfahrenen Managerin.",
+        "el": "Η εκδήλωση βρίσκεται υπό τη διεύθυνση μιας έμπειρης μάνατζερ.",
+        "en": "The event is under the direction of an experienced manager."
+      },
+      {
+        "de": "Die Wasserleitung muss repariert werden.",
+        "el": "Ο σωλήνας νερού πρέπει να επισκευαστεί.",
+        "en": "The water pipe needs to be repaired.",
+        "target": "Wasserleitung"
+      },
+      {
+        "de": "Die Telefonleitung ist gerade besetzt.",
+        "el": "Η τηλεφωνική γραμμή είναι αυτή τη στιγμή κατειλημμένη.",
+        "en": "The phone line is busy right now.",
+        "target": "Telefonleitung"
+      }
+    ],
+    "etymology": "Παράγεται από το ρήμα leiten με το επίθημα -ung, το οποίο σχηματίζει ουσιαστικά που δηλώνουν πράξη, διαδικασία ή αποτέλεσμα. Το leiten ανάγεται στο παλαιό υψηλογερμανικό lītan και συνδέεται με την έννοια της καθοδήγησης.",
+    "funFact": "Η φράση unter der Leitung von χρησιμοποιείται ευρέως σε επαγγελματικά και ακαδημαϊκά περιβάλλοντα για να δηλώσει ποιος έχει την ευθύνη ή τον συντονισμό.",
+    "synonyms": [
+      "die Führung",
+      "die Leitungsebene",
+      "die Direktion"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das Projekt steht unter der ______ von Frau Müller.",
+      "answer": "Leitung"
+    },
+    "tags": [
+      "Beruf",
+      "Management",
+      "Technik",
+      "Kommunikation"
+    ],
+    "stem": "leit",
+    "prefixFamily": [
+      {
+        "word": "leiten",
+        "meaning": "καθοδηγώ, διευθύνω"
+      },
+      {
+        "word": "anleiten",
+        "meaning": "καθοδηγώ κάποιον βήμα προς βήμα"
+      },
+      {
+        "word": "ableiten",
+        "meaning": "παράγω, συνάγω ή εκτρέπω"
+      },
+      {
+        "word": "einleiten",
+        "meaning": "εισάγω, ξεκινώ μια διαδικασία"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-12-01"
+  },
+  {
+    "word": "ablegen",
+    "type": "Verb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "βγάζω ή αφαιρώ ένα ρούχο",
+        "ακουμπώ ή αποθέτω κάτι",
+        "δίνω ή εξετάζομαι σε εξέταση",
+        "αποβάλλω μια συνήθεια ή συμπεριφορά"
+      ],
+      "english": [
+        "to take off",
+        "to put down",
+        "to take an exam",
+        "to give up a habit"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bitte legen Sie Ihren Mantel ab.",
+        "el": "Παρακαλώ, βγάλτε το παλτό σας.",
+        "en": "Please take off your coat.",
+        "target": "legen"
+      },
+      {
+        "de": "Sie hat die Prüfung erfolgreich abgelegt.",
+        "el": "Έδωσε με επιτυχία τις εξετάσεις.",
+        "en": "She passed the exam."
+      },
+      {
+        "de": "Er hat diese schlechte Gewohnheit abgelegt.",
+        "el": "Έχει αποβάλει αυτή την κακή συνήθεια.",
+        "en": "He has given up this bad habit."
+      }
+    ],
+    "etymology": "Σύνθετο χωριζόμενο ρήμα από το πρόθημα ab- και το ρήμα legen (τοποθετώ, βάζω). Οι επιμέρους σημασίες έχουν εξελιχθεί από την ιδέα του να αφήνω ή να απομακρύνω κάτι.",
+    "funFact": "Η έκφραση eine Prüfung ablegen είναι καθιερωμένος τρόπος να πούμε ότι κάποιος δίνει ή συμμετέχει σε εξετάσεις.",
+    "synonyms": [
+      "ausziehen",
+      "niederlegen",
+      "absolvieren"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Sie hat gestern ihre letzte Prüfung ______.",
+      "answer": "abgelegt"
+    },
+    "tags": [
+      "Alltag",
+      "Kleidung",
+      "Prüfung",
+      "Gewohnheiten"
+    ],
+    "stem": "leg",
+    "prefixFamily": [
+      {
+        "word": "legen",
+        "meaning": "τοποθετώ, βάζω"
+      },
+      {
+        "word": "anlegen",
+        "meaning": "τοποθετώ ή δημιουργώ"
+      },
+      {
+        "word": "auflegen",
+        "meaning": "ακουμπώ πάνω ή τοποθετώ"
+      },
+      {
+        "word": "niederlegen",
+        "meaning": "αποθέτω, καταθέτω"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-12-01"
+  },
+  {
+    "word": "hetzen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "τρέχω βιαστικά",
+        "βιάζω κάποιον",
+        "υποκινώ εναντίον κάποιου"
+      ],
+      "english": [
+        "to rush",
+        "to hurry someone",
+        "to incite"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ich musste zum Bahnhof hetzen.",
+        "el": "Αναγκάστηκα να τρέξω βιαστικά προς τον σταθμό.",
+        "en": "I had to rush to the train station."
+      },
+      {
+        "de": "Die Medien sollten nicht gegen bestimmte Gruppen hetzen.",
+        "el": "Τα μέσα ενημέρωσης δεν θα πρέπει να υποκινούν εχθρότητα εναντίον συγκεκριμένων ομάδων.",
+        "en": "The media should not incite hostility against certain groups."
+      }
+    ],
+    "etymology": "Το hetzen ανάγεται σε παλαιότερη γερμανική χρήση με σημασίες όπως κυνηγώ ή καταδιώκω. Σήμερα έχει και τη μεταφορική σημασία της υποκίνησης εχθρότητας.",
+    "funFact": "Το sich hetzen lassen σημαίνει αφήνω τους άλλους ή τις περιστάσεις να με πιέζουν να βιαστώ.",
+    "synonyms": [
+      "eilen",
+      "antreiben",
+      "aufwiegeln"
+    ],
+    "antonyms": [
+      "beruhigen",
+      "entschleunigen"
+    ],
+    "exercise": {
+      "sentence": "Wegen des knappen Zeitplans mussten wir zum Zug ______.",
+      "answer": "hetzen"
+    },
+    "tags": [
+      "Zeitdruck",
+      "Bewegung",
+      "Kommunikation"
+    ],
+    "stem": "hetz",
+    "prefixFamily": [
+      {
+        "word": "die Hetze",
+        "meaning": "η βιασύνη ή η υποκίνηση"
+      },
+      {
+        "word": "der Hetzer",
+        "meaning": "ο υποκινητής"
+      },
+      {
+        "word": "aufhetzen",
+        "meaning": "υποκινώ εναντίον κάποιου"
+      }
+    ],
+    "learning": {
+      "confidence": 0,
+      "timesSeen": 0,
+      "timesCorrect": 0,
+      "nextReview": 0
+    },
+    "dateAdded": "2026-12-01"
+  },
+  {
+    "word": "die Sicht",
+    "type": "Nomen",
+    "cefr": "B1",
+    "article": "die",
+    "plural": "die Sichten",
+    "meaning": {
+      "greek": [
+        "η θέα",
+        "η ορατότητα",
+        "η άποψη",
+        "η οπτική"
+      ],
+      "english": [
+        "view",
+        "visibility",
+        "opinion",
+        "perspective"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Von hier aus hat man eine schöne Sicht auf die Berge.",
+        "el": "Από εδώ έχει κανείς όμορφη θέα στα βουνά.",
+        "en": "From here, you have a beautiful view of the mountains."
+      },
+      {
+        "de": "Aus meiner Sicht war die Entscheidung richtig.",
+        "el": "Κατά τη γνώμη μου, η απόφαση ήταν σωστή.",
+        "en": "From my point of view, the decision was right."
+      }
+    ],
+    "etymology": "Συνδέεται με το ρήμα sehen (βλέπω) και δηλώνει τόσο την πράξη ή δυνατότητα της όρασης όσο και μια οπτική ή άποψη.",
+    "funFact": "Η φράση aus meiner Sicht χρησιμοποιείται συχνά για να δηλώσει προσωπική άποψη.",
+    "synonyms": [
+      "der Blick",
+      "die Perspektive",
+      "die Ansicht"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Aus meiner ______ ist der Vorschlag sinnvoll.",
+      "answer": "Sicht"
+    },
+    "tags": [
+      "Wahrnehmung",
+      "Meinung",
+      "Kommunikation"
+    ],
+    "stem": "sicht",
+    "prefixFamily": [
+      {
+        "word": "sehen",
+        "meaning": "βλέπω"
+      },
+      {
+        "word": "die Aussicht",
+        "meaning": "η θέα, η προοπτική"
+      },
+      {
+        "word": "sichtbar",
+        "meaning": "ορατός"
+      },
+      {
+        "word": "die Einsicht",
+        "meaning": "η κατανόηση, η διορατικότητα"
       }
     ],
     "learning": {

@@ -8,6 +8,8 @@ import {
   now,
   secureRandom,
   trueShuffle,
+  type DailyPlanStepId,
+  type PracticeScope,
   type ProgressMeta,
   type Word,
 } from "@/core";
@@ -33,6 +35,9 @@ export const HEUTE_LERNEN_GOAL_OPTIONS = [10, 15, 20] as const;
 export const HEUTE_LERNEN_DEFAULT_WORDS = 15;
 export const HEUTE_LERNEN_BONUS_STEP = 10;
 export const HEUTE_LERNEN_MAX_WORDS = HEUTE_LERNEN_DEFAULT_WORDS;
+export const HEUTE_LERNEN_WAVE_SIZE = 15;
+export const DAILY_REVIEW_CAP = 12;
+export const DAILY_MASTERY_BOOST_CAP = 6;
 
 export type HeuteLernenPlan = {
   maxWords: number;
@@ -90,6 +95,8 @@ export function sortWordsByReviewPriority(
       }
       if (sched.stage === "retention_ready") return 20;
       if (sched.stage === "needs_criteria") return 25;
+      // Open-ended mastery step window: more overdue words sort first, ahead of retention_ready (20)
+      return Math.max(0, 15 - (sched.elapsedInWindow ?? 0));
     }
     return 100 + Math.min(10, Number(w?.learning?.confidence ?? 0));
   };
@@ -222,11 +229,9 @@ export function getHeuteLernenPlan(
   const scheduledDue: Word[] = [];
   const inProgress: Word[] = [];
   const unworked: Word[] = [];
-  let addedTodayTotal = 0;
 
   for (const w of active) {
     const addedToday = isAddedToday(w, todayDay, todayIso);
-    if (addedToday) addedTodayTotal++;
     if (isMasteredToday(w, nowTs)) {
       completedToday.push(w);
     } else if (addedToday) {
@@ -242,7 +247,9 @@ export function getHeuteLernenPlan(
     }
   }
 
-  const effectiveCap = Math.max(cap, addedTodayTotal);
+  // Strictly respect the learner's chosen daily word cap (10 / 15 / 20 + explicit bonus).
+  // Words added today still sort FIRST in priority, but never inflate a 15-word session into 50+ words.
+  const effectiveCap = cap;
 
   const urgencyOf = (w: Word): number => {
     const sched = masteryScheduleState(w, nowTs);
@@ -250,6 +257,7 @@ export function getHeuteLernenPlan(
       if (sched.daysLeftInWindow !== null) return sched.daysLeftInWindow;
       if (sched.stage === "retention_ready") return 20;
       if (sched.stage === "needs_criteria") return 25;
+      return Math.max(0, 15 - (sched.elapsedInWindow ?? 0));
     }
     return 100 + Math.min(10, Number(w?.learning?.confidence ?? 0));
   };
@@ -528,4 +536,236 @@ export function nextStreak(meta: Partial<ProgressMeta>): { streak: number; lastP
     streak = meta.lastPlayDate === dateStr(now() - DAY) ? streak + 1 : 1;
   }
   return { streak, lastPlayDate: today };
+}
+
+export type DailyStudyPlanStepStatus = "done" | "active" | "locked";
+
+export interface DailyStudyPlanStep {
+  id: DailyPlanStepId;
+  words: Word[];
+  remaining: Word[];
+  completedCount: number;
+  totalCount: number;
+  estMin: number;
+  done: boolean;
+  status: DailyStudyPlanStepStatus;
+  optional?: boolean;
+}
+
+export interface DailyStudyPlan {
+  focusScope: PracticeScope;
+  focusCategoryId: string | null;
+  focusLabel: string;
+  hasLearnedWords: boolean;
+  heutePlan: HeuteLernenPlan;
+  eligibleFocusCount: number;
+  canAddBonus: boolean;
+  reviews: DailyStudyPlanStep;
+  newWords: DailyStudyPlanStep;
+  masteryBoost: DailyStudyPlanStep;
+  nextStep: DailyPlanStepId | "complete";
+  completedSteps: number;
+  totalSteps: number;
+  totalEstMin: number;
+  remainingEstMin: number;
+  pace: {
+    wordsPerDay: number;
+    baselineMin: number;
+    focusRemainingWords: number;
+    focusDaysEst: number;
+    b2RemainingWords: number;
+    b2DaysEst: number;
+    b2WeeksEst: number;
+  };
+}
+
+export interface BuildDailyStudyPlanInput {
+  allVocab: Word[];
+  b2Vocab: Word[];
+  focusVocab: Word[];
+  focusScope: PracticeScope;
+  focusCategoryId?: string | null;
+  focusLabel: string;
+  meta: ProgressMeta;
+  nowTs?: number;
+}
+
+/**
+ * Builds the structured ~20-minute Daily Study Plan:
+ *   Step 1: Spaced reviews (up to 12 due words across B2 or All, open mastery windows first)
+ *   Step 2: Focused new/in-progress words (strictly capped at dailyGoal, addedToday first)
+ *   Step 3: Quick Mastery Boost (up to 6 words closest to Mastery, 1 active exercise each)
+ * plus live timeline estimates for finishing the active module and full B2 deck.
+ */
+export function buildDailyStudyPlan(input: BuildDailyStudyPlanInput): DailyStudyPlan {
+  const nowTs = input.nowTs ?? Date.now();
+  const dailyGoal = resolveDailyWordGoal(input.meta, nowTs);
+  const allActive = (Array.isArray(input.allVocab) ? input.allVocab : []).filter(
+    (w) => w && !w.queued,
+  );
+  const b2Active = (Array.isArray(input.b2Vocab) ? input.b2Vocab : []).filter(
+    (w) => w && !w.queued,
+  );
+  const focusActive = (Array.isArray(input.focusVocab) ? input.focusVocab : []).filter(
+    (w) => w && !w.queued,
+  );
+
+  // Reviews and Mastery Boost pull from all B2 when studying B2 (so Module 1 is reviewed
+  // while learning Module 2), or from all vocabulary when scope is "all".
+  const reviewPoolSource =
+    input.focusScope === "b2" && b2Active.length > 0 ? b2Active : allActive;
+  const hasLearnedWords = reviewPoolSource.some(
+    (w) => !isKnownOrAcquired(w) && hasWorkedOnWord(w),
+  );
+
+  // Step 1: Due spaced reviews (up to DAILY_REVIEW_CAP = 12)
+  const dueAll = sortWordsByReviewPriority(
+    reviewPoolSource.filter((w) => isScheduledReviewDue(w, nowTs)),
+    nowTs,
+  );
+  const dueRemaining = dueAll.filter((w) => !isMasteredToday(w, nowTs)).slice(0, DAILY_REVIEW_CAP);
+  const dueCompletedToday = reviewPoolSource.filter(
+    (w) =>
+      !isKnownOrAcquired(w) &&
+      hasWorkedOnWord(w) &&
+      isMasteredToday(w, nowTs) &&
+      isScheduledReviewDue(w, nowTs),
+  );
+  const reviewTotal = dueRemaining.length + dueCompletedToday.length;
+  const reviewDone = reviewTotal > 0 && dueRemaining.length === 0;
+  const reviewStatus: DailyStudyPlanStepStatus =
+    reviewTotal === 0 ? "locked" : reviewDone ? "done" : "active";
+  const reviewEstMin =
+    dueRemaining.length === 0 ? 0 : Math.max(2, Math.round(dueRemaining.length * 0.45));
+  const reviewsStep: DailyStudyPlanStep = {
+    id: "reviews",
+    words: [...dueCompletedToday, ...dueRemaining],
+    remaining: dueRemaining,
+    completedCount: dueCompletedToday.length,
+    totalCount: reviewTotal,
+    estMin: reviewEstMin,
+    done: reviewDone,
+    status: reviewStatus,
+    optional: reviewTotal === 0,
+  };
+
+  // Step 2: New & active-focus words (strictly capped at dailyGoal.effectiveGoal)
+  const heutePlan = getHeuteLernenPlan(focusActive, nowTs, dailyGoal.effectiveGoal);
+  const eligibleFocusCount = focusActive.filter(
+    (w) =>
+      !isKnownOrAcquired(w) &&
+      (isMasteredToday(w, nowTs) || !mastery(w).mastered || isScheduledReviewDue(w, nowTs)),
+  ).length;
+  const canAddBonus =
+    heutePlan.remaining.length === 0 &&
+    heutePlan.words.length > 0 &&
+    heutePlan.words.length < eligibleFocusCount;
+  const newWordsDone = heutePlan.words.length > 0 && heutePlan.remaining.length === 0;
+  const newWordsStatus: DailyStudyPlanStepStatus =
+    heutePlan.words.length === 0 ? "locked" : newWordsDone ? "done" : "active";
+  const newWordsEstMin =
+    heutePlan.remaining.length === 0
+      ? 0
+      : Math.max(3, Math.round(heutePlan.remaining.length * 0.75));
+  const newWordsStep: DailyStudyPlanStep = {
+    id: "newWords",
+    words: heutePlan.words,
+    remaining: heutePlan.remaining,
+    completedCount: heutePlan.completed.length,
+    totalCount: heutePlan.words.length,
+    estMin: newWordsEstMin,
+    done: newWordsDone,
+    status: newWordsStatus,
+  };
+
+  // Step 3: Quick Mastery Boost (up to DAILY_MASTERY_BOOST_CAP = 6 words closest to Mastery)
+  const todayStr = dateStr(nowTs);
+  const didTestToday = (input.meta?.sessionLogs || []).some(
+    (l) => l && l.date === todayStr && l.kind === "test",
+  );
+  const masteryPool = getMasteryTestPool(reviewPoolSource, nowTs);
+  const boostCandidates = [
+    ...sortWordsByReviewPriority(masteryPool.inWindow, nowTs),
+    ...[...masteryPool.dueOrInProgress].sort(
+      (a, b) => masteryReadinessScore(b) - masteryReadinessScore(a),
+    ),
+  ];
+  const seenBoost = new Set<string>();
+  const boostWords: Word[] = [];
+  for (const w of boostCandidates) {
+    if (boostWords.length >= DAILY_MASTERY_BOOST_CAP) break;
+    const key = String(w.id || normalizedWord(w.word));
+    if (seenBoost.has(key)) continue;
+    seenBoost.add(key);
+    boostWords.push(w);
+  }
+  const boostDone = boostWords.length > 0 && didTestToday;
+  const boostStatus: DailyStudyPlanStepStatus =
+    boostWords.length === 0 ? "locked" : boostDone ? "done" : "active";
+  const boostEstMin =
+    boostStatus !== "active" ? 0 : Math.max(2, Math.round(boostWords.length * 0.5));
+  const masteryBoostStep: DailyStudyPlanStep = {
+    id: "masteryBoost",
+    words: boostWords,
+    remaining: boostStatus === "active" ? boostWords : [],
+    completedCount: boostDone ? boostWords.length : 0,
+    totalCount: boostWords.length,
+    estMin: boostEstMin,
+    done: boostDone,
+    status: boostStatus,
+    optional: boostWords.length === 0,
+  };
+
+  const activeSteps = [reviewsStep, newWordsStep, masteryBoostStep].filter(
+    (s) => s.status !== "locked",
+  );
+  const completedSteps = activeSteps.filter((s) => s.done).length;
+  const totalSteps = Math.max(1, activeSteps.length);
+
+  let nextStep: DailyPlanStepId | "complete" = "complete";
+  if (reviewsStep.remaining.length > 0) nextStep = "reviews";
+  else if (newWordsStep.remaining.length > 0) nextStep = "newWords";
+  else if (masteryBoostStep.remaining.length > 0) nextStep = "masteryBoost";
+
+  const focusRemainingWords = focusActive.filter(
+    (w) => !isKnownOrAcquired(w) && !mastery(w).mastered,
+  ).length;
+  const b2RemainingWords = b2Active.filter(
+    (w) => !isKnownOrAcquired(w) && !mastery(w).mastered,
+  ).length;
+  const wordsPerDay = dailyGoal.baseGoal;
+  const baselineMin = wordsPerDay === 10 ? 12 : wordsPerDay === 20 ? 25 : 20;
+  const focusDaysEst =
+    focusRemainingWords > 0 ? Math.max(1, Math.ceil(focusRemainingWords / wordsPerDay)) : 0;
+  const b2DaysEst =
+    b2RemainingWords > 0 ? Math.max(1, Math.ceil(b2RemainingWords / wordsPerDay)) : 0;
+  const b2WeeksEst = b2DaysEst > 0 ? Math.max(1, Math.ceil(b2DaysEst / 7)) : 0;
+  const remainingEstMin = reviewsStep.estMin + newWordsStep.estMin + masteryBoostStep.estMin;
+
+  return {
+    focusScope: input.focusScope,
+    focusCategoryId: input.focusCategoryId ?? null,
+    focusLabel: input.focusLabel,
+    hasLearnedWords,
+    heutePlan,
+    eligibleFocusCount,
+    canAddBonus,
+    reviews: reviewsStep,
+    newWords: newWordsStep,
+    masteryBoost: masteryBoostStep,
+    nextStep,
+    completedSteps,
+    totalSteps,
+    totalEstMin: Math.max(remainingEstMin, baselineMin),
+    remainingEstMin,
+    pace: {
+      wordsPerDay,
+      baselineMin,
+      focusRemainingWords,
+      focusDaysEst,
+      b2RemainingWords,
+      b2DaysEst,
+      b2WeeksEst,
+    },
+  };
 }

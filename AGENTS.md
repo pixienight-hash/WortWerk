@@ -14,3 +14,4 @@
 - Keep source-audit artifacts in `public/audit` and distinguish verified available files from history-only references; missing corpora must never be invented.
 - Resolve word-family membership from explicit existing family lists at display time, without mutating stored vocabulary; this makes family access bidirectional while preserving backups and learning state.
 - The Families tab derives its catalogue from current vocabulary and reuses the existing family/member sheets; sorting remains view-only so stored learning data stays unchanged.
+- To import new B2 Module JSON files into the seed vocabulary cleanly in one step, run `npm run import:module -- "<Module Name>" <json-file1> [json-file2 ...]` (supports `--dry-run` and `--no-module`). It deduplicates against `src/data/vocab-seed.json`, auto-populates split separable verb `target` fields when needed, and writes `src/data/b2-module*-seed.json`, which `b2-categories.ts` auto-discovers via `import.meta.glob`.

@@ -49,20 +49,171 @@ export function compareTyped(input: any, target: any): "empty" | "exact" | "near
   return "wrong";
 }
 
+interface AnswerVariant {
+  text: string;
+  article: string;
+}
+
+function cleanLemmaAnnotations(raw: string): string {
+  return String(raw || "")
+    .trim()
+    .replace(/\s*\([^)]*\)\s*/g, " ")
+    .replace(/\s*\+\s*(?:dat|akk|gen|nom)\.?(?=\s|$|[.,;)])/gi, "")
+    .replace(/\s+/g, " ")
+    .replace(/[.,;:!?]+$/g, "")
+    .trim();
+}
+
+export function expandWordAnswerVariants(w: Word): AnswerVariant[] {
+  const raw = String(w?.word || "").trim();
+  if (!raw) return [];
+  const rawArtField = String(w?.article || "").trim().toLowerCase();
+  const singleFallbackArt = /^(der|die|das)$/.test(rawArtField) ? rawArtField : "";
+
+  const out: AnswerVariant[] = [];
+  const seen = new Set<string>();
+  const pushVariant = (text: string, explicitArt?: string) => {
+    const cleaned = text.replace(/\s+/g, " ").trim();
+    if (!cleaned) return;
+    const art = explicitArt ?? (leadingArticleDe(cleaned) || singleFallbackArt);
+    const key = `${art}|${cleaned.toLocaleLowerCase("de")}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push({ text: cleaned, article: art });
+  };
+
+  // 1. Compound article prefix: "der/die Einheimische", "der/die Angehörige"
+  const dualArtMatch = raw.match(/^(der|die|das)\s*\/\s*(der|die|das)\s+(.+)$/i);
+  if (dualArtMatch) {
+    const a1 = dualArtMatch[1]!.toLowerCase();
+    const a2 = dualArtMatch[2]!.toLowerCase();
+    const rest = cleanLemmaAnnotations(dualArtMatch[3]!);
+    pushVariant(`${a1} ${rest}`, a1);
+    pushVariant(`${a2} ${rest}`, a2);
+    return out;
+  }
+
+  // 2. Reflexive / object pronoun slash prefix: "jdn. / sich anlügen", "sich / jdn. ..."
+  const reflSlashMatch = raw.match(/^(?:jdn\.?|jdm\.?|etw\.?)\s*\/\s*sich\s+(.+)$/i)
+    || raw.match(/^sich\s*\/\s*(?:jdn\.?|jdm\.?|etw\.?)\s+(.+)$/i);
+  if (reflSlashMatch) {
+    const rest = cleanLemmaAnnotations(reflSlashMatch[1]!);
+    pushVariant(`sich ${rest}`, "");
+    pushVariant(rest, "");
+  }
+
+  // 3. Slash-separated full gender forms: "der Gastarbeiter / die Gastarbeiterin"
+  if (raw.includes("/") && !/ob\s*\/\s*wie/i.test(raw)) {
+    const parts = raw
+      .split("/")
+      .map((p) => cleanLemmaAnnotations(p))
+      .filter((p) => p.length >= 2);
+    if (parts.length >= 2 && parts.every((p) => !/^(?:der|die|das|sich|jdn\.?|jdm\.?|etw\.?)$/i.test(p))) {
+      for (const part of parts) {
+        const partArt = leadingArticleDe(part);
+        pushVariant(part, partArt);
+      }
+    }
+  }
+
+  // 4. Clean base lemma without "(nur Sg.)" and "+ Akk./Dat./Gen."
+  const cleaned = cleanLemmaAnnotations(raw);
+  if (cleaned) {
+    const baseArt = leadingArticleDe(cleaned) || singleFallbackArt;
+    pushVariant(cleaned, baseArt);
+
+    // Also allow omitting optional trailing governing preposition on verbs/nouns/adjectives
+    // e.g. "die Begeisterung für", "zusammenhängen mit", "beitragen zu", "liegen in"
+    const withoutTrailingPrep = cleaned
+      .replace(/\s+(?:für|mit|zu|an|auf|in|über|von|nach|gegen|bei|vor)$/i, "")
+      .trim();
+    if (withoutTrailingPrep && withoutTrailingPrep !== cleaned && withoutTrailingPrep.length >= 3) {
+      pushVariant(withoutTrailingPrep, leadingArticleDe(withoutTrailingPrep) || baseArt);
+    }
+
+    // Also allow stripping leading "jdn./jdm./etw." helper pronoun
+    const withoutHelper = cleaned
+      .replace(/^(?:jdn\.?|jdm\.?|etw\.?|etwas|jemanden|jemandem)\s+/i, "")
+      .trim();
+    if (withoutHelper && withoutHelper !== cleaned) {
+      pushVariant(withoutHelper, "");
+    }
+  }
+
+  // Always allow matching original raw string as fallback
+  pushVariant(raw, leadingArticleDe(raw) || singleFallbackArt);
+  return out;
+}
+
+const STATUS_RANK: Record<string, number> = {
+  exact: 4,
+  near: 3,
+  article: 2,
+  synonym: 1,
+  wrong: 0,
+};
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function checkTyped(input: any, w: Word, allWords?: Word[]) {
   const raw = String(input || "").trim();
   if (!raw) return { status: "empty" as const };
-  const targetArt = leadingArticleDe(w.word) || String(w.article || "").toLowerCase();
   const inArt = extractLeadingGermanArticle(raw);
-  const base = compareTyped(inArt ? stripLeadingGermanArticle(raw) : raw, w.word);
-  if (base === "exact" || base === "near") {
-    if (targetArt && inArt && inArt !== targetArt) {
-      return { status: "article" as const, article: targetArt };
+  const inputCore = inArt ? stripLeadingGermanArticle(raw) : raw;
+  const variants = expandWordAnswerVariants(w);
+
+  let best:
+    | { status: "exact" }
+    | { status: "near"; note?: "article"; article?: string; matchedTarget?: string }
+    | { status: "article"; article: string }
+    | null = null;
+  let bestRank = -1;
+
+  for (const variant of variants) {
+    const base = compareTyped(inputCore, variant.text);
+    if (base !== "exact" && base !== "near") continue;
+
+    let candidate:
+      | { status: "exact" }
+      | { status: "near"; note?: "article"; article?: string; matchedTarget?: string }
+      | { status: "article"; article: string };
+    let rank: number;
+
+    if (variant.article && inArt && inArt !== variant.article) {
+      candidate = { status: "article", article: variant.article };
+      rank = STATUS_RANK.article!;
+    } else if (variant.article && !inArt) {
+      candidate = {
+        status: "near",
+        note: "article",
+        article: variant.article,
+        matchedTarget: variant.text,
+      };
+      rank = STATUS_RANK.near!;
+    } else if (base === "exact") {
+      candidate = { status: "exact" };
+      rank = STATUS_RANK.exact!;
+    } else {
+      candidate = { status: "near", matchedTarget: variant.text };
+      rank = STATUS_RANK.near!;
     }
-    if (targetArt && !inArt) return { status: "near" as const, note: "article" as const };
-    return { status: base };
+
+    if (rank > bestRank) {
+      best = candidate;
+      bestRank = rank;
+      if (rank === STATUS_RANK.exact) break;
+    }
   }
+
+  if (best) {
+    if (best.status === "near" && best.note === "article") {
+      return { status: "near" as const, note: "article" as const };
+    }
+    if (best.status === "article") {
+      return { status: "article" as const, article: best.article };
+    }
+    return { status: best.status };
+  }
+
   const key = foldGerman(coreFormDe(raw));
   const syns: string[] = w.synonyms || [];
   if (syns.some((s) => foldGerman(coreFormDe(s)) === key)) return { status: "synonym" as const };
@@ -116,15 +267,21 @@ export function diagnoseTyped(
       };
     }
     if (res.status === "near" && "note" in res && res.note === "article") {
+      const variants = expandWordAnswerVariants(w);
+      const matched = variants.find((v) => v.article && compareTyped(raw, v.text) !== "wrong");
       return {
         status: "near",
         note: "article",
         reason: "article_missing",
-        article: targetArt,
+        article: matched?.article || targetArt,
       };
     }
     if (res.status === "near") {
-      return { status: "near", reason: classifyNearReason(coreNounFormDe(raw), coreNounFormDe(w.word)) };
+      const variants = expandWordAnswerVariants(w);
+      const bestTarget =
+        variants.find((v) => compareTyped(inArt ? stripLeadingGermanArticle(raw) : raw, v.text) === "near")?.text ||
+        w.word;
+      return { status: "near", reason: classifyNearReason(coreNounFormDe(raw), coreNounFormDe(bestTarget)) };
     }
     if (res.status === "synonym") return { status: "synonym", reason: "synonym" };
     if (res.status === "exact") {
@@ -269,7 +426,17 @@ export function diagnoseTyped(
 }
 
 export function makeHint(target: string, lang: AppLang = "el"): string {
-  const t = coreForm(target);
+  const raw = String(target || "").trim();
+  let primary = raw;
+  const dualArt = raw.match(/^(?:der|die|das)\s*\/\s*(?:der|die|das)\s+(.+)$/i);
+  if (dualArt) {
+    primary = dualArt[1]!;
+  } else if (/^(?:jdn\.?|jdm\.?|etw\.?)\s*\/\s*sich\s+/i.test(raw) || /^sich\s*\/\s*(?:jdn\.?|jdm\.?|etw\.?)\s+/i.test(raw)) {
+    primary = raw.replace(/^(?:jdn\.?|jdm\.?|etw\.?)\s*\/\s*sich\s+/i, "").replace(/^sich\s*\/\s*(?:jdn\.?|jdm\.?|etw\.?)\s+/i, "");
+  } else if (raw.includes("/") && !/ob\s*\/\s*wie/i.test(raw)) {
+    primary = raw.split("/")[0]!.trim();
+  }
+  const t = coreForm(cleanLemmaAnnotations(primary));
   if (!t) return "";
   const parts = t.split(" ").map((p) => p.charAt(0) + new Array(p.length).join("_"));
   return (

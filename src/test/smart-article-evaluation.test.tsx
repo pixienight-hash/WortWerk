@@ -590,7 +590,7 @@ describe("Phase 3 — Smart Article Evaluation", () => {
       expect(info.articleCorrect).toBe(true);
     });
 
-    it("keeps article selector in FillQ context mode when only indefinite 'eine' appears ('Das war eine schwere ______.')" , () => {
+    it("does NOT force an extra Nominativ article dropdown in FillQ context mode when 'eine' already precedes the blank, unless explicitArticlePractice is enabled", () => {
       const ctx = analyzeArticleContext({
         sentence: "Das war eine schwere ______.",
         target: "Entscheidung",
@@ -604,10 +604,9 @@ describe("Phase 3 — Smart Article Evaluation", () => {
       const onRecord = vi.fn();
       wrap(<FillQ item={{ word: ENTSCHEIDUNG, type: "context" }} onRecord={onRecord} onNext={vi.fn()} />);
 
-      const selector = screen.getByRole("combobox", { name: /Άρθρο|Article/i });
-      expect(selector).toBeInTheDocument();
+      // Default context sentence does not force a separate Nominativ article selector
+      expect(screen.queryByRole("combobox", { name: /Άρθρο|Article/i })).not.toBeInTheDocument();
 
-      fireEvent.change(selector, { target: { value: "die" } });
       fireEvent.change(screen.getByRole("textbox"), { target: { value: "Entscheidung" } });
       fireEvent.click(screen.getByRole("button", { name: "OK" }));
 
@@ -619,8 +618,8 @@ describe("Phase 3 — Smart Article Evaluation", () => {
     });
   });
 
-  describe("6. Article belonging to a DIFFERENT noun (no false positive)", () => {
-    it("does NOT confuse an earlier noun's article with the target blank's article", () => {
+  describe("6. Article belonging to a DIFFERENT noun & slash-variant lemma grading", () => {
+    it("does NOT confuse an earlier noun's article with the target blank's article and only shows selector on explicitArticlePractice", () => {
       const s1 = analyzeArticleContext({
         sentence: "Der Mann sieht ______.",
         target: "Hund",
@@ -651,9 +650,58 @@ describe("Phase 3 — Smart Article Evaluation", () => {
       expect(s3.shouldEvaluateArticle).toBe(true);
       expect(s3.showArticleSelector).toBe(true);
 
-      // Verify FillQ renders the selector for "Der Mann gibt der Frau ______."
-      wrap(<FillQ item={{ word: BUCH, type: "context" }} onRecord={vi.fn()} onNext={vi.fn()} />);
+      // Verify FillQ renders the selector when explicitArticlePractice is requested
+      wrap(
+        <FillQ
+          item={{ word: BUCH, type: "context", explicitArticlePractice: true }}
+          onRecord={vi.fn()}
+          onNext={vi.fn()}
+        />,
+      );
       expect(screen.getByRole("combobox", { name: /Άρθρο|Article/i })).toBeInTheDocument();
+    });
+
+    it("accepts either gender variant for slash-separated nouns and clean base forms for annotated lemmas", () => {
+      const gastarbeiter = {
+        id: "ga-1",
+        word: "der Gastarbeiter / die Gastarbeiterin",
+        type: "Nomen",
+        article: "der / die",
+        meaning: { greek: ["ο/η φιλοξενούμενος/-η εργάτης/-τρια"] },
+      };
+      expect(diagnoseTyped("der Gastarbeiter", gastarbeiter).status).toBe("exact");
+      expect(diagnoseTyped("die Gastarbeiterin", gastarbeiter).status).toBe("exact");
+      expect(diagnoseTyped("die Gastarbeiter", gastarbeiter)).toMatchObject({
+        status: "article",
+        article: "der",
+        reason: "article_wrong",
+      });
+      expect(diagnoseTyped("der Gastarbeiterin", gastarbeiter)).toMatchObject({
+        status: "article",
+        article: "die",
+        reason: "article_wrong",
+      });
+
+      const einheimische = {
+        id: "eh-1",
+        word: "der/die Einheimische",
+        type: "Nomen",
+        article: "der / die",
+        meaning: { greek: ["ο/η ντόπιος/-α"] },
+      };
+      expect(diagnoseTyped("der Einheimische", einheimische).status).toBe("exact");
+      expect(diagnoseTyped("die Einheimische", einheimische).status).toBe("exact");
+      expect(diagnoseTyped("das Einheimische", einheimische).status).toBe("article");
+
+      const begeisterung = {
+        id: "bg-1",
+        word: "die Begeisterung (nur Sg.) für + Akk.",
+        type: "Nomen",
+        article: "die",
+        meaning: { greek: ["ο ενθουσιασμός για"] },
+      };
+      expect(diagnoseTyped("die Begeisterung", begeisterung).status).toBe("exact");
+      expect(diagnoseTyped("die Begeisterung für", begeisterung).status).toBe("exact");
     });
   });
 

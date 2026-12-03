@@ -1,4 +1,5 @@
 export * from "./model/types";
+export * from "./services/adaptive-session-scheduler";
 export * from "./services/article-evaluation";
 export * from "./services/grading";
 export * from "./services/question-builder";

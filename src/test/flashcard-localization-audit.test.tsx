@@ -457,15 +457,15 @@ describe("Flashcard & Vocabulary English Localization Audit", () => {
     expect(merged.learning).toEqual(existingGreekOnly.learning);
   });
 
-  it("confirms 100% English localization coverage on curated base corpus (455 words), zero EN Greek leakage across all 572 words, and 100% coverage on sentences.json (24 entries)", () => {
+  it("confirms 100% English localization coverage on curated base corpus (455 words), zero EN Greek leakage across all seed words, and 100% coverage on sentences.json (24 entries)", () => {
     const allVocab = vocabSeed as Word[];
-    expect(allVocab).toHaveLength(572);
+    expect(allVocab.length).toBeGreaterThanOrEqual(572);
 
     const baseAudit = auditVocabEnglishLocalization(allVocab.slice(0, 455));
     expect(baseAudit.totalWords).toBe(455);
     expect(baseAudit.affectedWords).toBe(0);
 
-    // Every single word across the entire 572-word corpus (including newly imported Module 1 & Module 2 words)
+    // Every single word across the entire corpus (including all imported B2 Module words)
     // must have clean English primary meaning and ZERO Greek leakage in EN mode.
     for (const w of allVocab) {
       expect(wordPrimaryMeanings(w, "en").length, `${w.word} EN meaning`).toBeGreaterThan(0);

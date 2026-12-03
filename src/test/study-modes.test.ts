@@ -308,7 +308,7 @@ describe("B2 JSON import -> today's full goal -> smooth mastery path", () => {
     expect(raw[0].dateAdded).toBe("");
   });
 
-  it("includes ALL 25 newly imported B2 JSON words in today's Heute lernen plan even when default goal is 15", () => {
+  it("prioritizes newly imported B2 JSON words FIRST while strictly respecting the learner's 15-word daily cap", () => {
     const today = localDay(BASE_TS);
     const olderB2 = Array.from({ length: 40 }, (_, i) =>
       makeFreshWord(i, { cefr: "B2", dateAdded: "2026-10-10" }),
@@ -321,25 +321,25 @@ describe("B2 JSON import -> today's full goal -> smooth mastery path", () => {
     );
 
     const plan = getHeuteLernenPlan([...olderB2, ...importedTodayB2], BASE_TS, 15);
-    expect(plan.words).toHaveLength(25);
-    expect(plan.maxWords).toBe(25);
-    expect(plan.addedTodayCount).toBe(25);
-    expect(plan.addedTodayRemainingCount).toBe(25);
-    const planIds = new Set(plan.words.map((w) => w.id));
-    for (const w of importedTodayB2) {
-      expect(planIds.has(w.id)).toBe(true);
+    expect(plan.words).toHaveLength(15);
+    expect(plan.maxWords).toBe(15);
+    expect(plan.addedTodayCount).toBe(15);
+    expect(plan.addedTodayRemainingCount).toBe(15);
+    const importedIds = new Set(importedTodayB2.map((w) => w.id));
+    for (const w of plan.words) {
+      expect(importedIds.has(w.id)).toBe(true);
     }
 
-    // Completing 10 of today's imported words keeps all 25 in the plan with 15 remaining
+    // Completing 10 of today's imported words keeps the daily batch capped at 15 (10 done + 5 remaining)
     const completedSet = new Set(importedTodayB2.slice(0, 10).map((w) => w.id));
     const afterProgress = [...olderB2, ...importedTodayB2].map((w) =>
       completedSet.has(w.id) ? markMasteredToday(w, BASE_TS + 5000) : w,
     );
     const plan2 = getHeuteLernenPlan(afterProgress, BASE_TS + 10_000, 15);
-    expect(plan2.words).toHaveLength(25);
+    expect(plan2.words).toHaveLength(15);
     expect(plan2.completed).toHaveLength(10);
-    expect(plan2.remaining).toHaveLength(15);
-    expect(plan2.addedTodayRemainingCount).toBe(15);
+    expect(plan2.remaining).toHaveLength(5);
+    expect(plan2.addedTodayRemainingCount).toBe(5);
   });
 
   it("keeps all open mastery-window words in Daily Practice even when >18 B2 words come due together", () => {
@@ -433,7 +433,8 @@ describe("B2 JSON import -> today's full goal -> smooth mastery path", () => {
       }),
     ).toEqual({ status: "exact" });
 
-    // A near answer (e.g. missing umlaut/eszett) does not reset prior clean passes back to 0
+    // A near answer (e.g. missing umlaut/eszett) counts as a lenient pass in Heute lernen
+    // (never resets streak or traps the learner), while long-term Mastery stays strict
     const withNear: Word = {
       ...noun,
       evidence: [
@@ -442,8 +443,113 @@ describe("B2 JSON import -> today's full goal -> smooth mastery path", () => {
         makeEvidence(noun, true, { timestamp: BASE_TS + 3000, mode: "fill", prompt: "s", answer: "Massnahme", exact: false, status: "near", articleCorrect: true, sessionId: "s1" }),
       ],
     };
-    expect(todayWordStatus(withNear, BASE_TS + 4000).streak).toBe(2);
-    expect(isMasteredToday(withNear, BASE_TS + 4000)).toBe(false);
+    expect(todayWordStatus(withNear, BASE_TS + 4000).streak).toBe(3);
+    expect(isMasteredToday(withNear, BASE_TS + 4000)).toBe(true);
+  });
+
+  it("builds a structured 20-minute Daily Study Plan with cross-B2 reviews, strict focus cap, and timeline projection", async () => {
+    const { buildDailyStudyPlan } = await import("@/modules/games-practice");
+    const day0 = BASE_TS - 3 * DAY;
+    const mod1Due = Array.from({ length: 16 }, (_, i) => {
+      const w = makeFreshWord(300 + i, { cefr: "B2" });
+      return {
+        ...w,
+        evidence: [
+          makeEvidence(w, true, {
+            timestamp: day0,
+            mode: "recall",
+            prompt: `m1-${i}`,
+            answer: w.word,
+            exact: true,
+            articleCorrect: true,
+            sessionId: "d0",
+          }),
+        ],
+        learning: { confidence: 1, timesSeen: 2, timesCorrect: 2, lastReviewed: day0, nextReview: BASE_TS - 1000 },
+      };
+    });
+    const mod2Fresh = Array.from({ length: 63 }, (_, i) =>
+      makeFreshWord(400 + i, { cefr: "B2", dateAdded: localDay(BASE_TS) }),
+    );
+    const allB2 = [...mod1Due, ...mod2Fresh];
+
+    const plan = buildDailyStudyPlan({
+      allVocab: allB2,
+      b2Vocab: allB2,
+      focusVocab: mod2Fresh,
+      focusScope: "b2",
+      focusCategoryId: "mod-2",
+      focusLabel: "Module 2",
+      meta: {
+        streak: 1,
+        lastPlayDate: null,
+        xp: 0,
+        sessionLogs: [],
+        totalStudyTimeMs: 0,
+        testLogs: [],
+        newPerDay: 10,
+        lastActivation: "",
+        deletedKeys: [],
+        dailyWordGoal: 15,
+      },
+      nowTs: BASE_TS,
+    });
+
+    // Step 1: Reviews pulled from ALL B2 (including Module 1), capped at 12
+    expect(plan.reviews.remaining).toHaveLength(12);
+    expect(plan.reviews.done).toBe(false);
+    // Step 2: New words from Module 2 strictly capped at 15 (never inflated to 63!)
+    expect(plan.newWords.remaining).toHaveLength(15);
+    expect(plan.newWords.totalCount).toBe(15);
+    // Step 3: Mastery Lock-in capped at 6
+    expect(plan.masteryBoost.totalCount).toBe(6);
+    expect(plan.nextStep).toBe("reviews");
+    // Timeline projection: 63 Module 2 words / 15 = ~5 days; 79 B2 words / 15 = ~6 days (~1 week)
+    expect(plan.pace.focusDaysEst).toBe(5);
+    expect(plan.pace.b2WeeksEst).toBe(1);
+    expect(plan.hasLearnedWords).toBe(true);
+    expect(plan.reviews.status).toBe("active");
+    expect(plan.newWords.status).toBe("active");
+    expect(plan.masteryBoost.status).toBe("active");
+  });
+
+  it("starts fresh without falsely marking B2 reviews or mastery lock-in as completed when no words are learned yet", async () => {
+    const { buildDailyStudyPlan } = await import("@/modules/games-practice");
+    const freshMod2 = Array.from({ length: 40 }, (_, i) => makeFreshWord(600 + i, { cefr: "B2" }));
+
+    const plan = buildDailyStudyPlan({
+      allVocab: freshMod2,
+      b2Vocab: freshMod2,
+      focusVocab: freshMod2,
+      focusScope: "b2",
+      focusCategoryId: "mod-2",
+      focusLabel: "Module 2",
+      meta: {
+        streak: 0,
+        lastPlayDate: null,
+        xp: 0,
+        sessionLogs: [],
+        totalStudyTimeMs: 0,
+        testLogs: [],
+        newPerDay: 10,
+        lastActivation: "",
+        deletedKeys: [],
+        dailyWordGoal: 15,
+      },
+      nowTs: BASE_TS,
+    });
+
+    expect(plan.hasLearnedWords).toBe(false);
+    expect(plan.reviews.done).toBe(false);
+    expect(plan.reviews.status).toBe("locked");
+    expect(plan.reviews.totalCount).toBe(0);
+    expect(plan.masteryBoost.done).toBe(false);
+    expect(plan.masteryBoost.status).toBe("locked");
+    expect(plan.newWords.done).toBe(false);
+    expect(plan.newWords.status).toBe("active");
+    expect(plan.newWords.remaining).toHaveLength(15);
+    expect(plan.nextStep).toBe("newWords");
   });
 });
+
 

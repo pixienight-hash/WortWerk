@@ -18,6 +18,7 @@ export const CONFIDENCE_COLORS = [
 ] as const;
 
 export type PracticeScope = "all" | "b2";
+export type DailyPlanStepId = "reviews" | "newWords" | "masteryBoost";
 export type PracticeGame = "flashcard" | "mc" | "fill" | "context" | "recall";
 export const ALL_PRACTICE_GAMES: readonly PracticeGame[] = [
   "flashcard",
@@ -84,6 +85,10 @@ export interface ProgressMeta {
   dailyBonus?: {
     day: string;
     extra: number;
+  };
+  activeFocus?: {
+    scope: PracticeScope;
+    categoryId?: string | null;
   };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [key: string]: any;

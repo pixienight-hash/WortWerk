@@ -1,0 +1,2814 @@
+[
+  {
+    "word": "der Beitrag",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Beiträge",
+    "meaning": {
+      "greek": [
+        "συνεισφορά",
+        "συμβολή",
+        "άρθρο ή ρεπορτάζ στα μέσα ενημέρωσης",
+        "εισφορά"
+      ],
+      "english": [
+        "contribution",
+        "article",
+        "report",
+        "fee"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Jeder kann einen Beitrag zum Umweltschutz leisten.",
+        "el": "Ο καθένας μπορεί να συμβάλει στην προστασία του περιβάλλοντος.",
+        "en": "Everyone can contribute to environmental protection."
+      },
+      {
+        "de": "Ich habe einen interessanten Beitrag über Migration gelesen.",
+        "el": "Διάβασα ένα ενδιαφέρον άρθρο για τη μετανάστευση.",
+        "en": "I read an interesting article about migration."
+      }
+    ],
+    "etymology": "Σχηματίζεται από το πρόθημα bei- και το ρήμα tragen (φέρω). Η αρχική ιδέα είναι ότι κάποιος φέρνει ή προσθέτει κάτι σε ένα κοινό σύνολο.",
+    "funFact": "Η φράση einen Beitrag leisten είναι ιδιαίτερα συχνή σε κοινωνικά, πολιτικά και περιβαλλοντικά θέματα.",
+    "synonyms": [
+      "die Mitwirkung",
+      "die Beteiligung",
+      "der Artikel"
+    ],
+    "antonyms": [
+      "die Nichtbeteiligung"
+    ],
+    "exercise": {
+      "sentence": "Jeder kann einen wichtigen ______ zur Gesellschaft leisten.",
+      "answer": "Beitrag"
+    },
+    "tags": [
+      "Gesellschaft",
+      "Medien",
+      "Engagement"
+    ],
+    "stem": "trag",
+    "prefixFamily": [
+      {
+        "word": "beitragen",
+        "meaning": "συμβάλλω, συνεισφέρω"
+      },
+      {
+        "word": "der Träger",
+        "meaning": "φορέας, αυτός που μεταφέρει ή υποστηρίζει κάτι"
+      },
+      {
+        "word": "übertragen",
+        "meaning": "μεταφέρω, μεταδίδω"
+      },
+      {
+        "word": "vortragen",
+        "meaning": "παρουσιάζω προφορικά"
+      }
+    ]
+  },
+  {
+    "word": "erforschen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ερευνώ σε βάθος",
+        "εξερευνώ επιστημονικά",
+        "μελετώ συστηματικά"
+      ],
+      "english": [
+        "to research",
+        "to investigate",
+        "to explore"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Wissenschaftler erforschen die Ursachen des Klimawandels.",
+        "el": "Οι επιστήμονες ερευνούν τις αιτίες της κλιματικής αλλαγής.",
+        "en": "Scientists are researching the causes of climate change."
+      },
+      {
+        "de": "Die Region wurde bisher kaum erforscht.",
+        "el": "Η περιοχή έχει ερευνηθεί ελάχιστα μέχρι σήμερα.",
+        "en": "The region has barely been explored so far."
+      }
+    ],
+    "etymology": "Σχηματίζεται από το αχώριστο πρόθημα er- και το forschen (ερευνώ). Το er- συχνά δηλώνει την επίτευξη ενός αποτελέσματος ή την ολοκλήρωση μιας διαδικασίας.",
+    "funFact": "Το ουσιαστικό die Forschung χρησιμοποιείται ευρύτατα για την επιστημονική έρευνα.",
+    "synonyms": [
+      "untersuchen",
+      "wissenschaftlich untersuchen"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Die Wissenschaftler wollen die Geschichte der Region ______.",
+      "answer": "erforschen"
+    },
+    "tags": [
+      "Wissenschaft",
+      "Forschung",
+      "Bildung"
+    ],
+    "stem": "forsch",
+    "prefixFamily": [
+      {
+        "word": "forschen",
+        "meaning": "ερευνώ"
+      },
+      {
+        "word": "die Forschung",
+        "meaning": "έρευνα"
+      },
+      {
+        "word": "der Forscher",
+        "meaning": "ερευνητής"
+      },
+      {
+        "word": "die Forscherin",
+        "meaning": "ερευνήτρια"
+      }
+    ]
+  },
+  {
+    "word": "der Urgroßvater",
+    "type": "Nomen",
+    "cefr": "B1",
+    "article": "der",
+    "plural": "die Urgroßväter",
+    "meaning": {
+      "greek": [
+        "προπάππους"
+      ],
+      "english": [
+        "great-grandfather"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Mein Urgroßvater kam aus Griechenland.",
+        "el": "Ο προπάππους μου καταγόταν από την Ελλάδα.",
+        "en": "My great-grandfather came from Greece."
+      },
+      {
+        "de": "Ich habe ein Foto meines Urgroßvaters gefunden.",
+        "el": "Βρήκα μια φωτογραφία του προπάππου μου.",
+        "en": "I found a photograph of my great-grandfather."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από Ur- (αρχικός, πρόγονος) και Großvater (παππούς). Το Ur- χρησιμοποιείται για να δηλώσει μία γενιά πιο πίσω.",
+    "funFact": "Το ίδιο πρόθημα εμφανίζεται και στα Urgroßmutter, Urgroßeltern και Urgroßenkel.",
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Der Vater meines Großvaters ist mein ______.",
+      "answer": "Urgroßvater"
+    },
+    "tags": [
+      "Familie",
+      "Generationen",
+      "Herkunft"
+    ],
+    "stem": "großvater",
+    "prefixFamily": [
+      {
+        "word": "der Großvater",
+        "meaning": "παππούς"
+      },
+      {
+        "word": "die Urgroßmutter",
+        "meaning": "προγιαγιά"
+      },
+      {
+        "word": "die Urgroßeltern",
+        "meaning": "προπαππούδες"
+      },
+      {
+        "word": "der Urgroßonkel",
+        "meaning": "αδελφός του προπάππου ή της προγιαγιάς"
+      }
+    ]
+  },
+  {
+    "word": "wirtschaftlich",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "οικονομικός",
+        "οικονομικά αποδοτικός",
+        "σχετικός με την οικονομία"
+      ],
+      "english": [
+        "economic",
+        "economical",
+        "cost-effective"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die wirtschaftliche Lage des Landes hat sich verbessert.",
+        "el": "Η οικονομική κατάσταση της χώρας έχει βελτιωθεί.",
+        "en": "The country's economic situation has improved."
+      },
+      {
+        "de": "Das Projekt ist wirtschaftlich nicht sinnvoll.",
+        "el": "Το έργο δεν είναι οικονομικά συμφέρον.",
+        "en": "The project is not economically viable."
+      }
+    ],
+    "etymology": "Παράγεται από το ουσιαστικό die Wirtschaft με το επίθημα -lich, που σχηματίζει επίθετα.",
+    "funFact": "Η λέξη Wirtschaft μπορεί να σημαίνει οικονομία, επιχείρηση ή, σε ορισμένα συμφραζόμενα, πανδοχείο/ταβέρνα.",
+    "synonyms": [
+      "ökonomisch",
+      "finanziell"
+    ],
+    "antonyms": [
+      "unwirtschaftlich"
+    ],
+    "exercise": {
+      "sentence": "Die ______ Entwicklung beeinflusst den Arbeitsmarkt.",
+      "answer": "wirtschaftliche"
+    },
+    "tags": [
+      "Wirtschaft",
+      "Arbeit",
+      "Gesellschaft"
+    ],
+    "stem": "wirtschaft",
+    "prefixFamily": [
+      {
+        "word": "die Wirtschaft",
+        "meaning": "οικονομία"
+      },
+      {
+        "word": "der Wirtschaftsbereich",
+        "meaning": "οικονομικός τομέας"
+      },
+      {
+        "word": "die Wirtschaftlichkeit",
+        "meaning": "οικονομική αποδοτικότητα"
+      },
+      {
+        "word": "unwirtschaftlich",
+        "meaning": "οικονομικά ασύμφορος"
+      }
+    ]
+  },
+  {
+    "word": "emigrieren",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "μεταναστεύω από τη χώρα μου",
+        "φεύγω από την πατρίδα μου για να εγκατασταθώ αλλού"
+      ],
+      "english": [
+        "to emigrate"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Menschen emigrierten aus wirtschaftlichen Gründen.",
+        "el": "Πολλοί άνθρωποι μετανάστευσαν από οικονομικούς λόγους.",
+        "en": "Many people emigrated for economic reasons."
+      },
+      {
+        "de": "Ihre Familie ist vor vielen Jahren nach Kanada emigriert.",
+        "el": "Η οικογένειά της μετανάστευσε στον Καναδά πριν από πολλά χρόνια.",
+        "en": "Her family emigrated to Canada many years ago."
+      }
+    ],
+    "etymology": "Προέρχεται από το λατινικό emigrare, από το ex- (έξω) και migrare (μετακινούμαι).",
+    "funFact": "Η διάκριση emigrieren/immigrieren εξαρτάται από την οπτική γωνία: αναχώρηση ή άφιξη.",
+    "synonyms": [
+      "auswandern"
+    ],
+    "antonyms": [
+      "immigrieren",
+      "einwandern"
+    ],
+    "exercise": {
+      "sentence": "Aus politischen Gründen musste die Familie aus dem Land ______.",
+      "answer": "emigrieren"
+    },
+    "tags": [
+      "Migration",
+      "Herkunft",
+      "Gesellschaft"
+    ],
+    "stem": "migr",
+    "prefixFamily": [
+      {
+        "word": "migrieren",
+        "meaning": "μετακινούμαι, μεταναστεύω"
+      },
+      {
+        "word": "immigrieren",
+        "meaning": "μεταναστεύω προς μια χώρα"
+      },
+      {
+        "word": "die Migration",
+        "meaning": "μετανάστευση"
+      },
+      {
+        "word": "der Migrant",
+        "meaning": "μετανάστης"
+      }
+    ]
+  },
+  {
+    "word": "der Migrationshintergrund",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "μεταναστευτική καταγωγή",
+        "οικογενειακό υπόβαθρο που συνδέεται με τη μετανάστευση"
+      ],
+      "english": [
+        "migration background",
+        "migrant background"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Kinder mit Migrationshintergrund wachsen mehrsprachig auf.",
+        "el": "Πολλά παιδιά με μεταναστευτική καταγωγή μεγαλώνουν σε πολυγλωσσικό περιβάλλον.",
+        "en": "Many children with a migration background grow up speaking several languages."
+      },
+      {
+        "de": "Sie hat einen griechischen Migrationshintergrund.",
+        "el": "Έχει ελληνική μεταναστευτική καταγωγή.",
+        "en": "She has a Greek migration background."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από Migration και Hintergrund. Το Migration προέρχεται από το λατινικό migratio, από το migrare (μετακινούμαι).",
+    "funFact": "Ο όρος χρησιμοποιείται συχνά σε δημογραφικές έρευνες και εκπαιδευτικές στατιστικές.",
+    "synonyms": [
+      "die Einwanderungsgeschichte"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Viele Menschen mit ______ sprechen zu Hause mehrere Sprachen.",
+      "answer": "Migrationshintergrund"
+    },
+    "tags": [
+      "Migration",
+      "Identität",
+      "Gesellschaft"
+    ],
+    "stem": "migr",
+    "prefixFamily": [
+      {
+        "word": "die Migration",
+        "meaning": "μετανάστευση"
+      },
+      {
+        "word": "der Migrant",
+        "meaning": "μετανάστης"
+      },
+      {
+        "word": "die Migrantin",
+        "meaning": "μετανάστρια"
+      },
+      {
+        "word": "migrieren",
+        "meaning": "μεταναστεύω"
+      }
+    ]
+  },
+  {
+    "word": "der Gastarbeiter / die Gastarbeiterin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Gastarbeiter / die Gastarbeiterinnen",
+    "meaning": {
+      "greek": [
+        "φιλοξενούμενος εργαζόμενος",
+        "εργαζόμενος που μετανάστευσε για εργασία, ιδίως στο πλαίσιο παλαιότερων προγραμμάτων πρόσληψης ξένου εργατικού δυναμικού"
+      ],
+      "english": [
+        "guest worker",
+        "migrant worker"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Gastarbeiter kamen in den 1960er-Jahren nach Deutschland.",
+        "el": "Πολλοί φιλοξενούμενοι εργαζόμενοι ήρθαν στη Γερμανία τη δεκαετία του 1960.",
+        "en": "Many guest workers came to Germany in the 1960s."
+      },
+      {
+        "de": "Die Gastarbeiterinnen leisteten einen wichtigen Beitrag zur Wirtschaft.",
+        "el": "Οι γυναίκες μετανάστριες εργαζόμενες συνέβαλαν σημαντικά στην οικονομία.",
+        "en": "The women guest workers made an important contribution to the economy."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από Gast (επισκέπτης/φιλοξενούμενος) και Arbeiter (εργαζόμενος).",
+    "funFact": "Ο όρος συνδέεται με τις συμφωνίες πρόσληψης εργατικού δυναμικού που υπέγραψε η Δυτική Γερμανία με χώρες όπως η Τουρκία, η Ελλάδα και η Ιταλία.",
+    "synonyms": [
+      "der Arbeitsmigrant",
+      "die Arbeitsmigrantin"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "In den 1960er-Jahren kamen viele ______ nach Deutschland.",
+      "answer": "Gastarbeiter"
+    },
+    "tags": [
+      "Migration",
+      "Arbeit",
+      "Geschichte"
+    ],
+    "stem": "arbeit",
+    "prefixFamily": [
+      {
+        "word": "der Arbeiter",
+        "meaning": "εργάτης, εργαζόμενος"
+      },
+      {
+        "word": "die Arbeiterin",
+        "meaning": "εργάτρια, εργαζόμενη"
+      },
+      {
+        "word": "die Arbeit",
+        "meaning": "εργασία"
+      },
+      {
+        "word": "arbeitslos",
+        "meaning": "άνεργος"
+      }
+    ]
+  },
+  {
+    "word": "einwandern",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "μεταναστεύω σε μια χώρα",
+        "εισέρχομαι σε μια χώρα για να εγκατασταθώ"
+      ],
+      "english": [
+        "to immigrate",
+        "to move into a country"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Meine Großeltern sind in den 1970er-Jahren nach Österreich eingewandert.",
+        "el": "Οι παππούδες μου μετανάστευσαν στην Αυστρία τη δεκαετία του 1970.",
+        "en": "My grandparents immigrated to Austria in the 1970s."
+      },
+      {
+        "de": "Viele Menschen wandern aus beruflichen Gründen ein.",
+        "el": "Πολλοί άνθρωποι μεταναστεύουν σε μια χώρα για επαγγελματικούς λόγους.",
+        "en": "Many people immigrate for professional reasons."
+      }
+    ],
+    "etymology": "Σχηματίζεται από το χωριζόμενο πρόθημα ein- και το wandern (περιπλανιέμαι, μετακινούμαι).",
+    "funFact": "Το αντίθετο από την οπτική της χώρας προέλευσης είναι auswandern· από την οπτική της χώρας προορισμού είναι einwandern.",
+    "synonyms": [
+      "immigrieren",
+      "zuwandern"
+    ],
+    "antonyms": [
+      "auswandern",
+      "emigrieren"
+    ],
+    "exercise": {
+      "sentence": "Viele Familien ______ nach Österreich ein.",
+      "answer": "wandern"
+    },
+    "tags": [
+      "Migration",
+      "Herkunft",
+      "Gesellschaft"
+    ],
+    "stem": "wander",
+    "prefixFamily": [
+      {
+        "word": "auswandern",
+        "meaning": "μεταναστεύω από μια χώρα"
+      },
+      {
+        "word": "durchwandern",
+        "meaning": "διασχίζω μια περιοχή πεζή"
+      },
+      {
+        "word": "weiterwandern",
+        "meaning": "συνεχίζω την πορεία μου"
+      },
+      {
+        "word": "die Einwanderung",
+        "meaning": "μετανάστευση προς μια χώρα"
+      }
+    ]
+  },
+  {
+    "word": "ehemalig",
+    "type": "Adjektiv",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "πρώην",
+        "παλαιότερος",
+        "που κατείχε κάποτε μια θέση ή ιδιότητα"
+      ],
+      "english": [
+        "former",
+        "previous",
+        "ex-"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er ist ein ehemaliger Mitarbeiter der Firma.",
+        "el": "Είναι πρώην εργαζόμενος της εταιρείας.",
+        "en": "He is a former employee of the company."
+      },
+      {
+        "de": "Die ehemalige Hauptstadt liegt im Osten des Landes.",
+        "el": "Η πρώην πρωτεύουσα βρίσκεται στα ανατολικά της χώρας.",
+        "en": "The former capital is in the east of the country."
+      }
+    ],
+    "etymology": "Συνδέεται με το παλαιότερο γερμανικό ehedem (παλαιότερα, κάποτε) και το επίθημα -ig.",
+    "funFact": "Χρησιμοποιείται συχνά πριν από επαγγελματικούς τίτλους: ehemaliger Präsident, ehemalige Lehrerin.",
+    "synonyms": [
+      "früher",
+      "vormalig",
+      "vorherig"
+    ],
+    "antonyms": [
+      "gegenwärtig",
+      "aktuell"
+    ],
+    "exercise": {
+      "sentence": "Sie ist eine ______ Kollegin von mir.",
+      "answer": "ehemalige"
+    },
+    "tags": [
+      "Zeit",
+      "Biografie",
+      "Arbeit"
+    ],
+    "stem": "ehemal",
+    "prefixFamily": [
+      {
+        "word": "ehedem",
+        "meaning": "παλαιότερα, κάποτε"
+      },
+      {
+        "word": "einst",
+        "meaning": "κάποτε, άλλοτε"
+      }
+    ]
+  },
+  {
+    "word": "fliehen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "φεύγω για να σωθώ",
+        "διαφεύγω",
+        "τρέπομαι σε φυγή"
+      ],
+      "english": [
+        "to flee",
+        "to escape"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Menschen mussten vor dem Krieg fliehen.",
+        "el": "Πολλοί άνθρωποι αναγκάστηκαν να φύγουν για να σωθούν από τον πόλεμο.",
+        "en": "Many people had to flee the war."
+      },
+      {
+        "de": "Die Familie floh aus ihrer Heimat.",
+        "el": "Η οικογένεια διέφυγε από την πατρίδα της.",
+        "en": "The family fled their homeland."
+      }
+    ],
+    "etymology": "Προέρχεται από παλαιότερες γερμανικές μορφές με τη σημασία της φυγής και συνδέεται με το αγγλικό flee.",
+    "funFact": "Το Partizip II είναι geflohen και σχηματίζει τον Perfekt με sein.",
+    "synonyms": [
+      "flüchten",
+      "entkommen"
+    ],
+    "antonyms": [
+      "bleiben",
+      "sich stellen"
+    ],
+    "exercise": {
+      "sentence": "Viele Menschen sind vor dem Krieg ______.",
+      "answer": "geflohen"
+    },
+    "tags": [
+      "Flucht",
+      "Migration",
+      "Sicherheit"
+    ],
+    "stem": "flieh",
+    "prefixFamily": [
+      {
+        "word": "die Flucht",
+        "meaning": "φυγή"
+      },
+      {
+        "word": "der Flüchtling",
+        "meaning": "πρόσφυγας"
+      },
+      {
+        "word": "flüchten",
+        "meaning": "διαφεύγω, τρέπομαι σε φυγή"
+      }
+    ]
+  },
+  {
+    "word": "das Asyl",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "άσυλο",
+        "προστασία που παρέχεται σε άτομο που διώκεται"
+      ],
+      "english": [
+        "asylum",
+        "refuge"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie hat in Österreich Asyl beantragt.",
+        "el": "Υπέβαλε αίτηση ασύλου στην Αυστρία.",
+        "en": "She applied for asylum in Austria."
+      },
+      {
+        "de": "Menschen, die verfolgt werden, können um Asyl ersuchen.",
+        "el": "Άνθρωποι που διώκονται μπορούν να ζητήσουν άσυλο.",
+        "en": "People who are persecuted can seek asylum."
+      }
+    ],
+    "etymology": "Προέρχεται από το ελληνικό ἄσυλον, που δήλωνε τόπο ή κατάσταση όπου κάποιος δεν μπορούσε να συλληφθεί ή να υποστεί βία.",
+    "funFact": "Η γερμανική λέξη διατηρεί άμεση ιστορική σύνδεση με την αρχαία ελληνική έννοια του ασύλου.",
+    "synonyms": [
+      "der Schutz",
+      "die Zuflucht"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Nach ihrer Flucht hat sie in Österreich ______ beantragt.",
+      "answer": "Asyl"
+    },
+    "tags": [
+      "Asyl",
+      "Recht",
+      "Migration"
+    ],
+    "stem": "asyl",
+    "prefixFamily": [
+      {
+        "word": "der Asylbewerber",
+        "meaning": "αιτών άσυλο"
+      },
+      {
+        "word": "die Asylbewerberin",
+        "meaning": "αιτούσα άσυλο"
+      },
+      {
+        "word": "das Asylrecht",
+        "meaning": "δικαίωμα ασύλου"
+      },
+      {
+        "word": "asylberechtigt",
+        "meaning": "δικαιούχος ασύλου"
+      }
+    ]
+  },
+  {
+    "word": "zurückkehren",
+    "type": "Verb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "επιστρέφω",
+        "γυρίζω πίσω"
+      ],
+      "english": [
+        "to return",
+        "to come back"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Nach vielen Jahren kehrte sie nach Griechenland zurück.",
+        "el": "Ύστερα από πολλά χρόνια επέστρεψε στην Ελλάδα.",
+        "en": "After many years, she returned to Greece."
+      },
+      {
+        "de": "Er möchte bald zu seiner Familie zurückkehren.",
+        "el": "Θέλει σύντομα να επιστρέψει στην οικογένειά του.",
+        "en": "He wants to return to his family soon."
+      }
+    ],
+    "etymology": "Σύνθετο ρήμα από zurück και kehren (στρέφομαι, επιστρέφω). Το zurück είναι χωριζόμενο πρόθημα.",
+    "funFact": "Στον Perfekt σχηματίζεται με sein: ist zurückgekehrt.",
+    "synonyms": [
+      "wiederkommen",
+      "heimkehren"
+    ],
+    "antonyms": [
+      "weggehen",
+      "abreisen"
+    ],
+    "exercise": {
+      "sentence": "Nach zehn Jahren ist er in seine Heimat ______.",
+      "answer": "zurückgekehrt"
+    },
+    "tags": [
+      "Bewegung",
+      "Heimat",
+      "Migration"
+    ],
+    "stem": "kehr",
+    "prefixFamily": [
+      {
+        "word": "kehren",
+        "meaning": "στρέφομαι, γυρίζω"
+      },
+      {
+        "word": "umkehren",
+        "meaning": "επιστρέφω, αλλάζω κατεύθυνση"
+      },
+      {
+        "word": "einkehren",
+        "meaning": "μπαίνω κάπου, σταματώ σε πανδοχείο"
+      },
+      {
+        "word": "heimkehren",
+        "meaning": "επιστρέφω στην πατρίδα ή στο σπίτι"
+      }
+    ]
+  },
+  {
+    "word": "die Heimat",
+    "type": "Nomen",
+    "cefr": "B1",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "πατρίδα",
+        "τόπος καταγωγής",
+        "τόπος όπου κάποιος αισθάνεται ότι ανήκει"
+      ],
+      "english": [
+        "homeland",
+        "home",
+        "native place"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Menschen vermissen ihre Heimat.",
+        "el": "Πολλοί άνθρωποι νοσταλγούν την πατρίδα τους.",
+        "en": "Many people miss their homeland."
+      },
+      {
+        "de": "In Österreich hat sie eine neue Heimat gefunden.",
+        "el": "Στην Αυστρία βρήκε μια νέα πατρίδα.",
+        "en": "She has found a new home in Austria."
+      }
+    ],
+    "etymology": "Προέρχεται από παλαιότερες γερμανικές μορφές που συνδέονται με το Heim (σπίτι) και το επίθημα -at.",
+    "funFact": "Η Heimat μπορεί να είναι ένας τόπος, μια περιοχή ή ακόμη και μια κοινότητα, όχι αποκλειστικά μια χώρα.",
+    "synonyms": [
+      "das Heimatland",
+      "der Herkunftsort"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Nach vielen Jahren im Ausland vermisst er seine ______.",
+      "answer": "Heimat"
+    },
+    "tags": [
+      "Heimat",
+      "Identität",
+      "Herkunft"
+    ],
+    "stem": "heim",
+    "prefixFamily": [
+      {
+        "word": "das Heim",
+        "meaning": "σπίτι, κατοικία"
+      },
+      {
+        "word": "heimisch",
+        "meaning": "οικείος, ντόπιος"
+      },
+      {
+        "word": "heimatlos",
+        "meaning": "χωρίς πατρίδα"
+      },
+      {
+        "word": "heimkehren",
+        "meaning": "επιστρέφω στην πατρίδα"
+      }
+    ]
+  },
+  {
+    "word": "die Staatsbürgerschaft",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Staatsbürgerschaften",
+    "meaning": {
+      "greek": [
+        "ιθαγένεια",
+        "υπηκοότητα"
+      ],
+      "english": [
+        "citizenship",
+        "nationality"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie hat die österreichische Staatsbürgerschaft angenommen.",
+        "el": "Απέκτησε την αυστριακή υπηκοότητα.",
+        "en": "She acquired Austrian citizenship."
+      },
+      {
+        "de": "Die Staatsbürgerschaft ist mit bestimmten Rechten verbunden.",
+        "el": "Η υπηκοότητα συνδέεται με συγκεκριμένα δικαιώματα.",
+        "en": "Citizenship comes with certain rights."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από Staat (κράτος) και Bürgerschaft (ιδιότητα ή σύνολο πολιτών), που προέρχεται από Bürger.",
+    "funFact": "Στη νομική γλώσσα η Staatsbürgerschaft διακρίνεται από την απλή κατοικία σε μια χώρα.",
+    "synonyms": [
+      "die Nationalität",
+      "die Staatsangehörigkeit"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Nach vielen Jahren hat sie die österreichische ______ angenommen.",
+      "answer": "Staatsbürgerschaft"
+    },
+    "tags": [
+      "Recht",
+      "Staat",
+      "Identität"
+    ],
+    "stem": "bürger",
+    "prefixFamily": [
+      {
+        "word": "der Staatsbürger",
+        "meaning": "πολίτης ενός κράτους"
+      },
+      {
+        "word": "die Staatsbürgerin",
+        "meaning": "πολίτισσα ενός κράτους"
+      },
+      {
+        "word": "das Bürgerrecht",
+        "meaning": "πολιτικό δικαίωμα"
+      },
+      {
+        "word": "die Bürgerschaft",
+        "meaning": "πολιτεία, σύνολο πολιτών"
+      }
+    ]
+  },
+  {
+    "word": "nachweisen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αποδεικνύω",
+        "τεκμηριώνω",
+        "αποδεικνύω με στοιχεία",
+        "εντοπίζω ή ανιχνεύω"
+      ],
+      "english": [
+        "to prove",
+        "to demonstrate",
+        "to establish",
+        "to detect"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie muss ihre Deutschkenntnisse nachweisen.",
+        "el": "Πρέπει να αποδείξει τις γνώσεις της στα γερμανικά.",
+        "en": "She has to prove her knowledge of German."
+      },
+      {
+        "de": "Im Blut konnte das Medikament nachgewiesen werden.",
+        "el": "Το φάρμακο ανιχνεύθηκε στο αίμα.",
+        "en": "The medication was detected in the blood."
+      }
+    ],
+    "etymology": "Σύνθετο χωριζόμενο ρήμα από nach- και weisen (δείχνω). Κυριολεκτικά, δείχνω κάτι με στοιχεία.",
+    "funFact": "Στον Perfekt: hat nachgewiesen. Το ουσιαστικό είναι der Nachweis.",
+    "synonyms": [
+      "belegen",
+      "beweisen",
+      "dokumentieren"
+    ],
+    "antonyms": [
+      "widerlegen"
+    ],
+    "exercise": {
+      "sentence": "Die Bewerberin muss ihre Qualifikationen ______.",
+      "answer": "nachweisen"
+    },
+    "tags": [
+      "Beweise",
+      "Dokumente",
+      "Arbeit"
+    ],
+    "stem": "weis",
+    "prefixFamily": [
+      {
+        "word": "weisen",
+        "meaning": "δείχνω, υποδεικνύω"
+      },
+      {
+        "word": "hinweisen",
+        "meaning": "επισημαίνω"
+      },
+      {
+        "word": "verweisen",
+        "meaning": "παραπέμπω, αποπέμπω"
+      },
+      {
+        "word": "der Nachweis",
+        "meaning": "απόδειξη, τεκμήριο"
+      }
+    ]
+  },
+  {
+    "word": "der Vorfahr / die Vorfahrin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Vorfahren / die Vorfahrinnen",
+    "meaning": {
+      "greek": [
+        "πρόγονος",
+        "πρόγονος της οικογένειας ή της γενεαλογικής γραμμής"
+      ],
+      "english": [
+        "ancestor",
+        "forebear"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Meine Vorfahren stammen aus Griechenland.",
+        "el": "Οι πρόγονοί μου κατάγονται από την Ελλάδα.",
+        "en": "My ancestors came from Greece."
+      },
+      {
+        "de": "Sie hat deutsche Vorfahren.",
+        "el": "Έχει Γερμανούς προγόνους.",
+        "en": "She has German ancestors."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από vor- (πριν) και fahren, με παλαιότερη σημασία κίνησης ή πορείας. Η λέξη δηλώνει εκείνους που προηγήθηκαν στη γενεαλογική γραμμή.",
+    "funFact": "Το Vorfahren χρησιμοποιείται επίσης ως ρήμα στον πληθυντικό του vorfahren, αλλά ως ουσιαστικό γράφεται με κεφαλαίο.",
+    "synonyms": [
+      "die Ahnen",
+      "die Vorläufer"
+    ],
+    "antonyms": [
+      "die Nachfahren",
+      "die Nachkommen"
+    ],
+    "exercise": {
+      "sentence": "Meine ______ kamen ursprünglich aus Österreich.",
+      "answer": "Vorfahren"
+    },
+    "tags": [
+      "Familie",
+      "Herkunft",
+      "Geschichte"
+    ],
+    "stem": "fahr",
+    "prefixFamily": [
+      {
+        "word": "fahren",
+        "meaning": "κινούμαι με όχημα, ταξιδεύω"
+      },
+      {
+        "word": "abfahren",
+        "meaning": "αναχωρώ"
+      },
+      {
+        "word": "erfahren",
+        "meaning": "μαθαίνω, βιώνω"
+      },
+      {
+        "word": "die Erfahrung",
+        "meaning": "εμπειρία"
+      }
+    ]
+  },
+  {
+    "word": "der Spätaussiedler / die Spätaussiedlerin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Spätaussiedler / die Spätaussiedlerinnen",
+    "meaning": {
+      "greek": [
+        "επαναπατρισθείς γερμανικής καταγωγής",
+        "άτομο γερμανικής καταγωγής που εγκαταστάθηκε στη Γερμανία από χώρες της Ανατολικής Ευρώπης ή της πρώην Σοβιετικής Ένωσης"
+      ],
+      "english": [
+        "late repatriate",
+        "ethnic German resettler"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Spätaussiedler kamen in den 1990er-Jahren nach Deutschland.",
+        "el": "Πολλοί επαναπατρισθέντες γερμανικής καταγωγής ήρθαν στη Γερμανία τη δεκαετία του 1990.",
+        "en": "Many ethnic German resettlers came to Germany in the 1990s."
+      },
+      {
+        "de": "Die Spätaussiedlerin erhielt Unterstützung bei der Integration.",
+        "el": "Η γυναίκα γερμανικής καταγωγής που επαναπατρίστηκε έλαβε υποστήριξη για την ένταξή της.",
+        "en": "The woman resettler of German descent received support with integration."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από spät (αργά, μεταγενέστερα) και Aussiedler, από το aussiedeln (μετεγκαθιστώ ή εγκαθίσταμαι σε άλλη περιοχή).",
+    "funFact": "Ο όρος έχει συγκεκριμένη νομική σημασία στη Γερμανία και δεν είναι γενικό συνώνυμο του μετανάστη.",
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Viele ______ kamen aus der ehemaligen Sowjetunion nach Deutschland.",
+      "answer": "Spätaussiedler"
+    },
+    "tags": [
+      "Migration",
+      "Geschichte",
+      "Deutschland"
+    ],
+    "stem": "siedel",
+    "prefixFamily": [
+      {
+        "word": "siedeln",
+        "meaning": "εγκαθίσταμαι"
+      },
+      {
+        "word": "aussiedeln",
+        "meaning": "μετεγκαθιστώ ή εγκαθίσταμαι αλλού"
+      },
+      {
+        "word": "die Aussiedlung",
+        "meaning": "μετεγκατάσταση"
+      },
+      {
+        "word": "die Siedlung",
+        "meaning": "οικισμός"
+      }
+    ]
+  },
+  {
+    "word": "die Lebensbedingung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Lebensbedingungen",
+    "meaning": {
+      "greek": [
+        "συνθήκη διαβίωσης",
+        "όρος ζωής",
+        "συνθήκες υπό τις οποίες ζει κάποιος"
+      ],
+      "english": [
+        "living condition",
+        "life condition"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Menschen verlassen ihre Heimat wegen schlechter Lebensbedingungen.",
+        "el": "Πολλοί άνθρωποι εγκαταλείπουν την πατρίδα τους λόγω κακών συνθηκών διαβίωσης.",
+        "en": "Many people leave their homeland because of poor living conditions."
+      },
+      {
+        "de": "Die Lebensbedingungen haben sich deutlich verbessert.",
+        "el": "Οι συνθήκες διαβίωσης έχουν βελτιωθεί σημαντικά.",
+        "en": "Living conditions have improved significantly."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από Leben (ζωή) και Bedingung (συνθήκη, όρος).",
+    "funFact": "Στα γερμανικά χρησιμοποιείται πολύ συχνότερα ο πληθυντικός Lebensbedingungen.",
+    "synonyms": [
+      "die Lebensumstände",
+      "die Lebensverhältnisse"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Die Menschen hoffen auf bessere ______.",
+      "answer": "Lebensbedingungen"
+    },
+    "tags": [
+      "Leben",
+      "Gesellschaft",
+      "Migration"
+    ],
+    "stem": "leb",
+    "prefixFamily": [
+      {
+        "word": "leben",
+        "meaning": "ζω"
+      },
+      {
+        "word": "das Leben",
+        "meaning": "ζωή"
+      },
+      {
+        "word": "erleben",
+        "meaning": "βιώνω"
+      },
+      {
+        "word": "überleben",
+        "meaning": "επιβιώνω"
+      }
+    ]
+  },
+  {
+    "word": "das Fernweh",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "λαχτάρα για μακρινά ταξίδια",
+        "έντονη επιθυμία να φύγω και να γνωρίσω μακρινούς τόπους"
+      ],
+      "english": [
+        "wanderlust",
+        "longing for distant places"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Nach dem langen Winter habe ich großes Fernweh.",
+        "el": "Μετά τον μακρύ χειμώνα έχω έντονη λαχτάρα για ταξίδια.",
+        "en": "After the long winter, I have a strong desire to travel."
+      },
+      {
+        "de": "Seine Reiseberichte wecken bei mir Fernweh.",
+        "el": "Οι ταξιδιωτικές του αφηγήσεις μου ξυπνούν την επιθυμία να ταξιδέψω.",
+        "en": "His travel stories make me long to travel."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από fern (μακριά) και Weh (πόνος, οδύνη). Σχηματίστηκε κατ' αναλογία προς το Heimweh.",
+    "funFact": "Το Fernweh θεωρείται συχνά το συναισθηματικό αντίθετο του Heimweh.",
+    "synonyms": [
+      "die Reiselust",
+      "die Wanderlust"
+    ],
+    "antonyms": [
+      "das Heimweh"
+    ],
+    "exercise": {
+      "sentence": "Wenn ich Reisebilder sehe, bekomme ich sofort ______.",
+      "answer": "Fernweh"
+    },
+    "tags": [
+      "Reisen",
+      "Gefühle",
+      "Heimat"
+    ],
+    "stem": "fern",
+    "prefixFamily": [
+      {
+        "word": "fern",
+        "meaning": "μακρινός"
+      },
+      {
+        "word": "die Ferne",
+        "meaning": "η απόσταση, τα μακρινά μέρη"
+      },
+      {
+        "word": "fernhalten",
+        "meaning": "κρατώ μακριά"
+      },
+      {
+        "word": "fernsehen",
+        "meaning": "βλέπω τηλεόραση"
+      }
+    ]
+  },
+  {
+    "word": "aufbrechen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ξεκινώ για ένα ταξίδι",
+        "αναχωρώ",
+        "σπάζω ή ανοίγω κάτι με δύναμη",
+        "διαλύω ή καταργώ κάτι παγιωμένο"
+      ],
+      "english": [
+        "to set off",
+        "to depart",
+        "to break open",
+        "to dismantle"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Wir brechen morgen früh nach Wien auf.",
+        "el": "Αναχωρούμε αύριο νωρίς για τη Βιέννη.",
+        "en": "We are setting off for Vienna early tomorrow."
+      },
+      {
+        "de": "Die Polizei musste die Tür aufbrechen.",
+        "el": "Η αστυνομία χρειάστηκε να παραβιάσει την πόρτα.",
+        "en": "The police had to break the door open."
+      }
+    ],
+    "etymology": "Σύνθετο χωριζόμενο ρήμα από auf- και brechen (σπάζω). Η σημασία της αναχώρησης συνδέεται μεταφορικά με το ξεκίνημα μιας πορείας.",
+    "funFact": "Για την αναχώρηση χρησιμοποιείται με sein στον Perfekt: ist aufgebrochen. Για το άνοιγμα μιας πόρτας χρησιμοποιείται με haben: hat die Tür aufgebrochen.",
+    "synonyms": [
+      "losfahren",
+      "abreisen",
+      "aufbrechen"
+    ],
+    "antonyms": [
+      "ankommen",
+      "bleiben"
+    ],
+    "exercise": {
+      "sentence": "Morgen früh ______ wir zu unserer Reise auf.",
+      "answer": "brechen"
+    },
+    "tags": [
+      "Reisen",
+      "Bewegung",
+      "Veränderung"
+    ],
+    "stem": "brech",
+    "prefixFamily": [
+      {
+        "word": "brechen",
+        "meaning": "σπάζω"
+      },
+      {
+        "word": "abbrechen",
+        "meaning": "διακόπτω, ακυρώνω"
+      },
+      {
+        "word": "durchbrechen",
+        "meaning": "διαπερνώ, σπάζω ένα εμπόδιο"
+      },
+      {
+        "word": "zerbrechen",
+        "meaning": "θρυμματίζω, σπάω σε κομμάτια"
+      }
+    ]
+  },
+  {
+    "word": "sich niederlassen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "εγκαθίσταμαι",
+        "εγκατασταθώ μόνιμα σε έναν τόπο",
+        "ανοίγω επαγγελματική έδρα"
+      ],
+      "english": [
+        "to settle",
+        "to establish oneself",
+        "to set up practice"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Familie ließ sich in Österreich nieder.",
+        "el": "Η οικογένεια εγκαταστάθηκε στην Αυστρία.",
+        "en": "The family settled in Austria."
+      },
+      {
+        "de": "Nach dem Studium ließ er sich als Arzt in Graz nieder.",
+        "el": "Μετά τις σπουδές του εγκαταστάθηκε επαγγελματικά ως γιατρός στο Γκρατς.",
+        "en": "After graduating, he settled in Graz as a doctor."
+      }
+    ],
+    "etymology": "Σχηματίζεται από nieder (κάτω) και lassen (αφήνω). Η κυριολεκτική εικόνα είναι ότι κάποιος αφήνεται ή κάθεται κάπου και παραμένει εκεί.",
+    "funFact": "Η έκφραση sich als Arzt niederlassen σημαίνει ότι κάποιος εγκαθίσταται επαγγελματικά ως γιατρός.",
+    "synonyms": [
+      "sich ansiedeln",
+      "sich etablieren"
+    ],
+    "antonyms": [
+      "wegziehen",
+      "weiterziehen"
+    ],
+    "exercise": {
+      "sentence": "Nach ihrer Ankunft ließ sich die Familie in Wien ______.",
+      "answer": "nieder"
+    },
+    "tags": [
+      "Migration",
+      "Wohnen",
+      "Arbeit"
+    ],
+    "stem": "lass",
+    "prefixFamily": [
+      {
+        "word": "lassen",
+        "meaning": "αφήνω"
+      },
+      {
+        "word": "zulassen",
+        "meaning": "επιτρέπω"
+      },
+      {
+        "word": "verlassen",
+        "meaning": "εγκαταλείπω"
+      },
+      {
+        "word": "überlassen",
+        "meaning": "παραχωρώ"
+      }
+    ]
+  },
+  {
+    "word": "der Flüchtling",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Flüchtlinge",
+    "meaning": {
+      "greek": [
+        "πρόσφυγας",
+        "άτομο που αναγκάστηκε να εγκαταλείψει τον τόπο του λόγω κινδύνου ή δίωξης"
+      ],
+      "english": [
+        "refugee",
+        "fugitive"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Flüchtlinge suchen Schutz in anderen Ländern.",
+        "el": "Πολλοί πρόσφυγες αναζητούν προστασία σε άλλες χώρες.",
+        "en": "Many refugees seek protection in other countries."
+      },
+      {
+        "de": "Die Flüchtlinge erhielten Unterstützung bei ihrer Ankunft.",
+        "el": "Οι πρόσφυγες έλαβαν υποστήριξη κατά την άφιξή τους.",
+        "en": "The refugees received support upon their arrival."
+      }
+    ],
+    "etymology": "Παράγεται από το ρήμα fliehen με το επίθημα -ling, που σχηματίζει ουσιαστικά για πρόσωπα.",
+    "funFact": "Στη γερμανική δημόσια συζήτηση ο όρος Flüchtling χρησιμοποιείται ευρέως, ενώ σε επίσημα νομικά κείμενα συναντάται και το Geflüchtete.",
+    "synonyms": [
+      "die geflüchtete Person"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Der ______ musste seine Heimat wegen des Krieges verlassen.",
+      "answer": "Flüchtling"
+    },
+    "tags": [
+      "Flucht",
+      "Asyl",
+      "Migration"
+    ],
+    "stem": "flieh",
+    "prefixFamily": [
+      {
+        "word": "fliehen",
+        "meaning": "φεύγω για να σωθώ"
+      },
+      {
+        "word": "flüchten",
+        "meaning": "διαφεύγω"
+      },
+      {
+        "word": "die Flucht",
+        "meaning": "φυγή"
+      },
+      {
+        "word": "der Geflüchtete",
+        "meaning": "ο άνθρωπος που έχει διαφύγει"
+      }
+    ]
+  },
+  {
+    "word": "sich zu Hause fühlen",
+    "type": "Verb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αισθάνομαι σαν στο σπίτι μου",
+        "νιώθω οικεία και άνετα σε έναν τόπο"
+      ],
+      "english": [
+        "to feel at home",
+        "to feel comfortable"
+      ]
+    },
+    "examples": [
+      {
+        "de": "In meiner neuen Stadt fühle ich mich schon zu Hause.",
+        "el": "Στη νέα μου πόλη αισθάνομαι ήδη σαν στο σπίτι μου.",
+        "en": "I already feel at home in my new city."
+      },
+      {
+        "de": "Bei dieser Familie habe ich mich sofort zu Hause gefühlt.",
+        "el": "Σε αυτή την οικογένεια ένιωσα αμέσως οικεία.",
+        "en": "I felt at home with this family right away."
+      }
+    ],
+    "etymology": "Σταθερή έκφραση με το ρήμα fühlen (αισθάνομαι) και το zu Hause (στο σπίτι).",
+    "funFact": "Το zu Hause γράφεται χωριστά όταν δηλώνει τον τόπο κατοικίας ή το αίσθημα του σπιτιού.",
+    "synonyms": [
+      "sich wohlfühlen",
+      "sich geborgen fühlen"
+    ],
+    "antonyms": [
+      "sich fremd fühlen",
+      "sich unwohl fühlen"
+    ],
+    "exercise": {
+      "sentence": "Nach einigen Monaten fühlte sie sich in Österreich wie ______.",
+      "answer": "zu Hause"
+    },
+    "tags": [
+      "Gefühle",
+      "Integration",
+      "Heimat"
+    ],
+    "stem": "fühl",
+    "prefixFamily": [
+      {
+        "word": "fühlen",
+        "meaning": "αισθάνομαι"
+      },
+      {
+        "word": "sich wohlfühlen",
+        "meaning": "αισθάνομαι άνετα"
+      },
+      {
+        "word": "sich einfühlen",
+        "meaning": "μπαίνω στη θέση κάποιου"
+      },
+      {
+        "word": "das Gefühl",
+        "meaning": "συναίσθημα"
+      }
+    ]
+  },
+  {
+    "word": "der Kontakt",
+    "type": "Nomen",
+    "cefr": "B1",
+    "article": "der",
+    "plural": "die Kontakte",
+    "meaning": {
+      "greek": [
+        "επαφή",
+        "επικοινωνία",
+        "γνωριμία",
+        "σύνδεση"
+      ],
+      "english": [
+        "contact",
+        "connection",
+        "acquaintance"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie hat heute keinen Kontakt mehr nach Bosnien.",
+        "el": "Σήμερα δεν έχει πια επαφή με τη Βοσνία.",
+        "en": "She is no longer in contact with Bosnia."
+      },
+      {
+        "de": "Der Kontakt zu alten Freunden ist wichtig.",
+        "el": "Η επαφή με παλιούς φίλους είναι σημαντική.",
+        "en": "Keeping in touch with old friends is important."
+      }
+    ],
+    "etymology": "Προέρχεται από το λατινικό contactus, από το contingere (αγγίζω, έρχομαι σε επαφή).",
+    "funFact": "Στα γερμανικά χρησιμοποιείται τόσο το Kontakt zu jemandem όσο και το Kontakt mit jemandem.",
+    "synonyms": [
+      "die Verbindung",
+      "der Austausch"
+    ],
+    "antonyms": [
+      "der Kontaktabbruch",
+      "die Isolation"
+    ],
+    "exercise": {
+      "sentence": "Sie hat keinen ______ mehr zu ihrer alten Nachbarschaft.",
+      "answer": "Kontakt"
+    },
+    "tags": [
+      "Kommunikation",
+      "Beziehungen",
+      "Migration"
+    ],
+    "stem": "kontakt",
+    "prefixFamily": [
+      {
+        "word": "kontaktieren",
+        "meaning": "επικοινωνώ με κάποιον"
+      },
+      {
+        "word": "der Kontaktabbruch",
+        "meaning": "διακοπή επαφής"
+      },
+      {
+        "word": "kontaktlos",
+        "meaning": "χωρίς επαφή"
+      },
+      {
+        "word": "der Kontaktpunkt",
+        "meaning": "σημείο επαφής"
+      }
+    ]
+  },
+  {
+    "word": "überwinden",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ξεπερνώ",
+        "υπερνικώ",
+        "καταβάλλω ένα εμπόδιο ή μια δυσκολία"
+      ],
+      "english": [
+        "to overcome",
+        "to conquer",
+        "to get over"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie musste viele Schwierigkeiten überwinden.",
+        "el": "Έπρεπε να ξεπεράσει πολλές δυσκολίες.",
+        "en": "She had to overcome many difficulties."
+      },
+      {
+        "de": "Er hat seine Angst vor dem Sprechen überwunden.",
+        "el": "Ξεπέρασε τον φόβο του να μιλά.",
+        "en": "He overcame his fear of speaking."
+      }
+    ],
+    "etymology": "Σχηματίζεται από το πρόθημα über- και το παλαιότερο ρήμα winden (στρέφω, περιστρέφω). Η σημερινή σημασία είναι μεταφορική.",
+    "funFact": "Το Partizip II είναι überwunden, χωρίς ge-, επειδή το über- είναι αχώριστο πρόθημα σε αυτό το ρήμα.",
+    "synonyms": [
+      "bewältigen",
+      "besiegen",
+      "überstehen"
+    ],
+    "antonyms": [
+      "scheitern",
+      "aufgeben"
+    ],
+    "exercise": {
+      "sentence": "Mit viel Mut konnte sie ihre Angst ______.",
+      "answer": "überwinden"
+    },
+    "tags": [
+      "Herausforderungen",
+      "Gefühle",
+      "Entwicklung"
+    ],
+    "stem": "wind",
+    "prefixFamily": [
+      {
+        "word": "winden",
+        "meaning": "στρίβω, περιστρέφω"
+      },
+      {
+        "word": "sich herauswinden",
+        "meaning": "ξεφεύγω από μια δύσκολη κατάσταση"
+      },
+      {
+        "word": "sich durchwinden",
+        "meaning": "περνώ με δυσκολία μέσα από κάτι"
+      },
+      {
+        "word": "die Überwindung",
+        "meaning": "υπέρβαση"
+      }
+    ]
+  },
+  {
+    "word": "die Tradition",
+    "type": "Nomen",
+    "cefr": "B1",
+    "article": "die",
+    "plural": "die Traditionen",
+    "meaning": {
+      "greek": [
+        "παράδοση",
+        "έθιμο που μεταδίδεται από γενιά σε γενιά"
+      ],
+      "english": [
+        "tradition",
+        "custom"
+      ]
+    },
+    "examples": [
+      {
+        "de": "In meiner Familie gibt es viele alte Traditionen.",
+        "el": "Στην οικογένειά μου υπάρχουν πολλές παλιές παραδόσεις.",
+        "en": "There are many old traditions in my family."
+      },
+      {
+        "de": "Die Tradition wird von Generation zu Generation weitergegeben.",
+        "el": "Η παράδοση μεταδίδεται από γενιά σε γενιά.",
+        "en": "The tradition is passed down from generation to generation."
+      }
+    ],
+    "etymology": "Προέρχεται από το λατινικό traditio (παράδοση, μεταβίβαση), από το tradere (παραδίδω).",
+    "funFact": "Η λέξη συνδέεται ιστορικά με την ιδέα της μεταβίβασης γνώσης, πρακτικών και εθίμων.",
+    "synonyms": [
+      "der Brauch",
+      "die Überlieferung"
+    ],
+    "antonyms": [
+      "die Neuerung",
+      "der Bruch mit der Vergangenheit"
+    ],
+    "exercise": {
+      "sentence": "Viele Familien pflegen ihre alten ______.",
+      "answer": "Traditionen"
+    },
+    "tags": [
+      "Kultur",
+      "Familie",
+      "Geschichte"
+    ],
+    "stem": "trad",
+    "prefixFamily": [
+      {
+        "word": "traditionell",
+        "meaning": "παραδοσιακός"
+      },
+      {
+        "word": "die Überlieferung",
+        "meaning": "παράδοση, μεταβίβαση"
+      },
+      {
+        "word": "überliefern",
+        "meaning": "μεταδίδω από γενιά σε γενιά"
+      }
+    ]
+  },
+  {
+    "word": "pflegen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "φροντίζω",
+        "περιποιούμαι",
+        "διατηρώ",
+        "καλλιεργώ μια σχέση ή παράδοση"
+      ],
+      "english": [
+        "to care for",
+        "to maintain",
+        "to cultivate",
+        "to observe"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Familien pflegen ihre Traditionen.",
+        "el": "Πολλές οικογένειες διατηρούν τις παραδόσεις τους.",
+        "en": "Many families maintain their traditions."
+      },
+      {
+        "de": "Sie pflegt den Kontakt zu ihren Freunden.",
+        "el": "Διατηρεί την επαφή με τους φίλους της.",
+        "en": "She keeps in touch with her friends."
+      }
+    ],
+    "etymology": "Προέρχεται από παλαιότερες γερμανικές μορφές που συνδέονται με τη φροντίδα και τη μέριμνα.",
+    "funFact": "Στα γερμανικά λέμε Beziehungen pflegen και Kontakte pflegen για τη διατήρηση σχέσεων και επαφών.",
+    "synonyms": [
+      "betreuen",
+      "erhalten",
+      "aufrechterhalten"
+    ],
+    "antonyms": [
+      "vernachlässigen"
+    ],
+    "exercise": {
+      "sentence": "Viele Menschen möchten ihre kulturellen Traditionen ______.",
+      "answer": "pflegen"
+    },
+    "tags": [
+      "Kultur",
+      "Beziehungen",
+      "Tradition"
+    ],
+    "stem": "pfleg",
+    "prefixFamily": [
+      {
+        "word": "die Pflege",
+        "meaning": "φροντίδα"
+      },
+      {
+        "word": "der Pfleger",
+        "meaning": "φροντιστής"
+      },
+      {
+        "word": "die Pflegerin",
+        "meaning": "φροντίστρια"
+      },
+      {
+        "word": "pflegebedürftig",
+        "meaning": "που χρειάζεται φροντίδα"
+      }
+    ]
+  },
+  {
+    "word": "hin- und hergerissen sein",
+    "type": "Redewendung",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "βρίσκομαι διχασμένος",
+        "νιώθω αντικρουόμενα συναισθήματα",
+        "ταλαντεύομαι ανάμεσα σε δύο επιλογές"
+      ],
+      "english": [
+        "to be torn between",
+        "to feel conflicted"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie ist hin- und hergerissen zwischen ihrer Heimat und ihrem neuen Leben.",
+        "el": "Είναι διχασμένη ανάμεσα στην πατρίδα της και τη νέα της ζωή.",
+        "en": "She is torn between her homeland and her new life."
+      },
+      {
+        "de": "Ich bin hin- und hergerissen und weiß nicht, was ich tun soll.",
+        "el": "Είμαι διχασμένος και δεν ξέρω τι πρέπει να κάνω.",
+        "en": "I am torn and do not know what to do."
+      }
+    ],
+    "etymology": "Σταθερή μεταφορική έκφραση από το hin- (προς τα εκεί), her- (προς τα εδώ) και gerissen (μετοχή του reißen, τραβώ/σκίζω).",
+    "funFact": "Η έκφραση χρησιμοποιείται συχνά με zwischen: hin- und hergerissen zwischen zwei Möglichkeiten.",
+    "synonyms": [
+      "innerlich zerrissen sein",
+      "zwiespältig sein"
+    ],
+    "antonyms": [
+      "entschlossen sein",
+      "sich sicher sein"
+    ],
+    "exercise": {
+      "sentence": "Er ist ______ zwischen zwei verschiedenen Lebenswegen.",
+      "answer": "hin- und hergerissen"
+    },
+    "tags": [
+      "Gefühle",
+      "Entscheidungen",
+      "Identität"
+    ],
+    "stem": "reiß",
+    "prefixFamily": [
+      {
+        "word": "reißen",
+        "meaning": "τραβώ απότομα, σκίζω"
+      },
+      {
+        "word": "abreißen",
+        "meaning": "γκρεμίζω, αποσπώ"
+      },
+      {
+        "word": "einreißen",
+        "meaning": "γκρεμίζω, αρχίζω να καταρρέω"
+      },
+      {
+        "word": "zerreißen",
+        "meaning": "σκίζω σε κομμάτια"
+      }
+    ]
+  },
+  {
+    "word": "die Erfahrung",
+    "type": "Nomen",
+    "cefr": "B1",
+    "article": "die",
+    "plural": "die Erfahrungen",
+    "meaning": {
+      "greek": [
+        "εμπειρία",
+        "βίωμα",
+        "γνώση που αποκτάται μέσα από την πράξη"
+      ],
+      "english": [
+        "experience",
+        "knowledge gained through experience"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie hat viele positive Erfahrungen im Ausland gemacht.",
+        "el": "Έχει αποκτήσει πολλές θετικές εμπειρίες στο εξωτερικό.",
+        "en": "She has had many positive experiences abroad."
+      },
+      {
+        "de": "Er möchte seine Erfahrungen mit anderen teilen.",
+        "el": "Θέλει να μοιραστεί τις εμπειρίες του με άλλους.",
+        "en": "He wants to share his experiences with others."
+      }
+    ],
+    "etymology": "Παράγεται από το erfahren, που αποτελείται από er- και fahren. Η σημασία του erfahren εξελίχθηκε από την κίνηση/πορεία προς το βιώνω και μαθαίνω.",
+    "funFact": "Η φράση Erfahrungen sammeln σημαίνει αποκτώ εμπειρίες.",
+    "synonyms": [
+      "das Erlebnis",
+      "die Kenntnis",
+      "die Praxis"
+    ],
+    "antonyms": [
+      "die Unerfahrenheit"
+    ],
+    "exercise": {
+      "sentence": "Sie möchte ihre ______ mit anderen Menschen teilen.",
+      "answer": "Erfahrungen"
+    },
+    "tags": [
+      "Lernen",
+      "Biografie",
+      "Gesellschaft"
+    ],
+    "stem": "fahr",
+    "prefixFamily": [
+      {
+        "word": "fahren",
+        "meaning": "ταξιδεύω, κινούμαι"
+      },
+      {
+        "word": "erfahren",
+        "meaning": "μαθαίνω, βιώνω"
+      },
+      {
+        "word": "vorfahren",
+        "meaning": "προπορεύομαι με όχημα"
+      },
+      {
+        "word": "der Vorfahr",
+        "meaning": "πρόγονος"
+      }
+    ]
+  },
+  {
+    "word": "der Nachfahre / die Nachfahrin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Nachfahren / die Nachfahrinnen",
+    "meaning": {
+      "greek": [
+        "απόγονος",
+        "άτομο που ανήκει σε μεταγενέστερη γενιά"
+      ],
+      "english": [
+        "descendant",
+        "offspring"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Nachfahren der Einwanderer leben heute in vielen Ländern.",
+        "el": "Οι απόγονοι των μεταναστών ζουν σήμερα σε πολλές χώρες.",
+        "en": "The descendants of the immigrants live in many countries today."
+      },
+      {
+        "de": "Sie ist eine Nachfahrin einer bekannten Familie.",
+        "el": "Είναι απόγονος μιας γνωστής οικογένειας.",
+        "en": "She is a descendant of a well-known family."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από nach- (μετά) και fahren. Η σημερινή σημασία δηλώνει εκείνους που ακολουθούν στη γενεαλογική γραμμή.",
+    "funFact": "Συχνά χρησιμοποιείται στον πληθυντικό Nachfahren, ενώ Nachkommen είναι επίσης πολύ συνηθισμένο.",
+    "synonyms": [
+      "die Nachkommen",
+      "die Nachkommenschaft"
+    ],
+    "antonyms": [
+      "der Vorfahr",
+      "die Vorfahrin"
+    ],
+    "exercise": {
+      "sentence": "Die ______ der Familie leben heute in verschiedenen Ländern.",
+      "answer": "Nachfahren"
+    },
+    "tags": [
+      "Familie",
+      "Generationen",
+      "Herkunft"
+    ],
+    "stem": "fahr",
+    "prefixFamily": [
+      {
+        "word": "fahren",
+        "meaning": "κινούμαι, ταξιδεύω"
+      },
+      {
+        "word": "vorfahren",
+        "meaning": "προπορεύομαι"
+      },
+      {
+        "word": "erfahren",
+        "meaning": "μαθαίνω, βιώνω"
+      },
+      {
+        "word": "der Vorfahr",
+        "meaning": "πρόγονος"
+      }
+    ]
+  },
+  {
+    "word": "der Schutz",
+    "type": "Nomen",
+    "cefr": "B1",
+    "article": "der",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "προστασία",
+        "ασφάλεια από κίνδυνο ή βλάβη",
+        "φύλαξη"
+      ],
+      "english": [
+        "protection",
+        "shelter",
+        "safety"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Flüchtlinge suchen Schutz vor Gewalt.",
+        "el": "Οι πρόσφυγες αναζητούν προστασία από τη βία.",
+        "en": "The refugees are seeking protection from violence."
+      },
+      {
+        "de": "Kinder brauchen Schutz und Sicherheit.",
+        "el": "Τα παιδιά χρειάζονται προστασία και ασφάλεια.",
+        "en": "Children need protection and security."
+      }
+    ],
+    "etymology": "Προέρχεται από το γερμανικό ρήμα schützen (προστατεύω), που συνδέεται με παλαιότερες γερμανικές μορφές με τη σημασία της κάλυψης και της προστασίας.",
+    "funFact": "Το ουσιαστικό εμφανίζεται σε πολλές σύνθετες λέξεις, όπως Datenschutz και Umweltschutz.",
+    "synonyms": [
+      "die Sicherheit",
+      "der Beistand",
+      "die Zuflucht"
+    ],
+    "antonyms": [
+      "die Gefahr",
+      "die Schutzlosigkeit"
+    ],
+    "exercise": {
+      "sentence": "Menschen auf der Flucht suchen ______ vor Verfolgung.",
+      "answer": "Schutz"
+    },
+    "tags": [
+      "Sicherheit",
+      "Asyl",
+      "Recht"
+    ],
+    "stem": "schütz",
+    "prefixFamily": [
+      {
+        "word": "schützen",
+        "meaning": "προστατεύω"
+      },
+      {
+        "word": "beschützen",
+        "meaning": "προστατεύω κάποιον"
+      },
+      {
+        "word": "der Beschützer",
+        "meaning": "προστάτης"
+      },
+      {
+        "word": "schutzlos",
+        "meaning": "απροστάτευτος"
+      }
+    ]
+  },
+  {
+    "word": "beherrschen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "γνωρίζω πολύ καλά",
+        "κατέχω άριστα μια γλώσσα ή δεξιότητα",
+        "ελέγχω",
+        "κυριαρχώ"
+      ],
+      "english": [
+        "to master",
+        "to command",
+        "to control",
+        "to dominate"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie beherrscht drei Sprachen.",
+        "el": "Κατέχει άριστα τρεις γλώσσες.",
+        "en": "She is fluent in three languages."
+      },
+      {
+        "de": "Er konnte seine Gefühle kaum beherrschen.",
+        "el": "Με δυσκολία μπορούσε να ελέγξει τα συναισθήματά του.",
+        "en": "He could hardly control his feelings."
+      }
+    ],
+    "etymology": "Σχηματίζεται από το be- και το herrschen (κυβερνώ, κυριαρχώ). Το be- δημιουργεί μεταβατικό ρήμα με αντικείμενο.",
+    "funFact": "Το beherrschen χρησιμοποιείται τόσο για δεξιότητες όσο και για τον αυτοέλεγχο: sich beherrschen.",
+    "synonyms": [
+      "können",
+      "meistern",
+      "kontrollieren"
+    ],
+    "antonyms": [
+      "nicht beherrschen",
+      "die Kontrolle verlieren"
+    ],
+    "exercise": {
+      "sentence": "Für diese Stelle muss man mindestens zwei Fremdsprachen ______.",
+      "answer": "beherrschen"
+    },
+    "tags": [
+      "Sprache",
+      "Fähigkeiten",
+      "Bildung"
+    ],
+    "stem": "herrsch",
+    "prefixFamily": [
+      {
+        "word": "herrschen",
+        "meaning": "κυβερνώ, κυριαρχώ"
+      },
+      {
+        "word": "die Herrschaft",
+        "meaning": "κυριαρχία, εξουσία"
+      },
+      {
+        "word": "der Herrscher",
+        "meaning": "κυβερνήτης"
+      },
+      {
+        "word": "die Beherrschung",
+        "meaning": "έλεγχος, αυτοκυριαρχία"
+      }
+    ]
+  },
+  {
+    "word": "sich heimisch fühlen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αισθάνομαι σαν να βρίσκομαι στην πατρίδα μου",
+        "νιώθω οικεία",
+        "αισθάνομαι ότι ανήκω σε έναν τόπο"
+      ],
+      "english": [
+        "to feel at home",
+        "to feel settled",
+        "to feel that one belongs"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Nach einigen Jahren fühlte sie sich in Österreich heimisch.",
+        "el": "Ύστερα από μερικά χρόνια ένιωθε στην Αυστρία σαν να ήταν στον τόπο της.",
+        "en": "After a few years, she felt at home in Austria."
+      },
+      {
+        "de": "Es dauert manchmal lange, bis man sich in einer neuen Umgebung heimisch fühlt.",
+        "el": "Μερικές φορές χρειάζεται πολύς χρόνος μέχρι να νιώσει κανείς οικεία σε ένα νέο περιβάλλον.",
+        "en": "It sometimes takes a long time to feel at home in a new environment."
+      }
+    ],
+    "etymology": "Παράγεται από το Heim (σπίτι) με το επίθημα -isch, που σχηματίζει επίθετα.",
+    "funFact": "Η έκφραση χρησιμοποιείται συχνά σε συζητήσεις για ένταξη και μετανάστευση.",
+    "synonyms": [
+      "sich zu Hause fühlen",
+      "sich wohlfühlen"
+    ],
+    "antonyms": [
+      "sich fremd fühlen"
+    ],
+    "exercise": {
+      "sentence": "Nach langer Zeit fühlte er sich in seiner neuen Stadt ______.",
+      "answer": "heimisch"
+    },
+    "tags": [
+      "Heimat",
+      "Integration",
+      "Gefühle"
+    ],
+    "stem": "heim",
+    "prefixFamily": [
+      {
+        "word": "das Heim",
+        "meaning": "σπίτι, κατοικία"
+      },
+      {
+        "word": "die Heimat",
+        "meaning": "πατρίδα"
+      },
+      {
+        "word": "heimatlos",
+        "meaning": "χωρίς πατρίδα"
+      },
+      {
+        "word": "heimkehren",
+        "meaning": "επιστρέφω στην πατρίδα"
+      }
+    ]
+  },
+  {
+    "word": "der/die Einheimische",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Einheimischen",
+    "meaning": {
+      "greek": [
+        "ντόπιος",
+        "ντόπια",
+        "κάτοικος της περιοχής"
+      ],
+      "english": [
+        "local",
+        "native inhabitant"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Einheimischen kennen die besten Wege.",
+        "el": "Οι ντόπιοι γνωρίζουν τα καλύτερα μονοπάτια.",
+        "en": "The locals know the best routes."
+      },
+      {
+        "de": "Als Einheimische kann sie viele Tipps geben.",
+        "el": "Ως ντόπια μπορεί να δώσει πολλές συμβουλές.",
+        "en": "As a local, she can offer many tips."
+      }
+    ],
+    "etymology": "Σύνθετο επίθετο από ein- και heimisch. Ουσιαστικοποιείται με κεφαλαίο αρχικό γράμμα.",
+    "funFact": "Το Einheimische μπορεί να αναφέρεται τόσο σε άνδρες όσο και σε γυναίκες, ανάλογα με το άρθρο και την κατάληξη.",
+    "synonyms": [
+      "der/die Ortsansässige",
+      "der/die Einwohnende"
+    ],
+    "antonyms": [
+      "der/die Fremde",
+      "der/die Zugewanderte"
+    ],
+    "exercise": {
+      "sentence": "Die ______ kennen die Geschichte des Dorfes besonders gut.",
+      "answer": "Einheimischen"
+    },
+    "tags": [
+      "Gesellschaft",
+      "Heimat",
+      "Identität"
+    ],
+    "stem": "heim",
+    "prefixFamily": [
+      {
+        "word": "das Heim",
+        "meaning": "σπίτι"
+      },
+      {
+        "word": "heimisch",
+        "meaning": "οικείος, ντόπιος"
+      },
+      {
+        "word": "die Heimat",
+        "meaning": "πατρίδα"
+      },
+      {
+        "word": "heimatlos",
+        "meaning": "χωρίς πατρίδα"
+      }
+    ]
+  },
+  {
+    "word": "knüpfen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "δένω κόμπο",
+        "συνάπτω",
+        "δημιουργώ σχέσεις ή επαφές"
+      ],
+      "english": [
+        "to tie",
+        "to knot",
+        "to establish",
+        "to forge"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Auf der Veranstaltung konnte sie viele neue Kontakte knüpfen.",
+        "el": "Στην εκδήλωση μπόρεσε να δημιουργήσει πολλές νέες επαφές.",
+        "en": "At the event, she was able to make many new contacts."
+      },
+      {
+        "de": "Die beiden Familien haben enge Beziehungen geknüpft.",
+        "el": "Οι δύο οικογένειες ανέπτυξαν στενές σχέσεις.",
+        "en": "The two families formed close ties."
+      }
+    ],
+    "etymology": "Προέρχεται από παλαιότερες γερμανικές μορφές που δήλωναν το δέσιμο και τον σχηματισμό κόμπου.",
+    "funFact": "Η φράση Kontakte knüpfen είναι πολύ συχνή σε επαγγελματικά και κοινωνικά συμφραζόμενα.",
+    "synonyms": [
+      "herstellen",
+      "aufbauen",
+      "schließen"
+    ],
+    "antonyms": [
+      "abbrechen",
+      "lösen"
+    ],
+    "exercise": {
+      "sentence": "Auf dem Sprachkurs möchte ich neue Kontakte ______.",
+      "answer": "knüpfen"
+    },
+    "tags": [
+      "Kommunikation",
+      "Beziehungen",
+      "Integration"
+    ],
+    "stem": "knüpf",
+    "prefixFamily": [
+      {
+        "word": "der Knoten",
+        "meaning": "κόμπος"
+      },
+      {
+        "word": "verknoten",
+        "meaning": "δένω σε κόμπο"
+      },
+      {
+        "word": "die Verknüpfung",
+        "meaning": "σύνδεση"
+      },
+      {
+        "word": "verknüpfen",
+        "meaning": "συνδέω"
+      }
+    ]
+  },
+  {
+    "word": "beibringen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "διδάσκω σε κάποιον",
+        "μαθαίνω σε κάποιον κάτι",
+        "μεταδίδω μια δεξιότητα ή γνώση"
+      ],
+      "english": [
+        "to teach",
+        "to instruct",
+        "to impart"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Meine Mutter hat mir Griechisch beigebracht.",
+        "el": "Η μητέρα μου μού έμαθε ελληνικά.",
+        "en": "My mother taught me Greek."
+      },
+      {
+        "de": "Kannst du mir beibringen, wie man das macht?",
+        "el": "Μπορείς να μου μάθεις πώς γίνεται αυτό;",
+        "en": "Can you teach me how to do that?"
+      }
+    ],
+    "etymology": "Σύνθετο χωριζόμενο ρήμα από bei- και bringen (φέρνω). Η σημασία του εξελίχθηκε προς το μεταφέρω γνώση σε κάποιον.",
+    "funFact": "Στην πρόταση Ich bringe es dir bei, το bei μπαίνει στο τέλος επειδή το ρήμα είναι χωριζόμενο.",
+    "synonyms": [
+      "lehren",
+      "unterrichten",
+      "vermitteln"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Mein Vater hat mir das Fahrradfahren ______.",
+      "answer": "beigebracht"
+    },
+    "tags": [
+      "Bildung",
+      "Lernen",
+      "Familie"
+    ],
+    "stem": "bring",
+    "prefixFamily": [
+      {
+        "word": "bringen",
+        "meaning": "φέρνω"
+      },
+      {
+        "word": "mitbringen",
+        "meaning": "φέρνω μαζί μου"
+      },
+      {
+        "word": "anbringen",
+        "meaning": "τοποθετώ, αναφέρω"
+      },
+      {
+        "word": "verbringen",
+        "meaning": "περνώ χρόνο"
+      }
+    ]
+  },
+  {
+    "word": "zurücklassen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αφήνω πίσω",
+        "εγκαταλείπω κάτι ή κάποιον κατά την αναχώρηση",
+        "παραλείπω να πάρω μαζί μου"
+      ],
+      "english": [
+        "to leave behind",
+        "to abandon"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Menschen mussten ihre Häuser und ihr Eigentum zurücklassen.",
+        "el": "Πολλοί άνθρωποι αναγκάστηκαν να αφήσουν πίσω τα σπίτια και την περιουσία τους.",
+        "en": "Many people had to leave their homes and possessions behind."
+      },
+      {
+        "de": "Sie wollte ihre Familie nicht zurücklassen.",
+        "el": "Δεν ήθελε να αφήσει πίσω την οικογένειά της.",
+        "en": "She did not want to leave her family behind."
+      }
+    ],
+    "etymology": "Σύνθετο χωριζόμενο ρήμα από zurück και lassen.",
+    "funFact": "Συχνά χρησιμοποιείται σε αφηγήσεις προσφυγιάς και μετανάστευσης για όσα αναγκάζεται κάποιος να εγκαταλείψει.",
+    "synonyms": [
+      "hinterlassen",
+      "zurückbehalten"
+    ],
+    "antonyms": [
+      "mitnehmen",
+      "abholen"
+    ],
+    "exercise": {
+      "sentence": "Auf der Flucht musste die Familie vieles ______.",
+      "answer": "zurücklassen"
+    },
+    "tags": [
+      "Flucht",
+      "Migration",
+      "Verlust"
+    ],
+    "stem": "lass",
+    "prefixFamily": [
+      {
+        "word": "lassen",
+        "meaning": "αφήνω"
+      },
+      {
+        "word": "verlassen",
+        "meaning": "εγκαταλείπω"
+      },
+      {
+        "word": "überlassen",
+        "meaning": "παραχωρώ"
+      },
+      {
+        "word": "zulassen",
+        "meaning": "επιτρέπω"
+      }
+    ]
+  },
+  {
+    "word": "die Lage",
+    "type": "Nomen",
+    "cefr": "B1",
+    "article": "die",
+    "plural": "die Lagen",
+    "meaning": {
+      "greek": [
+        "κατάσταση",
+        "θέση",
+        "τοποθεσία",
+        "στρώση"
+      ],
+      "english": [
+        "situation",
+        "position",
+        "location",
+        "layer"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie ist in der Lage, mehrere Sprachen zu sprechen.",
+        "el": "Είναι σε θέση να μιλά πολλές γλώσσες.",
+        "en": "She is able to speak several languages."
+      },
+      {
+        "de": "Die wirtschaftliche Lage ist schwierig.",
+        "el": "Η οικονομική κατάσταση είναι δύσκολη.",
+        "en": "The economic situation is difficult."
+      }
+    ],
+    "etymology": "Προέρχεται από παλαιότερες γερμανικές μορφές που συνδέονται με τη θέση ή την τοποθέτηση.",
+    "funFact": "Η έκφραση in der Lage sein ακολουθείται συχνά από zu + Infinitiv.",
+    "synonyms": [
+      "die Situation",
+      "die Position",
+      "die Verfassung"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Nach dem Kurs ist sie ______, die Prüfung zu bestehen.",
+      "answer": "in der Lage"
+    },
+    "tags": [
+      "Situation",
+      "Fähigkeiten",
+      "Gesellschaft"
+    ],
+    "stem": "lag",
+    "prefixFamily": [
+      {
+        "word": "liegen",
+        "meaning": "βρίσκομαι, κείμαι"
+      },
+      {
+        "word": "die Lage",
+        "meaning": "θέση, κατάσταση"
+      },
+      {
+        "word": "gelegen",
+        "meaning": "βρίσκεται, είναι τοποθετημένος"
+      },
+      {
+        "word": "die Grundlage",
+        "meaning": "θεμέλιο, βάση"
+      }
+    ]
+  },
+  {
+    "word": "heutzutage",
+    "type": "Adverb",
+    "cefr": "B1",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σήμερα",
+        "στις μέρες μας",
+        "στη σημερινή εποχή"
+      ],
+      "english": [
+        "nowadays",
+        "these days",
+        "today"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Heutzutage leben viele Menschen in mehreren Ländern.",
+        "el": "Σήμερα πολλοί άνθρωποι ζουν σε περισσότερες από μία χώρες.",
+        "en": "Nowadays, many people live in more than one country."
+      },
+      {
+        "de": "Heutzutage ist es einfacher, mit Menschen im Ausland in Kontakt zu bleiben.",
+        "el": "Στις μέρες μας είναι ευκολότερο να διατηρεί κανείς επαφή με ανθρώπους στο εξωτερικό.",
+        "en": "Nowadays, it is easier to stay in touch with people abroad."
+      }
+    ],
+    "etymology": "Σχηματίστηκε από heute (σήμερα) και Tage (ημέρες), με την παλαιότερη σημασία των ημερών που διανύουμε.",
+    "funFact": "Συχνά τοποθετείται στην αρχή της πρότασης και τότε το ρήμα ακολουθεί αμέσως: Heutzutage leben viele Menschen ...",
+    "synonyms": [
+      "heute",
+      "in der heutigen Zeit",
+      "gegenwärtig"
+    ],
+    "antonyms": [
+      "früher",
+      "damals"
+    ],
+    "exercise": {
+      "sentence": "______ ist Mehrsprachigkeit in vielen Städten selbstverständlich.",
+      "answer": "Heutzutage"
+    },
+    "tags": [
+      "Zeit",
+      "Gesellschaft",
+      "Alltag"
+    ],
+    "stem": "heut",
+    "prefixFamily": [
+      {
+        "word": "heute",
+        "meaning": "σήμερα"
+      },
+      {
+        "word": "heutig",
+        "meaning": "σημερινός"
+      },
+      {
+        "word": "der heutige Tag",
+        "meaning": "η σημερινή ημέρα"
+      }
+    ]
+  },
+  {
+    "word": "beitragen zu",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συμβάλλω σε",
+        "συνεισφέρω σε",
+        "συντελώ σε"
+      ],
+      "english": [
+        "to contribute to",
+        "to help bring about"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bildung trägt zu einer besseren Zukunft bei.",
+        "el": "Η εκπαίδευση συμβάλλει σε ένα καλύτερο μέλλον.",
+        "en": "Education contributes to a better future."
+      },
+      {
+        "de": "Jeder kann zum Erfolg des Projekts beitragen.",
+        "el": "Ο καθένας μπορεί να συμβάλει στην επιτυχία του έργου.",
+        "en": "Everyone can contribute to the project's success."
+      }
+    ],
+    "etymology": "Σύνθετο χωριζόμενο ρήμα από bei- και tragen (φέρω). Κυριολεκτικά προσθέτω κάτι σε ένα σύνολο.",
+    "funFact": "Το Partizip II είναι beigetragen. Η πρόθεση zu απαιτεί πάντα Dativ.",
+    "synonyms": [
+      "mitwirken",
+      "einen Beitrag leisten",
+      "fördern"
+    ],
+    "antonyms": [
+      "behindern",
+      "verhindern"
+    ],
+    "exercise": {
+      "sentence": "Jeder kann zu einer positiven Veränderung ______.",
+      "answer": "beitragen"
+    },
+    "tags": [
+      "Gesellschaft",
+      "Engagement",
+      "Veränderung"
+    ],
+    "stem": "trag",
+    "prefixFamily": [
+      {
+        "word": "tragen",
+        "meaning": "φέρω, μεταφέρω"
+      },
+      {
+        "word": "vortragen",
+        "meaning": "παρουσιάζω προφορικά"
+      },
+      {
+        "word": "übertragen",
+        "meaning": "μεταφέρω, μεταδίδω"
+      },
+      {
+        "word": "der Beitrag",
+        "meaning": "συνεισφορά, άρθρο"
+      }
+    ]
+  },
+  {
+    "word": "der Staatsbürger / die Staatsbürgerin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Staatsbürger / die Staatsbürgerinnen",
+    "meaning": {
+      "greek": [
+        "πολίτης κράτους",
+        "πολίτης με συγκεκριμένη υπηκοότητα"
+      ],
+      "english": [
+        "citizen",
+        "national"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Jeder Staatsbürger hat bestimmte Rechte und Pflichten.",
+        "el": "Κάθε πολίτης έχει συγκεκριμένα δικαιώματα και υποχρεώσεις.",
+        "en": "Every citizen has specific rights and responsibilities."
+      },
+      {
+        "de": "Die Staatsbürgerinnen können an der Wahl teilnehmen.",
+        "el": "Οι πολίτισσες μπορούν να συμμετέχουν στις εκλογές.",
+        "en": "Women citizens can take part in the election."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από Staat (κράτος) και Bürger (πολίτης), με το Bürger να συνδέεται ιστορικά με το Burg (κάστρο/οχυρωμένος οικισμός).",
+    "funFact": "Η λέξη Staatsbürger αναφέρεται στη νομική ιδιότητα του πολίτη, ενώ Einwohner δηλώνει απλώς τον κάτοικο μιας περιοχής.",
+    "synonyms": [
+      "der Staatsangehörige",
+      "die Staatsangehörige"
+    ],
+    "antonyms": [
+      "der Ausländer",
+      "die Ausländerin"
+    ],
+    "exercise": {
+      "sentence": "Ein ______ hat Rechte und Pflichten gegenüber seinem Staat.",
+      "answer": "Staatsbürger"
+    },
+    "tags": [
+      "Staat",
+      "Recht",
+      "Gesellschaft"
+    ],
+    "stem": "bürger",
+    "prefixFamily": [
+      {
+        "word": "der Bürger",
+        "meaning": "πολίτης"
+      },
+      {
+        "word": "die Bürgerin",
+        "meaning": "πολίτισσα"
+      },
+      {
+        "word": "die Bürgerschaft",
+        "meaning": "πολιτεία, σύνολο πολιτών"
+      },
+      {
+        "word": "das Bürgerrecht",
+        "meaning": "πολιτικό δικαίωμα"
+      }
+    ]
+  },
+  {
+    "word": "liegen in",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "βρίσκομαι σε",
+        "έγκειμαι σε",
+        "οφείλεται σε",
+        "εντοπίζεται σε"
+      ],
+      "english": [
+        "to lie in",
+        "to be located in",
+        "to consist in",
+        "to be due to"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Ursache des Problems liegt in der Vergangenheit.",
+        "el": "Η αιτία του προβλήματος βρίσκεται στο παρελθόν.",
+        "en": "The cause of the problem lies in the past."
+      },
+      {
+        "de": "Die Stadt liegt in einem schönen Tal.",
+        "el": "Η πόλη βρίσκεται σε μια όμορφη κοιλάδα.",
+        "en": "The city is situated in a beautiful valley."
+      }
+    ],
+    "etymology": "Προέρχεται από παλαιότερες γερμανικές μορφές που δήλωναν την κατάκλιση ή την τοποθέτηση σε οριζόντια θέση. Η αφηρημένη σημασία εξελίχθηκε από την έννοια του «βρίσκομαι».",
+    "funFact": "Το liegen είναι ισχυρό ρήμα: liegt, lag, hat gelegen. Διακρίνεται από το legen, που δηλώνει τοποθετώ κάτι.",
+    "synonyms": [
+      "sich befinden in",
+      "bestehen in",
+      "beruhen auf"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Die Schwierigkeit liegt ______, dass viele Menschen keine Unterstützung erhalten.",
+      "answer": "darin"
+    },
+    "tags": [
+      "Grammatik",
+      "Ursache",
+      "Ort"
+    ],
+    "stem": "lieg",
+    "prefixFamily": [
+      {
+        "word": "liegen",
+        "meaning": "βρίσκομαι, κείμαι"
+      },
+      {
+        "word": "die Lage",
+        "meaning": "θέση, κατάσταση"
+      },
+      {
+        "word": "gelegen",
+        "meaning": "τοποθετημένος"
+      },
+      {
+        "word": "die Grundlage",
+        "meaning": "θεμέλιο, βάση"
+      }
+    ]
+  }
+]

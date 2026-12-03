@@ -556,12 +556,29 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       ];
       expect(mastery(midnightWord).mastered).toBe(true);
 
-      // Invalid chains violating each window's lower or upper bound must stay Consolidating
+      // Open-ended upper windows: missing a few days (e.g. [0, 6, 13] or [0, 3, 18]) still succeeds!
+      for (const days of [
+        [0, 6, 13],
+        [0, 3, 18],
+      ]) {
+        const w = createNoun();
+        const chainModes: Mode[] = ["recall", "fill", "context"];
+        w.evidence = days.map((day, idx) =>
+          addEvidence(w, {
+            mode: chainModes[idx] ?? "context",
+            context: `c${idx}`,
+            day,
+            newContext: idx >= 2,
+          }),
+        );
+        expect(mastery(w).delayed).toBe(2);
+        expect(mastery(w).mastered).toBe(true);
+      }
+
+      // Invalid chains violating lower bounds must stay Consolidating
       const invalidChains: number[][] = [
         [0, 1, 8], // step 1 too early (1d < 2d)
-        [0, 6, 13], // step 1 too late (6d > 5d)
-        [0, 3, 8], // step 2 too early (5d < 6d)
-        [0, 3, 18], // step 2 too late (15d > 14d)
+        [0, 3, 7], // step 2 too early (4d < 5d)
       ];
       for (const days of invalidChains) {
         const w = createNoun();
@@ -579,6 +596,23 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
         expect(m.mastered).toBe(false);
         expect(m.level).toBe("Consolidating");
       }
+
+      // Long-Gap Fast Mastery: clean typed recall after >= 14 days earns Mastery directly
+      const longGap = createNoun();
+      longGap.evidence = [
+        addEvidence(longGap, { mode: "recall", context: "τραπέζι", day: 0 }),
+        addEvidence(longGap, { mode: "recall", context: "τραπέζι", day: 14 }),
+      ];
+      expect(mastery(longGap).mastered).toBe(true);
+      expect(mastery(longGap).level).toBe("Provisionally mastered");
+
+      // 13 days (< 14d) with only 2 days does NOT trigger Long-Gap Fast Mastery
+      const almostLongGap = createNoun();
+      almostLongGap.evidence = [
+        addEvidence(almostLongGap, { mode: "recall", context: "τραπέζι", day: 0 }),
+        addEvidence(almostLongGap, { mode: "recall", context: "τραπέζι", day: 13 }),
+      ];
+      expect(mastery(almostLongGap).mastered).toBe(false);
     });
 
     it("demotes from Mastered on subsequent active-recall failure, ignores neutral synonyms and non-active errors", () => {
@@ -807,11 +841,11 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
   });
 
   describe("Full vocabulary corpus reachability & safe seed enrichment", () => {
-    it("allows all 572 seed words (including all 146 B2 words) to reach Mastered and Retained using only real exercises and examples", () => {
+    it("allows all seed words (including all B2 words) to reach Mastered and Retained using only real exercises and examples", () => {
       const words = (VOCAB_SEED as Record<string, unknown>[]).map(normalizeEntry);
-      expect(words).toHaveLength(572);
+      expect(words.length).toBeGreaterThanOrEqual(572);
       const b2Words = words.filter(isB2Word);
-      expect(b2Words).toHaveLength(146);
+      expect(b2Words.length).toBeGreaterThanOrEqual(146);
 
       for (const w of words) {
         expect(hasFillExercise(w), `Missing Fill exercise for ${w.word}`).toBe(true);
@@ -975,12 +1009,12 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       const next1 = computeAlignedNextReview(w, true, 15 * DAY, currentTs + 3000);
       expect(calendarDayDiff(currentTs, next1)).toBe(3);
 
-      // Day 3: In [2, 5] window -> answer Recall -> schedules +7 days (Day 10)
+      // Day 3: In open-ended Step 1 window (>= 2d) -> answer Recall -> schedules +7 days (Day 10)
       currentTs = next1;
       expect(masteryScheduleState(w, currentTs)).toMatchObject({
         stage: "awaiting_step_1",
         inWindow: true,
-        daysLeftInWindow: 2,
+        daysLeftInWindow: null,
       });
       w.evidence.push(
         addEvidence(w, {
@@ -994,12 +1028,12 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       const next2 = computeAlignedNextReview(w, true, 15 * DAY, currentTs);
       expect(calendarDayDiff(currentTs, next2)).toBe(7);
 
-      // Day 10: In [6, 14] window -> answer Context -> Provisionally mastered -> schedules +21 days (Day 31)
+      // Day 10: In open-ended Step 2 window (>= 5d) -> answer Context -> Provisionally mastered -> schedules +21 days (Day 31)
       currentTs = next2;
       expect(masteryScheduleState(w, currentTs)).toMatchObject({
         stage: "awaiting_step_2",
         inWindow: true,
-        daysLeftInWindow: 7,
+        daysLeftInWindow: null,
       });
       w.evidence.push(
         addEvidence(w, {

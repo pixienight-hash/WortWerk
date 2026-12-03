@@ -2,21 +2,32 @@ import { useEffect, useRef, useState } from "react";
 import { useAppLang } from "@/core/i18n";
 import { useAppContext } from "@/core/navigation";
 import { Pill } from "@/core/ui";
-import { now, trueShuffle } from "@/core/utils";
+import { now } from "@/core/utils";
 import type { Word } from "@/core/types";
 import {
   applyAnswer,
   isMasteredToday,
   todayBatchProgress,
-  todayWordProgress,
 } from "@/modules/mastery-engine";
 import type { AnswerInfo, IntensiveSessionResult, PracticeQuestionItem } from "../model/types";
+import {
+  createAdaptiveSchedulerState,
+  pickNextAdaptiveWord,
+  recordAdaptiveAnswer,
+} from "../services/adaptive-session-scheduler";
 import { buildPracticeQuestion, pickIntensiveType } from "../services/question-builder";
 import { HEUTE_LERNEN_BONUS_STEP } from "../services/study-planner";
 import { FillQ } from "./games/FillQ";
 import { FlashcardQ } from "./games/FlashcardQ";
 import { McQ } from "./games/McQ";
 import { RecallQ } from "./games/RecallQ";
+
+export interface IntensiveWaveInfo {
+  current: number;
+  total: number;
+  nextWaveCount: number;
+  onNextWave: (res: IntensiveSessionResult) => void;
+}
 
 export interface IntensiveSessionProps {
   initialWords: Word[];
@@ -27,6 +38,7 @@ export interface IntensiveSessionProps {
   scopeLabel?: string | null;
   canAddBonus?: boolean;
   onAddBonus?: (res: IntensiveSessionResult) => void;
+  waveInfo?: IntensiveWaveInfo | null;
 }
 
 export function IntensiveSession({
@@ -38,6 +50,7 @@ export function IntensiveSession({
   scopeLabel = null,
   canAddBonus = false,
   onAddBonus,
+  waveInfo = null,
 }: IntensiveSessionProps) {
   const ctx = useAppContext();
   const { t } = useAppLang();
@@ -47,12 +60,14 @@ export function IntensiveSession({
   const [done, setDone] = useState(false);
   const startTimeRef = useRef(now());
   const sessionId = useRef(crypto.randomUUID());
-  const lastWordIdRef = useRef<string | null>(null);
+  const schedulerRef = useRef(createAdaptiveSchedulerState());
   const recordedRoundRef = useRef<number | null>(null);
   const liveRef = useRef(liveWords);
   liveRef.current = liveWords;
 
-  const remaining = liveWords.filter((w) => !isMasteredToday(w));
+  const deferredSet = new Set(schedulerRef.current.deferredIds || []);
+  const remaining = liveWords.filter((w) => !isMasteredToday(w) && !deferredSet.has(String(w.id)));
+  const deferredCount = liveWords.filter((w) => !isMasteredToday(w) && deferredSet.has(String(w.id))).length;
   const batch = todayBatchProgress(liveWords);
   const masteredCount = batch.completed;
 
@@ -62,17 +77,8 @@ export function IntensiveSession({
       setDone(true);
       return;
     }
-    const started = remaining.filter((w) => todayWordProgress(w) > 0);
-    const fresh = remaining.filter((w) => todayWordProgress(w) === 0);
-    const activeChunk = [...started, ...fresh].slice(0, 5);
-    const nonRepeating =
-      activeChunk.length > 1 && lastWordIdRef.current
-        ? activeChunk.filter((w) => String(w.id) !== String(lastWordIdRef.current))
-        : activeChunk;
-    const pool = nonRepeating.length ? nonRepeating : activeChunk;
-    const next = trueShuffle(pool)[0];
+    const next = pickNextAdaptiveWord(remaining, schedulerRef.current, now());
     if (!next) return;
-    lastWordIdRef.current = String(next.id);
     setCurrentItem(buildPracticeQuestion(next, pickIntensiveType(next)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentItem, liveWords]);
@@ -107,21 +113,60 @@ export function IntensiveSession({
           </span>
         </div>
         <div className="ww-display" style={{ fontSize: 22, fontWeight: 600 }}>
-          {t("Η σημερινή εξάσκηση ολοκληρώθηκε!", "Today's practice is complete!")}
+          {waveInfo
+            ? t(
+                `Κύμα ${waveInfo.current}/${waveInfo.total} ολοκληρώθηκε!`,
+                `Wave ${waveInfo.current}/${waveInfo.total} complete!`,
+              )
+            : t("Η σημερινή εξάσκηση ολοκληρώθηκε!", "Today's practice is complete!")}
         </div>
         <div style={{ fontSize: 13.5, color: "#57524A", lineHeight: 1.5 }}>
-          {t(
-            `${liveWords.length} λέξεις ολοκληρώθηκαν για σήμερα · η μακροπρόθεσμη κατάκτηση κρίνεται στις επαναλήψεις.`,
-            `${liveWords.length} words completed for today · long-term mastery is verified across spaced reviews.`,
-          )}
+          {deferredCount > 0
+            ? t(
+                `${masteredCount} λέξεις ολοκληρώθηκαν για σήμερα · ${deferredCount} δύσκολες λέξεις αποθηκεύτηκαν για αύριο ώστε να προχωράς ομαλά.`,
+                `${masteredCount} words completed today · ${deferredCount} tricky words were saved for tomorrow to keep your pace smooth.`,
+              )
+            : t(
+                `${liveWords.length} λέξεις ολοκληρώθηκαν για σήμερα · η μακροπρόθεσμη κατάκτηση κρίνεται στις επαναλήψεις.`,
+                `${liveWords.length} words completed for today · long-term mastery is verified across spaced reviews.`,
+              )}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 10, width: "100%", maxWidth: 260, marginTop: 6 }}>
+          {waveInfo && waveInfo.nextWaveCount > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                const finalWords = liveRef.current;
+                onUpdateWords(finalWords);
+                waveInfo.onNextWave({
+                  elapsedMs,
+                  masteredCount,
+                  total: finalWords.length,
+                });
+              }}
+              style={{
+                width: "100%",
+                padding: "13px 24px",
+                borderRadius: 999,
+                background: "#2F6F4E",
+                border: "none",
+                color: "#FFFFFF",
+                fontWeight: 700,
+                fontSize: 14,
+              }}
+            >
+              {t(
+                `Επόμενο κύμα (+${waveInfo.nextWaveCount} λέξεις)`,
+                `Next wave (+${waveInfo.nextWaveCount} words)`,
+              )}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
               const finalWords = liveRef.current;
               onUpdateWords(finalWords);
-              onFinish({ elapsedMs, masteredCount: finalWords.length, total: finalWords.length });
+              onFinish({ elapsedMs, masteredCount, total: finalWords.length });
             }}
             style={{
               width: "100%",
@@ -136,13 +181,13 @@ export function IntensiveSession({
           >
             {t("Τέλεια!", "Awesome!")}
           </button>
-          {canAddBonus && onAddBonus && (
+          {!waveInfo && canAddBonus && onAddBonus && (
             <button
               type="button"
               onClick={() => {
                 const finalWords = liveRef.current;
                 onUpdateWords(finalWords);
-                onAddBonus({ elapsedMs, masteredCount: finalWords.length, total: finalWords.length });
+                onAddBonus({ elapsedMs, masteredCount, total: finalWords.length });
               }}
               style={{
                 width: "100%",
@@ -185,6 +230,14 @@ export function IntensiveSession({
       contextId: `${currentItem.type}:${resolvedContext}`,
       sessionId: sessionId.current,
     });
+    schedulerRef.current = recordAdaptiveAnswer(schedulerRef.current, updated, {
+      mode: currentItem.type,
+      correct,
+      selfRating: inf.selfRating ?? null,
+      status: inf.status,
+      hintUsed: inf.hintUsed,
+      nowTs: now(),
+    });
     const nextLive = liveRef.current.map((w) => (String(w.id) === String(updated.id) ? updated : w));
     liveRef.current = nextLive;
     setLiveWords(nextLive);
@@ -209,6 +262,11 @@ export function IntensiveSession({
           {t("← Έξοδος", "← Exit")}
         </button>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          {waveInfo && (
+            <Pill color="#2F6F4E" bg="rgba(47,111,78,0.14)">
+              {t(`Κύμα ${waveInfo.current}/${waveInfo.total}`, `Wave ${waveInfo.current}/${waveInfo.total}`)}
+            </Pill>
+          )}
           {scopeLabel && (
             <Pill color="#4FA091" bg="rgba(79,160,145,0.14)">
               {scopeLabel}

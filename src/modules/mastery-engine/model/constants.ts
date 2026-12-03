@@ -6,9 +6,10 @@ export const MASTERY_MIN_ACTIVITIES = 3;
 export const MASTERY_MIN_ACTIVE_ACTIVITIES = 2;
 export const MASTERY_MIN_DAYS = 3;
 export const MASTERY_DELAYED_WINDOWS: readonly [number, number][] = [
-  [2, 5],
-  [6, 14],
+  [2, Number.POSITIVE_INFINITY],
+  [5, Number.POSITIVE_INFINITY],
 ];
+export const MASTERY_LONG_GAP_DAYS = 14;
 export const MASTERY_RETAINED_DAYS = 20;
 
 export const MASTERY_TARGET_STEP_DAYS: readonly number[] = [3, 7];
@@ -21,7 +22,7 @@ export const INTERVALS = STAGE_DAYS.map((d) => d * DAY);
 export const MASTERED_STAGE = STAGE_DAYS.length - 1;
 export const MAINTENANCE_MIN_GAP = 20 * DAY;
 
-export const TODAY_WORD_PASS_TARGET = 3;
+export const TODAY_WORD_PASS_TARGET = 2;
 
 export const PREVIOUSLY_KNOWN_STATUS = "previously_known" as const;
 export const ACQUIRED_STATUS = "acquired" as const;
@@ -83,6 +84,7 @@ export interface MasteryScheduleState {
   stage: MasteryScheduleStage;
   inWindow: boolean;
   daysLeftInWindow: number | null;
+  elapsedInWindow?: number | undefined;
   recommendedDays: number;
   chainStep: number;
 }

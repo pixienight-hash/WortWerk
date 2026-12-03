@@ -1,0 +1,738 @@
+[
+  {
+    "word": "werten",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αξιολογώ",
+        "εκτιμώ",
+        "κρίνω",
+        "αποτιμώ"
+      ],
+      "english": [
+        "to evaluate",
+        "to assess",
+        "to judge",
+        "to rate"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ich werte seine Aussage als Hinweis auf ein größeres Problem.",
+        "el": "Ερμηνεύω τη δήλωσή του ως ένδειξη ενός μεγαλύτερου προβλήματος.",
+        "en": "I interpret his statement as an indication of a larger problem."
+      },
+      {
+        "de": "Diese Entscheidung wird von vielen Menschen positiv gewertet.",
+        "el": "Αυτή η απόφαση αξιολογείται θετικά από πολλούς ανθρώπους.",
+        "en": "Many people view this decision positively."
+      },
+      {
+        "de": "Man sollte Menschen nicht nur nach ihrem Aussehen werten.",
+        "el": "Δεν θα πρέπει να κρίνουμε τους ανθρώπους μόνο από την εμφάνισή τους.",
+        "en": "One should not judge people solely by their appearance."
+      }
+    ],
+    "etymology": "Το ρήμα προέρχεται από το ουσιαστικό Wert (αξία, αξία ενός πράγματος) και το ρηματικό επίθημα -en. Η σημασία του συνδέεται με την απόδοση αξίας και την αξιολόγηση.",
+    "funFact": "Η έκφραση etwas als positiv oder negativ werten χρησιμοποιείται συχνά σε συζητήσεις, αναλύσεις και δημοσιογραφικά κείμενα για την αξιολόγηση γεγονότων και αποφάσεων.",
+    "synonyms": [
+      "bewerten",
+      "beurteilen",
+      "einschätzen"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Die Lehrerin muss die Prüfungsergebnisse sorgfältig ______.",
+      "answer": "werten"
+    },
+    "tags": [
+      "Bewertung",
+      "Meinung",
+      "Analyse",
+      "Gesellschaft"
+    ],
+    "stem": "wert",
+    "prefixFamily": [
+      {
+        "word": "der Wert",
+        "meaning": "αξία, σημασία"
+      },
+      {
+        "word": "bewerten",
+        "meaning": "αξιολογώ, βαθμολογώ"
+      },
+      {
+        "word": "die Bewertung",
+        "meaning": "αξιολόγηση, εκτίμηση"
+      },
+      {
+        "word": "aufwerten",
+        "meaning": "αναβαθμίζω, αυξάνω την αξία"
+      }
+    ]
+  },
+  {
+    "word": "integriert",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ενταγμένος",
+        "ενσωματωμένος",
+        "ενσωματωμένος στην κοινωνία",
+        "ολοκληρωμένος ως μέρος ενός συνόλου"
+      ],
+      "english": [
+        "integrated",
+        "incorporated",
+        "included"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Menschen möchten vollständig in die Gesellschaft integriert werden.",
+        "el": "Πολλοί άνθρωποι θέλουν να ενταχθούν πλήρως στην κοινωνία.",
+        "en": "Many people want to be fully integrated into society."
+      },
+      {
+        "de": "Interkulturelle Themen sind fest in den Unterricht integriert.",
+        "el": "Τα διαπολιτισμικά θέματα είναι σταθερά ενσωματωμένα στη διδασκαλία.",
+        "en": "Intercultural topics are firmly integrated into the curriculum."
+      },
+      {
+        "de": "Sie fühlt sich gut in ihr neues Team integriert.",
+        "el": "Αισθάνεται καλά ενταγμένη στη νέα της ομάδα.",
+        "en": "She feels well integrated into her new team."
+      }
+    ],
+    "etymology": "Προέρχεται από το ρήμα integrieren, το οποίο ανάγεται στο λατινικό integrare (καθιστώ πλήρες, αποκαθιστώ). Η λατινική βάση integer σημαίνει ακέραιος ή πλήρης.",
+    "funFact": "Στα γερμανικά η φράση in die Gesellschaft integriert sein αναφέρεται στην κοινωνική ένταξη και χρησιμοποιείται συχνά σε συζητήσεις για τη μετανάστευση και την εκπαίδευση.",
+    "synonyms": [
+      "eingegliedert",
+      "eingebunden",
+      "eingeschlossen"
+    ],
+    "antonyms": [
+      "ausgeschlossen",
+      "isoliert"
+    ],
+    "exercise": {
+      "sentence": "Alle Kinder sollen gleichberechtigt in den Schulalltag ______ werden.",
+      "answer": "integriert"
+    },
+    "tags": [
+      "Integration",
+      "Gesellschaft",
+      "Bildung",
+      "Zusammenleben"
+    ],
+    "stem": "tegr",
+    "prefixFamily": [
+      {
+        "word": "integrieren",
+        "meaning": "εντάσσω, ενσωματώνω"
+      },
+      {
+        "word": "die Integration",
+        "meaning": "ένταξη, ενσωμάτωση"
+      },
+      {
+        "word": "die Desintegration",
+        "meaning": "αποσύνδεση, αποδιοργάνωση της ένταξης"
+      }
+    ]
+  },
+  {
+    "word": "die interkulturelle Bildung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "διαπολιτισμική εκπαίδευση",
+        "εκπαίδευση που προωθεί την κατανόηση διαφορετικών πολιτισμών",
+        "καλλιέργεια διαπολιτισμικής συνείδησης"
+      ],
+      "english": [
+        "intercultural education",
+        "cross-cultural education"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Interkulturelle Bildung spielt eine wichtige Rolle in einer vielfältigen Gesellschaft.",
+        "el": "Η διαπολιτισμική εκπαίδευση διαδραματίζει σημαντικό ρόλο σε μια πολυπολιτισμική κοινωνία.",
+        "en": "Intercultural education plays an important role in a diverse society."
+      },
+      {
+        "de": "Schulen sollten interkulturelle Bildung stärker fördern.",
+        "el": "Τα σχολεία θα πρέπει να προωθούν περισσότερο τη διαπολιτισμική εκπαίδευση.",
+        "en": "Schools should promote intercultural education more strongly."
+      },
+      {
+        "de": "Durch interkulturelle Bildung lernen Kinder, andere Perspektiven zu verstehen.",
+        "el": "Μέσω της διαπολιτισμικής εκπαίδευσης τα παιδιά μαθαίνουν να κατανοούν διαφορετικές οπτικές.",
+        "en": "Through intercultural education, children learn to understand different perspectives."
+      }
+    ],
+    "etymology": "Πρόκειται για σύνθετη έκφραση. Το inter- προέρχεται από το λατινικό inter (ανάμεσα, μεταξύ), το Kultur ανάγεται στο λατινικό cultura (καλλιέργεια, πολιτισμός) και το Bildung σχηματίζεται από το γερμανικό bilden (διαμορφώνω, μορφώνω).",
+    "funFact": "Η διαπολιτισμική εκπαίδευση δεν αφορά μόνο τη γνώση άλλων πολιτισμών, αλλά και την ανάπτυξη της ικανότητας να αναγνωρίζουμε τις δικές μας πολιτισμικές αντιλήψεις και προκαταλήψεις.",
+    "synonyms": [
+      "interkulturelles Lernen",
+      "interkulturelle Erziehung"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "In einer multikulturellen Gesellschaft ist die ______ besonders wichtig.",
+      "answer": "interkulturelle Bildung"
+    },
+    "tags": [
+      "Bildung",
+      "Kultur",
+      "Gesellschaft",
+      "Vielfalt"
+    ],
+    "stem": "kultur",
+    "prefixFamily": [
+      {
+        "word": "die Kultur",
+        "meaning": "πολιτισμός, κουλτούρα"
+      },
+      {
+        "word": "interkulturell",
+        "meaning": "διαπολιτισμικός"
+      },
+      {
+        "word": "die Interkulturalität",
+        "meaning": "διαπολιτισμικότητα"
+      }
+    ]
+  },
+  {
+    "word": "zur Verfügung stellen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "θέτω στη διάθεση κάποιου",
+        "παρέχω",
+        "διαθέτω",
+        "προσφέρω για χρήση"
+      ],
+      "english": [
+        "to provide",
+        "to make available",
+        "to supply"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Schule stellt den Schülerinnen und Schülern kostenlose Lernmaterialien zur Verfügung.",
+        "el": "Το σχολείο διαθέτει δωρεάν εκπαιδευτικό υλικό στους μαθητές.",
+        "en": "The school provides students with free learning materials."
+      },
+      {
+        "de": "Das Unternehmen stellt seinen Mitarbeitern moderne Computer zur Verfügung.",
+        "el": "Η εταιρεία παρέχει στους εργαζομένους της σύγχρονους υπολογιστές.",
+        "en": "The company provides its employees with modern computers."
+      },
+      {
+        "de": "Die Stadt stellt zusätzliche Mittel für Bildungsprojekte zur Verfügung.",
+        "el": "Η πόλη διαθέτει επιπλέον κονδύλια για εκπαιδευτικά προγράμματα.",
+        "en": "The city is making additional funds available for educational projects."
+      }
+    ],
+    "etymology": "Πρόκειται για σταθερή γερμανική έκφραση που σχηματίζεται από το zur (zu + der), το ουσιαστικό Verfügung και το ρήμα stellen. Το Verfügung συνδέεται με το verfügen (έχω εξουσία διάθεσης, αποφασίζω για κάτι).",
+    "funFact": "Η παθητική μορφή zur Verfügung gestellt werden είναι πολύ συχνή σε επίσημα και επαγγελματικά κείμενα, για παράδειγμα: Die Unterlagen werden online zur Verfügung gestellt.",
+    "synonyms": [
+      "bereitstellen",
+      "anbieten",
+      "liefern"
+    ],
+    "antonyms": [
+      "entziehen",
+      "vorenthalten"
+    ],
+    "exercise": {
+      "sentence": "Die Universität wird den Studierenden neue Lernräume ______.",
+      "answer": "zur Verfügung stellen"
+    },
+    "tags": [
+      "Beruf",
+      "Bildung",
+      "Organisation",
+      "Kommunikation"
+    ],
+    "stem": "füg",
+    "prefixFamily": [
+      {
+        "word": "verfügen",
+        "meaning": "διαθέτω, έχω τη δυνατότητα διάθεσης"
+      },
+      {
+        "word": "die Verfügung",
+        "meaning": "διάθεση, διαταγή"
+      },
+      {
+        "word": "die Verfügbarkeit",
+        "meaning": "διαθεσιμότητα"
+      },
+      {
+        "word": "verfügbar",
+        "meaning": "διαθέσιμος"
+      }
+    ]
+  },
+  {
+    "word": "Beratung anbieten",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "προσφέρω συμβουλευτική υποστήριξη",
+        "παρέχω συμβουλές",
+        "προσφέρω υπηρεσίες συμβουλευτικής"
+      ],
+      "english": [
+        "to offer advice",
+        "to provide counselling",
+        "to offer consultation"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Beratungsstelle bietet kostenlose Beratung für Familien an.",
+        "el": "Το συμβουλευτικό κέντρο προσφέρει δωρεάν συμβουλευτική σε οικογένειες.",
+        "en": "The counseling center offers free advice to families."
+      },
+      {
+        "de": "Viele Schulen bieten Eltern eine individuelle Beratung an.",
+        "el": "Πολλά σχολεία προσφέρουν στους γονείς εξατομικευμένη συμβουλευτική.",
+        "en": "Many schools offer parents individual counseling."
+      },
+      {
+        "de": "Das Unternehmen bietet seinen Mitarbeitern psychologische Beratung an.",
+        "el": "Η εταιρεία προσφέρει ψυχολογική συμβουλευτική στους εργαζομένους της.",
+        "en": "The company offers its employees psychological counseling."
+      }
+    ],
+    "etymology": "Το Beratung προέρχεται από το beraten, που σχηματίζεται από το πρόθημα be- και το ρήμα raten (συμβουλεύω). Το anbieten αποτελείται από το πρόθημα an- και το bieten (προσφέρω).",
+    "funFact": "Στα γερμανικά χρησιμοποιούνται διαφορετικές εκφράσεις ανάλογα με το είδος της συμβουλευτικής: eine Beratung anbieten (προσφέρω συμβουλευτική), jemanden beraten (συμβουλεύω κάποιον) και sich beraten lassen (ζητώ συμβουλή).",
+    "synonyms": [
+      "Beratung leisten",
+      "jemanden beraten",
+      "Unterstützung anbieten"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Die Organisation möchte jungen Menschen kostenlose Beratung ______.",
+      "answer": "anbieten"
+    },
+    "tags": [
+      "Beruf",
+      "Beratung",
+      "Bildung",
+      "Unterstützung"
+    ],
+    "stem": "rat",
+    "prefixFamily": [
+      {
+        "word": "beraten",
+        "meaning": "συμβουλεύω"
+      },
+      {
+        "word": "der Berater",
+        "meaning": "σύμβουλος"
+      },
+      {
+        "word": "die Beratung",
+        "meaning": "συμβουλευτική, παροχή συμβουλών"
+      }
+    ]
+  },
+  {
+    "word": "die Chancengleichheit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ισότητα ευκαιριών",
+        "ίση πρόσβαση σε ευκαιρίες",
+        "ισότιμες δυνατότητες για όλους"
+      ],
+      "english": [
+        "equal opportunities",
+        "equality of opportunity"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Chancengleichheit im Bildungssystem ist eine wichtige Voraussetzung für soziale Gerechtigkeit.",
+        "el": "Η ισότητα ευκαιριών στο εκπαιδευτικό σύστημα αποτελεί σημαντική προϋπόθεση για την κοινωνική δικαιοσύνη.",
+        "en": "Equal opportunities in the education system are an important prerequisite for social justice."
+      },
+      {
+        "de": "Alle Kinder sollten unabhängig von ihrer Herkunft die gleichen Chancen haben.",
+        "el": "Όλα τα παιδιά θα πρέπει να έχουν ίσες ευκαιρίες ανεξάρτητα από την καταγωγή τους.",
+        "en": "All children should have the same opportunities regardless of their background."
+      },
+      {
+        "de": "Die Regierung möchte die Chancengleichheit auf dem Arbeitsmarkt verbessern.",
+        "el": "Η κυβέρνηση θέλει να βελτιώσει την ισότητα ευκαιριών στην αγορά εργασίας.",
+        "en": "The government wants to improve equal opportunities in the labor market."
+      }
+    ],
+    "etymology": "Σύνθετη λέξη από Chance και Gleichheit. Το Chance προέρχεται μέσω της γαλλικής γλώσσας από το λατινικό cadentia (πτώση, έκβαση), ενώ Gleichheit σχηματίζεται από gleich (ίσος) και το επίθημα -heit.",
+    "funFact": "Η Chancengleichheit αποτελεί βασική έννοια στις εκπαιδευτικές και κοινωνικές πολιτικές, ιδιαίτερα στις συζητήσεις για την πρόσβαση όλων των παιδιών σε ποιοτική εκπαίδευση.",
+    "synonyms": [
+      "Chancengerechtigkeit",
+      "Gleichberechtigung"
+    ],
+    "antonyms": [
+      "Chancenungleichheit",
+      "Diskriminierung"
+    ],
+    "exercise": {
+      "sentence": "Jedes Kind sollte unabhängig von seiner Herkunft die gleiche ______ haben.",
+      "answer": "Chancengleichheit"
+    },
+    "tags": [
+      "Gesellschaft",
+      "Bildung",
+      "Gerechtigkeit",
+      "Gleichberechtigung"
+    ],
+    "stem": "gleich",
+    "prefixFamily": [
+      {
+        "word": "gleich",
+        "meaning": "ίσος, ίδιος"
+      },
+      {
+        "word": "die Gleichheit",
+        "meaning": "ισότητα"
+      },
+      {
+        "word": "gleichberechtigt",
+        "meaning": "με ίσα δικαιώματα"
+      },
+      {
+        "word": "die Ungleichheit",
+        "meaning": "ανισότητα"
+      }
+    ]
+  },
+  {
+    "word": "der Wert",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Werte",
+    "meaning": {
+      "greek": [
+        "αξία",
+        "σημασία",
+        "αρχή ή ιδανικό",
+        "τιμή ή αριθμητική τιμή"
+      ],
+      "english": [
+        "value",
+        "worth",
+        "principle",
+        "numerical value"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Respekt und Toleranz sind wichtige Werte in einer demokratischen Gesellschaft.",
+        "el": "Ο σεβασμός και η ανεκτικότητα είναι σημαντικές αξίες σε μια δημοκρατική κοινωνία.",
+        "en": "Respect and tolerance are important values in a democratic society."
+      },
+      {
+        "de": "Viele Menschen legen großen Wert auf Bildung.",
+        "el": "Πολλοί άνθρωποι δίνουν μεγάλη σημασία στην εκπαίδευση.",
+        "en": "Many people place great importance on education."
+      },
+      {
+        "de": "Der Wert dieser Immobilie ist in den letzten Jahren gestiegen.",
+        "el": "Η αξία αυτού του ακινήτου έχει αυξηθεί τα τελευταία χρόνια.",
+        "en": "The value of this property has increased in recent years."
+      }
+    ],
+    "etymology": "Προέρχεται από την παλαιά υψηλή γερμανική μορφή werd και τη γερμανική γλωσσική ρίζα που συνδέεται με την έννοια της αξίας και του πολύτιμου. Συγγενεύει ιστορικά με το αγγλικό worth.",
+    "funFact": "Η έκφραση Wert auf etwas legen είναι ιδιαίτερα συχνή στη γερμανική καθημερινή και επαγγελματική γλώσσα και σημαίνει ότι θεωρούμε κάτι σημαντικό.",
+    "synonyms": [
+      "die Bedeutung",
+      "der Nutzen",
+      "die Wichtigkeit"
+    ],
+    "antonyms": [
+      "die Wertlosigkeit",
+      "die Bedeutungslosigkeit"
+    ],
+    "exercise": {
+      "sentence": "Viele Eltern legen großen ______ auf eine gute Ausbildung ihrer Kinder.",
+      "answer": "Wert"
+    },
+    "tags": [
+      "Gesellschaft",
+      "Ethik",
+      "Bildung",
+      "Kultur"
+    ],
+    "stem": "wert",
+    "prefixFamily": [
+      {
+        "word": "wertvoll",
+        "meaning": "πολύτιμος"
+      },
+      {
+        "word": "wertlos",
+        "meaning": "χωρίς αξία"
+      },
+      {
+        "word": "bewerten",
+        "meaning": "αξιολογώ"
+      },
+      {
+        "word": "aufwerten",
+        "meaning": "αναβαθμίζω, αυξάνω την αξία"
+      }
+    ]
+  },
+  {
+    "word": "die Bewältigung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αντιμετώπιση",
+        "διαχείριση δυσκολιών",
+        "υπερνίκηση",
+        "ξεπέρασμα μιας δύσκολης κατάστασης"
+      ],
+      "english": [
+        "coping",
+        "management",
+        "overcoming",
+        "dealing with"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Bewältigung der Krise erfordert gemeinsame Anstrengungen.",
+        "el": "Η αντιμετώπιση της κρίσης απαιτεί κοινές προσπάθειες.",
+        "en": "Overcoming the crisis requires a joint effort."
+      },
+      {
+        "de": "Viele Menschen brauchen Unterstützung bei der Bewältigung persönlicher Probleme.",
+        "el": "Πολλοί άνθρωποι χρειάζονται υποστήριξη στην αντιμετώπιση προσωπικών προβλημάτων.",
+        "en": "Many people need support in coping with personal problems."
+      },
+      {
+        "de": "Die Bewältigung des Alltags kann für Familien eine große Herausforderung sein.",
+        "el": "Η διαχείριση της καθημερινότητας μπορεί να αποτελεί μεγάλη πρόκληση για τις οικογένειες.",
+        "en": "Managing everyday life can be a major challenge for families."
+      }
+    ],
+    "etymology": "Σχηματίζεται από το ρήμα bewältigen και το επίθημα -ung, το οποίο δημιουργεί ουσιαστικά που δηλώνουν διαδικασία ή αποτέλεσμα μιας ενέργειας. Το bewältigen συνδέεται με τη σημασία του κατορθώνω να διαχειριστώ ή να ξεπεράσω κάτι δύσκολο.",
+    "funFact": "Η λέξη χρησιμοποιείται ιδιαίτερα στην ψυχολογία στην έκφραση Stressbewältigung, δηλαδή διαχείριση του άγχους.",
+    "synonyms": [
+      "die Überwindung",
+      "die Bewältigung einer Schwierigkeit",
+      "die Handhabung"
+    ],
+    "antonyms": [
+      "das Scheitern",
+      "die Überforderung"
+    ],
+    "exercise": {
+      "sentence": "Die ______ schwieriger Situationen erfordert oft Geduld und Unterstützung.",
+      "answer": "Bewältigung"
+    },
+    "tags": [
+      "Psychologie",
+      "Gesellschaft",
+      "Alltag",
+      "Herausforderung"
+    ],
+    "stem": "wältig",
+    "prefixFamily": [
+      {
+        "word": "bewältigen",
+        "meaning": "αντιμετωπίζω, καταφέρνω να διαχειριστώ"
+      },
+      {
+        "word": "die Herausforderung",
+        "meaning": "πρόκληση, δύσκολη δοκιμασία"
+      }
+    ]
+  },
+  {
+    "word": "nachweisen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αποδεικνύω",
+        "τεκμηριώνω",
+        "πιστοποιώ",
+        "καταδεικνύω με στοιχεία"
+      ],
+      "english": [
+        "to prove",
+        "to demonstrate",
+        "to provide evidence",
+        "to verify"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Wissenschaftler konnten einen Zusammenhang zwischen den beiden Faktoren nachweisen.",
+        "el": "Οι επιστήμονες κατάφεραν να αποδείξουν μια σχέση μεταξύ των δύο παραγόντων.",
+        "en": "The scientists were able to demonstrate a connection between the two factors."
+      },
+      {
+        "de": "Sie muss ihre Deutschkenntnisse durch ein Zertifikat nachweisen.",
+        "el": "Πρέπει να αποδείξει τις γνώσεις της στα γερμανικά μέσω ενός πιστοποιητικού.",
+        "en": "She has to prove her knowledge of German with a certificate."
+      },
+      {
+        "de": "Die Studie weist nach, dass Bewegung die Gesundheit positiv beeinflusst.",
+        "el": "Η μελέτη αποδεικνύει ότι η σωματική δραστηριότητα επηρεάζει θετικά την υγεία.",
+        "en": "The study demonstrates that physical activity has a positive effect on health."
+      }
+    ],
+    "etymology": "Σχηματίζεται από το nach (πίσω, σύμφωνα με, εκ των υστέρων) και το weisen (δείχνω, υποδεικνύω). Η σύνθεση εκφράζει την έννοια του να δείχνω με στοιχεία ή να τεκμηριώνω κάτι.",
+    "funFact": "Το nachweisen χρησιμοποιείται πολύ συχνά σε επίσημες διαδικασίες, για παράδειγμα: einen Wohnsitz nachweisen (αποδεικνύω τον τόπο κατοικίας) ή Berufserfahrung nachweisen (τεκμηριώνω επαγγελματική εμπειρία).",
+    "synonyms": [
+      "beweisen",
+      "belegen",
+      "bestätigen"
+    ],
+    "antonyms": [
+      "widerlegen",
+      "bestreiten"
+    ],
+    "exercise": {
+      "sentence": "Die Bewerberin muss ihre Berufserfahrung durch Dokumente ______.",
+      "answer": "nachweisen"
+    },
+    "tags": [
+      "Beruf",
+      "Wissenschaft",
+      "Beweis",
+      "Kommunikation"
+    ],
+    "stem": "weis",
+    "prefixFamily": [
+      {
+        "word": "weisen",
+        "meaning": "δείχνω, υποδεικνύω"
+      },
+      {
+        "word": "hinweisen",
+        "meaning": "επισημαίνω, υποδεικνύω"
+      },
+      {
+        "word": "verweisen",
+        "meaning": "παραπέμπω, υποδεικνύω"
+      },
+      {
+        "word": "der Nachweis",
+        "meaning": "απόδειξη, τεκμήριο"
+      }
+    ]
+  },
+  {
+    "word": "die Begeisterung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ενθουσιασμός",
+        "έντονος θαυμασμός",
+        "μεγάλο ενδιαφέρον",
+        "πάθος για κάτι"
+      ],
+      "english": [
+        "enthusiasm",
+        "excitement",
+        "passion",
+        "delight"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Kinder zeigten große Begeisterung für das neue Bildungsprojekt.",
+        "el": "Τα παιδιά έδειξαν μεγάλο ενθουσιασμό για το νέο εκπαιδευτικό πρόγραμμα.",
+        "en": "The children showed great enthusiasm for the new educational project."
+      },
+      {
+        "de": "Sie spricht mit Begeisterung über ihre Arbeit.",
+        "el": "Μιλά με ενθουσιασμό για τη δουλειά της.",
+        "en": "She talks about her work with enthusiasm."
+      },
+      {
+        "de": "Seine Begeisterung für andere Kulturen hat ihn zum Reisen motiviert.",
+        "el": "Ο ενθουσιασμός του για άλλους πολιτισμούς τον παρακίνησε να ταξιδέψει.",
+        "en": "His enthusiasm for other cultures motivated him to travel."
+      }
+    ],
+    "etymology": "Σχηματίζεται από το ρήμα begeistern και το επίθημα -ung. Το begeistern συνδέεται με το Geist (πνεύμα, νους), ενώ η λέξη απέκτησε τη σημερινή σημασία του προκαλώ έντονο ενθουσιασμό ή έμπνευση.",
+    "funFact": "Στα γερμανικά η έκφραση mit Begeisterung χρησιμοποιείται πολύ συχνά για να περιγράψει τον τρόπο με τον οποίο κάποιος συμμετέχει σε μια δραστηριότητα.",
+    "synonyms": [
+      "die Leidenschaft",
+      "die Freude",
+      "die Faszination",
+      "die Euphorie"
+    ],
+    "antonyms": [
+      "die Gleichgültigkeit",
+      "das Desinteresse"
+    ],
+    "exercise": {
+      "sentence": "Die Schülerinnen und Schüler nahmen mit großer ______ am Projekt teil.",
+      "answer": "Begeisterung"
+    },
+    "tags": [
+      "Gefühle",
+      "Motivation",
+      "Bildung",
+      "Interesse"
+    ],
+    "stem": "geist",
+    "prefixFamily": [
+      {
+        "word": "begeistern",
+        "meaning": "ενθουσιάζω, εμπνέω"
+      },
+      {
+        "word": "begeistert",
+        "meaning": "ενθουσιασμένος"
+      },
+      {
+        "word": "der Geist",
+        "meaning": "πνεύμα, νους"
+      }
+    ]
+  }
+]
