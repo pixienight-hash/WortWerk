@@ -160,15 +160,15 @@ export default function SentenceLearnView({
             type="button"
             onClick={() => setFlashcards(null)}
             aria-label={t("Κλείσιμο Flashcards", "Close Flashcards")}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ECE4D3] text-[#4A453D]"
+            className="ww-icon-btn h-9 w-9"
           >
             <X size={16} />
           </button>
           <div className="text-center">
-            <div className="text-xs font-semibold text-[#211F1C]">
+            <div className="text-xs font-semibold text-[#211B18]">
               {t("Flashcards (Μελέτη)", "Flashcards (Study)")}
             </div>
-            <div className="ww-mono text-[11px] text-[#57524A]">
+            <div className="ww-mono text-[11px] text-[#5C5149]">
               {cardIdx + 1} / {flashcards.length}
             </div>
           </div>
@@ -176,7 +176,7 @@ export default function SentenceLearnView({
             type="button"
             onClick={() => speakGerman(card.sentence)}
             aria-label={t("Ακρόαση κάρτας", "Listen to card")}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#211F1C] shadow-xs"
+            className="ww-icon-btn h-9 w-9 text-[#211B18]"
           >
             <Volume2 size={16} />
           </button>
@@ -194,7 +194,7 @@ export default function SentenceLearnView({
             >
               {typeMeta.de}
             </span>
-            <span className="ww-mono rounded-full bg-[#ECE4D3] px-2 py-0.5 text-[10px] font-semibold text-[#3D3933]">
+            <span className="ww-mono rounded-full bg-[#EAE2D3] px-2 py-0.5 text-[10px] font-semibold text-[#5C5149]">
               {card.cefr}
             </span>
             <span
@@ -206,31 +206,31 @@ export default function SentenceLearnView({
           </div>
 
           <div className="my-6">
-            <div className="ww-display text-2xl font-bold leading-snug text-[#211F1C]">
+            <div className="ww-display text-2xl font-bold leading-snug text-[#211B18]">
               {card.sentence}
             </div>
-            {card.context && <div className="mt-2 text-xs text-[#57524A]">{card.context}</div>}
+            {card.context && <div className="mt-2 text-xs text-[#5C5149]">{card.context}</div>}
 
             {flipped ? (
-              <div className="ww-pop mt-5 space-y-2.5 border-t border-[#ECE4D3] pt-4">
-                <div className="text-base font-semibold text-[#2B6E47]">{primaryMeaning}</div>
+              <div className="ww-pop mt-5 space-y-2.5 border-t border-[#EAE2D3] pt-4">
+                <div className="text-base font-semibold text-[#2F5E45]">{primaryMeaning}</div>
                 {secondaryMeaning && (
-                  <div className="text-xs text-[#57524A]">{secondaryMeaning}</div>
+                  <div className="text-xs text-[#5C5149]">{secondaryMeaning}</div>
                 )}
                 {sentenceUsage(card, lang) && (
-                  <div className="text-xs text-[#4A453D]">{sentenceUsage(card, lang)}</div>
+                  <div className="text-xs text-[#5C5149]">{sentenceUsage(card, lang)}</div>
                 )}
                 {card.grammar && (
-                  <div className="rounded-xl bg-[#F5F0E6] px-3 py-2 text-xs text-[#3D3933]">
+                  <div className="rounded-xl bg-[#F3ECE0] px-3 py-2 text-xs text-[#3D3530]">
                     <strong>{t("Γραμματική:", "Grammar:")}</strong> {card.grammar}
                   </div>
                 )}
                 {sentenceMemoryHook(card, lang) && (
-                  <div className="text-xs text-[#7A5114]">💡 {sentenceMemoryHook(card, lang)}</div>
+                  <div className="text-xs text-[#704C1B]">{sentenceMemoryHook(card, lang)}</div>
                 )}
               </div>
             ) : (
-              <div className="mt-8 text-xs text-[#5E584F]">
+              <div className="mt-8 text-xs text-[#84776D]">
                 {t(
                   "Πάτησε την κάρτα για να δεις σημασία, χρήση & γραμματική…",
                   "Tap the card to reveal meaning, usage & grammar…",
@@ -239,7 +239,7 @@ export default function SentenceLearnView({
             )}
           </div>
 
-          <div className="text-[11px] text-[#5E584F]">
+          <div className="text-[11px] text-[#84776D]">
             {t(
               "Οι Flashcards χρησιμεύουν για εξοικείωση · η κατάκτηση γίνεται μέσω ενεργών ασκήσεων.",
               "Flashcards are for exposure · mastery is earned through active recall exercises.",
@@ -252,21 +252,21 @@ export default function SentenceLearnView({
             type="button"
             disabled={cardIdx === 0}
             onClick={() => advanceCard(-1)}
-            className="flex items-center justify-center gap-1 rounded-full border border-[#E8E0CE] bg-white px-4 py-3 text-xs font-semibold text-[#211F1C] disabled:opacity-40"
+            className="ww-btn-secondary flex items-center justify-center gap-1 px-4 py-3 text-xs font-semibold disabled:opacity-40"
           >
             <ChevronLeft size={15} /> {t("Προηγούμενη", "Previous")}
           </button>
           <button
             type="button"
             onClick={() => setFlipped((f) => !f)}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#E8E0CE] bg-[#F5F0E6] py-3 text-xs font-semibold text-[#211F1C]"
+            className="ww-btn-secondary flex flex-1 items-center justify-center gap-1.5 py-3 text-xs font-semibold"
           >
             <RotateCcw size={14} /> {flipped ? t("Απόκρυψη", "Hide") : t("Αποκάλυψη", "Reveal")}
           </button>
           <button
             type="button"
             onClick={() => advanceCard(1)}
-            className="flex items-center justify-center gap-1 rounded-full bg-[#211F1C] px-5 py-3 text-xs font-semibold text-[#F5F0E6]"
+            className="ww-btn-primary flex items-center justify-center gap-1 px-5 py-3 text-xs font-semibold"
           >
             {cardIdx + 1 >= flashcards.length ? t("Τέλος", "Done") : t("Επόμενη", "Next")}{" "}
             <ChevronRight size={15} />
@@ -279,10 +279,10 @@ export default function SentenceLearnView({
   return (
     <div className="px-5 pt-4 pb-8">
       <div>
-        <div className="flex items-center gap-1.5 text-[#5E584F]">
+        <div className="flex items-center gap-1.5 text-[#84776D]">
           <span className="ww-mono text-[11px] uppercase tracking-wider">Sätze</span>
         </div>
-        <h1 className="ww-display mt-0.5 text-[28px] font-bold leading-tight text-[#211F1C]">
+        <h1 className="ww-display mt-0.5 text-[28px] font-bold leading-tight text-[#211B18]">
           Lernen
         </h1>
       </div>
@@ -290,34 +290,36 @@ export default function SentenceLearnView({
       {/* Top metric row */}
       <div className="mt-4 grid grid-cols-2 gap-2.5">
         <div className="ww-tag-card p-4">
-          <div className="ww-display text-2xl font-bold text-[#211F1C]">
+          <div className="ww-display text-2xl font-bold text-[#211B18]">
             {stats.byStatus.mastered + stats.byStatus.retained}
-            <span className="text-sm font-normal text-[#57524A]"> / {stats.total}</span>
+            <span className="text-sm font-normal text-[#5C5149]"> / {stats.total}</span>
           </div>
-          <div className="mt-0.5 text-xs text-[#57524A]">Mastered &amp; Retained</div>
+          <div className="mt-0.5 text-xs text-[#5C5149]">Mastered &amp; Retained</div>
         </div>
         <div className="ww-tag-card p-4">
-          <div className="flex items-center gap-1.5">
-            <Flame size={20} className="text-[#C1543C]" />
-            <span className="ww-display text-2xl font-bold text-[#211F1C]">{stats.streak}</span>
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#F4ECE0] text-[#9A6B2F]">
+              <Flame size={17} strokeWidth={1.85} />
+            </span>
+            <span className="ww-display text-2xl font-bold text-[#211B18]">{stats.streak}</span>
           </div>
-          <div className="mt-0.5 text-xs text-[#57524A]">
+          <div className="mt-1 text-xs text-[#5C5149]">
             {t("Ημέρες σειράς (Sätze)", "Day streak (Sätze)")}
           </div>
         </div>
       </div>
 
       {/* Hero Guided Session Card */}
-      <div className="ww-hero-card mt-4 p-6 text-[#F5F0E6]">
-        <div className="text-xs text-[#F5F0E6]/85">
+      <div className="ww-hero-card mt-4 p-6 text-[#FAF5EB]">
+        <div className="ww-mono text-[11px] uppercase tracking-wider text-[#D8B780]">
           {t("Πρόγραμμα επανάληψης προτάσεων", "Sentence review schedule")}
         </div>
-        <div className="ww-display mt-1.5 text-3xl font-bold">
+        <div className="ww-display mt-1.5 text-3xl font-bold text-[#FAF5EB]">
           {dueSentences.length > 0
             ? t(`${dueSentences.length} προς επανάληψη`, `${dueSentences.length} due for review`)
             : t(`${sentences.length} προτάσεις`, `${sentences.length} sentences`)}
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-[#F5F0E6]/90">
+        <p className="mt-2 text-xs leading-relaxed text-[#E7DDD0]">
           {t(
             "Επιλέγει αυτόματα τις πιο επείγουσες προτάσεις και την άσκηση που χρειάζεται η καθεμία για να φτάσει σε Mastered & Retained.",
             "Automatically picks the most urgent sentences and the exercise each needs to reach Mastered & Retained.",
@@ -328,18 +330,19 @@ export default function SentenceLearnView({
           type="button"
           onClick={startGuided}
           disabled={sentences.length === 0}
-          className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#F5F0E6] py-3.5 text-sm font-bold text-[#211F1C] disabled:opacity-50"
+          className="mt-5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#D8B780]/55 bg-[#FAF5EB] py-3.5 text-sm font-bold text-[#211B18] shadow-[0_4px_14px_rgba(33,27,24,0.16)] transition hover:bg-[#FFFDF7] disabled:opacity-50"
         >
-          {t("Έναρξη εκμάθησης", "Start learning")} <ChevronRight size={16} />
+          {t("Έναρξη εκμάθησης", "Start learning")} <ChevronRight size={16} className="text-[#6E242B]" />
         </button>
 
         <button
           type="button"
           onClick={startFlashcards}
           disabled={sentences.length === 0}
-          className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-full border border-[#F5F0E6]/25 bg-[#F5F0E6]/10 py-3 text-xs font-semibold text-[#F5F0E6] disabled:opacity-50"
+          className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#D8B780]/40 bg-[#FAF5EB]/12 py-3 text-xs font-semibold text-[#FAF5EB] transition hover:bg-[#FAF5EB]/18 disabled:opacity-50"
         >
-          <Layers size={14} /> {t("Flashcards (Μελέτη καρτών)", "Flashcards (Study deck)")}
+          <Layers size={14} className="text-[#D8B780]" />{" "}
+          {t("Flashcards (Μελέτη καρτών)", "Flashcards (Study deck)")}
         </button>
       </div>
 
@@ -349,17 +352,17 @@ export default function SentenceLearnView({
           type="button"
           onClick={startMasteryFocus}
           disabled={sentences.length === 0}
-          className="ww-tag-card flex w-full items-center justify-between gap-3 p-4 text-left"
+          className="ww-tag-card flex w-full items-center justify-between gap-3 p-4 text-left transition hover:border-[#C2B39B]"
         >
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#B5542E]/12 text-[#9B411E]">
-              <Sparkles size={18} />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#F4ECE0] text-[#6E242B]">
+              <Sparkles size={18} strokeWidth={1.85} />
             </div>
             <div>
-              <div className="text-sm font-semibold text-[#211F1C]">
+              <div className="text-sm font-semibold text-[#211B18]">
                 {t("Πλήρης Ανάκληση (Schreiben)", "Full Recall (Schreiben)")}
               </div>
-              <div className="text-xs text-[#57524A]">
+              <div className="text-xs text-[#5C5149]">
                 {consolidatingOrReady.length > 0
                   ? t(
                       `${consolidatingOrReady.length} προτάσεις σε εξέλιξη προς Mastered`,
@@ -372,44 +375,44 @@ export default function SentenceLearnView({
               </div>
             </div>
           </div>
-          <ChevronRight size={17} className="text-[#8B8680]" />
+          <ChevronRight size={17} className="text-[#84776D]" />
         </button>
 
         <button
           type="button"
           onClick={onOpenExercises}
-          className="ww-tag-card flex w-full items-center justify-between gap-3 p-4 text-left"
+          className="ww-tag-card flex w-full items-center justify-between gap-3 p-4 text-left transition hover:border-[#C2B39B]"
         >
           <div>
-            <div className="text-sm font-semibold text-[#211F1C]">
+            <div className="text-sm font-semibold text-[#211B18]">
               {t("Επιλογή συγκεκριμένης άσκησης (Übungen)", "Choose a specific exercise (Übungen)")}
             </div>
-            <div className="text-xs text-[#8B8680]">
+            <div className="text-xs text-[#84776D]">
               Bedeutung · Erinnern · Lückentext · Situation · Schreiben
             </div>
           </div>
-          <ChevronRight size={17} className="text-[#8B8680]" />
+          <ChevronRight size={17} className="text-[#84776D]" />
         </button>
       </div>
 
       {/* Today summary */}
       <div className="ww-tag-card mt-4 p-4">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-semibold text-[#211F1C]">
+          <span className="font-semibold text-[#211B18]">
             {t("Σήμερα (Sätze)", "Today (Sätze)")}
           </span>
-          <span className="ww-mono text-[#8B8680]">
+          <span className="ww-mono text-[#84776D]">
             {stats.todayAttempts} {t("προσπάθειες", "attempts")} · {stats.todayUnique}{" "}
             {t("προτάσεις", "sentences")}
           </span>
         </div>
-        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#ECE4D3]">
+        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#EAE2D3]">
           <div
-            className="h-full rounded-full bg-[#4FA091] transition-all"
+            className="h-full rounded-full bg-[#2F5E45] transition-all"
             style={{ width: `${Math.min(100, Math.round((stats.todayUnique / 10) * 100))}%` }}
           />
         </div>
-        <div className="mt-1.5 flex justify-between text-[11px] text-[#8B8680]">
+        <div className="mt-1.5 flex justify-between text-[11px] text-[#84776D]">
           <span>{t("Ημερήσιος στόχος: 10 προτάσεις", "Daily goal: 10 sentences")}</span>
           <span>
             {t("Ακρίβεια σήμερα:", "Today's accuracy:")}{" "}

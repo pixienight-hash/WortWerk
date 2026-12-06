@@ -53,7 +53,7 @@ export function FlashcardQ({ item, onAnswer, onRecord, onNext }: FlashcardQProps
     <div style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
       <div
         onClick={() => setFlipped((f) => !f)}
-        className="ww-tag-card ww-pop"
+        className={`ww-tag-card ww-pop ${flipped ? "ww-vellum-back" : ""}`}
         style={{
           width: "100%",
           maxWidth: 340,
@@ -66,11 +66,9 @@ export function FlashcardQ({ item, onAnswer, onRecord, onNext }: FlashcardQProps
           alignItems: "center",
           textAlign: "center",
           cursor: "pointer",
-          background: flipped ? "#211F1C" : "#FFFFFF",
-          color: flipped ? "#F5F0E6" : "#211F1C",
         }}
       >
-        <div className="ww-tag-hole" style={{ background: flipped ? "#211F1C" : "#F5F0E6" }} />
+        <div className="ww-tag-hole" />
         <InfoButton
           word={w}
           onHelp={() => {
@@ -79,14 +77,14 @@ export function FlashcardQ({ item, onAnswer, onRecord, onNext }: FlashcardQProps
         />
         {!flipped ? (
           <div key="front" className="ww-flip" style={{ width: "100%" }}>
-            <Pill color="#8A5B1A" bg="rgba(203,145,70,0.18)">
+            <Pill color="#784A10" bg="#F6E9CE">
               {w.cefr ? `${w.cefr} · ` : ""}
               {typeLabel(w.type, lang)}
             </Pill>
-            <div className="ww-display" style={{ fontSize: 32, fontWeight: 600, marginTop: 14, color: "#211F1C" }}>
+            <div className="ww-display" style={{ fontSize: 32, fontWeight: 600, marginTop: 14, color: "#211B18" }}>
               {w.word}
             </div>
-            <div style={{ fontSize: 12.5, color: "#5E584F", marginTop: 10 }}>
+            <div style={{ fontSize: 12.5, color: "#5C5149", marginTop: 10 }}>
               {t("Πάτησε για αναστροφή κάρτας", "Tap to flip card")}
             </div>
           </div>
@@ -103,68 +101,26 @@ export function FlashcardQ({ item, onAnswer, onRecord, onNext }: FlashcardQProps
           <button
             type="button"
             onClick={() => selectRating("Nochmal")}
-            style={{
-              flex: 1,
-              padding: "10px 4px",
-              borderRadius: 12,
-              border: "1px solid #E5B4AC",
-              background: "rgba(184,59,46,0.10)",
-              color: "#B83B2E",
-              fontWeight: 600,
-              fontSize: 13,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 2,
-              cursor: "pointer",
-            }}
+            className="flex flex-1 flex-col items-center gap-0.5 rounded-xl border border-[#A63428]/35 bg-[#A63428]/10 px-2 py-2.5 text-[13px] font-semibold text-[#A63428] transition-colors hover:bg-[#A63428]/15"
           >
             <span>Nochmal</span>
-            <span style={{ fontSize: 11, fontWeight: 500 }}>{t("Ξανά σύντομα", "Again soon")}</span>
+            <span className="text-[11px] font-medium">{t("Ξανά σύντομα", "Again soon")}</span>
           </button>
           <button
             type="button"
             onClick={() => selectRating("Gut")}
-            style={{
-              flex: 1,
-              padding: "10px 4px",
-              borderRadius: 12,
-              border: "1px solid #B5D4B8",
-              background: "rgba(43,110,71,0.11)",
-              color: "#2B6E47",
-              fontWeight: 600,
-              fontSize: 13,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 2,
-              cursor: "pointer",
-            }}
+            className="flex flex-1 flex-col items-center gap-0.5 rounded-xl border border-[#2F5E45]/35 bg-[#2F5E45]/10 px-2 py-2.5 text-[13px] font-semibold text-[#2F5E45] transition-colors hover:bg-[#2F5E45]/15"
           >
             <span>Gut</span>
-            <span style={{ fontSize: 11, fontWeight: 500 }}>{t("Καλά", "Good")}</span>
+            <span className="text-[11px] font-medium">{t("Καλά", "Good")}</span>
           </button>
           <button
             type="button"
             onClick={() => selectRating("Super")}
-            style={{
-              flex: 1,
-              padding: "10px 4px",
-              borderRadius: 12,
-              border: "1px solid #DFC592",
-              background: "rgba(203,145,70,0.16)",
-              color: "#8A5B1A",
-              fontWeight: 600,
-              fontSize: 13,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 2,
-              cursor: "pointer",
-            }}
+            className="flex flex-1 flex-col items-center gap-0.5 rounded-xl border border-[#9A6B2F]/40 bg-[#9A6B2F]/14 px-2 py-2.5 text-[13px] font-semibold text-[#784A10] transition-colors hover:bg-[#9A6B2F]/20"
           >
             <span>Super</span>
-            <span style={{ fontSize: 11, fontWeight: 500 }}>{t("Άνετα", "Easy")}</span>
+            <span className="text-[11px] font-medium">{t("Άνετα", "Easy")}</span>
           </button>
         </div>
       )}

@@ -6,7 +6,10 @@ import { B2GoalTracker } from "@/modules/b2-practice";
 import {
   applyAnswer,
   buildMasteryTestQuestions,
+  buildSchreibenQuestions,
   getMasteryTestPool,
+  getTodayStudyBriefing,
+  groupVocabIntoStudyWeeks,
   makeEvidence,
   mastery,
   normalizeEntry,
@@ -61,7 +64,7 @@ describe("B2 Category Play, LearnScreen Cleanup & Mastery-Targeted Tests", () =>
     window.localStorage.clear();
   });
 
-  it("removes redundant Daily Practice card and Detailed B2 Progress button while keeping Heute lernen & category-scoped play", () => {
+  it("removes Heute lernen, merges writing games into unified Schreiben, and runs progressive scoped Module 1 Test to Mastered", () => {
     const mod1Word = makeB2Word(
       "m1-1",
       "die Voraussetzung",
@@ -85,61 +88,117 @@ describe("B2 Category Play, LearnScreen Cleanup & Mastery-Targeted Tests", () =>
       liveVocab = updater(liveVocab);
     });
 
-    render(
+    let metaState = { ...DEFAULT_META };
+    const { rerender } = render(
       <LanguageProvider>
         <AppContext.Provider value={makeCtx(liveVocab)}>
           <LearnScreen
             vocab={liveVocab}
             updateVocab={updateVocab}
-            meta={{ ...DEFAULT_META }}
-            updateMeta={vi.fn()}
+            meta={metaState}
+            updateMeta={(next) => {
+              metaState = next;
+            }}
             practiceScope="b2"
             setPracticeScope={vi.fn()}
-            b2VocabOverride={[mod1Word]}
-            b2CategoryLabel="Module 1"
-            renderB2Tracker={({ onPracticeModule }) => (
-              <B2GoalTracker
-                vocab={[mod1Word]}
-                categoryName="Module 1"
-                skipCefrFilter
-                onPracticeModule={onPracticeModule}
-              />
-            )}
+            scopedWordsOverride={[mod1Word]}
+            activeSliceLabel="B2 · Module 1"
           />
         </AppContext.Provider>
       </LanguageProvider>,
     );
 
-    // Redundant Daily Practice card is gone; Heute lernen remains
+    // Heute lernen, redundant writing games, and duplicate Test CTA are completely absent on LearnScreen
     expect(screen.queryByText(/Ημερήσια Εξάσκηση/)).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Ξεκίνα Heute lernen/ })).toBeInTheDocument();
+    expect(screen.queryByText(/Heute lernen/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Ξεκίνα Τεστ/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Lückentext/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Νέο συμφραζόμενο/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Γράψιμο/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Schreiben\b/ })).toBeInTheDocument();
 
-    // Detailed B2 progress & Practice closest are gone; Module 1 category CTA is shown
-    expect(screen.queryByRole("button", { name: /Αναλυτική πρόοδος B2/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Εξάσκηση πιο κοντινών/ })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Εξάσκηση Module 1 \(1\)/ })).toBeInTheDocument();
+    // Test 1: Launching via pendingTestLaunch (from Home) starts on Flashcard (1 appearance per word)
+    rerender(
+      <LanguageProvider>
+        <AppContext.Provider value={makeCtx(liveVocab)}>
+          <LearnScreen
+            vocab={liveVocab}
+            updateVocab={updateVocab}
+            meta={metaState}
+            updateMeta={(next) => {
+              metaState = next;
+            }}
+            pendingTestLaunch={{ words: [mod1Word], label: "B2 · Module 1", count: 1, nonce: 1 }}
+            practiceScope="b2"
+            setPracticeScope={vi.fn()}
+            scopedWordsOverride={[mod1Word]}
+            activeSliceLabel="B2 · Module 1"
+          />
+        </AppContext.Provider>
+      </LanguageProvider>,
+    );
 
-    // Category Test button is clearly scoped to Module 1 and enabled
-    const testBtn = screen.getByRole("button", { name: /Ξεκίνα τεστ Module 1/ });
-    expect(testBtn).toBeEnabled();
-    fireEvent.click(testBtn);
-
-    // Test runs strictly on Module 1 word (die Voraussetzung) with active recall (not otherB2Word)
     expect(screen.getByText(/B2 · Module 1/)).toBeInTheDocument();
-    expect(screen.getByText(/η προϋπόθεση/)).toBeInTheDocument();
-    expect(screen.queryByText(/η επίπτωση/)).not.toBeInTheDocument();
+    expect(screen.getByText(/1\/1/)).toBeInTheDocument();
+    fireEvent.click(screen.getByText("die Voraussetzung"));
+    fireEvent.click(screen.getByRole("button", { name: /Gut/ }));
+    expect(screen.getByText(/Αποτέλεσμα τεστ · B2 · Module 1/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Τέλος" }));
 
-    // Answering in category test updates canonical word evidence ledger
+    // Launch Test 2 (from Home) -> advances to MC (1/1)
+    rerender(
+      <LanguageProvider>
+        <AppContext.Provider value={makeCtx(liveVocab)}>
+          <LearnScreen
+            vocab={liveVocab}
+            updateVocab={updateVocab}
+            meta={metaState}
+            updateMeta={(next) => {
+              metaState = next;
+            }}
+            pendingTestLaunch={{ words: liveVocab.slice(0, 1), label: "B2 · Module 1", count: 1, nonce: 2 }}
+            practiceScope="b2"
+            setPracticeScope={vi.fn()}
+            scopedWordsOverride={liveVocab.slice(0, 1)}
+            activeSliceLabel="B2 · Module 1"
+          />
+        </AppContext.Provider>
+      </LanguageProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "η προϋπόθεση" }));
+    fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
+    fireEvent.click(screen.getByRole("button", { name: "Τέλος" }));
+
+    // Launch Test 3 (from Home) -> advances to Schreiben (1/1) -> Mastered!
+    rerender(
+      <LanguageProvider>
+        <AppContext.Provider value={makeCtx(liveVocab)}>
+          <LearnScreen
+            vocab={liveVocab}
+            updateVocab={updateVocab}
+            meta={metaState}
+            updateMeta={(next) => {
+              metaState = next;
+            }}
+            pendingTestLaunch={{ words: liveVocab.slice(0, 1), label: "B2 · Module 1", count: 1, nonce: 3 }}
+            practiceScope="b2"
+            setPracticeScope={vi.fn()}
+            scopedWordsOverride={liveVocab.slice(0, 1)}
+            activeSliceLabel="B2 · Module 1"
+          />
+        </AppContext.Provider>
+      </LanguageProvider>,
+    );
     const input = screen.getByRole("textbox");
-    fireEvent.change(input, { target: { value: "die Voraussetzung" } });
+    const isCloze = Boolean(screen.queryByText(/______/));
+    fireEvent.change(input, { target: { value: isCloze ? "Voraussetzung" : "die Voraussetzung" } });
     fireEvent.click(screen.getByRole("button", { name: "OK" }));
+    fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
 
-    expect(updateVocab).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/1 νέα κατάκτηση \(Mastered\)!/)).toBeInTheDocument();
     const updatedMod1 = liveVocab.find((w) => w.id === "m1-1")!;
-    expect(updatedMod1.evidence?.length).toBe(1);
-    expect(updatedMod1.evidence?.[0]?.mode).toBe("recall");
-    expect(updatedMod1.evidence?.[0]?.exact).toBe(true);
-    expect(updatedMod1.learning?.timesCorrect).toBe(1);
+    expect(mastery(updatedMod1).mastered).toBe(true);
+    expect(updatedMod1.evidence?.length).toBe(3);
   });
 
   it("buildMasteryTestQuestions only emits active-recall modes (recall/fill/context) and never flashcard or mc", () => {
@@ -367,9 +426,9 @@ describe("B2 Category Play, LearnScreen Cleanup & Mastery-Targeted Tests", () =>
     expect((onPracticeModule.mock.calls[0]?.[0] as Word[]).length).toBe(20);
   });
 
-  it("practices ALL words (25) of a selected B2 Module across Free Practice games, Mastery Test, and Heute lernen without 10/20 caps", () => {
-    const twentyFiveWords: Word[] = Array.from({ length: 25 }, (_, i) =>
-      makeB2Word(
+  it("fixes Tests at 20 words, mixes fill/context/recall inside Schreiben, keeps 2 real cohorts intact despite stray dates, and logs XP for Flashcards", () => {
+    const twentyFiveWords: Word[] = Array.from({ length: 25 }, (_, i) => ({
+      ...makeB2Word(
         `mod-all-${i + 1}`,
         `die Aufgabe${i + 1}`,
         `η εργασία ${i + 1}`,
@@ -377,44 +436,109 @@ describe("B2 Category Play, LearnScreen Cleanup & Mastery-Targeted Tests", () =>
         `Das ist die ______ Nummer ${i + 1}.`,
         `Aufgabe${i + 1}`,
       ),
-    );
+      dateAdded: i < 10 ? "2026-03-01" : i < 18 ? "2026-03-10" : "2026-03-22",
+    }));
 
+    // 1. Unified Schreiben mixes fill, context, and recall cleanly
+    const schreibenQs = buildSchreibenQuestions(twentyFiveWords.slice(0, 6), { shuffleOrder: false });
+    expect(schreibenQs).toHaveLength(6);
+    expect(new Set(schreibenQs.map((q) => q.type))).toEqual(new Set(["fill", "context", "recall"]));
+
+    // 2. Study Weeks keeps real 3-batch set as 3 weeks (10, 8, 7) AND folds <7 stray dates with oversized >30 batches into strictly 2 weeks
+    const weeks = groupVocabIntoStudyWeeks(twentyFiveWords);
+    expect(weeks).toHaveLength(3);
+    expect(weeks[0]?.words).toHaveLength(10);
+    expect(weeks[1]?.words).toHaveLength(8);
+    expect(weeks[2]?.words).toHaveLength(7);
+
+    const mod1Like: Word[] = Array.from({ length: 85 }, (_, i) => ({
+      ...makeB2Word(
+        `m1-${i + 1}`,
+        `die Regel${i + 1}`,
+        `ο κανόνας ${i + 1}`,
+        `rule ${i + 1}`,
+        `Das ist die ______ Nummer ${i + 1}.`,
+        `Regel${i + 1}`,
+      ),
+      dateAdded: i < 4 ? "2026-10-12" : i < 7 ? "" : i < 66 ? "2026-11-26" : "2026-11-27",
+    }));
+    const realMod1Weeks = groupVocabIntoStudyWeeks(mod1Like);
+    expect(realMod1Weeks).toHaveLength(2);
+    expect(realMod1Weeks[0]?.words).toHaveLength(66);
+    expect(realMod1Weeks[1]?.words).toHaveLength(19);
+
+    // 3. LearnScreen omits duplicate Test button, and Karteikarten awards XP in sessionLogs
+    let metaState = { ...DEFAULT_META };
+    const updateMeta = vi.fn((next) => {
+      metaState = next;
+    });
     const { unmount } = render(
       <LanguageProvider>
         <AppContext.Provider value={makeCtx(twentyFiveWords)}>
           <LearnScreen
             vocab={twentyFiveWords}
             updateVocab={vi.fn()}
-            meta={{ ...DEFAULT_META }}
-            updateMeta={vi.fn()}
+            meta={metaState}
+            updateMeta={updateMeta}
             practiceScope="b2"
             setPracticeScope={vi.fn()}
-            b2VocabOverride={twentyFiveWords}
-            b2CategoryLabel="Module 1"
+            scopedWordsOverride={[twentyFiveWords[0]!]}
+            activeSliceLabel="B2 · Module 1"
           />
         </AppContext.Provider>
       </LanguageProvider>,
     );
 
-    // 1. Free Practice defaults to "Όλες (25)" -> clicking Karteikarten launches all 25 words (not capped at 10)
+    expect(screen.queryByRole("group", { name: "Πλήθος λέξεων τεστ" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Ξεκίνα Τεστ/ })).not.toBeInTheDocument();
+
+    // Play Karteikarten on 1 word and mark Gut -> awards 10 XP and records non-zero sessionLog
     fireEvent.click(screen.getByRole("button", { name: /Karteikarten/ }));
-    expect(screen.getByText(/1 \/ 25/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /← Έξοδος/ }));
+    fireEvent.click(screen.getByText("die Aufgabe1"));
+    fireEvent.click(screen.getByRole("button", { name: /Gut/ }));
 
-    // 2. Mastery Test defaults to all 25 words (not capped at 20)
-    fireEvent.click(screen.getByRole("button", { name: /Ξεκίνα τεστ Module 1 \(25\)/ }));
-    expect(screen.getByText(/1 \/ 25/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /← Έξοδος/ }));
-
-    // 3. Heute lernen offers "Όλες (25)" so all 25 Module words can be studied in one plan
-    const heuteGroup = screen.getByRole("group", { name: "Ημερήσιος στόχος λέξεων" });
-    const allHeuteBtn = Array.from(heuteGroup.querySelectorAll("button")).find((b) =>
-      /Όλες \(25\)/.test(b.textContent || ""),
-    );
-    expect(allHeuteBtn).toBeDefined();
-    fireEvent.click(allHeuteBtn!);
-    expect(screen.getByRole("button", { name: /Ξεκίνα Heute lernen \(25\)/ })).toBeInTheDocument();
+    expect(updateMeta).toHaveBeenCalled();
+    expect(metaState.xp).toBe(10);
+    expect(metaState.sessionLogs[0]).toMatchObject({ correct: 1, total: 1, xp: 10, kind: "vocab" });
 
     unmount();
+
+    // 4. getTodayStudyBriefing classifies weakening, returning, and new words for Home
+    const baseTs = new Date(2026, 4, 1, 12).getTime();
+    let weakWord = makeB2Word("weak-1", "die Pflicht", "το καθήκον", "duty", "Das ist meine ______.", "Pflicht");
+    weakWord = applyAnswer(weakWord, false, 1, {
+      id: "w-err",
+      timestamp: baseTs - 2 * DAY,
+      mode: "recall",
+      prompt: "το καθήκον",
+      context: "το καθήκον",
+      contextId: "recall:το καθήκον",
+      answer: "wrong",
+      exact: false,
+      sessionId: "s-weak",
+    });
+
+    let returningWord = makeB2Word("ret-1", "der Antrag", "η αίτηση", "application", "Der ______ liegt vor.", "Antrag");
+    returningWord = applyAnswer(returningWord, true, 1, {
+      id: "r-ok",
+      timestamp: baseTs - 3 * DAY,
+      mode: "recall",
+      prompt: "η αίτηση",
+      context: "η αίτηση",
+      contextId: "recall:η αίτηση",
+      answer: "der Antrag",
+      exact: true,
+      articleCorrect: true,
+      sessionId: "s-ret",
+    });
+
+    const freshWord = makeB2Word("fresh-1", "die Lösung", "η λύση", "solution", "Eine gute ______.", "Lösung");
+
+    const briefing = getTodayStudyBriefing([weakWord, returningWord, freshWord], baseTs, 15);
+    expect(briefing.weakening.map((w) => w.id)).toEqual(["weak-1"]);
+    expect(briefing.returning.map((w) => w.id)).toEqual(["ret-1"]);
+    expect(briefing.newToLearnToday.map((w) => w.id)).toEqual(["fresh-1"]);
+    expect(briefing.todayQueue.map((w) => w.id)).toEqual(["weak-1", "ret-1", "fresh-1"]);
   });
 });
+

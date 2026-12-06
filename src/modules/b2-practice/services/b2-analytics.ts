@@ -1,6 +1,7 @@
 import { ALL_PRACTICE_GAMES, DAY, type PracticeGame, type PracticeScope, type Word } from "@/core/types";
 import { list, localDay } from "@/core/utils";
 import {
+  computeOverallVocabProgress,
   isAcquired,
   isActiveRecallSuccess,
   isKnownOrAcquired,
@@ -11,13 +12,20 @@ import {
   MASTERY_MIN_DAYS,
   MASTERY_MIN_SUCCESSES,
   mastery,
+  wordAcquisitionStatus,
+  type WordAcquisitionState,
 } from "@/modules/mastery-engine";
+
+export function isB1Word(word: Word): boolean {
+  return /^b1(\b|[.\s/+-]|$)/i.test(String(word?.cefr || "").trim());
+}
 
 export function isB2Word(word: Word): boolean {
   return /^b2(\b|[.\s/+-]|$)/i.test(String(word?.cefr || "").trim());
 }
 
 export function filterVocabByPracticeScope(vocab: Word[] = [], scope: PracticeScope = "all"): Word[] {
+  if (scope === "b1") return (vocab || []).filter(isB1Word);
   if (scope === "b2") return (vocab || []).filter(isB2Word);
   return [...(vocab || [])];
 }
@@ -41,6 +49,7 @@ export type B2PosMetric = {
   started: number;
   remaining: number;
   pct: number;
+  overallPct: number;
 };
 
 export type B2DailyEvidencePoint = {
@@ -61,6 +70,7 @@ export type B2WordSnapshot = {
   greek: string;
   type: string;
   level: B2StageKey;
+  acquisitionState: WordAcquisitionState;
   mastered: boolean;
   assimilated: boolean;
   due: boolean;
@@ -76,6 +86,9 @@ export type B2ProgressSummary = {
   total: number;
   previouslyKnown: number;
   acquired: number;
+  recognized: number;
+  covered: number;
+  overallProgressPct: number;
   due: number;
   started: number;
   learning: number;
@@ -132,7 +145,10 @@ export function b2ProgressSummary(
     recall: { attempts: 0, correct: 0 },
   };
 
-  const posMap = new Map<string, { total: number; mastered: number; assimilated: number; started: number }>();
+  const posMap = new Map<
+    string,
+    { total: number; mastered: number; assimilated: number; started: number; weightedCovered: number }
+  >();
 
   const daily7d: (B2DailyEvidencePoint & { _ids: Set<string> })[] = [];
   const dailyByDate = new Map<string, B2DailyEvidencePoint & { _ids: Set<string> }>();
@@ -155,6 +171,7 @@ export function b2ProgressSummary(
 
   let previouslyKnown = 0;
   let acquired = 0;
+  let recognized = 0;
   let due = 0;
   let started = 0;
   let learning = 0;
@@ -180,21 +197,24 @@ export function b2ProgressSummary(
     const m = mastery(w);
     const acqOnly = !prevKnown && isAcquired(w) && !m.mastered;
     const excludedFromStudy = prevKnown || acqOnly;
+    const acquisitionState = wordAcquisitionStatus(w);
+    const recognizedOnly = acquisitionState === "recognized";
     if (prevKnown) previouslyKnown++;
     else if (acqOnly) acquired++;
     else learningB2Count++;
+    if (recognizedOnly) recognized++;
     const level = m.level as B2StageKey;
     const isWordMastered = !excludedFromStudy && m.mastered;
     const isWordRetained = !excludedFromStudy && level === "Retained";
     const isWordProvMastered = !excludedFromStudy && level === "Provisionally mastered";
     const isWordConsolidating = !excludedFromStudy && level === "Consolidating";
-    const isWordLearning = !excludedFromStudy && level === "Learning";
-    if (!excludedFromStudy) {
+    const isWordLearning = !excludedFromStudy && !recognizedOnly && level === "Learning";
+    if (!excludedFromStudy && !recognizedOnly) {
       stages[level] = (stages[level] || 0) + 1;
     }
 
     const isWordDue = !excludedFromStudy && (!w?.learning?.nextReview || w.learning.nextReview <= nowTs);
-    const isWordStarted = !excludedFromStudy && level !== "New";
+    const isWordStarted = !excludedFromStudy && !recognizedOnly && level !== "New";
     const isWordAssimilated = !excludedFromStudy && (m.mastered || level === "Consolidating");
     if (isWordDue) due++;
     if (isWordStarted) started++;
@@ -226,15 +246,29 @@ export function b2ProgressSummary(
         (m.typed ? 1 : 0) +
         (m.novel ? 1 : 0)) /
       7;
-    const readinessPct = excludedFromStudy ? 0 : isWordMastered ? 100 : Math.min(95, Math.round(rawReadiness * 100));
+    const readinessPct = excludedFromStudy
+      ? 100
+      : isWordMastered
+        ? 100
+        : recognizedOnly
+          ? Math.max(50, Math.min(95, Math.round(rawReadiness * 100)))
+          : Math.min(95, Math.round(rawReadiness * 100));
     if (!excludedFromStudy) readinessSum += readinessPct;
 
     const posKey = ["Nomen", "Verb", "Adjektiv"].includes(w.type) ? w.type : "Sonstiges";
-    const posBucket = posMap.get(posKey) || { total: 0, mastered: 0, assimilated: 0, started: 0 };
+    const posBucket = posMap.get(posKey) || {
+      total: 0,
+      mastered: 0,
+      assimilated: 0,
+      started: 0,
+      weightedCovered: 0,
+    };
     posBucket.total += 1;
     if (isWordMastered) posBucket.mastered += 1;
     if (isWordAssimilated) posBucket.assimilated += 1;
     if (isWordStarted) posBucket.started += 1;
+    if (isWordMastered || excludedFromStudy) posBucket.weightedCovered += 1;
+    else if (recognizedOnly) posBucket.weightedCovered += 0.5;
     posMap.set(posKey, posBucket);
 
     let wordScored = 0;
@@ -293,6 +327,7 @@ export function b2ProgressSummary(
       greek: list(w.meaning?.greek).filter(Boolean).slice(0, 2).join(", "),
       type: posKey,
       level,
+      acquisitionState,
       mastered: isWordMastered,
       assimilated: isWordAssimilated,
       due: isWordDue,
@@ -330,6 +365,10 @@ export function b2ProgressSummary(
         started: b.started,
         remaining: Math.max(0, b.total - b.started),
         pct: b.total > 0 ? Math.round((b.assimilated / b.total) * 100) : 0,
+        overallPct:
+          b.total > 0 && b.weightedCovered > 0
+            ? Math.max(1, Math.min(100, Math.round((b.weightedCovered / b.total) * 100)))
+            : 0,
       };
     });
 
@@ -339,10 +378,15 @@ export function b2ProgressSummary(
     accuracy: pt.scored > 0 ? Math.round((pt.correct / pt.scored) * 100) : 0,
   }));
 
+  const overall = computeOverallVocabProgress(b2Words);
+
   return {
     total: b2Words.length,
     previouslyKnown,
     acquired,
+    recognized,
+    covered: overall.covered,
+    overallProgressPct: overall.pct,
     due,
     started,
     learning,
@@ -381,6 +425,11 @@ export type B2GoalProgress = {
   mastered: number;
   retained: number;
   assimilated: number;
+  previouslyKnown: number;
+  acquired: number;
+  recognized: number;
+  covered: number;
+  overallProgressPct: number;
   inConsolidation: number;
   started: number;
   due: number;
@@ -409,7 +458,20 @@ export function b2GoalProgress(
   options?: { skipCefrFilter?: boolean },
 ): B2GoalProgress {
   const summary = b2ProgressSummary(vocab, nowTs, options);
-  const { total, mastered, retained, assimilated, started, due, avgReadinessPct } = summary;
+  const {
+    total,
+    mastered,
+    retained,
+    assimilated,
+    previouslyKnown,
+    acquired,
+    recognized,
+    covered,
+    overallProgressPct,
+    started,
+    due,
+    avgReadinessPct,
+  } = summary;
   const inConsolidation = Math.max(0, assimilated - mastered);
   const remainingToMaster = Math.max(0, total - mastered);
   const masteredRatio = total > 0 ? Math.min(1, Math.max(0, mastered / total)) : 0;
@@ -445,6 +507,11 @@ export function b2GoalProgress(
     mastered,
     retained,
     assimilated,
+    previouslyKnown,
+    acquired,
+    recognized,
+    covered,
+    overallProgressPct,
     inConsolidation,
     started,
     due,

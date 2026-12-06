@@ -12,7 +12,7 @@ import {
   wordSecondaryMeanings,
   wordUsage,
 } from "@/core/i18n";
-import { Pill } from "@/core/ui";
+import { EtymologyText, Pill } from "@/core/ui";
 import type { Word } from "@/core/types";
 
 export interface WordCardBackProps {
@@ -63,35 +63,35 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
   return (
     <div key="back" className="ww-flip" style={{ width: "100%", textAlign: "center" }}>
       <div style={{ display: "flex", justifyContent: "center", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
-        <Pill color="#F7DF9E" bg="rgba(247,223,158,0.16)">
+        <Pill color="#6E242B" bg="rgba(110,36,43,0.10)">
           {word.cefr ? `${word.cefr} · ` : ""}
           {typeLabel(word.type, lang)}
         </Pill>
         {articleText && (
-          <Pill color="#9CE0CE" bg="rgba(156,224,206,0.18)">
+          <Pill color="#2F5E45" bg="rgba(47,94,69,0.12)">
             {t(`Άρθρο: ${articleText}`, `Article: ${articleText}`)}
           </Pill>
         )}
       </div>
 
-      <div className="ww-display" style={{ fontSize: 22, fontWeight: 700, color: "#FFFFFF" }}>
+      <div className="ww-display" style={{ fontSize: 22, fontWeight: 700, color: "#211B18" }}>
         {word.word}
       </div>
 
       {pluralText && (
-        <div style={{ fontSize: 12.5, color: "#DFD7C4", marginTop: 4 }}>
-          <span style={{ fontWeight: 600, color: "#F7DF9E" }}>{t("Πληθυντικός:", "Plural:")}</span>{" "}
+        <div style={{ fontSize: 12.5, color: "#5C5149", marginTop: 4 }}>
+          <span style={{ fontWeight: 600, color: "#784A10" }}>{t("Πληθυντικός:", "Plural:")}</span>{" "}
           {pluralText}
         </div>
       )}
 
       {primaryMeaning && (
-        <div style={{ fontSize: 17, fontWeight: 700, color: "#F7DF9E", marginTop: 10 }}>
+        <div style={{ fontSize: 17, fontWeight: 700, color: "#6E242B", marginTop: 10 }}>
           {primaryMeaning}
         </div>
       )}
       {secondaryMeaning && (
-        <div style={{ fontSize: 13.5, color: "#E4DFD2", marginTop: 4 }}>{secondaryMeaning}</div>
+        <div style={{ fontSize: 13.5, color: "#5C5149", marginTop: 4 }}>{secondaryMeaning}</div>
       )}
 
       {usageText && (
@@ -99,9 +99,9 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
           style={{
             fontSize: 13,
             marginTop: 12,
-            borderTop: "1px solid rgba(255,255,255,0.18)",
+            borderTop: "1px solid rgba(110,36,43,0.15)",
             paddingTop: 10,
-            color: "#EAE4D8",
+            color: "#3D3530",
             lineHeight: 1.5,
             textAlign: "left",
           }}
@@ -115,11 +115,11 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
           style={{
             fontSize: 13.5,
             marginTop: 12,
-            borderTop: "1px solid rgba(255,255,255,0.20)",
+            borderTop: "1px solid rgba(110,36,43,0.15)",
             paddingTop: 10,
             lineHeight: 1.55,
-            color: "#FFFFFF",
-            textAlign: "left",
+            color: "#211B18",
+            textAlign: "center",
             display: "flex",
             flexDirection: "column",
             gap: 8,
@@ -129,8 +129,8 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
             const tr = exampleTranslation(ex, lang);
             return (
               <div key={idx}>
-                <div>„{ex.de}“</div>
-                {tr && <div style={{ color: "#DFD7C4", fontSize: 12.5, marginTop: 2 }}>{tr}</div>}
+                <div style={{ fontWeight: 500 }}>„{ex.de}“</div>
+                {tr && <div style={{ color: "#5C5149", fontSize: 12.5, marginTop: 2 }}>{tr}</div>}
               </div>
             );
           })}
@@ -142,24 +142,24 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
           style={{
             fontSize: 13,
             marginTop: 12,
-            borderTop: "1px solid rgba(255,255,255,0.20)",
+            borderTop: "1px solid rgba(110,36,43,0.15)",
             paddingTop: 10,
             display: "flex",
             gap: 14,
             flexWrap: "wrap",
             justifyContent: "center",
-            color: "#F5F0E6",
+            color: "#211B18",
           }}
         >
           {synonyms.length > 0 && (
             <div>
-              <span style={{ fontWeight: 700, color: "#9CE0CE" }}>≈</span>{" "}
+              <span style={{ fontWeight: 700, color: "#2F5E45" }}>≈</span>{" "}
               {synonyms.map((s) => localizeInlineNote(s, lang)).join(", ")}
             </div>
           )}
           {antonyms.length > 0 && (
             <div>
-              <span style={{ fontWeight: 700, color: "#F7B5A8" }}>↔</span>{" "}
+              <span style={{ fontWeight: 700, color: "#A63428" }}>↔</span>{" "}
               {antonyms.map((a) => localizeInlineNote(a, lang)).join(", ")}
             </div>
           )}
@@ -171,14 +171,14 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
           style={{
             fontSize: 12.5,
             marginTop: 10,
-            color: "#EAE4D8",
-            borderTop: "1px solid rgba(255,255,255,0.20)",
+            color: "#3D3530",
+            borderTop: "1px solid rgba(110,36,43,0.15)",
             paddingTop: 10,
             lineHeight: 1.5,
             textAlign: "left",
           }}
         >
-          <div style={{ fontWeight: 700, color: "#9CE0CE", marginBottom: 4 }}>
+          <div style={{ fontWeight: 700, color: "#784A10", marginBottom: 4 }}>
             {t("Οικογένεια λέξεων:", "Word Family:")}
             {word.stem ? ` ${word.stem}` : ""}
           </div>
@@ -187,8 +187,8 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
               const relMeaning = familyItemMeaning(item, lang);
               return (
                 <div key={idx}>
-                  <span style={{ fontWeight: 600, color: "#FFFFFF" }}>{item.word}</span>
-                  {relMeaning ? <span style={{ color: "#DFD7C4" }}> — {relMeaning}</span> : null}
+                  <span style={{ fontWeight: 600, color: "#211B18" }}>{item.word}</span>
+                  {relMeaning ? <span style={{ color: "#5C5149" }}> — {relMeaning}</span> : null}
                 </div>
               );
             })}
@@ -197,8 +197,8 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
       )}
 
       {hook && (
-        <div style={{ fontSize: 13, marginTop: 10, color: "#F7DF9E", fontStyle: "italic", lineHeight: 1.5 }}>
-          💡 {hook}
+        <div style={{ fontSize: 13, marginTop: 10, color: "#784A10", fontStyle: "italic", lineHeight: 1.5 }}>
+          {hook}
         </div>
       )}
 
@@ -207,17 +207,17 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
           style={{
             fontSize: 13,
             marginTop: 10,
-            color: "#F0EAE0",
-            borderTop: "1px solid rgba(255,255,255,0.20)",
+            color: "#3D3530",
+            borderTop: "1px solid rgba(110,36,43,0.15)",
             paddingTop: 10,
             lineHeight: 1.55,
             textAlign: "left",
           }}
         >
-          <span style={{ fontWeight: 700, color: "#FFFFFF" }}>
-            {t("📜 Ετυμολογία:", "📜 Etymology:")}
+          <span style={{ fontWeight: 700, color: "#211B18" }}>
+            {t("Ετυμολογία:", "Etymology:")}
           </span>{" "}
-          {etym}
+          <EtymologyText text={etym} tone="light" />
         </div>
       )}
 
@@ -226,15 +226,15 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
           style={{
             fontSize: 13,
             marginTop: 10,
-            color: "#F7DF9E",
-            borderTop: "1px solid rgba(255,255,255,0.20)",
+            color: "#784A10",
+            borderTop: "1px solid rgba(110,36,43,0.15)",
             paddingTop: 10,
             lineHeight: 1.55,
             textAlign: "left",
           }}
         >
-          <span style={{ fontWeight: 700, color: "#FFD28C" }}>
-            🌟 {t("Wissenswert:", "Good to know:")}
+          <span style={{ fontWeight: 700, color: "#6E242B" }}>
+            {t("Wissenswert:", "Good to know:")}
           </span>{" "}
           {fact}
         </div>
@@ -246,8 +246,8 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
           style={{
             fontSize: 11.5,
             marginTop: 10,
-            color: "#C8C0B0",
-            borderTop: "1px solid rgba(255,255,255,0.14)",
+            color: "#786A5E",
+            borderTop: "1px solid rgba(110,36,43,0.12)",
             paddingTop: 8,
             fontStyle: "italic",
           }}
@@ -257,7 +257,7 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
       )}
 
       {flipHint && (
-        <div style={{ fontSize: 11.5, color: "#C8C0B0", marginTop: 12 }}>
+        <div style={{ fontSize: 11.5, color: "#84776D", marginTop: 12 }}>
           {flipHint}
         </div>
       )}

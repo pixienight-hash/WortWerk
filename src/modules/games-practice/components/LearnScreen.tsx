@@ -1,46 +1,40 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { ChevronRight, Layers, ListChecks, PenLine, Shuffle, Sparkles, Star } from "lucide-react";
+import { ChevronDown, ChevronUp, FolderOpen, Layers, ListChecks, PenLine, Shuffle, Star, X } from "lucide-react";
+import flashcardsArt from "@/assets/images/learn_flashcards_1796458036593.jpg";
+import mcArt from "@/assets/images/learn_multiple_choice_1796458037611.jpg";
+import schreibenArt from "@/assets/images/learn_schreiben_1796458037717.jpg";
+import mixArt from "@/assets/images/learn_mix_1796458037562.jpg";
+import favoritesArt from "@/assets/images/learn_favorites_1796458038941.jpg";
+import { BrassFleuronArrow, OrnateCorners } from "@/core";
 import { useAppLang, wordPrimaryMeanings } from "@/core/i18n";
 import { useAppContext } from "@/core/navigation";
-import { Pill } from "@/core/ui";
-import { DAY, dateStr, localDay, now, trueShuffle } from "@/core/utils";
-import type { DailyPlanStepId, PracticeGame, PracticeScope, ProgressMeta, Word } from "@/core/types";
+import { now, trueShuffle } from "@/core/utils";
+import type { PracticeGame, PracticeScope, ProgressMeta, Word } from "@/core/types";
+import { mergeWordProgress } from "@/modules/mastery-engine";
+import type { TestSessionResult, VocabSessionResult } from "../model/types";
 import {
-  isKnownOrAcquired,
-  isMasteredToday,
-  isScheduledReviewDue,
-  mastery,
-  mergeWordProgress,
-} from "@/modules/mastery-engine";
-import type { IntensiveSessionResult, TestSessionResult, VocabSessionResult } from "../model/types";
-import {
-  getDailyPracticeWords,
-  getHeuteLernenPlan,
   getMasteryTestPool,
-  HEUTE_LERNEN_BONUS_STEP,
-  HEUTE_LERNEN_GOAL_OPTIONS,
-  HEUTE_LERNEN_WAVE_SIZE,
   nextStreak,
   pickMasteryTestWords,
-  resolveDailyWordGoal,
-  selectDailyReviewBatch,
 } from "../services/study-planner";
-import { IntensiveSession } from "./IntensiveSession";
 import { RoundResult } from "./RoundResult";
 import { TestSession } from "./TestSession";
 import { VocabSession } from "./VocabSession";
 
 function filterByPracticeScope(vocab: Word[], scope: PracticeScope): Word[] {
+  if (scope === "b1") {
+    return (vocab || []).filter((w) => /^b1(\b|[.\s/+-]|$)/i.test(String(w?.cefr || "").trim()));
+  }
   if (scope === "b2") {
     return (vocab || []).filter((w) => /^b2(\b|[.\s/+-]|$)/i.test(String(w?.cefr || "").trim()));
   }
   return [...(vocab || [])];
 }
 
-export interface PendingPlanLaunch {
-  step: DailyPlanStepId;
+export interface PendingTestLaunch {
   words: Word[];
   label?: string | null;
+  count?: number;
   nonce: number;
 }
 
@@ -51,18 +45,19 @@ export interface LearnScreenProps {
   updateMeta: (next: ProgressMeta) => void;
   autoStartDaily?: boolean;
   onAutoStartConsumed?: () => void;
-  pendingPlanLaunch?: PendingPlanLaunch | null;
-  onPlanLaunchConsumed?: () => void;
+  pendingTestLaunch?: PendingTestLaunch | null;
+  onTestLaunchConsumed?: () => void;
+  onTestSessionComplete?: () => void;
   practiceScope?: PracticeScope;
   setPracticeScope?: (scope: PracticeScope) => void;
-  b2VocabOverride?: Word[] | undefined;
-  b2CategoryLabel?: string | null | undefined;
-  renderB2Categories?: ((opts: { onPracticeCategory: (words: Word[]) => void }) => ReactNode) | undefined;
-  renderB2Tracker?: (opts: {
-    onPracticeModule: (words: Word[]) => void;
-    onPracticeClosest: (words: Word[]) => void;
-  }) => ReactNode;
+  scopedWordsOverride?: Word[] | null | undefined;
+  activeSliceLabel?: string | null | undefined;
+  onClearSliceFilter?: (() => void) | undefined;
+  renderB2Categories?: (() => ReactNode) | undefined;
 }
+
+type FreePracticeMode = PracticeGame | "mix" | "schreiben";
+const FIXED_TEST_WORD_COUNT = 20;
 
 export function LearnScreen({
   vocab,
@@ -71,215 +66,77 @@ export function LearnScreen({
   updateMeta,
   autoStartDaily = false,
   onAutoStartConsumed,
-  pendingPlanLaunch = null,
-  onPlanLaunchConsumed,
+  pendingTestLaunch = null,
+  onTestLaunchConsumed,
+  onTestSessionComplete,
   practiceScope = "all",
   setPracticeScope,
-  b2VocabOverride,
-  b2CategoryLabel = null,
+  scopedWordsOverride = null,
+  activeSliceLabel = null,
+  onClearSliceFilter,
   renderB2Categories,
-  renderB2Tracker,
 }: LearnScreenProps) {
   const ctx = useAppContext();
   const { lang, t } = useAppLang();
-  const [mode, setMode] = useState<PracticeGame | "mix" | "daily" | null>(null);
+  const [mode, setMode] = useState<FreePracticeMode | "daily" | null>(null);
   const [customWords, setCustomWords] = useState<Word[] | null>(null);
   const [result, setResult] = useState<VocabSessionResult | null>(null);
-  const [showIntensive, setShowIntensive] = useState(false);
-  const [customIntensive, setCustomIntensive] = useState<{ words: Word[]; label: string | null } | null>(null);
-  const [intensiveKey, setIntensiveKey] = useState(0);
-  const [testWords, setTestWords] = useState<Word[] | null>(null);
+  const [activeTest, setActiveTest] = useState<{ words: Word[]; label: string | null } | null>(null);
   const [note, setNote] = useState("");
-  const todayStr = dateStr(now());
-  const b2Vocab = useMemo(() => filterByPracticeScope(vocab, "b2"), [vocab]);
-  const isB2Only = practiceScope === "b2";
-  const hasB2Category = isB2Only && Boolean(b2CategoryLabel);
-  const [freePracticeLimit, setFreePracticeLimit] = useState<"all" | 10 | 20>(
-    hasB2Category ? "all" : 10,
-  );
-  const [testLimitMode, setTestLimitMode] = useState<"all" | 20>(hasB2Category ? "all" : 20);
-  const [heuteAllModule, setHeuteAllModule] = useState(false);
+  const [showB2Drawer, setShowB2Drawer] = useState(false);
+  const [failedArt, setFailedArt] = useState<Record<string, boolean>>({});
+  const todayStr = new Date().toISOString().slice(0, 10);
 
-  useEffect(() => {
-    if (hasB2Category) {
-      setFreePracticeLimit("all");
-      setTestLimitMode("all");
-      setHeuteAllModule(false);
-    } else {
-      setFreePracticeLimit(10);
-      setTestLimitMode(20);
-      setHeuteAllModule(false);
-    }
-  }, [hasB2Category, b2CategoryLabel]);
+  const b1Vocab = useMemo(() => filterByPracticeScope(vocab, "b1"), [vocab]);
+  const b2Vocab = useMemo(() => filterByPracticeScope(vocab, "b2"), [vocab]);
 
   const scopedVocab = useMemo(() => {
-    if (practiceScope === "b2" && b2VocabOverride) return b2VocabOverride;
+    if (scopedWordsOverride && scopedWordsOverride.length > 0) return scopedWordsOverride;
     return filterByPracticeScope(vocab, practiceScope);
-  }, [vocab, practiceScope, b2VocabOverride]);
+  }, [vocab, practiceScope, scopedWordsOverride]);
+
   const distractorPool = useMemo(() => {
     const withMeaning = scopedVocab.filter((w) => wordPrimaryMeanings(w, lang).length > 0);
     return withMeaning.length >= 4 ? scopedVocab : vocab;
   }, [scopedVocab, vocab, lang]);
-  const dailyGoal = useMemo(() => resolveDailyWordGoal(meta, now()), [meta]);
-  const daily = useMemo(() => getDailyPracticeWords(scopedVocab), [scopedVocab]);
-  const eligibleHeuteCount = useMemo(
-    () =>
-      scopedVocab.filter(
-        (w) =>
-          w &&
-          !w.queued &&
-          !isKnownOrAcquired(w) &&
-          (isMasteredToday(w, now()) || !mastery(w).mastered || isScheduledReviewDue(w, now())),
-      ).length,
-    [scopedVocab],
-  );
-  const effectiveHeuteGoal =
-    hasB2Category && heuteAllModule && eligibleHeuteCount > 0
-      ? eligibleHeuteCount
-      : dailyGoal.effectiveGoal;
-  const heutePlan = useMemo(
-    () => getHeuteLernenPlan(scopedVocab, now(), effectiveHeuteGoal),
-    [scopedVocab, effectiveHeuteGoal],
-  );
-  const canAddHeuteBonus = heutePlan.words.length < eligibleHeuteCount;
-  const favs = scopedVocab.filter((w) => w.fav);
+
+  const favs = useMemo(() => scopedVocab.filter((w) => w.fav), [scopedVocab]);
   const masteryTestPool = useMemo(() => getMasteryTestPool(scopedVocab, now()), [scopedVocab]);
-  const scopedTestLogs = (meta.testLogs || []).filter((l) => (isB2Only ? l.scope === "b2" : true));
-  const lastTest = scopedTestLogs.slice(-1)[0];
-  const daysSinceTest = lastTest
-    ? Math.floor((now() - new Date(lastTest.date + "T12:00:00Z").getTime()) / DAY)
-    : null;
   const queuedCount = ctx.queuedCount || 0;
-  const effectiveFreeSize =
-    freePracticeLimit === "all" ? Math.max(1, scopedVocab.length) : freePracticeLimit;
-  const testSize =
-    testLimitMode === "all"
-      ? masteryTestPool.eligible.length
-      : Math.min(20, masteryTestPool.eligible.length);
-  const activeScopeLabel = isB2Only
-    ? b2CategoryLabel
-      ? `B2 · ${b2CategoryLabel}`
-      : t("Μόνο B2", "B2 Only")
-    : null;
+  const effectiveTestSize = Math.min(FIXED_TEST_WORD_COUNT, masteryTestPool.eligible.length);
 
-  function setDailyWordGoal(nextGoal: number) {
-    setNote("");
-    setHeuteAllModule(false);
-    updateMeta({ ...meta, dailyWordGoal: nextGoal });
-  }
-
-  function addBonusAndContinue(completedRes: IntensiveSessionResult | null) {
-    const dayKey = localDay(now());
-    const nextExtra = dailyGoal.bonusToday + HEUTE_LERNEN_BONUS_STEP;
-    const baseNext: ProgressMeta = completedRes
-      ? {
-          ...meta,
-          ...nextStreak(meta),
-          xp: (meta.xp || 0) + completedRes.masteredCount * 15,
-          sessionLogs: [
-            ...(meta.sessionLogs || []),
-            {
-              date: todayStr,
-              correct: completedRes.masteredCount,
-              total: completedRes.total,
-              xp: completedRes.masteredCount * 15,
-              kind: "intensive",
-              durationMs: completedRes.elapsedMs || 0,
-            },
-          ].slice(-40),
-          totalStudyTimeMs: (meta.totalStudyTimeMs || 0) + (completedRes.elapsedMs || 0),
-        }
-      : { ...meta };
-    updateMeta({ ...baseNext, dailyBonus: { day: dayKey, extra: nextExtra } });
-    setNote("");
-    setIntensiveKey((k) => k + 1);
-    setShowIntensive(true);
-  }
-
-  function startHeuteLernen() {
-    if (!heutePlan.remaining.length) {
-      setNote(
-        isB2Only
-          ? t(
-              "Έχεις ολοκληρώσει όλες τις σημερινές B2 λέξεις του Heute lernen!",
-              "You've completed all of today's B2 Heute lernen words!",
-            )
-          : t(
-              "Έχεις ολοκληρώσει όλες τις σημερινές λέξεις του Heute lernen!",
-              "You've completed all of today's Heute lernen words!",
-            ),
-      );
-      return;
-    }
-    setNote("");
-    setShowIntensive(true);
-  }
-
-  function startDaily() {
-    if (!daily.all.length) {
-      setNote(
-        isB2Only
-          ? t(
-              "Δεν υπάρχουν B2 λέξεις σε επανάληψη (1, 3, 7, 10, 15 ημερών) σήμερα.",
-              "No B2 words are due for spaced repetition today.",
-            )
-          : t(
-              "Καμία λέξη δεν είναι σε επανάληψη (1, 3, 7, 10, 15 ημερών) σήμερα.",
-              "No words are due for spaced repetition today.",
-            ),
-      );
-      return;
-    }
-    setNote("");
-    setCustomWords(selectDailyReviewBatch(daily.due, daily.maintenance, now()));
-    setMode("daily");
-  }
+  const scopeLabel =
+    activeSliceLabel ||
+    (practiceScope === "b2"
+      ? "B2"
+      : practiceScope === "b1"
+        ? "B1"
+        : null);
 
   useEffect(() => {
-    if (pendingPlanLaunch && !mode && !result && !showIntensive && !testWords) {
+    if (pendingTestLaunch && !mode && !result && !activeTest) {
       setNote("");
-      if (pendingPlanLaunch.step === "reviews") {
-        if (pendingPlanLaunch.words.length > 0) {
-          setCustomIntensive({
-            words: pendingPlanLaunch.words,
-            label: pendingPlanLaunch.label ?? t("Επαναλήψεις", "Reviews"),
-          });
-          setIntensiveKey((k) => k + 1);
-          setShowIntensive(true);
-        }
-      } else if (pendingPlanLaunch.step === "newWords") {
-        setCustomIntensive(null);
-        if (pendingPlanLaunch.words.length > 0) {
-          setCustomIntensive({
-            words: pendingPlanLaunch.words,
-            label: pendingPlanLaunch.label ?? activeScopeLabel,
-          });
-          setIntensiveKey((k) => k + 1);
-          setShowIntensive(true);
-        } else if (heutePlan.remaining.length > 0) {
-          setIntensiveKey((k) => k + 1);
-          setShowIntensive(true);
-        }
-      } else if (pendingPlanLaunch.step === "masteryBoost") {
-        if (pendingPlanLaunch.words.length > 0) {
-          setTestWords(pendingPlanLaunch.words);
-        }
+      const pool = pendingTestLaunch.words.length > 0 ? pendingTestLaunch.words : scopedVocab;
+      const desired = Math.min(pendingTestLaunch.count || FIXED_TEST_WORD_COUNT, pool.length);
+      if (desired > 0) {
+        setActiveTest({
+          words: pickMasteryTestWords(pool, desired, now()),
+          label: pendingTestLaunch.label ?? scopeLabel,
+        });
       }
-      onPlanLaunchConsumed?.();
+      onTestLaunchConsumed?.();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pendingPlanLaunch?.nonce]);
+  }, [pendingTestLaunch?.nonce]);
 
   useEffect(() => {
-    if (autoStartDaily && !mode && !result && !showIntensive) {
-      setCustomIntensive(null);
-      if (heutePlan.remaining.length > 0) {
-        setNote("");
-        setShowIntensive(true);
-      } else if (daily.all.length > 0) {
-        startDaily();
-      } else {
-        setNote(t("Έχεις ολοκληρώσει το σημερινό Heute lernen!", "You've completed today's Heute lernen!"));
+    if (autoStartDaily && !mode && !result && !activeTest) {
+      setNote("");
+      if (masteryTestPool.eligible.length > 0) {
+        setActiveTest({
+          words: pickMasteryTestWords(scopedVocab, Math.max(1, effectiveTestSize), now()),
+          label: scopeLabel,
+        });
       }
       onAutoStartConsumed?.();
     }
@@ -288,52 +145,12 @@ export function LearnScreen({
 
   function startFav() {
     if (!favs.length) {
-      setNote(
-        isB2Only
-          ? t(
-              "Δεν έχεις αγαπημένες B2 λέξεις ακόμα — πάτα το ★ σε μια λέξη B2.",
-              "No favorite B2 words yet — tap ★ on a B2 word.",
-            )
-          : t("Δεν έχεις αγαπημένα ακόμα — πάτα το ★ σε μια λέξη.", "No favorites yet — tap ★ on any word."),
-      );
+      setNote(t("Δεν έχεις αγαπημένα ακόμα — πάτα το ★ σε μια λέξη.", "No favorites yet — tap ★ on any word."));
       return;
     }
     setNote("");
-    setCustomWords(
-      freePracticeLimit === "all" || hasB2Category ? trueShuffle(favs) : trueShuffle(favs).slice(0, 20),
-    );
+    setCustomWords(trueShuffle(favs).slice(0, 15));
     setMode("mix");
-  }
-
-  function startModuleB2(words: Word[]) {
-    if (!words || !words.length) return;
-    setNote("");
-    setCustomWords(words);
-    setMode("mix");
-  }
-
-  function startTest() {
-    if (masteryTestPool.eligible.length === 0) {
-      setNote(
-        isB2Only
-          ? b2CategoryLabel
-            ? t(
-                `Η κατηγορία «${b2CategoryLabel}» δεν έχει ακόμα λέξεις για τεστ.`,
-                `Category “${b2CategoryLabel}” has no words for a test yet.`,
-              )
-            : t(
-                "Δεν υπάρχουν διαθέσιμες B2 λέξεις για τεστ.",
-                "No B2 words available for a test.",
-              )
-          : t(
-              "Δεν υπάρχουν διαθέσιμες λέξεις για τεστ.",
-              "No available words for a test.",
-            ),
-      );
-      return;
-    }
-    setNote("");
-    setTestWords(pickMasteryTestWords(scopedVocab, Math.max(1, testSize), now()));
   }
 
   function sessionMeta(
@@ -350,42 +167,27 @@ export function LearnScreen({
   }
 
   function registerVocabSession(res: VocabSessionResult) {
-    const xp = res.correct * 10;
+    const flashGood = res.exposuresGood || 0;
+    const totalGood = res.correct + flashGood;
+    const totalItems = res.total + (res.exposures || 0);
+    const xp = totalGood * 10;
     sessionMeta(
       { xp: (meta.xp || 0) + xp },
-      { correct: res.correct, total: res.total, xp, kind: "vocab", durationMs: res.elapsedMs || 0 },
+      { correct: totalGood, total: totalItems, xp, kind: "vocab", durationMs: res.elapsedMs || 0 },
     );
     setResult(res);
   }
 
-  function registerIntensiveSession(res: IntensiveSessionResult) {
-    const xp = res.masteredCount * 15;
-    sessionMeta(
-      { xp: (meta.xp || 0) + xp },
-      { correct: res.masteredCount, total: res.total, xp, kind: "intensive", durationMs: res.elapsedMs || 0 },
-    );
-    setCustomIntensive(null);
-    setShowIntensive(false);
-  }
-
-  function advanceWaveAndContinue(completedRes: IntensiveSessionResult) {
-    const xp = completedRes.masteredCount * 15;
-    sessionMeta(
-      { xp: (meta.xp || 0) + xp },
-      {
-        correct: completedRes.masteredCount,
-        total: completedRes.total,
-        xp,
-        kind: "intensive",
-        durationMs: completedRes.elapsedMs || 0,
-      },
-    );
-    setIntensiveKey((k) => k + 1);
-    setShowIntensive(true);
-  }
-
   function registerTest(res: TestSessionResult) {
-    const xp = (res.exact + res.near) * 10;
+    const flashGood = res.exposuresGood || 0;
+    const gradedTotal = res.scored || 0;
+    const logExact = gradedTotal > 0 ? res.exact : flashGood;
+    const logNear = gradedTotal > 0 ? res.near : 0;
+    const logWrong = gradedTotal > 0 ? res.wrong : Math.max(0, (res.exposures || 0) - flashGood);
+    const logTotal = gradedTotal > 0 ? gradedTotal : Math.max(res.total, res.exposures || 0);
+    const totalGood = res.exact + res.near + flashGood;
+    const sessionTotal = gradedTotal + (res.exposures || 0);
+    const xp = totalGood * 10;
     sessionMeta(
       {
         xp: (meta.xp || 0) + xp,
@@ -393,106 +195,54 @@ export function LearnScreen({
           ...(meta.testLogs || []),
           {
             date: todayStr,
-            total: res.total,
-            exact: res.exact,
-            near: res.near,
+            total: logTotal,
+            exact: logExact,
+            near: logNear,
             synonym: res.synonym,
-            wrong: res.wrong,
+            wrong: logWrong,
             scope: res.scope || practiceScope,
           },
         ].slice(-12),
       },
-      { correct: res.exact + res.near, total: res.total, xp, kind: "test", durationMs: res.elapsedMs || 0 },
+      { correct: totalGood, total: sessionTotal || logTotal, xp, kind: "test", durationMs: res.elapsedMs || 0 },
     );
-    setTestWords(null);
+    setActiveTest(null);
+    onTestSessionComplete?.();
   }
-
-  const mergeSessionWord = (prevWord: Word, nextWord: Word): Word =>
-    mergeWordProgress(prevWord, nextWord);
 
   const applyUpdates = (updates: Record<string, Word>) =>
     updateVocab((prev) =>
       prev.map((w) => {
         const u = updates[String(w.id)];
-        return u ? mergeSessionWord(w, u) : w;
+        return u ? mergeWordProgress(w, u) : w;
       }),
     );
 
-  if (showIntensive) {
-    const isWaveMode =
-      !customIntensive &&
-      heuteAllModule &&
-      heutePlan.words.length > HEUTE_LERNEN_WAVE_SIZE;
-    const waveWords = isWaveMode
-      ? heutePlan.remaining.slice(0, HEUTE_LERNEN_WAVE_SIZE)
-      : customIntensive
-        ? customIntensive.words
-        : heutePlan.words;
-    const totalWaves = isWaveMode
-      ? Math.max(1, Math.ceil(heutePlan.words.length / HEUTE_LERNEN_WAVE_SIZE))
-      : 1;
-    const currentWave = isWaveMode
-      ? Math.min(totalWaves, Math.floor(heutePlan.completed.length / HEUTE_LERNEN_WAVE_SIZE) + 1)
-      : 1;
-    const nextWaveCount = isWaveMode
-      ? Math.min(HEUTE_LERNEN_WAVE_SIZE, Math.max(0, heutePlan.remaining.length - waveWords.length))
-      : 0;
-    return (
-      <IntensiveSession
-        key={`${practiceScope}-${b2CategoryLabel || "all"}-${intensiveKey}-${effectiveHeuteGoal}-${customIntensive ? "custom" : "plan"}`}
-        initialWords={waveWords}
-        distractorPool={distractorPool}
-        scopeLabel={customIntensive ? customIntensive.label : activeScopeLabel}
-        canAddBonus={!customIntensive && !isWaveMode && canAddHeuteBonus}
-        onAddBonus={addBonusAndContinue}
-        waveInfo={
-          isWaveMode
-            ? {
-                current: currentWave,
-                total: totalWaves,
-                nextWaveCount,
-                onNextWave: advanceWaveAndContinue,
-              }
-            : null
-        }
-        onUpdateWords={(updated) => {
-          const byId = new Map(updated.map((u) => [String(u.id), u]));
-          updateVocab((prev) =>
-            prev.map((w) => {
-              const u = byId.get(String(w.id));
-              return u ? mergeSessionWord(w, u) : w;
-            }),
-          );
-        }}
-        onFinish={registerIntensiveSession}
-        onExit={() => {
-          setCustomIntensive(null);
-          setShowIntensive(false);
-        }}
-      />
-    );
-  }
-  if (testWords) {
+  if (activeTest) {
     return (
       <TestSession
-        words={testWords}
+        words={activeTest.words}
         scope={practiceScope}
-        scopeLabel={activeScopeLabel}
+        scopeLabel={activeTest.label}
         distractorPool={distractorPool}
         onFinish={registerTest}
         onUpdateWords={applyUpdates}
-        onExit={() => setTestWords(null)}
+        onExit={() => {
+          setActiveTest(null);
+          onTestSessionComplete?.();
+        }}
       />
     );
   }
+
   if (mode && !result) {
     return (
       <VocabSession
         vocab={scopedVocab}
         distractorPool={distractorPool}
-        scopeLabel={activeScopeLabel}
+        scopeLabel={scopeLabel}
         mode={mode}
-        size={effectiveFreeSize}
+        size={Math.min(12, Math.max(1, scopedVocab.length))}
         customWords={customWords}
         onFinish={registerVocabSession}
         onUpdateWords={applyUpdates}
@@ -503,6 +253,7 @@ export function LearnScreen({
       />
     );
   }
+
   if (result) {
     return (
       <RoundResult
@@ -515,452 +266,160 @@ export function LearnScreen({
         onRetryMissed={(missedWords) => {
           setResult(null);
           setCustomWords(missedWords);
-          setMode("mix");
+          setMode("schreiben");
         }}
       />
     );
   }
 
-  const modes: {
-    id: PracticeGame | "mix" | "fav";
+  const freeModes: {
+    id: FreePracticeMode;
+    plateNo: string;
     label: string;
     desc: string;
+    artwork: string;
     icon: typeof Shuffle;
-    color: string;
+    fallbackBg: string;
+    tintColor: string;
   }[] = [
-    { id: "mix", label: "Mix", desc: t("Όλα τα 5 παιχνίδια", "All 5 exercises"), icon: Shuffle, color: "#CB9146" },
     {
       id: "flashcard",
+      plateNo: "I",
       label: t("Karteikarten", "Flashcards"),
-      desc: t("Umdrehen & bewerten", "Flip & self-rate"),
+      desc: t("Αναστροφή & αξιολόγηση", "Flip & self-rate"),
+      artwork: flashcardsArt,
       icon: Layers,
-      color: "#4FA091",
+      fallbackBg: "linear-gradient(145deg, #2D4535 0%, #3E5A47 100%)",
+      tintColor: "#2F5E45",
     },
-    { id: "mc", label: "Multiple Choice", desc: t("4 Antworten", "4 choices"), icon: ListChecks, color: "#C1543C" },
-    { id: "fill", label: "Lückentext", desc: t("Wort eintippen", "Type missing word"), icon: PenLine, color: "#8B7BC7" },
     {
-      id: "context",
-      label: t("Νέο συμφραζόμενο", "New context"),
-      desc: t("Γραφή σε πρόταση", "Type in sentence"),
+      id: "mc",
+      plateNo: "II",
+      label: "Multiple Choice",
+      desc: t("4 επιλογές", "4 choices"),
+      artwork: mcArt,
+      icon: ListChecks,
+      fallbackBg: "linear-gradient(145deg, #4B1D23 0%, #64252D 100%)",
+      tintColor: "#6E242B",
+    },
+    {
+      id: "schreiben",
+      plateNo: "III",
+      label: "Schreiben",
+      desc: t("Κενό, πρόταση & γραφή", "Cloze, context & typing"),
+      artwork: schreibenArt,
       icon: PenLine,
-      color: "#4FA091",
+      fallbackBg: "linear-gradient(145deg, #22384D 0%, #2F4F6C 100%)",
+      tintColor: "#2A4B6C",
     },
     {
-      id: "recall",
-      label: t("Γράψιμο", "Typed Recall"),
-      desc: t("Ελληνικά → Γερμανικά", "English → German"),
-      icon: PenLine,
-      color: "#5B8DB8",
-    },
-    {
-      id: "fav",
-      label: t("Αγαπημένα", "Favorites"),
-      desc: `${favs.length} ${isB2Only ? "B2 " : ""}${t("λέξεις", "words")}`,
-      icon: Star,
-      color: "#CB9146",
+      id: "mix",
+      plateNo: "IV",
+      label: "Mix",
+      desc: t("Κάρτες, MC & Schreiben", "Cards, MC & Schreiben"),
+      artwork: mixArt,
+      icon: Shuffle,
+      fallbackBg: "linear-gradient(145deg, #5C3D19 0%, #7A5222 100%)",
+      tintColor: "#784A10",
     },
   ];
 
   return (
-    <div style={{ padding: "4px 20px 24px" }}>
-      <div className="ww-tag-card" style={{ padding: "12px 14px", marginBottom: 16 }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
-          <span className="ww-mono" style={{ fontSize: 11, color: "#8B8680", textTransform: "uppercase", letterSpacing: 0.6 }}>
-            {t("Επίπεδο εξάσκησης", "Practice scope")}
-          </span>
-          {isB2Only && <Pill color="#4FA091" bg="rgba(79,160,145,0.15)">{t("Μόνο B2 ενεργό", "B2 only active")}</Pill>}
-        </div>
+    <div className="mx-auto w-full max-w-[820px] px-4 pb-8 pt-4 sm:px-6">
+      {/* Archival Recessed Scope Control */}
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div
           role="group"
           aria-label={t("Επιλογή επιπέδου εξάσκησης", "Select practice scope")}
-          style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6, padding: 4, borderRadius: 12, background: "#F5F0E6" }}
+          className="ww-tray grid flex-1 grid-cols-3 gap-1 p-1"
         >
-          <button
-            type="button"
-            aria-pressed={!isB2Only}
-            onClick={() => {
-              setNote("");
-              setPracticeScope?.("all");
-            }}
-            style={{
-              padding: "9px 10px",
-              borderRadius: 9,
-              border: "none",
-              background: !isB2Only ? "#211F1C" : "transparent",
-              color: !isB2Only ? "#F5F0E6" : "#6B655B",
-              fontWeight: 700,
-              fontSize: 13,
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 6,
-            }}
-          >
-            <span>{t("Όλα", "All")}</span>
-            <span className="ww-mono" style={{ fontSize: 11, opacity: 0.8 }}>
-              ({vocab.length})
-            </span>
-          </button>
-          <button
-            type="button"
-            aria-pressed={isB2Only}
-            onClick={() => {
-              setNote("");
-              setPracticeScope?.("b2");
-            }}
-            style={{
-              padding: "9px 10px",
-              borderRadius: 9,
-              border: "none",
-              background: isB2Only ? "#4FA091" : "transparent",
-              color: isB2Only ? "#FFFFFF" : "#6B655B",
-              fontWeight: 700,
-              fontSize: 13,
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 6,
-            }}
-          >
-            <span>{t("Μόνο B2", "B2 Only")}</span>
-            <span className="ww-mono" style={{ fontSize: 11, opacity: 0.9 }}>
-              ({b2Vocab.length})
-            </span>
-          </button>
+          {(
+            [
+              { id: "b1" as const, label: "B1", count: b1Vocab.length },
+              { id: "b2" as const, label: "B2", count: b2Vocab.length },
+              { id: "all" as const, label: t("Όλα", "All"), count: vocab.length },
+            ] as const
+          ).map((opt) => {
+            const active = practiceScope === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  setNote("");
+                  onClearSliceFilter?.();
+                  setPracticeScope?.(opt.id);
+                }}
+                className={`flex min-h-[36px] items-center justify-center gap-1.5 rounded-[9px] text-xs font-semibold transition-all duration-150 ${
+                  active
+                    ? "ww-tray-tab-active"
+                    : "border border-transparent bg-transparent text-[#5C5149] hover:text-[#211B18]"
+                }`}
+              >
+                <span>{opt.label}</span>
+                <span className="ww-mono text-[11px] font-medium opacity-75">({opt.count})</span>
+              </button>
+            );
+          })}
         </div>
-        {isB2Only && (
-          <div style={{ fontSize: 12, color: "#4A453D", marginTop: 8, lineHeight: 1.45 }}>
-            {b2CategoryLabel ? (
-              <>
-                {t(
-                  "Ημερήσια εξάσκηση, τεστ και όλα τα παιχνίδια λειτουργούν αποκλειστικά με τις ",
-                  "Daily practice, tests, and all exercises run exclusively with the ",
-                )}
-                <strong>{scopedVocab.length}</strong> {t("λέξεις της κατηγορίας ", "words in category ")}
-                <strong>«{b2CategoryLabel}»</strong>.
-              </>
-            ) : (
-              <>
-                {t(
-                  "Ημερήσια εξάσκηση, τεστ και όλα τα παιχνίδια λειτουργούν αποκλειστικά με τις ",
-                  "Daily practice, tests, and all exercises run exclusively with your ",
-                )}
-                <strong>{b2Vocab.length}</strong> {t("λέξεις επιπέδου ", "")}
-                <strong>B2</strong>
-                {t(".", " words.")}
-              </>
-            )}
-          </div>
+
+        {activeSliceLabel && onClearSliceFilter && (
+          <button
+            type="button"
+            onClick={onClearSliceFilter}
+            className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#B89352]/45 bg-gradient-to-b from-[#FAF5EB] to-[#EDE1CA] px-3 text-xs font-semibold text-[#6E242B] shadow-sm transition-colors hover:border-[#6E242B]/40"
+          >
+            <span>{activeSliceLabel}</span>
+            <X size={12} aria-hidden="true" />
+          </button>
         )}
       </div>
 
-      {isB2Only && renderB2Categories?.({ onPracticeCategory: startModuleB2 })}
-
-      {isB2Only &&
-        renderB2Tracker?.({
-          onPracticeModule: startModuleB2,
-          onPracticeClosest: startModuleB2,
-        })}
-
-      {heutePlan.words.length > 0 && (
-        <div className="ww-tag-card ww-pop" style={{ padding: "20px", marginBottom: 18, borderLeft: "3px solid #2F6F4E" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, color: "#2F6F4E" }}>
-              <Sparkles size={16} />
-              <span className="ww-mono" style={{ fontSize: 12, fontWeight: 600 }}>
-                {t("Heute lernen", "Heute lernen")}
-                {isB2Only ? (b2CategoryLabel ? ` · ${b2CategoryLabel}` : " · B2") : ""}
-              </span>
-            </div>
-            <div
-              role="group"
-              aria-label={t("Ημερήσιος στόχος λέξεων", "Daily word goal")}
-              style={{ display: "inline-flex", background: "#F5F0E6", padding: 2, borderRadius: 999, gap: 2 }}
-            >
-              {HEUTE_LERNEN_GOAL_OPTIONS.map((opt) => {
-                const active = !heuteAllModule && dailyGoal.baseGoal === opt;
-                return (
-                  <button
-                    key={opt}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setDailyWordGoal(opt)}
-                    className="ww-mono"
-                    style={{
-                      padding: "4px 8px",
-                      borderRadius: 999,
-                      border: "none",
-                      fontSize: 11,
-                      fontWeight: 700,
-                      background: active ? "#2F6F4E" : "transparent",
-                      color: active ? "#FFFFFF" : "#57524A",
-                    }}
-                  >
-                    {opt}
-                  </button>
-                );
-              })}
-              {hasB2Category && eligibleHeuteCount > 0 && (
-                <button
-                  type="button"
-                  aria-pressed={heuteAllModule}
-                  onClick={() => {
-                    setNote("");
-                    setHeuteAllModule(true);
-                  }}
-                  className="ww-mono"
-                  style={{
-                    padding: "4px 8px",
-                    borderRadius: 999,
-                    border: "none",
-                    fontSize: 11,
-                    fontWeight: 700,
-                    background: heuteAllModule ? "#2F6F4E" : "transparent",
-                    color: heuteAllModule ? "#FFFFFF" : "#57524A",
-                  }}
-                >
-                  {t(`Όλες (${eligibleHeuteCount})`, `All (${eligibleHeuteCount})`)}
-                </button>
-              )}
-            </div>
-          </div>
-          <div className="ww-display" style={{ fontSize: 22, fontWeight: 700, marginTop: 8 }}>
-            {heutePlan.completed.length}/{heutePlan.words.length} {t("ολοκληρωμένες σήμερα", "completed today")}
-            {heutePlan.pct > 0 && heutePlan.remaining.length > 0 && (
-              <span className="ww-mono" style={{ fontSize: 13, fontWeight: 600, color: "#2F6F4E", marginLeft: 8 }}>
-                {heutePlan.pct}%
-              </span>
-            )}
-          </div>
-          <div style={{ fontSize: 12.5, color: "#57524A", marginTop: 4, lineHeight: 1.5 }}>
-            {heutePlan.remaining.length > 0
-              ? heuteAllModule && heutePlan.words.length > HEUTE_LERNEN_WAVE_SIZE
-                ? t(
-                    `Όλη η ενότητα (${heutePlan.words.length} λέξεις) σε άνετα κύματα των ${HEUTE_LERNEN_WAVE_SIZE} λέξεων — γρήγορος κύκλος 1–2 βημάτων ανά λέξη.`,
-                    `Full module (${heutePlan.words.length} words) in smooth waves of ${HEUTE_LERNEN_WAVE_SIZE} words — fast 1–2 step cycle per word.`,
-                  )
-                : heutePlan.addedTodayCount > 0
-                  ? t(
-                      `Προτεραιότητα στις ${heutePlan.addedTodayCount} νέες σημερινές λέξεις (${heutePlan.words.length} σύνολο, ~10–15′) — γρήγορος κύκλος με 1 γραπτή άσκηση ανά λέξη.`,
-                      `Prioritizes ${heutePlan.addedTodayCount} words added today (${heutePlan.words.length} total, ~10–15 min) — fast cycle with 1 typed check per word.`,
-                    )
-                  : t(
-                      `Στόχος ${heutePlan.words.length} λέξεις (~10–15′) — Gut/Super + 1 γραπτή άσκηση ανά λέξη.`,
-                      `Target ${heutePlan.words.length} words (~10–15 min) — Gut/Super + 1 typed exercise per word.`,
-                    )
-              : t(
-                  "Ο σημερινός στόχος του Heute lernen ολοκληρώθηκε!",
-                  "Today's Heute lernen goal is complete!",
-                )}
-          </div>
-          <div style={{ height: 6, background: "#ECE4D3", borderRadius: 999, overflow: "hidden", marginTop: 12 }}>
-            <div style={{ height: "100%", width: `${heutePlan.pct}%`, background: "#3B8660", transition: "width 0.3s" }} />
-          </div>
-          {heutePlan.remaining.length > 0 ? (
-            <button
-              type="button"
-              onClick={startHeuteLernen}
-              style={{
-                marginTop: 16,
-                width: "100%",
-                padding: "14px 0",
-                borderRadius: 999,
-                background: "#2F6F4E",
-                border: "none",
-                color: "#FFFFFF",
-                fontWeight: 700,
-                fontSize: 14,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 6,
-              }}
-            >
-              {t(`Ξεκίνα Heute lernen (${heutePlan.remaining.length})`, `Start Heute lernen (${heutePlan.remaining.length})`)}{" "}
-              <ChevronRight size={16} />
-            </button>
-          ) : canAddHeuteBonus ? (
-            <button
-              type="button"
-              onClick={() => addBonusAndContinue(null)}
-              style={{
-                marginTop: 16,
-                width: "100%",
-                padding: "14px 0",
-                borderRadius: 999,
-                background: "#2F6F4E",
-                border: "none",
-                color: "#FFFFFF",
-                fontWeight: 700,
-                fontSize: 14,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 6,
-              }}
-            >
-              {t(`Συνέχισε με +${HEUTE_LERNEN_BONUS_STEP} λέξεις`, `Continue with +${HEUTE_LERNEN_BONUS_STEP} words`)}{" "}
-              <ChevronRight size={16} />
-            </button>
-          ) : null}
-        </div>
-      )}
-
-      <div
-        className="ww-tag-card"
-        style={{ padding: "18px 18px", marginBottom: 18, borderLeft: `3px solid ${isB2Only ? "#246E62" : "#5A4999"}` }}
+      {/* Archival Free Practice Hall Banner (Test lives strictly on Home — zero duplicate Test here) */}
+      <section
+        aria-label={t("Αίθουσα ελεύθερης εξάσκησης", "Free practice hall")}
+        className="ww-hero-card ww-pop relative mb-5 overflow-hidden px-5 py-4 text-[#FAF5EB] sm:px-6 sm:py-5"
       >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-          <div className="ww-mono" style={{ fontSize: 12, fontWeight: 600, color: isB2Only ? "#246E62" : "#5A4999" }}>
-            {isB2Only
-              ? b2CategoryLabel
-                ? t(`Τεστ · ${b2CategoryLabel} · Προς Κατάκτηση`, `Test · ${b2CategoryLabel} · Mastery`)
-                : t("Τεστ B2 · Προς Κατάκτηση", "B2 Mastery Test")
-              : t("Τεστ · Προς Κατάκτηση", "Mastery Test")}
-            {masteryTestPool.inWindow.length > 0
-              ? t(
-                  ` · ${masteryTestPool.inWindow.length} σε παράθυρο κατάκτησης!`,
-                  ` · ${masteryTestPool.inWindow.length} in mastery window!`,
-                )
-              : masteryTestPool.eligible.length > 0 && (daysSinceTest === null || daysSinceTest >= 7)
-                ? t(" · ώρα για τεστ!", " · time for a test!")
-                : ""}
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", justifyContent: "flex-end" }}>
-            {isB2Only && masteryTestPool.eligible.length > 20 && (
-              <div
-                role="group"
-                aria-label={t("Πλήθος λέξεων τεστ", "Test word count")}
-                style={{ display: "inline-flex", background: "#F5F0E6", padding: 2, borderRadius: 999, gap: 2 }}
-              >
-                <button
-                  type="button"
-                  aria-pressed={testLimitMode === 20}
-                  onClick={() => setTestLimitMode(20)}
-                  className="ww-mono"
-                  style={{
-                    padding: "3px 8px",
-                    borderRadius: 999,
-                    border: "none",
-                    fontSize: 11,
-                    fontWeight: 700,
-                    background: testLimitMode === 20 ? "#246E62" : "transparent",
-                    color: testLimitMode === 20 ? "#FFFFFF" : "#57524A",
-                  }}
-                >
-                  20
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={testLimitMode === "all"}
-                  onClick={() => setTestLimitMode("all")}
-                  className="ww-mono"
-                  style={{
-                    padding: "3px 8px",
-                    borderRadius: 999,
-                    border: "none",
-                    fontSize: 11,
-                    fontWeight: 700,
-                    background: testLimitMode === "all" ? "#246E62" : "transparent",
-                    color: testLimitMode === "all" ? "#FFFFFF" : "#57524A",
-                  }}
-                >
-                  {t(`Όλες (${masteryTestPool.eligible.length})`, `All (${masteryTestPool.eligible.length})`)}
-                </button>
-              </div>
-            )}
-            {isB2Only && (
-              <Pill color="#246E62" bg="rgba(36,110,98,0.14)">
-                {b2CategoryLabel || "B2"}
-              </Pill>
-            )}
-          </div>
-        </div>
-        <div className="ww-display" style={{ fontSize: 19, fontWeight: 700, marginTop: 6 }}>
-          {lastTest && lastTest.total > 0
-            ? t(
-                `Τελευταίο${isB2Only ? " B2" : ""}: ${Math.round(((lastTest.exact + lastTest.near) / lastTest.total) * 100)}%`,
-                `Last${isB2Only ? " B2" : ""}: ${Math.round(((lastTest.exact + lastTest.near) / lastTest.total) * 100)}%`,
-              )
-            : isB2Only
-              ? b2CategoryLabel
-                ? t(`Τεστ κατάκτησης · ${b2CategoryLabel}`, `Mastery test · ${b2CategoryLabel}`)
-                : t("Δεν έχεις κάνει ακόμα τεστ B2", "You haven't taken a B2 test yet")
-              : t("Δεν έχεις κάνει ακόμα τεστ", "You haven't taken a test yet")}
-        </div>
-        <div style={{ fontSize: 12.5, color: "#57524A", marginTop: 4, lineHeight: 1.5 }}>
-          {masteryTestPool.eligible.length > 0
-            ? masteryTestPool.inWindow.length > 0
-              ? t(
-                  `${testSize} στοχευμένες ασκήσεις ενεργητικής ανάκλησης (Γράψιμο, Κενό, Νέο συμφραζόμενο) · προτεραιότητα στις ${masteryTestPool.inWindow.length} λέξεις με ανοιχτό παράθυρο κατάκτησης · χωρίς υποδείξεις.`,
-                  `${testSize} targeted active-recall exercises (Typed Recall, Fill Blank, New Context) · prioritizing ${masteryTestPool.inWindow.length} words in an open mastery window · no hints.`,
-                )
-              : t(
-                  `${testSize} στοχευμένες ασκήσεις ενεργητικής ανάκλησης (Γράψιμο, Κενό, Νέο συμφραζόμενο) που μετρούν άμεσα για Κατάκτηση (Mastery) · χωρίς υποδείξεις.`,
-                  `${testSize} targeted active-recall exercises (Typed Recall, Fill Blank, New Context) that directly advance Mastery · no hints.`,
-                )
-            : t(
-                `Δεν υπάρχουν διαθέσιμες ${isB2Only ? "B2 " : ""}λέξεις για τεστ σε αυτή την επιλογή.`,
-                `No ${isB2Only ? "B2 " : ""}words available for a test in this scope.`,
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-2 rounded-[14px] border border-[#D8B780]/20"
+        />
+        <OrnateCorners tone="gold-light" />
+        <div className="relative z-10 flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <div className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#D8B780]">
+              <span>LERNEN · {t("ΕΛΕΥΘΕΡΗ ΕΞΑΣΚΗΣΗ", "FREE PRACTICE")}</span>
+              {scopeLabel && (
+                <span className="text-[#C9BDAC]">
+                  {" "}
+                  <span aria-hidden="true">·</span> {scopeLabel}
+                </span>
               )}
+            </div>
+            <h1 className="ww-display mt-1.5 text-[24px] font-bold leading-tight text-[#FAF5EB]">
+              {t("Αίθουσα Εξάσκησης", "Practice Hall")}
+            </h1>
+            <p className="mt-1 max-w-[54ch] text-[12.5px] leading-relaxed text-[#E3D7C5]">
+              {t(
+                "Διάλεξε παιχνίδι για ελεύθερη μελέτη με το δικό σου ρυθμό. Τα προγραμματισμένα τεστ και οι λέξεις ημέρας βρίσκονται στην αρχική σελίδα.",
+                "Pick any game below to practice freely at your own pace. Scheduled tests and today's briefing live on Home.",
+              )}
+            </p>
+          </div>
+          <span className="ww-mono text-xs font-semibold tabular-nums text-[#E8CB97]">
+            {scopedVocab.length} {t("λέξεις", "words")}
+          </span>
         </div>
-        <button
-          type="button"
-          onClick={startTest}
-          disabled={masteryTestPool.eligible.length === 0}
-          style={{
-            marginTop: 12,
-            width: "100%",
-            padding: "12px 0",
-            borderRadius: 999,
-            background:
-              masteryTestPool.eligible.length === 0
-                ? "#EFEAE0"
-                : isB2Only
-                  ? "rgba(36,110,98,0.14)"
-                  : "rgba(90,73,153,0.13)",
-            border: `1px solid ${
-              masteryTestPool.eligible.length === 0 ? "#DDD4C1" : isB2Only ? "#A8D4CB" : "#CBC0E8"
-            }`,
-            color: masteryTestPool.eligible.length === 0 ? "#57524A" : isB2Only ? "#1E5C52" : "#4E3D8A",
-            fontWeight: 700,
-            fontSize: 13.5,
-            cursor: masteryTestPool.eligible.length === 0 ? "not-allowed" : "pointer",
-          }}
-        >
-          {isB2Only
-            ? b2CategoryLabel
-              ? t(
-                  `Ξεκίνα τεστ ${b2CategoryLabel}${testSize > 0 ? ` (${testSize})` : ""}`,
-                  `Start ${b2CategoryLabel} test${testSize > 0 ? ` (${testSize})` : ""}`,
-                )
-              : t(
-                  `Ξεκίνα τεστ B2${testSize > 0 ? ` (${testSize})` : ""}`,
-                  `Start B2 test${testSize > 0 ? ` (${testSize})` : ""}`,
-                )
-            : t("Ξεκίνα το τεστ", "Start test")}
-        </button>
-      </div>
+      </section>
 
       {queuedCount > 0 && (
-        <div
-          className="ww-tag-card"
-          style={{
-            padding: "16px 18px",
-            marginBottom: 18,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 12,
-          }}
-        >
+        <div className="ww-tag-card mb-5 flex items-center justify-between gap-3 px-4 py-3.5">
           <div>
-            <div style={{ fontWeight: 600, fontSize: 14.5 }}>
-              📥 {queuedCount} {t("λέξεις σε αναμονή", "queued words")}
+            <div className="text-sm font-semibold text-[#211B18]">
+              {queuedCount} {t("λέξεις σε αναμονή", "queued words")}
             </div>
-            <div style={{ fontSize: 12, color: "#57524A", marginTop: 2 }}>
+            <div className="mt-0.5 text-xs text-[#5C5149]">
               {t("Ενεργοποιούνται αυτόματα 10 τη μέρα.", "10 activate automatically each day.")}
             </div>
           </div>
@@ -970,16 +429,7 @@ export function LearnScreen({
               const n = ctx.activateMore(10);
               setNote(n ? t(`Ενεργοποιήθηκαν ${n} ακόμα λέξεις.`, `Activated ${n} more words.`) : "");
             }}
-            style={{
-              padding: "9px 14px",
-              borderRadius: 999,
-              background: "#FFFFFF",
-              border: "1px solid #E8E0CE",
-              color: "#211F1C",
-              fontWeight: 600,
-              fontSize: 12.5,
-              whiteSpace: "nowrap",
-            }}
+            className="ww-btn-secondary shrink-0 px-3.5 py-2 text-xs font-semibold"
           >
             {t("+10 ακόμα", "+10 more")}
           </button>
@@ -987,131 +437,159 @@ export function LearnScreen({
       )}
 
       {note && (
-        <div className="ww-pop" style={{ fontSize: 13, color: "#8A5B1A", marginBottom: 12 }}>
-          {note}
-        </div>
+        <div className="ww-pop mb-3 text-[13px] font-medium text-[#9A6B2F]">{note}</div>
       )}
 
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 8,
-          flexWrap: "wrap",
-          marginBottom: 10,
-        }}
-      >
-        <div
-          style={{
-            fontSize: 12,
-            color: "#5E584F",
-            fontWeight: 600,
-            textTransform: "uppercase",
-            letterSpacing: 0.5,
-          }}
-        >
-          {t("Ελεύθερη εξάσκηση", "Free practice")}
-          {isB2Only ? (b2CategoryLabel ? ` · ${b2CategoryLabel}` : t(" · Μόνο B2", " · B2 Only")) : ""}
-        </div>
-        {isB2Only && scopedVocab.length > 0 && (
-          <div
-            role="group"
-            aria-label={t("Πλήθος λέξεων ελεύθερης εξάσκησης", "Free practice word count")}
-            style={{ display: "inline-flex", background: "#ECE4D3", padding: 2, borderRadius: 999, gap: 2 }}
-          >
-            {scopedVocab.length > 10 && (
-              <button
-                type="button"
-                aria-pressed={freePracticeLimit === 10}
-                onClick={() => setFreePracticeLimit(10)}
-                className="ww-mono"
-                style={{
-                  padding: "3px 8px",
-                  borderRadius: 999,
-                  border: "none",
-                  fontSize: 11,
-                  fontWeight: 700,
-                  background: freePracticeLimit === 10 ? "#211F1C" : "transparent",
-                  color: freePracticeLimit === 10 ? "#F5F0E6" : "#57524A",
-                }}
-              >
-                10
-              </button>
-            )}
-            {scopedVocab.length > 20 && (
-              <button
-                type="button"
-                aria-pressed={freePracticeLimit === 20}
-                onClick={() => setFreePracticeLimit(20)}
-                className="ww-mono"
-                style={{
-                  padding: "3px 8px",
-                  borderRadius: 999,
-                  border: "none",
-                  fontSize: 11,
-                  fontWeight: 700,
-                  background: freePracticeLimit === 20 ? "#211F1C" : "transparent",
-                  color: freePracticeLimit === 20 ? "#F5F0E6" : "#57524A",
-                }}
-              >
-                20
-              </button>
-            )}
-            <button
-              type="button"
-              aria-pressed={freePracticeLimit === "all"}
-              onClick={() => setFreePracticeLimit("all")}
-              className="ww-mono"
-              style={{
-                padding: "3px 9px",
-                borderRadius: 999,
-                border: "none",
-                fontSize: 11,
-                fontWeight: 700,
-                background: freePracticeLimit === "all" ? "#246E62" : "transparent",
-                color: freePracticeLimit === "all" ? "#FFFFFF" : "#57524A",
-              }}
-            >
-              {t(`Όλες (${scopedVocab.length})`, `All (${scopedVocab.length})`)}
-            </button>
-          </div>
-        )}
+      {/* Ornate Illustrated Free Practice Folio Plates */}
+      <div className="mb-3 flex items-baseline justify-between gap-2">
+        <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7A5D3A]">
+          {t("Παιχνίδια εξάσκησης", "Practice games")}
+          {scopeLabel ? ` · ${scopeLabel}` : ""}
+        </span>
+        <span className="ww-mono text-xs tabular-nums text-[#84776D]">
+          4 {t("τρόποι", "modes")}
+        </span>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-        {modes.map((m) => {
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {freeModes.map((m) => {
           const Icon = m.icon;
+          const imgBroken = Boolean(failedArt[m.id]);
           return (
             <button
               key={m.id}
               type="button"
               onClick={() => {
-                if (m.id === "fav") {
-                  startFav();
-                  return;
-                }
                 if (!scopedVocab.length) {
-                  setNote(
-                    isB2Only
-                      ? t("Δεν υπάρχουν διαθέσιμες λέξεις επιπέδου B2.", "No B2 words available.")
-                      : t("Δεν υπάρχουν διαθέσιμες λέξεις.", "No words available."),
-                  );
+                  setNote(t("Δεν υπάρχουν διαθέσιμες λέξεις.", "No words available."));
                   return;
                 }
                 setNote("");
                 setCustomWords(null);
                 setMode(m.id);
               }}
-              className="ww-tag-card"
-              style={{ padding: "16px 14px", textAlign: "left", border: "1px solid #E8E0CE" }}
+              className="group ww-folio-card relative flex flex-col overflow-hidden p-0 text-left transition-all duration-150 hover:border-[#B89352] hover:shadow-[0_10px_24px_rgba(75,29,35,0.12)] active:scale-[0.99]"
             >
-              <Icon size={20} color={m.color} />
-              <div style={{ fontWeight: 600, fontSize: 14, marginTop: 8, color: "#211F1C" }}>{m.label}</div>
-              <div style={{ fontSize: 12, color: "#57524A", marginTop: 2 }}>{m.desc}</div>
+              {/* Framed Artwork Plate */}
+              <div
+                aria-hidden="true"
+                className="relative h-32 w-full overflow-hidden border-b border-[#D8CBB4] bg-[#3B2621]"
+              >
+                {!imgBroken ? (
+                  <img
+                    src={m.artwork}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    onError={() => setFailedArt((prev) => ({ ...prev, [m.id]: true }))}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div
+                    className="flex h-full w-full items-center justify-center"
+                    style={{ background: m.fallbackBg }}
+                  >
+                    <Icon size={34} strokeWidth={1.4} className="text-[#E8CB97]/85" />
+                  </div>
+                )}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#211B18]/45 via-transparent to-[#211B18]/10" />
+                <div className="pointer-events-none absolute inset-2 rounded-[10px] border border-[#FAF5EB]/28" />
+                <span className="ww-display absolute right-3 bottom-2 text-[11px] font-semibold tracking-[0.14em] text-[#FAF5EB]/90 drop-shadow">
+                  {m.plateNo}
+                </span>
+              </div>
+
+              {/* Vellum Label & Action Footer */}
+              <div className="relative flex flex-1 items-end justify-between gap-2 p-4">
+                <div className="min-w-0">
+                  <div className="ww-display text-[17px] font-semibold leading-snug text-[#211B18]">
+                    {m.label}
+                  </div>
+                  <div className="mt-0.5 text-xs text-[#5C5149]">{m.desc}</div>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="ww-seal-medallion flex h-9 w-9 shrink-0 items-center justify-center text-[#6E242B] transition-all group-hover:border-[#6E242B]/45 group-hover:bg-gradient-to-b group-hover:from-[#792A32] group-hover:to-[#5B1C23] group-hover:text-[#FAF5EB]"
+                >
+                  <BrassFleuronArrow size={14} />
+                </span>
+              </div>
             </button>
           );
         })}
       </div>
+
+      {/* Ornate Favorites Bookplate Banner Card */}
+      <button
+        type="button"
+        onClick={startFav}
+        className="group ww-folio-card relative mt-3 flex w-full flex-col overflow-hidden p-0 text-left transition-all duration-150 hover:border-[#B89352] hover:shadow-[0_10px_24px_rgba(75,29,35,0.12)] active:scale-[0.99] sm:flex-row sm:items-stretch"
+      >
+        <div
+          aria-hidden="true"
+          className="relative h-28 w-full shrink-0 overflow-hidden border-b border-[#D8CBB4] bg-[#3B2621] sm:h-auto sm:w-44 sm:border-r sm:border-b-0"
+        >
+          {!failedArt.favorites ? (
+            <img
+              src={favoritesArt}
+              alt=""
+              referrerPolicy="no-referrer"
+              onError={() => setFailedArt((prev) => ({ ...prev, favorites: true }))}
+              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#5C3D19] to-[#4B1D23]">
+              <Star size={30} strokeWidth={1.5} className="text-[#E8CB97]" />
+            </div>
+          )}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#211B18]/35 via-transparent to-transparent" />
+          <div className="pointer-events-none absolute inset-2 rounded-[10px] border border-[#FAF5EB]/28" />
+        </div>
+
+        <div className="relative flex flex-1 items-center justify-between gap-3 p-4 sm:px-5">
+          <OrnateCorners tone="brass" />
+          <div className="relative z-10 min-w-0">
+            <div className="ww-display text-[17px] font-semibold text-[#211B18]">
+              {t("Αγαπημένα", "Favorites")}
+            </div>
+            <div className="mt-0.5 text-xs text-[#5C5149]">
+              {favs.length} {t("αποθηκευμένες λέξεις για επανάληψη", "saved words for review")}
+            </div>
+          </div>
+          <span
+            aria-hidden="true"
+            className="ww-seal-medallion relative z-10 flex h-9 w-9 shrink-0 items-center justify-center text-[#6E242B] transition-all group-hover:border-[#6E242B]/45 group-hover:bg-gradient-to-b group-hover:from-[#792A32] group-hover:to-[#5B1C23] group-hover:text-[#FAF5EB]"
+          >
+            <BrassFleuronArrow size={14} />
+          </span>
+        </div>
+      </button>
+
+      {practiceScope === "b2" && renderB2Categories && (
+        <div className="mt-5">
+          <button
+            type="button"
+            aria-expanded={showB2Drawer}
+            onClick={() => setShowB2Drawer((prev) => !prev)}
+            className="ww-btn-secondary flex min-h-[44px] w-full items-center justify-between px-4 py-2 text-xs font-semibold text-[#211B18]"
+          >
+            <span className="inline-flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="ww-seal-medallion flex h-6 w-6 items-center justify-center text-[#6E242B]"
+              >
+                <FolderOpen size={12} />
+              </span>
+              {t("Κατηγορίες B2 & Εισαγωγή JSON", "B2 Categories & JSON Import")}
+            </span>
+            {showB2Drawer ? (
+              <ChevronUp size={15} className="text-[#8A6128]" aria-hidden="true" />
+            ) : (
+              <ChevronDown size={15} className="text-[#8A6128]" aria-hidden="true" />
+            )}
+          </button>
+          {showB2Drawer && <div className="mt-3">{renderB2Categories()}</div>}
+        </div>
+      )}
     </div>
   );
 }

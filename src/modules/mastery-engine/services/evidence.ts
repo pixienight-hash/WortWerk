@@ -42,6 +42,17 @@ export function isRecognitionSuccess(e: any): boolean {
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function isFlashcardSuccess(e: any): boolean {
+  return !!(
+    e &&
+    (e.mode === "flashcard" || e.category === "exposure") &&
+    (e.selfRating === "Gut" || e.selfRating === "Super") &&
+    !e.neutral &&
+    e.status !== "synonym"
+  );
+}
+
 export function makeEvidence(word: Word, correct: boolean, opts: Word) {
   const mode = opts.mode || "unknown";
   const timestamp = opts.timestamp ?? Date.now();
@@ -229,3 +240,47 @@ export function updatePreviouslyKnownOnAnswer(
   }
   return { ...word, previouslyKnownMistakes: mistakes };
 }
+
+export type WordFamiliarityLevel = "unknown" | "recognized" | "perfect";
+
+export function isRecognizedWord(word: Word): boolean {
+  return !isKnownOrAcquired(word) && word?.familiarity === "recognized";
+}
+
+export function getWordFamiliarity(word: Word): WordFamiliarityLevel {
+  if (isPreviouslyKnown(word) || isAcquired(word)) return "perfect";
+  if (isRecognizedWord(word)) return "recognized";
+  return "unknown";
+}
+
+export function applyWordFamiliarity(
+  vocab: Word[],
+  wordId: string | number,
+  level: WordFamiliarityLevel,
+): Word[] {
+  const targetId = String(wordId);
+  return (vocab || []).map((w) => {
+    if (String(w?.id) !== targetId) return w;
+    if (level === "perfect") {
+      const next: Word = {
+        ...w,
+        status: PREVIOUSLY_KNOWN_STATUS,
+        previouslyKnownMistakes: 0,
+      };
+      delete next.familiarity;
+      return next;
+    }
+    const next: Word = { ...w };
+    if (next.status === PREVIOUSLY_KNOWN_STATUS || next.status === ACQUIRED_STATUS) {
+      delete next.status;
+      delete next.previouslyKnownMistakes;
+    }
+    if (level === "recognized") {
+      next.familiarity = "recognized";
+    } else {
+      delete next.familiarity;
+    }
+    return next;
+  });
+}
+

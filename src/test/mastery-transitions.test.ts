@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
+  applyAnswer,
   buildAllGamesQuestions,
   calendarDayDiff,
   computeAlignedNextReview,
@@ -975,15 +976,9 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
         ],
       });
 
-      // Day 0: Flashcard + MC + Recall + Fill all on the same day -> Level 1 (Consolidating) -> schedules +3d!
+      // Day 0: MC + Recall + Fill (without flashcard) on the same day -> Level 1 (Consolidating) -> schedules +3d!
       let currentTs = BASE_TS;
       w.evidence.push(
-        addEvidence(w, {
-          mode: "flashcard",
-          context: "fc0",
-          timestamp: currentTs,
-          sessionId: "d0",
-        }),
         addEvidence(w, {
           mode: "mc",
           context: "der Tisch",
@@ -1205,6 +1200,178 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       expect(allTypes.has("flashcard")).toBe(true);
       expect(allTypes.has("mc")).toBe(true);
       expect(allTypes.has("context")).toBe(true);
+    });
+  });
+
+  describe("3-step Triad Mastery (Flashcard Gut/Super + MC + Schreiben), 3d->14d->20d retention & failure weakening", () => {
+    it("grants Provisionally mastered once Flashcard (Gut/Super) + MC + Schreiben pass, and blocks Mastery if any step is missing", () => {
+      let w = createNoun({
+        word: "die Voraussetzung",
+        article: "die",
+        meaning: { greek: ["η προϋπόθεση"], english: ["prerequisite"] },
+      });
+
+      // Flashcard "Nochmal" does NOT satisfy the flashcard step
+      w = applyAnswer(w, false, 0, {
+        id: "t-fc-no",
+        mode: "flashcard",
+        selfRating: "Nochmal",
+        prompt: w.word,
+        answer: "Nochmal",
+        sessionId: "s1",
+        timestamp: BASE_TS,
+      });
+      expect(mastery(w).triad.flashcard).toBe(false);
+      expect(mastery(w).mastered).toBe(false);
+
+      // Flashcard "Gut" satisfies flashcard step
+      w = applyAnswer(w, true, 1, {
+        id: "t-fc-gut",
+        mode: "flashcard",
+        selfRating: "Gut",
+        prompt: w.word,
+        answer: "Gut",
+        sessionId: "s1",
+        timestamp: BASE_TS + 1000,
+      });
+      expect(mastery(w).triad.flashcard).toBe(true);
+      expect(mastery(w).mastered).toBe(false);
+
+      // Correct Multiple Choice satisfies mc step
+      w = applyAnswer(w, true, 1, {
+        id: "t-mc",
+        mode: "mc",
+        exact: true,
+        prompt: w.word,
+        answer: "η προϋπόθεση",
+        sessionId: "s1",
+        timestamp: BASE_TS + 2000,
+      });
+      expect(mastery(w).triad.mc).toBe(true);
+      expect(mastery(w).mastered).toBe(false);
+
+      // Exact Schreiben (fill / context / recall) grants Mastery immediately and schedules +3d
+      w = applyAnswer(w, true, 1, {
+        id: "t-schreiben",
+        mode: "fill",
+        exact: true,
+        articleCorrect: true,
+        prompt: "Eine wichtige ______ für den Job.",
+        answer: "Voraussetzung",
+        sessionId: "s1",
+        timestamp: BASE_TS + 3000,
+      });
+      const rep = mastery(w);
+      expect(rep.mastered).toBe(true);
+      expect(rep.level).toBe("Provisionally mastered");
+      expect(rep.triad).toMatchObject({ flashcard: true, mc: true, typed: true, weakened: false });
+      expect(calendarDayDiff(BASE_TS + 3000, w.learning.nextReview)).toBe(3);
+    });
+
+    it("advances mastered word along 3d -> 14d -> 20d checks and weakens + drops confidence on Schreiben failure until rewritten cleanly", () => {
+      let w = createNoun({
+        word: "die Maßnahme",
+        article: "die",
+        meaning: { greek: ["το μέτρο"], english: ["measure"] },
+      });
+
+      // Day 0: Complete 3-step triad (Super + MC + Recall)
+      w = applyAnswer(w, true, 2, {
+        id: "m-fc",
+        mode: "flashcard",
+        selfRating: "Super",
+        prompt: w.word,
+        answer: "Super",
+        sessionId: "d0",
+        timestamp: BASE_TS,
+      });
+      w = applyAnswer(w, true, 1, {
+        id: "m-mc",
+        mode: "mc",
+        exact: true,
+        prompt: w.word,
+        answer: "το μέτρο",
+        sessionId: "d0",
+        timestamp: BASE_TS + 1000,
+      });
+      w = applyAnswer(w, true, 1, {
+        id: "m-write-0",
+        mode: "recall",
+        exact: true,
+        articleCorrect: true,
+        prompt: "το μέτρο",
+        answer: "die Maßnahme",
+        sessionId: "d0",
+        timestamp: BASE_TS + 2000,
+      });
+      expect(mastery(w).mastered).toBe(true);
+      expect(calendarDayDiff(BASE_TS + 2000, w.learning.nextReview)).toBe(3);
+
+      // Day 3: Clean Schreiben check -> stays Mastered and schedules +14d
+      const day3 = BASE_TS + 3 * DAY;
+      w = applyAnswer(w, true, 1, {
+        id: "m-write-3",
+        mode: "context",
+        exact: true,
+        articleCorrect: true,
+        prompt: "Diese ______ hilft sofort.",
+        answer: "Maßnahme",
+        sessionId: "d3",
+        timestamp: day3,
+      });
+      expect(mastery(w).mastered).toBe(true);
+      expect(calendarDayDiff(day3, w.learning.nextReview)).toBe(14);
+
+      // Day 17: Clean Schreiben check -> Retained! Schedules +20d
+      const day17 = day3 + 14 * DAY;
+      w = applyAnswer(w, true, 1, {
+        id: "m-write-17",
+        mode: "recall",
+        exact: true,
+        articleCorrect: true,
+        prompt: "το μέτρο",
+        answer: "die Maßnahme",
+        sessionId: "d17",
+        timestamp: day17,
+      });
+      expect(mastery(w).level).toBe("Retained");
+      expect(calendarDayDiff(day17, w.learning.nextReview)).toBe(20);
+
+      // Day 37: Failing Schreiben check -> loses Mastery, marks weakened, drops confidence by 2, and resets nextReview to now
+      const confidenceBeforeFail = w.learning.confidence;
+      const day37 = day17 + 20 * DAY;
+      w = applyAnswer(w, false, 0, {
+        id: "m-fail-37",
+        mode: "recall",
+        exact: false,
+        prompt: "το μέτρο",
+        answer: "die Messung",
+        sessionId: "d37",
+        timestamp: day37,
+      });
+      const weakenedRep = mastery(w);
+      expect(weakenedRep.mastered).toBe(false);
+      expect(weakenedRep.failed).toBe(true);
+      expect(weakenedRep.triad.weakened).toBe(true);
+      expect(w.learning.confidence).toBe(Math.max(0, confidenceBeforeFail - 2));
+      expect(w.learning.nextReview).toBe(day37);
+
+      // Day 38: Writing it cleanly again restores Mastery and restarts the 3-day check
+      const day38 = day37 + DAY;
+      w = applyAnswer(w, true, 1, {
+        id: "m-recover-38",
+        mode: "recall",
+        exact: true,
+        articleCorrect: true,
+        prompt: "το μέτρο",
+        answer: "die Maßnahme",
+        sessionId: "d38",
+        timestamp: day38,
+      });
+      const recoveredRep = mastery(w);
+      expect(recoveredRep.mastered).toBe(true);
+      expect(recoveredRep.triad.weakened).toBe(false);
+      expect(calendarDayDiff(day38, w.learning.nextReview)).toBe(3);
     });
   });
 });

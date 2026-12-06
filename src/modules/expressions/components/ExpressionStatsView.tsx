@@ -26,10 +26,10 @@ export function ExpressionStatsView({ expressions }: { expressions: SentenceEntr
 
   return (
     <div className="px-5 pt-4 pb-8">
-      <h1 className="ww-display text-[26px] font-semibold leading-tight text-[#211F1C]">
+      <h1 className="ww-display text-[26px] font-semibold leading-tight text-[#211B18]">
         {t("Πρόοδος Εκφράσεων", "Expressions Progress")}
       </h1>
-      <p className="mt-0.5 text-[13px] text-[#8B8680]">
+      <p className="mt-0.5 text-[13px] text-[#5C5149]">
         {t(
           "Στατιστικά αποκλειστικά για εκφράσεις & ιδιωματισμούς",
           "Statistics exclusively for expressions & idioms",
@@ -38,40 +38,46 @@ export function ExpressionStatsView({ expressions }: { expressions: SentenceEntr
 
       <div className="mt-4 grid grid-cols-3 gap-2.5">
         <div className="ww-tag-card p-4">
-          <div className="flex items-center gap-1.5 text-[#8B8680]">
-            <Target size={14} />
+          <div className="flex items-center gap-2 text-[#5C5149]">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#F4ECE0] text-[#6E242B]">
+              <Target size={14} strokeWidth={1.85} />
+            </span>
             <span className="text-[11px]">{t("Σύνολο", "Total")}</span>
           </div>
-          <div className="ww-display mt-1 text-2xl font-bold text-[#211F1C]">{stats.total}</div>
+          <div className="ww-display mt-2 text-2xl font-bold text-[#211B18]">{stats.total}</div>
         </div>
         <div className="ww-tag-card p-4">
-          <div className="flex items-center gap-1.5 text-[#3F8C5F]">
-            <CheckCircle2 size={14} />
+          <div className="flex items-center gap-2 text-[#2F5E45]">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-[#C6D5CA] bg-[#E8EFEA] text-[#2F5E45]">
+              <CheckCircle2 size={14} strokeWidth={1.85} />
+            </span>
             <span className="text-[11px]">{t("Επιτυχία", "Accuracy")}</span>
           </div>
-          <div className="ww-display mt-1 text-2xl font-bold text-[#211F1C]">
+          <div className="ww-display mt-2 text-2xl font-bold text-[#211B18]">
             {stats.successRate !== null ? `${stats.successRate}%` : "—"}
           </div>
         </div>
         <div className="ww-tag-card p-4">
-          <div className="flex items-center gap-1.5 text-[#4FA091]">
-            <RefreshCw size={14} />
+          <div className="flex items-center gap-2 text-[#2A4B6C]">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-[#C7D2DE] bg-[#E9EEF4] text-[#2A4B6C]">
+              <RefreshCw size={14} strokeWidth={1.85} />
+            </span>
             <span className="text-[11px]">{t("Οφείλονται", "Due")}</span>
           </div>
-          <div className="ww-display mt-1 text-2xl font-bold text-[#211F1C]">{stats.dueCount}</div>
+          <div className="ww-display mt-2 text-2xl font-bold text-[#211B18]">{stats.dueCount}</div>
         </div>
       </div>
 
       <div className="ww-tag-card mt-4 p-5">
         <div className="flex items-center justify-between">
-          <h2 className="ww-display text-lg font-semibold text-[#211F1C]">
+          <h2 className="ww-display text-lg font-semibold text-[#211B18]">
             {t("Επίπεδα Κατάκτησης", "Mastery Levels")}
           </h2>
-          <span className="ww-mono text-xs font-semibold text-[#3F8C5F]">
+          <span className="ww-mono text-xs font-semibold text-[#2F5E45]">
             {masteryPct}% Mastered+
           </span>
         </div>
-        <div className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-[#ECE4D3]">
+        <div className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-[#EAE2D3]">
           {STATUS_ORDER.map((st) => {
             const count = stats.byStatus[st];
             if (!count || stats.total === 0) return null;
@@ -92,7 +98,7 @@ export function ExpressionStatsView({ expressions }: { expressions: SentenceEntr
             return (
               <div
                 key={st}
-                className="rounded-2xl border border-[#ECE4D3] bg-[#FAF8F4] p-3 text-center"
+                className="rounded-2xl border border-[#DDD3C1] bg-[#F5F1E8] p-3 text-center"
               >
                 <div
                   className="ww-mono text-[10px] font-semibold uppercase"
@@ -100,7 +106,7 @@ export function ExpressionStatsView({ expressions }: { expressions: SentenceEntr
                 >
                   {metaSt.label}
                 </div>
-                <div className="ww-display mt-1 text-2xl font-bold text-[#211F1C]">
+                <div className="ww-display mt-1 text-2xl font-bold text-[#211B18]">
                   {stats.byStatus[st]}
                 </div>
               </div>
@@ -111,7 +117,7 @@ export function ExpressionStatsView({ expressions }: { expressions: SentenceEntr
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div className="ww-tag-card p-5">
-          <h2 className="ww-display text-base font-semibold text-[#211F1C]">
+          <h2 className="ww-display text-base font-semibold text-[#211B18]">
             {t("Κατανομή ανά κατηγορία", "By category")}
           </h2>
           <div className="mt-3 space-y-2">
@@ -119,11 +125,11 @@ export function ExpressionStatsView({ expressions }: { expressions: SentenceEntr
               const metaT = EXPRESSION_TYPE_LABELS[tp];
               return (
                 <div key={tp} className="flex items-center justify-between text-xs">
-                  <span className="flex items-center gap-2 text-[#4A453D]">
+                  <span className="flex items-center gap-2 text-[#5C5149]">
                     <span className="h-2 w-2 rounded-full" style={{ background: metaT.color }} />
                     {metaT.de}
                   </span>
-                  <span className="ww-mono font-semibold text-[#211F1C]">{stats.byType[tp]}</span>
+                  <span className="ww-mono font-semibold text-[#211B18]">{stats.byType[tp]}</span>
                 </div>
               );
             })}
@@ -131,7 +137,7 @@ export function ExpressionStatsView({ expressions }: { expressions: SentenceEntr
         </div>
 
         <div className="ww-tag-card p-5">
-          <h2 className="ww-display text-base font-semibold text-[#211F1C]">
+          <h2 className="ww-display text-base font-semibold text-[#211B18]">
             {t("Ανά επίπεδο CEFR", "By CEFR level")}
           </h2>
           <div className="mt-3 space-y-2.5">
@@ -142,14 +148,14 @@ export function ExpressionStatsView({ expressions }: { expressions: SentenceEntr
               return (
                 <div key={lvl}>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="ww-mono font-semibold text-[#211F1C]">{lvl}</span>
-                    <span className="text-[#8B8680]">
+                    <span className="ww-mono font-semibold text-[#211B18]">{lvl}</span>
+                    <span className="text-[#84776D]">
                       {row.mastered}/{row.total} Mastered ({pct}%)
                     </span>
                   </div>
-                  <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#ECE4D3]">
+                  <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE2D3]">
                     <div
-                      className="h-full rounded-full bg-[#3F8C5F]"
+                      className="h-full rounded-full bg-[#2F5E45]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>

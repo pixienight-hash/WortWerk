@@ -15,7 +15,7 @@ import { RecallQ } from "./games/RecallQ";
 
 export interface VocabSessionProps {
   vocab: Word[];
-  mode: PracticeGame | "mix" | "daily";
+  mode: PracticeGame | "mix" | "daily" | "schreiben";
   onFinish: (res: VocabSessionResult) => void;
   onUpdateWords: (updates: Record<string, Word>) => void;
   customWords?: Word[] | null;
@@ -49,6 +49,8 @@ export function VocabSession({
   const updatesRef = useRef<Record<string, Word>>({});
   const scoredRef = useRef(0);
   const correctRef = useRef(0);
+  const exposuresGoodRef = useRef(0);
+  const [exposuresGoodCount, setExposuresGoodCount] = useState(0);
   const outcomesRef = useRef<SessionOutcome[]>([]);
   const recordedIdxRef = useRef<number | null>(null);
   const startTimeRef = useRef(now());
@@ -56,22 +58,13 @@ export function VocabSession({
 
   if (questions.length === 0) {
     return (
-      <div style={{ textAlign: "center", padding: 40, color: "#8B8680" }}>
+      <div style={{ textAlign: "center", padding: 40, color: "#5C5149" }}>
         <div>{t("Δεν βρέθηκαν διαθέσιμες λέξεις για αυτή την εξάσκηση.", "No available words found for this practice.")}</div>
         {onExit && (
           <button
             type="button"
             onClick={onExit}
-            style={{
-              marginTop: 14,
-              padding: "10px 20px",
-              borderRadius: 999,
-              background: "#ECE4D3",
-              border: "none",
-              color: "#211F1C",
-              fontWeight: 600,
-              fontSize: 13,
-            }}
+            className="ww-btn-secondary mt-3.5 px-5 py-2.5 text-[13px] font-semibold"
           >
             {t("Επιστροφή", "Back")}
           </button>
@@ -110,6 +103,7 @@ export function VocabSession({
     const newUpdates: Record<string, Word> = { ...updatesRef.current, [wordId]: updatedWord };
     const newScored = scoredRef.current + (neutral ? 0 : 1);
     const newCorrect = correctRef.current + (correct && !neutral ? 1 : 0);
+    const newExposuresGood = exposuresGoodRef.current + (item.type === "flashcard" && correct ? 1 : 0);
     const status = inf.status || (correct ? "exact" : "wrong");
     const nextOutcomes: SessionOutcome[] = neutral
       ? outcomesRef.current
@@ -127,10 +121,12 @@ export function VocabSession({
     updatesRef.current = newUpdates;
     scoredRef.current = newScored;
     correctRef.current = newCorrect;
+    exposuresGoodRef.current = newExposuresGood;
     outcomesRef.current = nextOutcomes;
     setUpdates(newUpdates);
     setScored(newScored);
     setCorrectCount(newCorrect);
+    setExposuresGoodCount(newExposuresGood);
     setOutcomes(nextOutcomes);
     onUpdateWords({ [wordId]: updatedWord });
   }
@@ -142,6 +138,7 @@ export function VocabSession({
       onFinish({
         total: scoredRef.current,
         exposures: questions.filter((q) => q.type === "flashcard").length,
+        exposuresGood: exposuresGoodRef.current,
         correct: correctRef.current,
         elapsedMs: now() - startTimeRef.current,
         outcomes: outcomesRef.current,
@@ -159,7 +156,7 @@ export function VocabSession({
             justifyContent: "space-between",
             alignItems: "center",
             fontSize: 11,
-            color: "#A79F8E",
+            color: "#84776D",
             marginBottom: 6,
             gap: 8,
           }}
@@ -168,7 +165,7 @@ export function VocabSession({
             <button
               type="button"
               onClick={onExit}
-              style={{ background: "none", border: "none", color: "#8B8680", fontSize: 12.5, padding: 0 }}
+              style={{ background: "none", border: "none", color: "#5C5149", fontSize: 12.5, padding: 0, fontWeight: 600 }}
             >
               {t("← Έξοδος", "← Exit")}
             </button>
@@ -179,21 +176,21 @@ export function VocabSession({
           )}
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             {scopeLabel && (
-              <Pill color="#4FA091" bg="rgba(79,160,145,0.14)">
+              <Pill color="#6E242B" bg="rgba(110,36,43,0.10)">
                 {scopeLabel}
               </Pill>
             )}
-            <span className="ww-mono">
-              {idx + 1} / {questions.length} · {correctCount} {t("σωστά", "correct")}
+            <span className="ww-mono" style={{ color: "#5C5149", fontWeight: 600 }}>
+              {idx + 1} / {questions.length} · {correctCount + exposuresGoodCount} {t("σωστά", "correct")}
             </span>
           </div>
         </div>
-        <div style={{ height: 5, background: "#ECE4D3", borderRadius: 999, overflow: "hidden" }}>
+        <div style={{ height: 5, background: "#EAE2D3", borderRadius: 999, overflow: "hidden" }}>
           <div
             style={{
               height: "100%",
               width: `${(idx / questions.length) * 100}%`,
-              background: "#CB9146",
+              background: "#6E242B",
               transition: "width 0.3s",
             }}
           />

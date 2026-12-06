@@ -102,17 +102,18 @@ export function IntensiveSession({
             width: 88,
             height: 88,
             borderRadius: "50%",
-            border: "4px solid #6FA96B",
+            border: "4px solid #2F5E45",
+            background: "#FCF9F2",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <span className="ww-display" style={{ fontSize: 30, fontWeight: 700 }}>
+          <span className="ww-display" style={{ fontSize: 30, fontWeight: 700, color: "#2F5E45" }}>
             ✓
           </span>
         </div>
-        <div className="ww-display" style={{ fontSize: 22, fontWeight: 600 }}>
+        <div className="ww-display" style={{ fontSize: 22, fontWeight: 600, color: "#211B18" }}>
           {waveInfo
             ? t(
                 `Κύμα ${waveInfo.current}/${waveInfo.total} ολοκληρώθηκε!`,
@@ -120,7 +121,7 @@ export function IntensiveSession({
               )
             : t("Η σημερινή εξάσκηση ολοκληρώθηκε!", "Today's practice is complete!")}
         </div>
-        <div style={{ fontSize: 13.5, color: "#57524A", lineHeight: 1.5 }}>
+        <div style={{ fontSize: 13.5, color: "#5C5149", lineHeight: 1.5 }}>
           {deferredCount > 0
             ? t(
                 `${masteredCount} λέξεις ολοκληρώθηκαν για σήμερα · ${deferredCount} δύσκολες λέξεις αποθηκεύτηκαν για αύριο ώστε να προχωράς ομαλά.`,
@@ -148,9 +149,9 @@ export function IntensiveSession({
                 width: "100%",
                 padding: "13px 24px",
                 borderRadius: 999,
-                background: "#2F6F4E",
+                background: "#2F5E45",
                 border: "none",
-                color: "#FFFFFF",
+                color: "#FAF5EB",
                 fontWeight: 700,
                 fontSize: 14,
               }}
@@ -172,9 +173,9 @@ export function IntensiveSession({
               width: "100%",
               padding: "13px 24px",
               borderRadius: 999,
-              background: "#CB9146",
+              background: "#6E242B",
               border: "none",
-              color: "#211F1C",
+              color: "#FAF5EB",
               fontWeight: 700,
               fontSize: 14,
             }}
@@ -193,9 +194,9 @@ export function IntensiveSession({
                 width: "100%",
                 padding: "12px 24px",
                 borderRadius: 999,
-                background: "#2F6F4E",
+                background: "#2F5E45",
                 border: "none",
-                color: "#FFFFFF",
+                color: "#FAF5EB",
                 fontWeight: 700,
                 fontSize: 13.5,
               }}
@@ -257,18 +258,18 @@ export function IntensiveSession({
         <button
           type="button"
           onClick={onExit}
-          style={{ background: "none", border: "none", color: "#5E584F", fontSize: 12.5, padding: 0 }}
+          style={{ background: "none", border: "none", color: "#5C5149", fontSize: 12.5, padding: 0, fontWeight: 600 }}
         >
           {t("← Έξοδος", "← Exit")}
         </button>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
           {waveInfo && (
-            <Pill color="#2F6F4E" bg="rgba(47,111,78,0.14)">
+            <Pill color="#2F5E45" bg="rgba(47,94,69,0.12)">
               {t(`Κύμα ${waveInfo.current}/${waveInfo.total}`, `Wave ${waveInfo.current}/${waveInfo.total}`)}
             </Pill>
           )}
           {scopeLabel && (
-            <Pill color="#4FA091" bg="rgba(79,160,145,0.14)">
+            <Pill color="#6E242B" bg="rgba(110,36,43,0.10)">
               {scopeLabel}
             </Pill>
           )}
@@ -276,7 +277,7 @@ export function IntensiveSession({
             className="ww-mono"
             style={{
               fontSize: 11.5,
-              color: batch.pct >= 90 ? "#2B6E47" : "#5E584F",
+              color: batch.pct >= 90 ? "#2F5E45" : "#5C5149",
               fontWeight: batch.pct >= 90 ? 700 : 500,
             }}
           >
@@ -285,8 +286,8 @@ export function IntensiveSession({
         </div>
       </div>
       <div style={{ width: "100%", maxWidth: 340 }}>
-        <div style={{ height: 5, background: "#ECE4D3", borderRadius: 999, overflow: "hidden" }}>
-          <div style={{ height: "100%", width: `${batch.pct}%`, background: "#3B8660", transition: "width 0.3s" }} />
+        <div style={{ height: 5, background: "#EAE2D3", borderRadius: 999, overflow: "hidden" }}>
+          <div style={{ height: "100%", width: `${batch.pct}%`, background: "#2F5E45", transition: "width 0.3s" }} />
         </div>
       </div>
       {currentItem.type === "flashcard" && (

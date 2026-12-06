@@ -34,6 +34,7 @@ export interface SessionOutcome {
 export interface VocabSessionResult {
   total: number;
   exposures: number;
+  exposuresGood?: number;
   correct: number;
   elapsedMs: number;
   outcomes: SessionOutcome[];
@@ -57,6 +58,7 @@ export interface TestSessionResult {
   scored: number;
   questionsTotal: number;
   exposures: number;
+  exposuresGood?: number;
   exact: number;
   near: number;
   synonym: number;

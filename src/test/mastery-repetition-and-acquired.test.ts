@@ -366,7 +366,7 @@ describe("Mastery Engine — Repetition Recording, B2 Batches & Known / Acquired
     expect(hist.activeContexts).toBe(1); // only 1 unique active context
     expect(hist.successfulUses).toBe(1); // 1 unique mode:context active success
     expect(hist.totalSuccessfulUses).toBe(2); // 2 total exact active recall successes
-    expect(hist.knowledgeState).toBe("learning");
+    expect(hist.knowledgeState).toBe("mastered"); // Flashcard Gut + MC + exact Recall satisfies 3-step Mastery
     expect(hist.lastReviewed).toBe(t0 + 6000);
 
     // Lossless mergeWordProgress never drops previously recorded attempts even if nextWord is stale

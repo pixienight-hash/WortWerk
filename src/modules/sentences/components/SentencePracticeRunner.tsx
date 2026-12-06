@@ -42,40 +42,40 @@ const MODE_META: Record<
     title: "Bedeutung",
     subtitleEl: "Επίλεξε τη σωστή σημασία",
     subtitleEn: "Choose the right meaning",
-    color: "#4FA091",
-    bg: "rgba(79,160,145,0.14)",
+    color: "#2F5E45",
+    bg: "rgba(47,94,69,0.13)",
     isActive: false,
   },
   erinnern: {
     title: "Erinnern",
     subtitleEl: "Ανακάλεσε τη γερμανική έκφραση",
     subtitleEn: "Recall the German expression",
-    color: "#CB9146",
-    bg: "rgba(203,145,70,0.15)",
+    color: "#9A6B2F",
+    bg: "rgba(154,107,47,0.15)",
     isActive: true,
   },
   lueckentext: {
     title: "Lückentext",
     subtitleEl: "Συμπλήρωσε τα κενά",
     subtitleEn: "Fill in the blanks",
-    color: "#8B7BC7",
-    bg: "rgba(139,123,199,0.14)",
+    color: "#2A4B6C",
+    bg: "rgba(42,75,108,0.13)",
     isActive: true,
   },
   situation: {
     title: "Situation",
     subtitleEl: "Επίλεξε την κατάλληλη έκφραση",
     subtitleEn: "Choose the right expression for the situation",
-    color: "#3C7D9B",
-    bg: "rgba(60,125,155,0.14)",
+    color: "#3B5F7A",
+    bg: "rgba(59,95,122,0.13)",
     isActive: false,
   },
   schreiben: {
     title: "Schreiben",
     subtitleEl: "Γράψε ολόκληρη την πρόταση από μνήμης",
     subtitleEn: "Type the full sentence from memory",
-    color: "#B5542E",
-    bg: "rgba(181,84,46,0.13)",
+    color: "#6E242B",
+    bg: "rgba(110,36,43,0.12)",
     isActive: true,
   },
 };
@@ -148,10 +148,10 @@ export default function SentencePracticeRunner({
     return (
       <div className="px-5 py-10 text-center">
         <div className="ww-tag-card p-6">
-          <div className="ww-display text-lg font-semibold text-[#211F1C]">
+          <div className="ww-display text-lg font-semibold text-[#211B18]">
             {t("Δεν υπάρχουν διαθέσιμες ερωτήσεις", "No questions available")}
           </div>
-          <p className="mt-2 text-sm text-[#8B8680]">
+          <p className="mt-2 text-sm text-[#5C5149]">
             {t(
               "Δοκίμασε άλλο φίλτρο ή πρόσθεσε περισσότερες προτάσεις στη συλλογή σου.",
               "Try another filter or add more sentences to your collection.",
@@ -160,7 +160,7 @@ export default function SentencePracticeRunner({
           <button
             type="button"
             onClick={onFinish}
-            className="mt-5 rounded-full bg-[#211F1C] px-6 py-3 text-sm font-semibold text-[#F5F0E6]"
+            className="ww-btn-primary mt-5 px-6 py-3 text-sm font-semibold"
           >
             {t("Επιστροφή", "Back")}
           </button>
@@ -179,38 +179,38 @@ export default function SentencePracticeRunner({
     return (
       <div className="px-5 py-6">
         <div className="ww-pop ww-tag-card p-6 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#3F8C5F]/15 text-[#3F8C5F]">
-            <Trophy size={26} />
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#C6D5CA] bg-[#E8EFEA] text-[#2F5E45]">
+            <Trophy size={26} strokeWidth={1.85} />
           </div>
-          <h2 className="ww-display mt-3 text-2xl font-bold text-[#211F1C]">
+          <h2 className="ww-display mt-3 text-2xl font-bold text-[#211B18]">
             {t("Ολοκλήρωση συνεδρίας", "Session complete")}
           </h2>
-          <p className="mt-1 text-sm text-[#8B8680]">{title}</p>
+          <p className="mt-1 text-sm text-[#5C5149]">{title}</p>
 
           <div className="mt-5 grid grid-cols-3 gap-2.5">
-            <div className="rounded-2xl bg-[#3F8C5F]/10 p-3">
-              <div className="ww-display text-2xl font-bold text-[#3F8C5F]">{exactCount}</div>
-              <div className="text-[11px] font-medium text-[#3F8C5F]">
+            <div className="rounded-2xl bg-[#2F5E45]/10 p-3">
+              <div className="ww-display text-2xl font-bold text-[#2F5E45]">{exactCount}</div>
+              <div className="text-[11px] font-medium text-[#2F5E45]">
                 {t("Ακριβείς", "Exact")}
               </div>
             </div>
-            <div className="rounded-2xl bg-[#CB9146]/12 p-3">
-              <div className="ww-display text-2xl font-bold text-[#9A6824]">{typoCount}</div>
-              <div className="text-[11px] font-medium text-[#9A6824]">
+            <div className="rounded-2xl bg-[#9A6B2F]/14 p-3">
+              <div className="ww-display text-2xl font-bold text-[#9A6B2F]">{typoCount}</div>
+              <div className="text-[11px] font-medium text-[#704C1B]">
                 {t("Μικρό λάθος", "Minor typo")}
               </div>
             </div>
-            <div className="rounded-2xl bg-[#C1543C]/10 p-3">
-              <div className="ww-display text-2xl font-bold text-[#C1543C]">{wrongCount}</div>
-              <div className="text-[11px] font-medium text-[#C1543C]">
+            <div className="rounded-2xl bg-[#A63428]/10 p-3">
+              <div className="ww-display text-2xl font-bold text-[#A63428]">{wrongCount}</div>
+              <div className="text-[11px] font-medium text-[#A63428]">
                 {t("Λανθασμένες", "Incorrect")}
               </div>
             </div>
           </div>
 
-          <div className="mt-4 rounded-2xl bg-[#F5F0E6] px-4 py-3 text-sm text-[#4A453D]">
+          <div className="mt-4 rounded-2xl bg-[#F3ECE0] px-4 py-3 text-sm text-[#5C5149]">
             {t("Ποσοστό επιτυχίας:", "Success rate:")}{" "}
-            <strong className="ww-mono text-[#211F1C]">{pct}%</strong> ({correctCount}/
+            <strong className="ww-mono text-[#211B18]">{pct}%</strong> ({correctCount}/
             {outcomes.length})
           </div>
 
@@ -219,7 +219,7 @@ export default function SentencePracticeRunner({
               <button
                 type="button"
                 onClick={onRestart}
-                className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#E8E0CE] bg-[#F5F0E6] py-3 text-sm font-semibold text-[#211F1C]"
+                className="ww-btn-secondary flex flex-1 items-center justify-center gap-2 py-3 text-sm font-semibold"
               >
                 <RotateCcw size={15} /> {t("Νέος γύρος", "New round")}
               </button>
@@ -227,7 +227,7 @@ export default function SentencePracticeRunner({
             <button
               type="button"
               onClick={onFinish}
-              className="flex-1 rounded-full bg-[#211F1C] py-3 text-sm font-semibold text-[#F5F0E6]"
+              className="ww-btn-primary flex-1 py-3 text-sm font-semibold"
             >
               {t("Τέλος", "Done")}
             </button>
@@ -386,20 +386,20 @@ export default function SentencePracticeRunner({
           type="button"
           onClick={onFinish}
           aria-label={t("Κλείσιμο άσκησης", "Close exercise")}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ECE4D3] text-[#4A453D]"
+          className="ww-icon-btn h-9 w-9"
         >
           <X size={16} />
         </button>
         <div className="flex-1">
-          <div className="mb-1 flex items-center justify-between text-xs text-[#8B8680]">
-            <span className="font-semibold text-[#211F1C]">{title}</span>
+          <div className="mb-1 flex items-center justify-between text-xs text-[#84776D]">
+            <span className="font-semibold text-[#211B18]">{title}</span>
             <span className="ww-mono">
               {index + 1} / {questions.length}
             </span>
           </div>
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#ECE4D3]">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EAE2D3]">
             <div
-              className="h-full rounded-full bg-[#211F1C] transition-all duration-300"
+              className="h-full rounded-full bg-[#6E242B] transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -408,6 +408,15 @@ export default function SentencePracticeRunner({
 
       {/* Main Question Card */}
       <div className="ww-pop ww-tag-card mt-4 p-5">
+        <div
+          onClick={(e) => {
+            if (!checked) return;
+            const targetEl = e.target as HTMLElement;
+            if (targetEl.closest("button, input, textarea, select, a")) return;
+            setFlipped((f) => !f);
+          }}
+          className={checked ? "cursor-pointer" : undefined}
+        >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
             <span
@@ -422,70 +431,76 @@ export default function SentencePracticeRunner({
             >
               {typeMeta.de}
             </span>
-            <span className="ww-mono rounded-full bg-[#ECE4D3] px-2 py-0.5 text-[10px] font-semibold text-[#4A453D]">
+            <span className="ww-mono rounded-full bg-[#EAE2D3] px-2 py-0.5 text-[10px] font-semibold text-[#5C5149]">
               {current.entry.cefr}
             </span>
           </div>
         </div>
 
-        <p className="mt-2 text-xs text-[#57524A]">
+        <p className="mt-2 text-xs text-[#5C5149]">
           {isEn ? meta.subtitleEn : meta.subtitleEl}
         </p>
 
         {checked && flipped ? (
-          <div className="ww-flip mt-4 rounded-2xl bg-[#211F1C] p-5 text-[#F5F0E6]">
+          <div className="ww-flip ww-vellum-back mt-4 rounded-2xl p-5">
             <div className="flex items-start justify-between gap-3">
-              <div className="ww-display text-xl font-bold leading-snug text-white">
+              <div className="ww-display text-xl font-bold leading-snug text-[#211B18]">
                 {current.entry.sentence}
               </div>
               <button
                 type="button"
-                onClick={() => speakGerman(current.entry.sentence)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  speakGerman(current.entry.sentence);
+                }}
                 aria-label={t("Ακρόαση πρότασης", "Listen to sentence")}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-white"
+                className="ww-icon-btn h-8 w-8 shrink-0 text-[#6E242B]"
               >
                 <Volume2 size={15} />
               </button>
             </div>
-            <div className="mt-3 text-base font-semibold text-[#F7DF9E]">{primaryMeaning}</div>
+            <div className="mt-3 text-base font-semibold text-[#6E242B]">{primaryMeaning}</div>
             {secondaryMeaning && (
-              <div className="mt-1 text-xs text-[#E4DFD2]">{secondaryMeaning}</div>
+              <div className="mt-1 text-xs text-[#5C5149]">{secondaryMeaning}</div>
             )}
             {current.entry.context && (
-              <div className="mt-3 border-t border-white/15 pt-2.5 text-xs text-[#DFD7C4]">
-                <strong className="text-white">{t("Περίσταση:", "Context:")}</strong>{" "}
+              <div className="mt-3 border-t border-[#DDD3C1] pt-2.5 text-xs text-[#5C5149]">
+                <strong className="text-[#211B18]">{t("Περίσταση:", "Context:")}</strong>{" "}
                 {current.entry.context}
               </div>
             )}
             {sentenceUsage(current.entry, lang) && (
-              <div className="mt-2 text-xs leading-relaxed text-[#EAE4D8]">
-                <strong className="text-white">{t("Χρήση:", "Usage:")}</strong>{" "}
+              <div className="mt-2 text-xs leading-relaxed text-[#3D3530]">
+                <strong className="text-[#211B18]">{t("Χρήση:", "Usage:")}</strong>{" "}
                 {sentenceUsage(current.entry, lang)}
               </div>
             )}
             {current.entry.grammar && (
-              <div className="mt-2 text-xs leading-relaxed text-[#EAE4D8]">
-                <strong className="text-white">{t("Γραμματική:", "Grammar:")}</strong>{" "}
+              <div className="mt-2 text-xs leading-relaxed text-[#3D3530]">
+                <strong className="text-[#211B18]">{t("Γραμματική:", "Grammar:")}</strong>{" "}
                 {current.entry.grammar}
               </div>
             )}
             {current.entry.structure && (
-              <div className="mt-2 text-xs leading-relaxed text-[#EAE4D8]">
-                <strong className="text-white">{t("Δομή:", "Structure:")}</strong>{" "}
+              <div className="mt-2 text-xs leading-relaxed text-[#3D3530]">
+                <strong className="text-[#211B18]">{t("Δομή:", "Structure:")}</strong>{" "}
                 {current.entry.structure}
               </div>
             )}
             {current.entry.alternatives && current.entry.alternatives.length > 0 && (
-              <div className="mt-2 text-xs leading-relaxed text-[#DFD7C4]">
-                <strong className="text-white">{t("Εναλλακτικές:", "Alternatives:")}</strong>{" "}
+              <div className="mt-2 text-xs leading-relaxed text-[#5C5149]">
+                <strong className="text-[#211B18]">{t("Εναλλακτικές:", "Alternatives:")}</strong>{" "}
                 {current.entry.alternatives.join(" · ")}
               </div>
             )}
             {sentenceMemoryHook(current.entry, lang) && (
-              <div className="mt-2 text-xs italic text-[#F7DF9E]">
-                💡 {sentenceMemoryHook(current.entry, lang)}
+              <div className="mt-2.5 rounded-xl bg-[#EFE6D5] px-3 py-2 text-xs italic text-[#784A10]">
+                {sentenceMemoryHook(current.entry, lang)}
               </div>
             )}
+            <div className="mt-3 border-t border-[#DDD3C1]/70 pt-2 text-center text-xs text-[#5C5149]">
+              {t("Πάτησε για επιστροφή στην ερώτηση", "Tap to return to question")}
+            </div>
           </div>
         ) : (
           <>
@@ -493,15 +508,18 @@ export default function SentencePracticeRunner({
         {/* A. BEDEUTUNG */}
         {current.mode === "bedeutung" && (
           <div className="mt-4">
-            <div className="flex items-start justify-between gap-3 rounded-2xl bg-[#F5F0E6] p-4">
-              <div className="ww-display text-xl font-semibold leading-snug text-[#211F1C]">
+            <div className="flex items-start justify-between gap-3 rounded-2xl bg-[#F3ECE0] p-4">
+              <div className="ww-display text-xl font-semibold leading-snug text-[#211B18]">
                 {current.entry.sentence}
               </div>
               <button
                 type="button"
-                onClick={() => speakGerman(current.entry.sentence)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  speakGerman(current.entry.sentence);
+                }}
                 aria-label={t("Ακρόαση πρότασης", "Listen to sentence")}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#4A453D] shadow-xs"
+                className="ww-icon-btn h-9 w-9 shrink-0"
               >
                 <Volume2 size={16} />
               </button>
@@ -516,11 +534,11 @@ export default function SentencePracticeRunner({
                       ? primaryMeaning || opt.label
                       : opt.sublabel || opt.label;
                 const isSelected = selectedOptId === opt.id;
-                let border = "border-[#E8E0CE] bg-white text-[#211F1C]";
+                let border = "border-[#DDD3C1] bg-[#FCF9F2] text-[#211B18]";
                 if (checked) {
-                  if (opt.isCorrect) border = "border-[#2B6E47] bg-[#2B6E47]/10 text-[#1B4D30]";
-                  else if (isSelected) border = "border-[#B83B2E] bg-[#B83B2E]/10 text-[#7D231A]";
-                  else border = "border-[#ECE4D3] bg-[#FAF8F4] text-[#57524A]";
+                  if (opt.isCorrect) border = "border-[#2F5E45] bg-[#2F5E45]/10 text-[#1E402D]";
+                  else if (isSelected) border = "border-[#A63428] bg-[#A63428]/10 text-[#7A2319]";
+                  else border = "border-[#DDD3C1] bg-[#F5F1E8] text-[#5C5149]";
                 }
                 return (
                   <button
@@ -541,17 +559,17 @@ export default function SentencePracticeRunner({
         {/* D. SITUATION */}
         {current.mode === "situation" && current.situationPrompt && (
           <div className="mt-4">
-            <div className="rounded-2xl border border-[#DCE8EE] bg-[#F2F7F9] p-4">
-              <div className="ww-mono text-[10px] font-semibold uppercase tracking-wider text-[#245A73]">
+            <div className="rounded-2xl border border-[#2A4B6C]/25 bg-[#2A4B6C]/7 p-4">
+              <div className="ww-mono text-[10px] font-semibold uppercase tracking-wider text-[#2A4B6C]">
                 {t("Περίσταση", "Situation")} · {current.situationPrompt.context}
               </div>
-              <div className="mt-1.5 text-sm font-medium leading-relaxed text-[#211F1C]">
+              <div className="mt-1.5 text-sm font-medium leading-relaxed text-[#211B18]">
                 {sentenceUsage(current.entry, lang) ||
                   (isEn
                     ? `Choose the right German expression for: "${primaryMeaning}".`
                     : current.situationPrompt.usage)}
               </div>
-              <div className="mt-2 text-xs text-[#4A5660]">
+              <div className="mt-2 text-xs text-[#5C5149]">
                 {isEn
                   ? `You want to express: “${primaryMeaning}”`
                   : `Θέλεις να εκφράσεις: «${primaryMeaning}»`}
@@ -561,11 +579,11 @@ export default function SentencePracticeRunner({
             <div className="mt-4 flex flex-col gap-2.5">
               {(current.options || []).map((opt) => {
                 const isSelected = selectedOptId === opt.id;
-                let border = "border-[#E8E0CE] bg-white text-[#211F1C]";
+                let border = "border-[#DDD3C1] bg-[#FCF9F2] text-[#211B18]";
                 if (checked) {
-                  if (opt.isCorrect) border = "border-[#2B6E47] bg-[#2B6E47]/10 text-[#1B4D30]";
-                  else if (isSelected) border = "border-[#B83B2E] bg-[#B83B2E]/10 text-[#7D231A]";
-                  else border = "border-[#ECE4D3] bg-[#FAF8F4] text-[#57524A]";
+                  if (opt.isCorrect) border = "border-[#2F5E45] bg-[#2F5E45]/10 text-[#1E402D]";
+                  else if (isSelected) border = "border-[#A63428] bg-[#A63428]/10 text-[#7A2319]";
+                  else border = "border-[#DDD3C1] bg-[#F5F1E8] text-[#5C5149]";
                 }
                 return (
                   <button
@@ -586,8 +604,8 @@ export default function SentencePracticeRunner({
         {/* C. LÜCKENTEXT */}
         {current.mode === "lueckentext" && current.clozeTokens && current.blanks && (
           <form onSubmit={handleCheckTyped} className="mt-4">
-            <div className="rounded-2xl bg-[#F5F0E6] p-4">
-              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2.5 text-base font-medium leading-relaxed text-[#211F1C]">
+            <div className="rounded-2xl bg-[#F3ECE0] p-4">
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-2.5 text-base font-medium leading-relaxed text-[#211B18]">
                 {current.clozeTokens.map((tok, i) => {
                   if (tok.blankIndex === null) {
                     return <span key={i}>{tok.text}</span>;
@@ -595,12 +613,12 @@ export default function SentencePracticeRunner({
                   const blank = current.blanks![tok.blankIndex]!;
                   const res = checked?.blankResults?.[tok.blankIndex];
                   const inputColor = !res
-                    ? "border-[#8B7BC7] bg-white text-[#211F1C]"
+                    ? "border-[#2A4B6C] bg-[#FCF9F2] text-[#211B18]"
                     : res.verdict === "exact"
-                      ? "border-[#3F8C5F] bg-[#3F8C5F]/10 text-[#1F5637]"
+                      ? "border-[#2F5E45] bg-[#2F5E45]/10 text-[#1E402D]"
                       : res.verdict === "typo"
-                        ? "border-[#CB9146] bg-[#CB9146]/15 text-[#7A5114]"
-                        : "border-[#C1543C] bg-[#C1543C]/10 text-[#8A2F1C]";
+                        ? "border-[#9A6B2F] bg-[#9A6B2F]/15 text-[#704C1B]"
+                        : "border-[#A63428] bg-[#A63428]/10 text-[#7A2319]";
 
                   return (
                     <span key={i} className="inline-flex items-center">
@@ -625,7 +643,7 @@ export default function SentencePracticeRunner({
                   );
                 })}
               </div>
-              <div className="mt-3 text-xs text-[#6B655D]">
+              <div className="mt-3 text-xs text-[#5C5149]">
                 {t("Σημασία:", "Meaning:")} {primaryMeaning}
               </div>
             </div>
@@ -639,7 +657,7 @@ export default function SentencePracticeRunner({
                         key={u}
                         type="button"
                         onClick={() => insertUmlaut(u)}
-                        className="rounded-lg border border-[#E8E0CE] bg-[#F5F0E6] px-2.5 py-1 text-xs font-semibold text-[#211F1C]"
+                        className="rounded-lg border border-[#DDD3C1] bg-[#F3ECE0] px-2.5 py-1 text-xs font-semibold text-[#211B18]"
                       >
                         {u}
                       </button>
@@ -649,7 +667,7 @@ export default function SentencePracticeRunner({
                     type="button"
                     onClick={() => setHintUsed(true)}
                     disabled={hintUsed}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#8B8680] hover:text-[#211F1C] disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-xl border border-dashed border-[#D8B780] bg-[#FAF4E8] px-2.5 py-1 text-xs font-medium text-[#704C1B] transition hover:bg-[#F3E9D4] disabled:opacity-60"
                   >
                     <Lightbulb size={13} />{" "}
                     {hintUsed ? t("Υπόδειξη ενεργή", "Hint active") : t("Υπόδειξη", "Hint")}
@@ -659,7 +677,7 @@ export default function SentencePracticeRunner({
                 <button
                   type="submit"
                   disabled={clozeInputs.every((v) => !v.trim())}
-                  className="mt-4 w-full rounded-full bg-[#211F1C] py-3.5 text-sm font-semibold text-[#F5F0E6] disabled:bg-[#D9D2C0] disabled:text-[#8B8680]"
+                  className="ww-btn-primary mt-4 w-full py-3.5 text-sm font-semibold"
                 >
                   {t("Έλεγχος απάντησης", "Check answer")}
                 </button>
@@ -671,29 +689,29 @@ export default function SentencePracticeRunner({
         {/* B. ERINNERN & E. SCHREIBEN */}
         {(current.mode === "erinnern" || current.mode === "schreiben") && (
           <form onSubmit={handleCheckTyped} className="mt-4">
-            <div className="rounded-2xl bg-[#F5F0E6] p-4">
-              <div className="ww-mono text-[10px] uppercase tracking-wider text-[#57524A]">
+            <div className="rounded-2xl bg-[#F3ECE0] p-4">
+              <div className="ww-mono text-[10px] uppercase tracking-wider text-[#84776D]">
                 {current.entry.context || (isEn ? typeMeta.en : typeMeta.el)}
               </div>
-              <div className="ww-display mt-1 text-lg font-semibold leading-snug text-[#211F1C]">
+              <div className="ww-display mt-1 text-lg font-semibold leading-snug text-[#211B18]">
                 {primaryMeaning}
               </div>
               {secondaryMeaning && (
-                <div className="mt-1 text-xs text-[#57524A]">{secondaryMeaning}</div>
+                <div className="mt-1 text-xs text-[#5C5149]">{secondaryMeaning}</div>
               )}
               {current.mode === "erinnern" && sentenceUsage(current.entry, lang) && (
-                <div className="mt-2 border-t border-[#E8E0CE] pt-2 text-xs text-[#4A453D]">
+                <div className="mt-2 border-t border-[#DDD3C1] pt-2 text-xs text-[#5C5149]">
                   {sentenceUsage(current.entry, lang)}
                 </div>
               )}
             </div>
 
             {hintUsed && !checked && (
-              <div className="mt-2.5 rounded-xl border border-[#E8DFC8] bg-[#FCF8EE] px-3.5 py-2 text-xs text-[#6B4F1D]">
+              <div className="mt-2.5 rounded-xl border border-[#D8B780]/55 bg-[#F6E9CE]/70 px-3.5 py-2 text-xs text-[#704C1B]">
                 <span className="font-semibold">{t("Υπόδειξη:", "Hint:")}</span>{" "}
                 <span className="ww-mono">{firstLettersHint}</span>
                 {current.entry.structure && (
-                  <div className="mt-1 text-[11px] text-[#57524A]">
+                  <div className="mt-1 text-[11px] text-[#5C5149]">
                     {t("Δομή:", "Structure:")} {current.entry.structure}
                   </div>
                 )}
@@ -723,7 +741,7 @@ export default function SentencePracticeRunner({
                     )
                   : t("Πληκτρολόγησε τη γερμανική έκφραση…", "Type the German expression…")
               }
-              className="mt-3 w-full resize-none rounded-2xl border border-[#E8E0CE] bg-[#FAF8F4] p-3.5 text-sm font-medium text-[#211F1C] outline-none focus:border-[#211F1C] disabled:opacity-80"
+              className="mt-3 w-full resize-none rounded-2xl border border-[#DDD3C1] bg-[#F5F1E8] p-3.5 text-sm font-medium text-[#211B18] outline-none focus:border-[#6E242B] disabled:opacity-80"
             />
 
             {!checked && (
@@ -735,7 +753,7 @@ export default function SentencePracticeRunner({
                         key={u}
                         type="button"
                         onClick={() => insertUmlaut(u)}
-                        className="rounded-lg border border-[#E8E0CE] bg-[#F5F0E6] px-2.5 py-1 text-xs font-semibold text-[#211F1C]"
+                        className="rounded-lg border border-[#DDD3C1] bg-[#F3ECE0] px-2.5 py-1 text-xs font-semibold text-[#211B18]"
                       >
                         {u}
                       </button>
@@ -745,7 +763,7 @@ export default function SentencePracticeRunner({
                     type="button"
                     onClick={() => setHintUsed(true)}
                     disabled={hintUsed}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#8B8680] hover:text-[#211F1C] disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-xl border border-dashed border-[#D8B780] bg-[#FAF4E8] px-2.5 py-1 text-xs font-medium text-[#704C1B] transition hover:bg-[#F3E9D4] disabled:opacity-60"
                   >
                     <Lightbulb size={13} />{" "}
                     {hintUsed
@@ -760,7 +778,7 @@ export default function SentencePracticeRunner({
                 <button
                   type="submit"
                   disabled={!typed.trim()}
-                  className="mt-4 w-full rounded-full bg-[#211F1C] py-3.5 text-sm font-semibold text-[#F5F0E6] disabled:bg-[#D9D2C0] disabled:text-[#8B8680]"
+                  className="ww-btn-primary mt-4 w-full py-3.5 text-sm font-semibold"
                 >
                   {t("Έλεγχος απάντησης", "Check answer")}
                 </button>
@@ -768,34 +786,40 @@ export default function SentencePracticeRunner({
             )}
           </form>
         )}
+            {checked && (
+              <div className="mt-3 text-center text-xs text-[#5C5149]">
+                {t("Πάτησε την κάρτα για αναστροφή και πληροφορίες", "Tap card to flip for info")}
+              </div>
+            )}
           </>
         )}
+        </div>
 
         {/* FEEDBACK PANEL */}
         {checked && (
           <div
             className={`ww-pop mt-4 rounded-2xl border p-4 ${
               checked.verdict === "exact"
-                ? "border-[#3F8C5F]/40 bg-[#3F8C5F]/10"
+                ? "border-[#2F5E45]/40 bg-[#2F5E45]/10"
                 : checked.verdict === "typo"
-                  ? "border-[#CB9146]/50 bg-[#CB9146]/12"
-                  : "border-[#C1543C]/40 bg-[#C1543C]/10"
+                  ? "border-[#9A6B2F]/45 bg-[#F6E9CE]/75"
+                  : "border-[#A63428]/40 bg-[#A63428]/10"
             }`}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2">
-                {checked.verdict === "exact" && <Check size={18} className="text-[#3F8C5F]" />}
+                {checked.verdict === "exact" && <Check size={18} className="text-[#2F5E45]" />}
                 {checked.verdict === "typo" && (
-                  <AlertTriangle size={18} className="text-[#9A6824]" />
+                  <AlertTriangle size={18} className="text-[#9A6B2F]" />
                 )}
-                {checked.verdict === "wrong" && <X size={18} className="text-[#C1543C]" />}
+                {checked.verdict === "wrong" && <X size={18} className="text-[#A63428]" />}
                 <span
                   className={`text-sm font-bold ${
                     checked.verdict === "exact"
-                      ? "text-[#1F5637]"
+                      ? "text-[#1E402D]"
                       : checked.verdict === "typo"
-                        ? "text-[#7A5114]"
-                        : "text-[#8A2F1C]"
+                        ? "text-[#704C1B]"
+                        : "text-[#7A2319]"
                   }`}
                 >
                   {checked.feedback}
@@ -821,10 +845,10 @@ export default function SentencePracticeRunner({
                       key={idx}
                       className={`rounded-md px-2 py-0.5 text-xs font-medium ${
                         tok.status === "match"
-                          ? "bg-[#3F8C5F]/15 text-[#1F5637]"
+                          ? "bg-[#2F5E45]/15 text-[#1E402D]"
                           : tok.status === "typo"
-                            ? "bg-[#CB9146]/25 text-[#7A5114]"
-                            : "bg-[#C1543C]/15 text-[#8A2F1C]"
+                            ? "bg-[#9A6B2F]/22 text-[#704C1B]"
+                            : "bg-[#A63428]/15 text-[#7A2319]"
                       }`}
                     >
                       {tok.status === "missing"
@@ -839,10 +863,10 @@ export default function SentencePracticeRunner({
                 </div>
               )}
 
-            <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-white/80 px-3 py-2.5">
+            <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[#DDD3C1] bg-[#FCF9F2] px-3 py-2.5">
               <div>
-                <div className="text-sm font-semibold text-[#211F1C]">{current.entry.sentence}</div>
-                <div className="text-xs text-[#6B655D]">
+                <div className="text-sm font-semibold text-[#211B18]">{current.entry.sentence}</div>
+                <div className="text-xs text-[#5C5149]">
                   {primaryMeaning}
                   {secondaryMeaning ? ` · ${secondaryMeaning}` : ""}
                 </div>
@@ -851,21 +875,21 @@ export default function SentencePracticeRunner({
                 type="button"
                 onClick={() => speakGerman(current.entry.sentence)}
                 aria-label={t("Ακρόαση σωστής πρότασης", "Listen to correct sentence")}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#ECE4D3] text-[#211F1C]"
+                className="ww-icon-btn h-8 w-8 shrink-0 text-[#211B18]"
               >
                 <Volume2 size={15} />
               </button>
             </div>
 
             {current.entry.grammar && (
-              <div className="mt-2 flex items-start gap-1.5 text-xs text-[#5E584F]">
-                <Sparkles size={13} className="mt-0.5 shrink-0 text-[#CB9146]" />
+              <div className="mt-2 flex items-start gap-1.5 text-xs text-[#5C5149]">
+                <Sparkles size={13} className="mt-0.5 shrink-0 text-[#9A6B2F]" />
                 <span>{current.entry.grammar}</span>
               </div>
             )}
 
             {checked.verdict === "typo" && meta.isActive && (
-              <div className="mt-1.5 text-[11px] text-[#7A5114]">
+              <div className="mt-1.5 text-[11px] text-[#704C1B]">
                 {t(
                   "Σημείωση: Τα μικρά ορθογραφικά λάθη μετρούν στην εξάσκηση, αλλά για Mastered απαιτείται ακριβής γραφή.",
                   "Note: Minor typos count for practice, but exact spelling is required for Mastered.",
@@ -875,19 +899,8 @@ export default function SentencePracticeRunner({
 
             <button
               type="button"
-              onClick={() => setFlipped((f) => !f)}
-              className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full border border-[#DFD5C0] bg-[#F5F0E6] py-2.5 text-xs font-semibold text-[#211F1C]"
-            >
-              <RotateCcw size={14} />
-              {flipped
-                ? t("Επιστροφή στην ερώτηση", "Back to question")
-                : t("Αναστροφή κάρτας · Πληροφορίες", "Flip card · Info")}
-            </button>
-
-            <button
-              type="button"
               onClick={handleNext}
-              className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#211F1C] py-3 text-sm font-semibold text-[#F5F0E6]"
+              className="ww-btn-primary mt-3 flex w-full items-center justify-center gap-1.5 py-3 text-sm font-semibold"
             >
               {t("Επόμενο", "Next")}
               <ChevronRight size={16} />

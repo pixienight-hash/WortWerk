@@ -1,3 +1,4 @@
+import { Lightbulb } from "lucide-react";
 import { useAppLang } from "@/core/i18n";
 
 export interface HintBarProps {
@@ -10,8 +11,8 @@ export function HintBar({ show, text, onShow }: HintBarProps) {
   const { t } = useAppLang();
   if (show) {
     return (
-      <div className="ww-mono" style={{ fontSize: 14, color: "#8B7BC7", letterSpacing: 1, textAlign: "center" }}>
-        💡 {text}
+      <div className="ww-mono" style={{ fontSize: 14, color: "#784A10", letterSpacing: 1, textAlign: "center" }}>
+        {text}
       </div>
     );
   }
@@ -19,16 +20,10 @@ export function HintBar({ show, text, onShow }: HintBarProps) {
     <button
       type="button"
       onClick={onShow}
-      style={{
-        background: "none",
-        border: "1px dashed #D9CFEF",
-        color: "#8B7BC7",
-        borderRadius: 999,
-        padding: "6px 14px",
-        fontSize: 12.5,
-      }}
+      className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#9A6B2F]/45 bg-[#FCF9F2] px-3.5 py-2 text-[12.5px] font-semibold text-[#784A10] transition-colors hover:border-[#9A6B2F] hover:bg-[#F5EDDD]"
     >
-      {t("💡 Υπόδειξη (πρώτο γράμμα)", "💡 Hint (first letter)")}
+      <Lightbulb size={13} strokeWidth={2} aria-hidden="true" />
+      <span>{t("Υπόδειξη (πρώτο γράμμα)", "Hint (first letter)")}</span>
     </button>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { normalizeEntry, normalizedWord, classify, safeMerge, parseImport, fullBackup, restoreState, applyImport, reviewEntries, makeEvidence, mastery, isPreviouslyKnown, isMasteredThroughWortwerk, applyPreviouslyKnownSelection, updatePreviouslyKnownOnAnswer, PREVIOUSLY_KNOWN_STATUS, vocabProgressStats, todayAccuracy, isMasteredToday, todayWordProgress, todayBatchProgress, compareTyped, checkTyped, diagnoseTyped, weeklyXpTimeline, wordAssimilationTimestamp, learningRate30d, isB2Word, filterVocabByPracticeScope, findAllContextExamples, findContextExample, buildAllGamesQuestions, pickRandomTestWords, b2ProgressSummary, b2GoalProgress, homeProgressSummary, ALL_PRACTICE_GAMES, MAX_JSON_BYTES } from '@/lib/wortwerk-data';
+import { normalizeEntry, normalizedWord, classify, safeMerge, parseImport, fullBackup, restoreState, applyImport, reviewEntries, makeEvidence, mastery, isPreviouslyKnown, isMasteredThroughWortwerk, applyPreviouslyKnownSelection, updatePreviouslyKnownOnAnswer, PREVIOUSLY_KNOWN_STATUS, applyWordFamiliarity, wordAcquisitionStatus, computeOverallVocabProgress, vocabProgressStats, todayAccuracy, isMasteredToday, todayWordProgress, todayBatchProgress, compareTyped, checkTyped, diagnoseTyped, weeklyXpTimeline, wordAssimilationTimestamp, learningRate30d, isB2Word, filterVocabByPracticeScope, findAllContextExamples, findContextExample, buildAllGamesQuestions, pickRandomTestWords, b2ProgressSummary, b2GoalProgress, homeProgressSummary, ALL_PRACTICE_GAMES, MAX_JSON_BYTES } from '@/lib/wortwerk-data';
 import VOCAB_SEED from '@/data/vocab-seed.json';
 
 const word = () => normalizeEntry({ word: 'der Tisch', type: 'Nomen', meaning: { greek: ['τραπέζι'] }, learning: { timesSeen: 54, timesCorrect: 40, confidence: 4, nextReview: 123 }, fav: true, tags: ['custom'], dateAdded: '2026-01-01' });
@@ -811,5 +811,54 @@ describe('Context extraction & unified vocabProgressStats', () => {
     expect(stats.activeRecallAttempts).toBe(17);
     expect(stats.activeRecallExact).toBe(16);
     expect(stats.activeRecallAccuracy).toBe(Math.round((16 / 17) * 100));
+  });
+
+  it('classifies recognized and known (Τέλεια) words accurately and counts both in overall progress without granting WortWerk Mastered', () => {
+    const wUnknown = normalizeEntry({ id: 'b2-u', word: 'begründen', type: 'Verb', cefr: 'B2', meaning: { greek: ['αιτιολογώ'] } });
+    const wRecBase = normalizeEntry({ id: 'b2-r', word: 'auswirken', type: 'Verb', cefr: 'B2', meaning: { greek: ['επιδρώ'] } });
+    const wKnownBase = normalizeEntry({ id: 'b2-k', word: 'bewältigen', type: 'Verb', cefr: 'B2', meaning: { greek: ['ξεπερνώ'] } });
+    const wMastered = { ...positive(), id: 'b2-m', cefr: 'B2' };
+
+    const updated = applyWordFamiliarity(
+      applyWordFamiliarity([wUnknown, wRecBase, wKnownBase, wMastered], 'b2-r', 'recognized'),
+      'b2-k',
+      'perfect',
+    );
+    const [u, r, k, m] = updated;
+
+    expect(wordAcquisitionStatus(u!)).toBe('new');
+    expect(wordAcquisitionStatus(r!)).toBe('recognized');
+    expect(wordAcquisitionStatus(k!)).toBe('previously_known');
+    expect(wordAcquisitionStatus(m!)).toBe('mastered');
+
+    // Strict WortWerk mastery never granted automatically to recognized or known words
+    expect(isMasteredThroughWortwerk(r!)).toBe(false);
+    expect(isMasteredThroughWortwerk(k!)).toBe(false);
+    expect(isMasteredThroughWortwerk(m!)).toBe(true);
+
+    // Overall progress: 1 mastered + 1 known + 0.5 recognized = 2.5 / 4 = 63%
+    const overall = computeOverallVocabProgress(updated);
+    expect(overall.mastered).toBe(1);
+    expect(overall.known).toBe(1);
+    expect(overall.recognized).toBe(1);
+    expect(overall.covered).toBe(2);
+    expect(overall.pct).toBe(63);
+
+    const stats = vocabProgressStats(updated);
+    expect(stats.recognized).toBe(1);
+    expect(stats.previouslyKnown).toBe(1);
+    expect(stats.newCount).toBe(1);
+    expect(stats.overallProgressPct).toBe(63);
+
+    const b2 = b2ProgressSummary(updated);
+    expect(b2.recognized).toBe(1);
+    expect(b2.previouslyKnown).toBe(1);
+    expect(b2.stages.New).toBe(1); // Only wUnknown stays in New
+    expect(b2.covered).toBe(2);
+    expect(b2.overallProgressPct).toBe(63);
+    expect(b2.words.find((w) => w.id === 'b2-r')?.acquisitionState).toBe('recognized');
+    expect(b2.words.find((w) => w.id === 'b2-r')?.readinessPct).toBeGreaterThanOrEqual(50);
+    expect(b2.words.find((w) => w.id === 'b2-k')?.acquisitionState).toBe('previously_known');
+    expect(b2.words.find((w) => w.id === 'b2-k')?.readinessPct).toBe(100);
   });
 });

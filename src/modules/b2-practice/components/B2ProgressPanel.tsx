@@ -24,7 +24,7 @@ import { filterVocabByB2Category } from "../services/b2-categories";
 
 type HeroMetric = "readiness" | "assimilated" | "mastered";
 type AnalyticsTab = "games" | "daily7d" | "pos" | "tests";
-type StageFilter = "all" | "due" | B2StageKey;
+type StageFilter = "all" | "due" | "previously_known" | "recognized" | B2StageKey;
 type WordSort = "closest" | "weakest" | "az";
 
 export type B2TestLog = {
@@ -58,8 +58,8 @@ const STAGE_META: {
     labelEn: "Retained",
     shortEl: "Διατήρ.",
     shortEn: "Retain.",
-    color: "#3F8C5F",
-    bg: "rgba(63,140,95,0.14)",
+    color: "#2F5E45",
+    bg: "rgba(47,94,69,0.14)",
   },
   {
     key: "Provisionally mastered",
@@ -67,8 +67,8 @@ const STAGE_META: {
     labelEn: "Mastered",
     shortEl: "Κατάκτ.",
     shortEn: "Master.",
-    color: "#6FA96B",
-    bg: "rgba(111,169,107,0.16)",
+    color: "#587A4F",
+    bg: "rgba(88,122,79,0.15)",
   },
   {
     key: "Consolidating",
@@ -76,8 +76,8 @@ const STAGE_META: {
     labelEn: "Consolidating",
     shortEl: "Αφομ.",
     shortEn: "Consol.",
-    color: "#CB9146",
-    bg: "rgba(203,145,70,0.16)",
+    color: "#9A6B2F",
+    bg: "rgba(154,107,47,0.15)",
   },
   {
     key: "Learning",
@@ -85,8 +85,8 @@ const STAGE_META: {
     labelEn: "Learning",
     shortEl: "Εκμάθ.",
     shortEn: "Learn.",
-    color: "#4FA091",
-    bg: "rgba(79,160,145,0.16)",
+    color: "#2A4B6C",
+    bg: "rgba(42,75,108,0.14)",
   },
   {
     key: "New",
@@ -94,17 +94,17 @@ const STAGE_META: {
     labelEn: "New",
     shortEl: "Νέες",
     shortEn: "New",
-    color: "#A79F8E",
-    bg: "rgba(167,159,142,0.16)",
+    color: "#84776D",
+    bg: "rgba(132,119,109,0.14)",
   },
 ];
 
 const GAME_COLORS: Record<string, string> = {
-  flashcard: "#4FA091",
-  mc: "#C1543C",
-  fill: "#8B7BC7",
-  context: "#3F8C5F",
-  recall: "#CB9146",
+  flashcard: "#2F5E45",
+  mc: "#6E242B",
+  fill: "#2A4B6C",
+  context: "#587A4F",
+  recall: "#9A6B2F",
 };
 
 const GAME_LABELS_EN: Record<string, string> = {
@@ -207,7 +207,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
         pct,
         primary: `${summary.mastered} / ${total}`,
         subtitle: t("Πλήρως τεκμηριωμένες B2 λέξεις", "Fully verified B2 words"),
-        color: "#6FA96B",
+        color: "#7BAE8B",
       };
     }
     if (heroMetric === "assimilated") {
@@ -216,14 +216,20 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
         pct,
         primary: `${summary.assimilated} / ${total}`,
         subtitle: t("B2 λέξεις με 3+ ακριβείς ανακλήσεις", "B2 words with 3+ accurate recalls"),
-        color: "#CB9146",
+        color: "#D8B780",
       };
     }
     return {
-      pct: summary.avgReadinessPct,
-      primary: t(`${summary.started} / ${total} ενεργές`, `${summary.started} / ${total} active`),
-      subtitle: t("Μέσος δείκτης ετοιμότητας τεκμηρίωσης B2", "Average B2 mastery readiness score"),
-      color: "#4FA091",
+      pct: summary.overallProgressPct,
+      primary: t(
+        `${summary.covered} / ${total} γνωστές & κατακτημένες`,
+        `${summary.covered} / ${total} known & mastered`,
+      ),
+      subtitle: t(
+        `${summary.recognized} αναγνωρίζω · ${summary.started} σε εξέλιξη · ετοιμ. ${summary.avgReadinessPct}%`,
+        `${summary.recognized} recognized · ${summary.started} in progress · readiness ${summary.avgReadinessPct}%`,
+      ),
+      color: "#D8B780",
     };
   }, [heroMetric, summary, t]);
 
@@ -248,7 +254,24 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
     const q = normalizedWord(search);
     const list = summary.words.filter((item) => {
       if (stageFilter === "due" && !item.due) return false;
-      if (stageFilter !== "all" && stageFilter !== "due" && item.level !== stageFilter) {
+      if (stageFilter === "recognized" && item.acquisitionState !== "recognized") return false;
+      if (
+        stageFilter === "previously_known" &&
+        item.acquisitionState !== "previously_known" &&
+        item.acquisitionState !== "acquired"
+      ) {
+        return false;
+      }
+      if (
+        stageFilter !== "all" &&
+        stageFilter !== "due" &&
+        stageFilter !== "recognized" &&
+        stageFilter !== "previously_known" &&
+        (item.acquisitionState === "recognized" ||
+          item.acquisitionState === "previously_known" ||
+          item.acquisitionState === "acquired" ||
+          item.level !== stageFilter)
+      ) {
         return false;
       }
       if (posFilter !== "all" && item.type !== posFilter) return false;
@@ -290,7 +313,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
   const categorySelector =
     categories.length > 0 ? (
       <div className="ww-tag-card p-3.5">
-        <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#246E62]">
+        <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#6E242B]">
           <FolderOpen size={13} aria-hidden="true" />
           <span className="ww-mono">{t("Κατηγορία B2", "B2 Category")}</span>
         </div>
@@ -306,11 +329,11 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
               setSelectedCategoryId(null);
               setShowAllWords(false);
             }}
-            className="rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors"
+            className="rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors"
             style={{
-              borderColor: selectedCategoryId === null ? "#211F1C" : "#D9D0BE",
-              background: selectedCategoryId === null ? "#211F1C" : "#FAF7F0",
-              color: selectedCategoryId === null ? "#F5F0E6" : "#4A453D",
+              borderColor: selectedCategoryId === null ? "#6E242B" : "#DDD3C1",
+              background: selectedCategoryId === null ? "#6E242B" : "#F3ECE0",
+              color: selectedCategoryId === null ? "#FAF5EB" : "#3D3530",
             }}
           >
             {t("Όλες οι B2", "All B2")} ({allB2Count})
@@ -329,9 +352,9 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                 }}
                 className="rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors"
                 style={{
-                  borderColor: active ? "#246E62" : "#D9D0BE",
-                  background: active ? "#246E62" : "#FAF7F0",
-                  color: active ? "#FFFFFF" : "#211F1C",
+                  borderColor: active ? "#6E242B" : "#DDD3C1",
+                  background: active ? "#6E242B" : "#F3ECE0",
+                  color: active ? "#FAF5EB" : "#211B18",
                 }}
               >
                 {cat.name} ({count})
@@ -347,7 +370,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
       <div className="flex flex-col gap-3">
         {categorySelector}
         <div className="ww-tag-card ww-pop p-5 text-center">
-          <div className="ww-display text-lg font-semibold text-[#211F1C]">
+          <div className="ww-display text-lg font-semibold text-[#211B18]">
             {activeCategory
               ? t(
                   `Η κατηγορία «${activeCategory.name}» δεν έχει λέξεις`,
@@ -355,7 +378,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                 )
               : t("Δεν υπάρχουν ενεργές λέξεις B2", "No active B2 words")}
           </div>
-          <p className="mt-1 text-xs text-[#8B8680]">
+          <p className="mt-1 text-xs text-[#5C5149]">
             {activeCategory
               ? t(
                   "Εισήγαγε JSON ή ανάθεσε λέξεις σε αυτή την κατηγορία για να παρακολουθείς την πρόοδό της ανεξάρτητα.",
@@ -376,17 +399,17 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
   return (
     <div className="flex flex-col gap-4">
       {categorySelector}
-      <div className="ww-hero-card ww-pop p-5 text-[#F5F0E6]">
+      <div className="ww-hero-card ww-pop p-5 text-[#FAF5EB]">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-[#A7E3D7]">
-            <Target size={15} />
+          <div className="flex items-center gap-1.5 text-[#D8B780]">
+            <Target size={15} strokeWidth={1.9} />
             <span className="ww-mono text-[11px] uppercase tracking-wider">
               {activeCategory
                 ? `${t("Πρόοδος B2", "B2 Progress")} · ${activeCategory.name}`
                 : t("Πρόοδος B2 · Live Evidence", "B2 Progress · Live Evidence")}
             </span>
           </div>
-          <span className="ww-mono rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-[#F5F0E6]">
+          <span className="ww-mono rounded-lg border border-[#D8B780]/28 bg-[#2E1115]/55 px-2.5 py-0.5 text-[11px] text-[#E8CB97]">
             {summary.total} {t("λέξεις", "words")}
           </span>
         </div>
@@ -399,7 +422,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                 cy={ringSize / 2}
                 r={radius}
                 fill="none"
-                stroke="rgba(245,240,230,0.14)"
+                stroke="rgba(250,245,235,0.16)"
                 strokeWidth={strokeWidth}
               />
               <circle
@@ -417,22 +440,22 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span
-                className="ww-display ww-mono text-2xl font-bold leading-none text-[#F5F0E6]"
+                className="ww-display ww-mono text-2xl font-bold leading-none text-[#FAF5EB]"
                 style={{ fontVariantNumeric: "tabular-nums" }}
               >
                 {heroStats.pct}%
               </span>
-              <span className="mt-1 text-[10px] text-[#F5F0E6]/65">B2</span>
+              <span className="mt-1 text-[10px] text-[#E8DFCF]">B2</span>
             </div>
           </div>
 
           <div className="min-w-0 flex-1">
-            <div className="ww-display text-xl font-bold leading-tight text-[#F5F0E6]">{heroStats.primary}</div>
-            <div className="mt-1 text-xs leading-snug text-[#F5F0E6]/72">{heroStats.subtitle}</div>
+            <div className="ww-display text-xl font-bold leading-tight text-[#FAF5EB]">{heroStats.primary}</div>
+            <div className="mt-1 text-xs leading-snug text-[#E8DFCF]">{heroStats.subtitle}</div>
             <div
               role="group"
               aria-label={t("Κριτήριο δείκτη B2", "B2 indicator metric")}
-              className="mt-3 grid grid-cols-3 gap-1 rounded-lg bg-white/10 p-1"
+              className="mt-3 grid grid-cols-3 gap-1 rounded-xl border border-[#D8B780]/22 bg-[#2E1115]/55 p-1"
             >
               {(
                 [
@@ -448,10 +471,10 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                     type="button"
                     aria-pressed={active}
                     onClick={() => setHeroMetric(opt.id)}
-                    className="rounded-md px-1.5 py-1 text-[11px] font-semibold transition-colors"
+                    className="rounded-lg px-1.5 py-1 text-[11px] font-semibold transition-colors"
                     style={{
-                      background: active ? "#F5F0E6" : "transparent",
-                      color: active ? "#211F1C" : "rgba(245,240,230,0.78)",
+                      background: active ? "#FAF5EB" : "transparent",
+                      color: active ? "#211B18" : "#E8DFCF",
                     }}
                   >
                     {opt.label}
@@ -462,26 +485,26 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-4 gap-2 border-t border-white/10 pt-3.5 text-center">
+        <div className="mt-4 grid grid-cols-4 gap-2 border-t border-[#D8B780]/18 pt-3.5 text-center">
           <div>
-            <div className="ww-mono text-sm font-bold text-[#A7E3D7]">
+            <div className="ww-mono text-sm font-bold text-[#A7D4BC]">
               {summary.scoredAttempts > 0 ? `${summary.evidenceAccuracy}%` : "—"}
             </div>
-            <div className="text-[10px] text-[#F5F0E6]/65">{t("Συν. ακρίβεια", "Accuracy")}</div>
+            <div className="text-[10px] text-[#E8DFCF]">{t("Συν. ακρίβεια", "Accuracy")}</div>
           </div>
           <div>
-            <div className="ww-mono text-sm font-bold text-[#E5C17B]">
+            <div className="ww-mono text-sm font-bold text-[#E8CB97]">
               {summary.activeRecallAttempts > 0 ? `${summary.activeRecallAccuracy}%` : "—"}
             </div>
-            <div className="text-[10px] text-[#F5F0E6]/65">{t("Ενεργή ανάκλ.", "Active recall")}</div>
+            <div className="text-[10px] text-[#E8DFCF]">{t("Ενεργή ανάκλ.", "Active recall")}</div>
           </div>
           <div>
-            <div className="ww-mono text-sm font-bold text-[#F2D9A0]">{summary.due}</div>
-            <div className="text-[10px] text-[#F5F0E6]/65">{t("Οφείλονται", "Due")}</div>
+            <div className="ww-mono text-sm font-bold text-[#F0D5A0]">{summary.due}</div>
+            <div className="text-[10px] text-[#E8DFCF]">{t("Οφείλονται", "Due")}</div>
           </div>
           <div>
-            <div className="ww-mono text-sm font-bold text-[#F5F0E6]">{summary.typedVerified}</div>
-            <div className="text-[10px] text-[#F5F0E6]/65">{t("Γραφή Recall", "Typed recall")}</div>
+            <div className="ww-mono text-sm font-bold text-[#FAF5EB]">{summary.typedVerified}</div>
+            <div className="text-[10px] text-[#E8DFCF]">{t("Γραφή Recall", "Typed recall")}</div>
           </div>
         </div>
 
@@ -489,11 +512,11 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
           <button
             type="button"
             onClick={onStartB2Practice}
-            className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#F5F0E6] py-3 text-sm font-bold text-[#211F1C] transition-opacity hover:opacity-95"
+            className="mt-4 flex min-h-[46px] w-full items-center justify-center gap-1.5 rounded-xl border border-[#D8B780]/55 bg-[#FAF5EB] py-3 text-sm font-bold text-[#211B18] shadow-[0_6px_18px_rgba(33,18,20,0.22)] transition-all hover:bg-[#EFE5D3] active:scale-[0.99]"
           >
-            <Sparkles size={15} />
+            <Sparkles size={15} className="text-[#6E242B]" />
             {t("Εξάσκηση & Τεστ μόνο B2", "B2-Only Practice & Test")}
-            <ChevronRight size={15} />
+            <ChevronRight size={15} className="text-[#6E242B]" />
           </button>
         )}
       </div>
@@ -502,10 +525,10 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
         <div className="ww-tag-hole" />
         <div className="flex items-center justify-between gap-2">
           <div>
-            <div className="text-sm font-bold text-[#211F1C]">
+            <div className="text-sm font-bold text-[#211B18]">
               {t("Στάδια κατάκτησης B2", "B2 Mastery Stages")}
             </div>
-            <div className="text-[11px] text-[#8B8680]">
+            <div className="text-[11px] text-[#5C5149]">
               {t(
                 "Πάτησε ένα στάδιο για δυναμικό φιλτράρισμα των B2 λέξεων",
                 "Tap a stage to filter B2 words dynamically",
@@ -516,14 +539,14 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
             <button
               type="button"
               onClick={() => setStageFilter("all")}
-              className="text-[11px] font-semibold text-[#4FA091] underline"
+              className="text-[11px] font-semibold text-[#6E242B] underline"
             >
               {t("Όλα", "All")}
             </button>
           )}
         </div>
 
-        <div className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-[#ECE4D3]">
+        <div className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-[#EAE2D3]">
           {STAGE_META.map((st) => {
             const count = summary.stages[st.key] || 0;
             const widthPct = summary.total > 0 ? (count / summary.total) * 100 : 0;
@@ -536,6 +559,26 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
               />
             );
           })}
+          {(summary.previouslyKnown + summary.acquired) > 0 && summary.total > 0 && (
+            <div
+              title={`${t("Γνωστές", "Known")}: ${summary.previouslyKnown + summary.acquired}`}
+              style={{
+                width: `${((summary.previouslyKnown + summary.acquired) / summary.total) * 100}%`,
+                background: "#6E242B",
+                transition: "width 350ms ease",
+              }}
+            />
+          )}
+          {summary.recognized > 0 && summary.total > 0 && (
+            <div
+              title={`${t("Αναγνωρίζω", "Recognized")}: ${summary.recognized}`}
+              style={{
+                width: `${(summary.recognized / summary.total) * 100}%`,
+                background: "#B89352",
+                transition: "width 350ms ease",
+              }}
+            />
+          )}
         </div>
 
         <div className="mt-3 grid grid-cols-5 gap-1.5">
@@ -553,24 +596,59 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                 }}
                 className="rounded-lg px-1 py-2 text-center transition-all"
                 style={{
-                  border: active ? `1.5px solid ${st.color}` : "1px solid #ECE4D3",
-                  background: active ? st.bg : "#FAF7F0",
+                  border: active ? `1.5px solid ${st.color}` : "1px solid #DDD3C1",
+                  background: active ? st.bg : "#F3ECE0",
                 }}
               >
-                <div className="ww-mono text-sm font-bold" style={{ color: count > 0 ? st.color : "#A79F8E" }}>
+                <div className="ww-mono text-sm font-bold" style={{ color: count > 0 ? st.color : "#84776D" }}>
                   {count}
                 </div>
-                <div className="mt-0.5 truncate text-[10px] font-medium text-[#4A453D]">
+                <div className="mt-0.5 truncate text-[10px] font-medium text-[#3D3530]">
                   {lang === "en" ? st.shortEn : st.shortEl}
                 </div>
               </button>
             );
           })}
         </div>
-        {summary.previouslyKnown > 0 && (
-          <div className="mt-2.5 flex items-center justify-between border-t border-[#ECE4D3] pt-2 text-[11px] text-[#6B655B]">
-            <span>{t("Γνωρίζω ήδη (εκτός κατάκτησης WortWerk)", "Already know (excluded from WortWerk mastery)")}</span>
-            <strong className="ww-mono text-[#2D6E62]">{summary.previouslyKnown}</strong>
+
+        {(summary.previouslyKnown + summary.acquired > 0 || summary.recognized > 0) && (
+          <div className="mt-2 grid grid-cols-2 gap-1.5 border-t border-[#DDD3C1] pt-2.5">
+            <button
+              type="button"
+              aria-pressed={stageFilter === "previously_known"}
+              onClick={() => {
+                setStageFilter(stageFilter === "previously_known" ? "all" : "previously_known");
+                setShowAllWords(false);
+              }}
+              className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-all"
+              style={{
+                border: stageFilter === "previously_known" ? "1.5px solid #6E242B" : "1px solid #DDD3C1",
+                background: stageFilter === "previously_known" ? "rgba(110, 36, 43, 0.11)" : "#F3ECE0",
+                color: "#3D3530",
+              }}
+            >
+              <span>{t("Γνωρίζω ήδη / Τέλεια", "Known / Perfect")}</span>
+              <strong className="ww-mono text-[#6E242B]">
+                {summary.previouslyKnown + summary.acquired}
+              </strong>
+            </button>
+            <button
+              type="button"
+              aria-pressed={stageFilter === "recognized"}
+              onClick={() => {
+                setStageFilter(stageFilter === "recognized" ? "all" : "recognized");
+                setShowAllWords(false);
+              }}
+              className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-all"
+              style={{
+                border: stageFilter === "recognized" ? "1.5px solid #8A6128" : "1px solid #DDD3C1",
+                background: stageFilter === "recognized" ? "rgba(184, 147, 82, 0.22)" : "#F3ECE0",
+                color: "#3D3530",
+              }}
+            >
+              <span>{t("Αναγνωρίζω", "Recognized")}</span>
+              <strong className="ww-mono text-[#784A10]">{summary.recognized}</strong>
+            </button>
           </div>
         )}
       </div>
@@ -580,7 +658,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
         <div
           role="group"
           aria-label={t("Δυναμική ανάλυση B2", "B2 live analytics")}
-          className="grid grid-cols-4 gap-1 rounded-xl border border-[#ECE4D3] bg-[#FAF7F0] p-1"
+          className="grid grid-cols-4 gap-1 rounded-xl border border-[#DDD3C1] bg-[#EAE2D3] p-1"
         >
           {(
             [
@@ -599,10 +677,10 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                 onClick={() => setAnalyticsTab(tab.id)}
                 className="rounded-lg py-1.5 text-[11.5px] transition-all"
                 style={{
-                  background: active ? "#FFFFFF" : "transparent",
-                  color: active ? "#211F1C" : "#8B8680",
+                  background: active ? "#FCF9F2" : "transparent",
+                  color: active ? "#6E242B" : "#5C5149",
                   fontWeight: active ? 700 : 500,
-                  boxShadow: active ? "0 1px 3px rgba(33,31,28,0.08)" : "none",
+                  boxShadow: active ? "0 1px 3px rgba(33,27,24,0.08)" : "none",
                 }}
               >
                 {tab.label}
@@ -614,17 +692,17 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
         {analyticsTab === "games" && (
           <div className="mt-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="text-xs font-semibold text-[#211F1C]">
+              <div className="text-xs font-semibold text-[#211B18]">
                 {t("Επίδοση B2 ανά παιχνίδι", "B2 performance by game")}
               </div>
-              <div className="flex gap-1 rounded-lg bg-[#FAF7F0] p-0.5 text-[10.5px]">
+              <div className="flex gap-1 rounded-lg bg-[#EAE2D3] p-0.5 text-[10.5px]">
                 <button
                   type="button"
                   onClick={() => setGameMetricMode("accuracy")}
                   className="rounded-md px-2 py-0.5 font-semibold"
                   style={{
-                    background: gameMetricMode === "accuracy" ? "#211F1C" : "transparent",
-                    color: gameMetricMode === "accuracy" ? "#F5F0E6" : "#8B8680",
+                    background: gameMetricMode === "accuracy" ? "#6E242B" : "transparent",
+                    color: gameMetricMode === "accuracy" ? "#FAF5EB" : "#5C5149",
                   }}
                 >
                   %
@@ -634,8 +712,8 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                   onClick={() => setGameMetricMode("attempts")}
                   className="rounded-md px-2 py-0.5 font-semibold"
                   style={{
-                    background: gameMetricMode === "attempts" ? "#211F1C" : "transparent",
-                    color: gameMetricMode === "attempts" ? "#F5F0E6" : "#8B8680",
+                    background: gameMetricMode === "attempts" ? "#6E242B" : "transparent",
+                    color: gameMetricMode === "attempts" ? "#FAF5EB" : "#5C5149",
                   }}
                 >
                   {t("Προσπ.", "Tries")}
@@ -644,7 +722,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
             </div>
 
             {summary.evidenceAttempts === 0 ? (
-              <div className="py-8 text-center text-xs text-[#8B8680]">
+              <div className="py-8 text-center text-xs text-[#5C5149]">
                 {t(
                   "Δεν υπάρχουν ακόμα καταγεγραμμένες B2 προσπάθειες. Ξεκίνα μια εξάσκηση ή τεστ B2!",
                   "No B2 attempts logged yet. Start a B2 practice or test!",
@@ -655,30 +733,30 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                 <div className="mt-2 h-[155px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={localizedByGame} margin={{ top: 8, right: 6, left: -22, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#ECE4D3" vertical={false} />
-                      <XAxis dataKey="displayLabel" tick={{ fill: "#6B655B", fontSize: 10 }} axisLine={false} tickLine={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#EAE2D3" vertical={false} />
+                      <XAxis dataKey="displayLabel" tick={{ fill: "#5C5149", fontSize: 10 }} axisLine={false} tickLine={false} />
                       <YAxis
                         allowDecimals={false}
                         domain={gameMetricMode === "accuracy" ? [0, 100] : [0, "auto"]}
-                        tick={{ fill: "#A79F8E", fontSize: 10 }}
+                        tick={{ fill: "#84776D", fontSize: 10 }}
                         axisLine={false}
                         tickLine={false}
                       />
                       <Tooltip
-                        cursor={{ fill: "rgba(79,160,145,0.08)" }}
+                        cursor={{ fill: "rgba(110,36,43,0.06)" }}
                         content={({ active, payload }) => {
                           const pt = active && payload?.[0]?.payload;
                           if (!pt) return null;
                           return (
-                            <div className="rounded-lg border border-[#E8E0CE] bg-white px-2.5 py-2 text-xs shadow-sm">
-                              <div className="font-bold text-[#211F1C]">{pt.displayLabel}</div>
-                              <div className="mt-0.5 text-[#4A453D]">
+                            <div className="rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5 py-2 text-xs shadow-sm">
+                              <div className="font-bold text-[#211B18]">{pt.displayLabel}</div>
+                              <div className="mt-0.5 text-[#3D3530]">
                                 {pt.attempts > 0
                                   ? `${pt.correct}/${pt.attempts} (${pt.accuracy}%)`
                                   : t("Χωρίς προσπάθειες", "No attempts")}
                               </div>
                               {pt.isExposure && (
-                                <div className="text-[10.5px] text-[#8B8680]">
+                                <div className="text-[10.5px] text-[#5C5149]">
                                   {t(
                                     "Αυτοαξιολόγηση (δεν μετράει ως κατάκτηση)",
                                     "Self-rating (does not count toward mastery)",
@@ -691,7 +769,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                       />
                       <Bar dataKey={gameMetricMode} radius={[5, 5, 0, 0]} maxBarSize={28}>
                         {localizedByGame.map((g) => (
-                          <Cell key={g.mode} fill={g.attempts > 0 ? GAME_COLORS[g.mode] || "#4FA091" : "#E8E0CE"} />
+                          <Cell key={g.mode} fill={g.attempts > 0 ? GAME_COLORS[g.mode] || "#6E242B" : "#DDD3C1"} />
                         ))}
                       </Bar>
                     </BarChart>
@@ -699,15 +777,15 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                 </div>
 
                 {gameInsight && (
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#ECE4D3] pt-2 text-[11px] text-[#4A453D]">
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[#DDD3C1] pt-2 text-[11px] text-[#3D3530]">
                     <span>
                       {t("Δυνατότερο:", "Strongest:")}{" "}
-                      <strong className="text-[#3F8C5F]">{gameInsight.best.displayLabel}</strong> ({gameInsight.best.accuracy}%)
+                      <strong className="text-[#2F5E45]">{gameInsight.best.displayLabel}</strong> ({gameInsight.best.accuracy}%)
                     </span>
                     {gameInsight.weakest.mode !== gameInsight.best.mode && (
                       <span>
                         {t("Για ενίσχυση:", "Needs work:")}{" "}
-                        <strong className="text-[#C1543C]">{gameInsight.weakest.displayLabel}</strong> ({gameInsight.weakest.accuracy}%)
+                        <strong className="text-[#A63428]">{gameInsight.weakest.displayLabel}</strong> ({gameInsight.weakest.accuracy}%)
                       </span>
                     )}
                   </div>
@@ -720,10 +798,10 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
         {analyticsTab === "daily7d" && (
           <div className="mt-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="text-xs font-semibold text-[#211F1C]">
+              <div className="text-xs font-semibold text-[#211B18]">
                 {t("Δραστηριότητα B2 · Τελευταίες 7 ημέρες", "B2 Activity · Last 7 days")}
               </div>
-              <span className="ww-mono text-[11px] text-[#4FA091]">
+              <span className="ww-mono text-[11px] text-[#6E242B]">
                 {localizedDaily7d.reduce((s, d) => s + d.attempts, 0)} {t("προσπάθειες", "attempts")}
               </span>
             </div>
@@ -740,32 +818,32 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                 >
                   <defs>
                     <linearGradient id="wwB2DailyGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#4FA091" stopOpacity={0.28} />
-                      <stop offset="100%" stopColor="#4FA091" stopOpacity={0.02} />
+                      <stop offset="0%" stopColor="#6E242B" stopOpacity={0.28} />
+                      <stop offset="100%" stopColor="#6E242B" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ECE4D3" vertical={false} />
-                  <XAxis dataKey="displayDay" tick={{ fill: "#8B8680", fontSize: 10 }} axisLine={false} tickLine={false} />
-                  <YAxis yAxisId="att" allowDecimals={false} tick={{ fill: "#A79F8E", fontSize: 10 }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#EAE2D3" vertical={false} />
+                  <XAxis dataKey="displayDay" tick={{ fill: "#5C5149", fontSize: 10 }} axisLine={false} tickLine={false} />
+                  <YAxis yAxisId="att" allowDecimals={false} tick={{ fill: "#84776D", fontSize: 10 }} axisLine={false} tickLine={false} />
                   <YAxis yAxisId="acc" orientation="right" hide domain={[0, 100]} />
                   <Tooltip
                     content={({ active, payload }) => {
                       const pt = active && payload?.[0]?.payload;
                       if (!pt) return null;
                       return (
-                        <div className="rounded-lg border border-[#E8E0CE] bg-white px-2.5 py-2 text-xs shadow-sm">
-                          <div className="font-bold text-[#211F1C]">
+                        <div className="rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5 py-2 text-xs shadow-sm">
+                          <div className="font-bold text-[#211B18]">
                             {pt.displayDay}
                             {pt.isToday ? t(" · Σήμερα", " · Today") : ""}
                           </div>
-                          <div className="mt-0.5 font-semibold text-[#4FA091]">
+                          <div className="mt-0.5 font-semibold text-[#6E242B]">
                             {t(
                               `${pt.attempts} προσπάθειες (${pt.uniqueWords} B2 λέξεις)`,
                               `${pt.attempts} attempts (${pt.uniqueWords} B2 words)`,
                             )}
                           </div>
                           {pt.scored > 0 && (
-                            <div className="text-[11px] text-[#4A453D]">
+                            <div className="text-[11px] text-[#3D3530]">
                               {t("Ακρίβεια:", "Accuracy:")} {pt.accuracy}% ({pt.correct}/{pt.scored})
                             </div>
                           )}
@@ -773,7 +851,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                       );
                     }}
                   />
-                  <Area yAxisId="acc" type="monotone" dataKey="accuracy" stroke="#4FA091" strokeWidth={1.75} fill="url(#wwB2DailyGrad)" dot={false} />
+                  <Area yAxisId="acc" type="monotone" dataKey="accuracy" stroke="#6E242B" strokeWidth={1.75} fill="url(#wwB2DailyGrad)" dot={false} />
                   <Bar yAxisId="att" dataKey="attempts" radius={[4, 4, 0, 0]} maxBarSize={20}>
                     {localizedDaily7d.map((pt) => (
                       <Cell
@@ -781,10 +859,10 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                         cursor="pointer"
                         fill={
                           pt.attempts === 0
-                            ? "#ECE4D3"
+                            ? "#EAE2D3"
                             : activeDayPoint?.date === pt.date
-                              ? "#CB9146"
-                              : "#4FA091"
+                              ? "#9A6B2F"
+                              : "#6E242B"
                         }
                       />
                     ))}
@@ -803,21 +881,21 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                     onClick={() => setSelectedDay(pt.date)}
                     className="rounded-lg py-1 text-center text-[10px]"
                     style={{
-                      border: active ? "1px solid #4FA091" : "1px solid #ECE4D3",
-                      background: active ? "rgba(79,160,145,0.14)" : "#FAF7F0",
-                      color: active ? "#211F1C" : "#8B8680",
+                      border: active ? "1px solid #6E242B" : "1px solid #DDD3C1",
+                      background: active ? "rgba(110,36,43,0.10)" : "#F3ECE0",
+                      color: active ? "#211B18" : "#5C5149",
                       fontWeight: active ? 700 : 500,
                     }}
                   >
                     <div>{pt.isToday ? t("Σήμ.", "Tod.") : pt.displayDay.slice(0, 2)}</div>
-                    <div className="ww-mono text-[9.5px] text-[#4FA091]">{pt.attempts}</div>
+                    <div className="ww-mono text-[9.5px] text-[#6E242B]">{pt.attempts}</div>
                   </button>
                 );
               })}
             </div>
 
             {activeDayPoint && (
-              <div className="mt-2 flex items-center justify-between border-t border-[#ECE4D3] pt-2 text-[11.5px] text-[#4A453D]">
+              <div className="mt-2 flex items-center justify-between border-t border-[#DDD3C1] pt-2 text-[11.5px] text-[#3D3530]">
                 <span>
                   {activeDayPoint.displayDay}
                   {activeDayPoint.isToday ? t(" (Σήμερα)", " (Today)") : ""}
@@ -835,14 +913,14 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
         {analyticsTab === "pos" && (
           <div className="mt-3 flex flex-col gap-2.5">
             <div className="flex items-center justify-between">
-              <div className="text-xs font-semibold text-[#211F1C]">
+              <div className="text-xs font-semibold text-[#211B18]">
                 {t("B2 ανά γραμματικό είδος", "B2 by part of speech")}
               </div>
               {posFilter !== "all" && (
                 <button
                   type="button"
                   onClick={() => setPosFilter("all")}
-                  className="text-[11px] font-semibold text-[#4FA091] underline"
+                  className="text-[11px] font-semibold text-[#6E242B] underline"
                 >
                   {t("Καθαρισμός φίλτρου", "Clear filter")}
                 </button>
@@ -865,24 +943,24 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                   }}
                   className="w-full rounded-xl p-2.5 text-left transition-colors"
                   style={{
-                    border: active ? "1.5px solid #4FA091" : "1px solid #ECE4D3",
-                    background: active ? "rgba(79,160,145,0.08)" : "#FAF7F0",
+                    border: active ? "1.5px solid #6E242B" : "1px solid #DDD3C1",
+                    background: active ? "rgba(110,36,43,0.07)" : "#F3ECE0",
                   }}
                 >
                   <div className="flex items-baseline justify-between text-xs">
-                    <span className="font-semibold text-[#211F1C]">
-                      {posLabel} <span className="font-normal text-[#8B8680]">({row.type})</span>
+                    <span className="font-semibold text-[#211B18]">
+                      {posLabel} <span className="font-normal text-[#5C5149]">({row.type})</span>
                     </span>
-                    <span className="ww-mono text-[11px] font-semibold text-[#4FA091]">
+                    <span className="ww-mono text-[11px] font-semibold text-[#6E242B]">
                       {row.assimilated}/{row.total} ({row.pct}%)
                     </span>
                   </div>
-                  <div className="mt-1.5 flex h-2 w-full overflow-hidden rounded-full bg-[#ECE4D3]">
-                    <div style={{ width: `${mastPct}%`, background: "#6FA96B", transition: "width 350ms ease" }} />
-                    <div style={{ width: `${assimPct}%`, background: "#CB9146", transition: "width 350ms ease" }} />
-                    <div style={{ width: `${startPct}%`, background: "#4FA091", opacity: 0.7, transition: "width 350ms ease" }} />
+                  <div className="mt-1.5 flex h-2 w-full overflow-hidden rounded-full bg-[#EAE2D3]">
+                    <div style={{ width: `${mastPct}%`, background: "#2F5E45", transition: "width 350ms ease" }} />
+                    <div style={{ width: `${assimPct}%`, background: "#9A6B2F", transition: "width 350ms ease" }} />
+                    <div style={{ width: `${startPct}%`, background: "#2A4B6C", opacity: 0.8, transition: "width 350ms ease" }} />
                   </div>
-                  <div className="mt-1 text-[10.5px] text-[#8B8680]">
+                  <div className="mt-1 text-[10.5px] text-[#5C5149]">
                     {t(
                       `${row.mastered} κατακτημένες · ${row.assimilated} αφομοιωμένες · ${row.remaining} νέες`,
                       `${row.mastered} mastered · ${row.assimilated} assimilated · ${row.remaining} new`,
@@ -898,10 +976,10 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
           <div className="mt-3">
             {b2Tests.length === 0 ? (
               <div className="py-6 text-center">
-                <div className="text-xs font-semibold text-[#211F1C]">
+                <div className="text-xs font-semibold text-[#211B18]">
                   {t("Δεν υπάρχει ακόμα ιστορικό τεστ B2", "No B2 test history yet")}
                 </div>
-                <p className="mt-1 text-[11.5px] text-[#8B8680]">
+                <p className="mt-1 text-[11.5px] text-[#5C5149]">
                   {t(
                     "Ολοκλήρωσε ένα τεστ B2 (όλα τα παιχνίδια, 20 τυχαίες λέξεις) για να δεις την εξέλιξη βαθμολογίας.",
                     "Complete a B2 test (all games, 20 random words) to see your score trend.",
@@ -911,7 +989,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                   <button
                     type="button"
                     onClick={onStartB2Practice}
-                    className="mt-3 rounded-full bg-[#4FA091] px-4 py-2 text-xs font-bold text-white"
+                    className="ww-btn-primary mt-3 px-4 py-2 text-xs font-bold"
                   >
                     {t("Μετάβαση στο Τεστ B2", "Go to B2 Test")}
                   </button>
@@ -920,11 +998,11 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
             ) : (
               <>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="flex items-center gap-1 font-semibold text-[#211F1C]">
-                    <TrendingUp size={14} color="#4FA091" />
+                  <span className="flex items-center gap-1 font-semibold text-[#211B18]">
+                    <TrendingUp size={14} color="#6E242B" />
                     {t(`Εξέλιξη Τεστ B2 (${b2Tests.length})`, `B2 Test Trend (${b2Tests.length})`)}
                   </span>
-                  <span className="ww-mono text-[11px] font-semibold text-[#4FA091]">
+                  <span className="ww-mono text-[11px] font-semibold text-[#6E242B]">
                     {t("Καλύτερο:", "Best:")} {Math.max(...b2Tests.map((x) => x.pct))}%
                   </span>
                 </div>
@@ -933,23 +1011,23 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                     <AreaChart data={b2Tests} margin={{ top: 8, right: 8, left: -24, bottom: 0 }}>
                       <defs>
                         <linearGradient id="wwB2TestGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#4FA091" stopOpacity={0.32} />
-                          <stop offset="100%" stopColor="#4FA091" stopOpacity={0.02} />
+                          <stop offset="0%" stopColor="#6E242B" stopOpacity={0.30} />
+                          <stop offset="100%" stopColor="#6E242B" stopOpacity={0.02} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#ECE4D3" vertical={false} />
-                      <XAxis dataKey="label" tick={{ fill: "#8B8680", fontSize: 10 }} axisLine={false} tickLine={false} />
-                      <YAxis domain={[0, 100]} tick={{ fill: "#A79F8E", fontSize: 10 }} axisLine={false} tickLine={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#EAE2D3" vertical={false} />
+                      <XAxis dataKey="label" tick={{ fill: "#5C5149", fontSize: 10 }} axisLine={false} tickLine={false} />
+                      <YAxis domain={[0, 100]} tick={{ fill: "#84776D", fontSize: 10 }} axisLine={false} tickLine={false} />
                       <Tooltip
                         content={({ active, payload }) => {
                           const pt = active && payload?.[0]?.payload;
                           if (!pt) return null;
                           return (
-                            <div className="rounded-lg border border-[#E8E0CE] bg-white px-2.5 py-2 text-xs shadow-sm">
-                              <div className="font-bold text-[#211F1C]">
+                            <div className="rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5 py-2 text-xs shadow-sm">
+                              <div className="font-bold text-[#211B18]">
                                 {t(`Τεστ B2 #${pt.idx}`, `B2 Test #${pt.idx}`)} ({pt.date})
                               </div>
-                              <div className="mt-0.5 font-bold text-[#4FA091]">
+                              <div className="mt-0.5 font-bold text-[#6E242B]">
                                 {pt.pct}% ({pt.exact}+{pt.near}/{pt.total})
                               </div>
                             </div>
@@ -959,26 +1037,26 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                       <Area
                         type="monotone"
                         dataKey="pct"
-                        stroke="#4FA091"
+                        stroke="#6E242B"
                         strokeWidth={2.5}
                         fill="url(#wwB2TestGrad)"
-                        dot={{ r: 3.5, fill: "#FFFFFF", stroke: "#4FA091", strokeWidth: 2 }}
+                        dot={{ r: 3.5, fill: "#FCF9F2", stroke: "#6E242B", strokeWidth: 2 }}
                       />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
-                <div className="mt-2 divide-y divide-[#ECE4D3] border-t border-[#ECE4D3]">
+                <div className="mt-2 divide-y divide-[#EAE2D3] border-t border-[#DDD3C1]">
                   {b2Tests
                     .slice(-4)
                     .reverse()
                     .map((x) => (
                       <div key={`${x.date}-${x.idx}`} className="flex items-center justify-between py-1.5 text-xs">
-                        <span className="text-[#8B8680]">
+                        <span className="text-[#5C5149]">
                           {x.date} · {t(`Τεστ #${x.idx}`, `Test #${x.idx}`)}
                         </span>
                         <span>
-                          <strong className="text-[#211F1C]">{x.pct}%</strong>{" "}
-                          <span className="text-[#A79F8E]">
+                          <strong className="text-[#211B18]">{x.pct}%</strong>{" "}
+                          <span className="text-[#84776D]">
                             ({x.exact}+{x.near}/{x.total})
                           </span>
                         </span>
@@ -995,10 +1073,10 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
         <div className="ww-tag-hole" />
         <div className="flex items-center justify-between gap-2">
           <div>
-            <div className="text-sm font-bold text-[#211F1C]">
+            <div className="text-sm font-bold text-[#211B18]">
               {t("Λέξεις B2", "B2 Words")} ({filteredWords.length}/{summary.total})
             </div>
-            <div className="text-[11px] text-[#8B8680]">
+            <div className="text-[11px] text-[#5C5149]">
               {t("Πάτησε μια λέξη για πλήρη ανάλυση τεκμηρίωσης", "Tap a word for full evidence breakdown")}
             </div>
           </div>
@@ -1009,10 +1087,10 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
               setStageFilter(stageFilter === "due" ? "all" : "due");
               setShowAllWords(false);
             }}
-            className="rounded-full px-2.5 py-1 text-[11px] font-semibold"
+            className="rounded-xl px-3 py-1.5 text-[11px] font-semibold transition-colors"
             style={{
-              background: stageFilter === "due" ? "#C1543C" : "rgba(193,84,60,0.12)",
-              color: stageFilter === "due" ? "#FFFFFF" : "#C1543C",
+              background: stageFilter === "due" ? "#A63428" : "rgba(166,52,40,0.12)",
+              color: stageFilter === "due" ? "#FAF5EB" : "#A63428",
             }}
           >
             {t("Οφείλονται", "Due")} ({summary.due})
@@ -1021,7 +1099,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
 
         <div className="mt-3 flex gap-2">
           <div className="relative flex-1">
-            <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#A79F8E]" />
+            <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[#84776D]" />
             <input
               type="text"
               value={search}
@@ -1031,14 +1109,14 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
               }}
               aria-label={t("Αναζήτηση B2 λέξης", "Search B2 word")}
               placeholder={t("Αναζήτηση B2 λέξης...", "Search B2 word...")}
-              className="h-9 w-full rounded-lg border border-[#E8E0CE] bg-[#FAF7F0] pl-8 pr-2.5 text-xs text-[#211F1C] outline-none focus:border-[#4FA091]"
+              className="h-9 w-full rounded-lg border border-[#DDD3C1] bg-[#F3ECE0] pl-8 pr-2.5 text-xs text-[#211B18] outline-none focus:border-[#6E242B]"
             />
           </div>
           <select
             aria-label={t("Ταξινόμηση B2 λέξεων", "Sort B2 words")}
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as WordSort)}
-            className="h-9 rounded-lg border border-[#E8E0CE] bg-[#FAF7F0] px-2 text-xs text-[#211F1C] outline-none"
+            className="h-9 rounded-lg border border-[#DDD3C1] bg-[#F3ECE0] px-2 text-xs text-[#211B18] outline-none"
           >
             <option value="closest">{t("Πιο κοντά", "Closest")}</option>
             <option value="weakest">{t("Ακρίβεια ↑", "Accuracy ↑")}</option>
@@ -1049,18 +1127,22 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
         {(stageFilter !== "all" || posFilter !== "all" || search) && (
           <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
             {stageFilter !== "all" && (
-              <span className="rounded-full bg-[#F5F0E6] px-2 py-0.5 text-[#4A453D]">
+              <span className="rounded-full bg-[#EAE2D3] px-2 py-0.5 text-[#3D3530]">
                 {t("Φίλτρο:", "Filter:")}{" "}
                 {stageFilter === "due"
                   ? t("Οφείλονται", "Due")
-                  : (() => {
-                      const st = STAGE_META.find((s) => s.key === stageFilter);
-                      return st ? (lang === "en" ? st.labelEn : st.labelEl) : stageFilter;
-                    })()}
+                  : stageFilter === "recognized"
+                    ? t("Αναγνωρίζω", "Recognized")
+                    : stageFilter === "previously_known"
+                      ? t("Γνωρίζω ήδη / Τέλεια", "Known / Perfect")
+                      : (() => {
+                          const st = STAGE_META.find((s) => s.key === stageFilter);
+                          return st ? (lang === "en" ? st.labelEn : st.labelEl) : stageFilter;
+                        })()}
               </span>
             )}
             {posFilter !== "all" && (
-              <span className="rounded-full bg-[#F5F0E6] px-2 py-0.5 text-[#4A453D]">
+              <span className="rounded-full bg-[#EAE2D3] px-2 py-0.5 text-[#3D3530]">
                 {t("Είδος:", "Type:")}{" "}
                 {activePosEntry ? (lang === "en" ? activePosEntry.en : activePosEntry.el) : posFilter}
               </span>
@@ -1072,22 +1154,35 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                 setPosFilter("all");
                 setSearch("");
               }}
-              className="font-semibold text-[#4FA091] underline"
+              className="font-semibold text-[#6E242B] underline"
             >
               {t("Επαναφορά", "Reset")}
             </button>
           </div>
         )}
 
-        <div className="mt-3 divide-y divide-[#F1EBDF]">
+        <div className="mt-3 divide-y divide-[#EAE2D3]">
           {visibleWords.length === 0 ? (
-            <div className="py-6 text-center text-xs text-[#8B8680]">
+            <div className="py-6 text-center text-xs text-[#5C5149]">
               {t("Καμία B2 λέξη δεν ταιριάζει με τα φίλτρα.", "No B2 words match these filters.")}
             </div>
           ) : (
             visibleWords.map((item) => {
               const isOpen = expandedId === item.id;
               const stageInfo = STAGE_META.find((s) => s.key === item.level) || STAGE_META[STAGE_META.length - 1]!;
+              const isKnownItem =
+                item.acquisitionState === "previously_known" || item.acquisitionState === "acquired";
+              const isRecognizedItem = item.acquisitionState === "recognized";
+              const badgeColor = isKnownItem
+                ? "#6E242B"
+                : isRecognizedItem
+                  ? "#784A10"
+                  : stageInfo.color;
+              const statusRightLabel = isKnownItem
+                ? t("Γνωστή", "Known")
+                : isRecognizedItem
+                  ? t("Αναγνωρ.", "Recog.")
+                  : `${item.criteriaMet}/${item.criteriaTotal}`;
               const meaningLine =
                 wordPrimaryMeanings(item.word, lang).join(", ") ||
                 (lang === "el" ? item.greek : "");
@@ -1101,32 +1196,32 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="truncate text-[13.5px] font-semibold text-[#211F1C]">{item.label}</span>
+                        <span className="truncate text-[13.5px] font-semibold text-[#211B18]">{item.label}</span>
                         {item.due && (
                           <span
                             title={t("Οφείλεται σήμερα", "Due today")}
-                            className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#C1543C]"
+                            className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#A63428]"
                           />
                         )}
                       </div>
-                      <div className="truncate text-[11.5px] text-[#8B8680]">
+                      <div className="truncate text-[11.5px] text-[#5C5149]">
                         {meaningLine} · {item.type}
                       </div>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2">
-                      <div className="w-20">
-                        <div className="flex items-center justify-between text-[10px]">
-                          <span style={{ color: stageInfo.color, fontWeight: 700 }}>
-                            {item.criteriaMet}/{item.criteriaTotal}
+                      <div className="w-24">
+                        <div className="flex items-center justify-between gap-1 text-[10px]">
+                          <span style={{ color: badgeColor, fontWeight: 700 }}>
+                            {statusRightLabel}
                           </span>
-                          <span className="ww-mono text-[#8B8680]">{item.readinessPct}%</span>
+                          <span className="ww-mono text-[#5C5149]">{item.readinessPct}%</span>
                         </div>
-                        <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-[#ECE4D3]">
+                        <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE2D3]">
                           <div
                             style={{
                               width: `${Math.max(item.readinessPct, item.attempts > 0 ? 6 : 0)}%`,
-                              background: stageInfo.color,
+                              background: badgeColor,
                               transition: "width 300ms ease",
                             }}
                             className="h-full rounded-full"
@@ -1134,9 +1229,9 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                         </div>
                       </div>
                       {isOpen ? (
-                        <ChevronUp size={15} className="text-[#8B8680]" />
+                        <ChevronUp size={15} className="text-[#84776D]" />
                       ) : (
-                        <ChevronDown size={15} className="text-[#8B8680]" />
+                        <ChevronDown size={15} className="text-[#84776D]" />
                       )}
                     </div>
                   </button>
@@ -1156,7 +1251,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
           <button
             type="button"
             onClick={() => setShowAllWords((v) => !v)}
-            className="mt-3 w-full rounded-lg border border-[#E8E0CE] bg-[#FAF7F0] py-2 text-xs font-semibold text-[#211F1C]"
+            className="mt-3 w-full rounded-lg border border-[#DDD3C1] bg-[#F3ECE0] py-2 text-xs font-semibold text-[#211B18] transition-colors hover:bg-[#EAE2D3]"
           >
             {showAllWords
               ? t("Εμφάνιση λιγότερων", "Show fewer")

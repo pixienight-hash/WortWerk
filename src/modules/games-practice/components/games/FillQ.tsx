@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { RotateCcw } from "lucide-react";
 import { useAppLang, wordPrimaryMeanings } from "@/core/i18n";
 import { Pill } from "@/core/ui";
 import { now } from "@/core/utils";
@@ -144,7 +143,7 @@ export function FillQ({ item, onAnswer, onRecord, onNext, testMode = false }: Fi
         onClick={() => {
           if (result) setFlipped((f) => !f);
         }}
-        className="ww-tag-card ww-pop"
+        className={`ww-tag-card ww-pop ${flipped ? "ww-vellum-back" : ""}`}
         style={{
           width: "100%",
           maxWidth: 340,
@@ -152,8 +151,6 @@ export function FillQ({ item, onAnswer, onRecord, onNext, testMode = false }: Fi
           boxSizing: "border-box",
           textAlign: "center",
           cursor: result ? "pointer" : "default",
-          background: flipped ? "#211F1C" : "#FFFFFF",
-          color: flipped ? "#F5F0E6" : "#211F1C",
         }}
       >
         <InfoButton
@@ -164,11 +161,11 @@ export function FillQ({ item, onAnswer, onRecord, onNext, testMode = false }: Fi
         />
         {!flipped ? (
           <div key="front" className="ww-flip">
-            <Pill color="#A83E28" bg="rgba(193,84,60,0.15)">
+            <Pill color="#6E242B" bg="rgba(110,36,43,0.10)">
               {w.cefr ? `${w.cefr} · ` : ""}
               {item.type === "context" ? t("Νέο συμφραζόμενο", "New context") : "Lückentext"}
             </Pill>
-            <div style={{ fontSize: 17, marginTop: 14, lineHeight: 1.6, color: "#211F1C" }}>
+            <div style={{ fontSize: 17, marginTop: 14, lineHeight: 1.6, color: "#211B18" }}>
               {parts[0]}
               {result ? (
                 <strong
@@ -181,15 +178,15 @@ export function FillQ({ item, onAnswer, onRecord, onNext, testMode = false }: Fi
                   {target}
                 </strong>
               ) : (
-                <span style={{ borderBottom: "2px solid #5E584F", padding: "0 4px", color: "#5E584F", fontWeight: 600 }}>
+                <span style={{ borderBottom: "2px solid #5C5149", padding: "0 4px", color: "#5C5149", fontWeight: 600 }}>
                   ____
                 </span>
               )}
               {parts.slice(1).join("____")}
             </div>
-            <div style={{ fontSize: 13, color: "#4A453D", marginTop: 8 }}>({meaningHint})</div>
+            <div style={{ fontSize: 13, color: "#3D3530", marginTop: 8 }}>({meaningHint})</div>
             {result && (
-              <div style={{ fontSize: 12, color: "#5E584F", marginTop: 8 }}>
+              <div style={{ fontSize: 12, color: "#5C5149", marginTop: 8 }}>
                 {t("Πάτησε την κάρτα για αναστροφή και πληροφορίες", "Tap card to flip for word info")}
               </div>
             )}
@@ -207,7 +204,7 @@ export function FillQ({ item, onAnswer, onRecord, onNext, testMode = false }: Fi
           value={articleValue}
           onChange={(e) => setArticleValue(e.target.value)}
           disabled={!!result}
-          className="border border-input bg-background text-foreground rounded-md p-2"
+          className="rounded-xl border border-[#DDD3C1] bg-[#FCF9F2] p-2.5 text-[#211B18]"
         >
           <option value="">{t("Άρθρο", "Article")}</option>
           <option>der</option>
@@ -231,8 +228,8 @@ export function FillQ({ item, onAnswer, onRecord, onNext, testMode = false }: Fi
             borderRadius: 12,
             fontWeight: 600,
             border: `1.5px solid ${typedBorder(result)}`,
-            background: "#FFFFFF",
-            color: "#211F1C",
+            background: "#FCF9F2",
+            color: "#211B18",
             fontSize: 17,
             outline: "none",
           }}
@@ -241,14 +238,7 @@ export function FillQ({ item, onAnswer, onRecord, onNext, testMode = false }: Fi
           <button
             type="button"
             onClick={submit}
-            style={{
-              padding: "0 18px",
-              borderRadius: 12,
-              background: "#CB9146",
-              border: "none",
-              color: "#211F1C",
-              fontWeight: 600,
-            }}
+            className="ww-btn-primary px-5 text-[14px] font-semibold"
           >
             OK
           </button>
@@ -257,46 +247,10 @@ export function FillQ({ item, onAnswer, onRecord, onNext, testMode = false }: Fi
       {result && <TypedFeedback result={result} answer={target} detail={detail} word={w} />}
       {result && (
         <button
-          type="button"
-          onClick={() => setFlipped((f) => !f)}
-          style={{
-            width: "100%",
-            maxWidth: 340,
-            padding: "10px 14px",
-            borderRadius: 12,
-            background: "#F5F0E6",
-            border: "1px solid #DFD5C0",
-            color: "#211F1C",
-            fontWeight: 600,
-            fontSize: 13,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 6,
-          }}
-        >
-          <RotateCcw size={14} />
-          {flipped
-            ? t("Επιστροφή στην ερώτηση", "Back to question")
-            : t("Αναστροφή κάρτας · Πληροφορίες λέξης", "Flip card · Word info")}
-        </button>
-      )}
-      {result && (
-        <button
           ref={continueRef}
           type="button"
           onClick={finish}
-          style={{
-            width: "100%",
-            maxWidth: 340,
-            padding: "14px 0",
-            borderRadius: 12,
-            background: "#211F1C",
-            border: "none",
-            color: "#F5F0E6",
-            fontWeight: 700,
-            fontSize: 14,
-          }}
+          className="ww-btn-primary w-full max-w-[340px] py-3.5 text-[14px] font-bold"
         >
           {t("Επόμενο", "Next")}
         </button>

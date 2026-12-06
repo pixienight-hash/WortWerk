@@ -5,11 +5,13 @@ import {
   MASTERY_MIN_CONTEXTS,
   MASTERY_MIN_SUCCESSES,
   canonicalContextKey,
+  computeOverallVocabProgress,
   isAcquired,
   isActiveRecallSuccess,
   isKnownOrAcquired,
   isPreviouslyKnown,
   isRecognitionSuccess,
+  isRecognizedWord,
   mastery,
 } from "@/modules/mastery-engine";
 
@@ -144,7 +146,7 @@ export function wordAssimilationTimestamp(
   let masteredAt: number | null = null;
   for (let i = 0; i < sorted.length; i++) {
     const e = sorted[i];
-    if (e.category !== "recall/production") continue;
+    if (!e || e.category === "unscored" || e.neutral || e.status === "synonym") continue;
     const ok = mastery({ ...word, evidence: sorted.slice(0, i + 1) }).mastered;
     if (ok && masteredAt === null) masteredAt = e.timestamp;
     else if (!ok) masteredAt = null;
@@ -239,12 +241,15 @@ export type VocabProgressStats = {
   total: number;
   previouslyKnown: number;
   acquired: number;
+  recognized: number;
   newCount: number;
   learning: number;
   consolidating: number;
   provisionallyMastered: number;
   retained: number;
   mastered: number;
+  covered: number;
+  overallProgressPct: number;
   typedVerified: number;
   due: number;
   overallScored: number;
@@ -258,6 +263,7 @@ export type VocabProgressStats = {
 export function vocabProgressStats(vocab: Word[] = [], nowTs = Date.now()): VocabProgressStats {
   let previouslyKnown = 0;
   let acquired = 0;
+  let recognized = 0;
   let newCount = 0;
   let learning = 0;
   let consolidating = 0;
@@ -280,6 +286,7 @@ export function vocabProgressStats(vocab: Word[] = [], nowTs = Date.now()): Voca
       if (m.level === "Retained") retained++;
       else if (m.level === "Provisionally mastered") provisionallyMastered++;
       else if (isAcquired(w)) acquired++;
+      else if (isRecognizedWord(w)) recognized++;
       else if (m.level === "Consolidating") consolidating++;
       else if (m.level === "Learning") learning++;
       else newCount++;
@@ -302,16 +309,20 @@ export function vocabProgressStats(vocab: Word[] = [], nowTs = Date.now()): Voca
     }
   }
 
+  const overall = computeOverallVocabProgress(vocab);
   return {
     total: Array.isArray(vocab) ? vocab.length : 0,
     previouslyKnown,
     acquired,
+    recognized,
     newCount,
     learning,
     consolidating,
     provisionallyMastered,
     retained,
     mastered: provisionallyMastered + retained,
+    covered: overall.covered,
+    overallProgressPct: overall.pct,
     typedVerified,
     due,
     overallScored,

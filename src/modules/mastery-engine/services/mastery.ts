@@ -12,6 +12,7 @@ import {
   MASTERY_MIN_SUCCESSES,
   MASTERY_RETAINED_DAYS,
   MASTERY_RETAINED_MAINTENANCE_DAYS,
+  MASTERY_RETENTION_CHECK_DAYS,
   MASTERY_RETENTION_TARGET_DAYS,
   MASTERY_TARGET_STEP_DAYS,
   TODAY_WORD_PASS_TARGET,
@@ -20,6 +21,7 @@ import {
   type MasteryReport,
   type MasteryScheduleStage,
   type MasteryScheduleState,
+  type OverallVocabProgress,
   type TodayWordStatus,
   type WordAcquisitionState,
   type WordHistorySummary,
@@ -29,13 +31,108 @@ import {
   dedupeEvidenceList,
   isAcquired,
   isActiveRecallSuccess,
+  isFlashcardSuccess,
   isKnownOrAcquired,
   isNonNeutralEvidence,
   isPreviouslyKnown,
   isRecognitionSuccess,
+  isRecognizedWord,
   makeEvidence,
   updatePreviouslyKnownOnAnswer,
 } from "@/modules/mastery-engine/services/evidence";
+
+interface TriadEvaluation {
+  flashcard: boolean;
+  mc: boolean;
+  typed: boolean;
+  everMastered: boolean;
+  mastered: boolean;
+  retained: boolean;
+  weakened: boolean;
+  masteredAt: number;
+  lastRetentionTs: number;
+  postMasteryChecks: number;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function evaluateTriadMastery(word: Word, sortedAll: any[]): TriadEvaluation {
+  let flashcard = false;
+  let mc = false;
+  let typed = false;
+  let everMastered = false;
+  let mastered = false;
+  let retained = false;
+  let weakened = false;
+  let masteredAt = 0;
+  let lastRetentionTs = 0;
+  let postMasteryChecks = 0;
+
+  for (const e of sortedAll) {
+    if (!e || e.category === "unscored" || e.neutral || e.status === "synonym") continue;
+    const isComplete = !!(e.contextId && e.prompt && e.answer !== "" && e.sessionId);
+
+    if (e.category === "recall/production" && e.correct === false) {
+      if (mastered) {
+        mastered = false;
+        retained = false;
+        weakened = true;
+        postMasteryChecks = 0;
+        lastRetentionTs = 0;
+      }
+      continue;
+    }
+
+    if (!isComplete) continue;
+
+    if (isFlashcardSuccess(e)) {
+      flashcard = true;
+    } else if (isRecognitionSuccess(e)) {
+      mc = true;
+    } else if (isActiveRecallSuccess(word, e)) {
+      if (mastered && !weakened) {
+        if (masteredAt > 0 && calendarDayDiff(masteredAt, e.timestamp) >= 1) {
+          postMasteryChecks += 1;
+          lastRetentionTs = e.timestamp;
+          if (
+            calendarDayDiff(masteredAt, e.timestamp) >= MASTERY_RETAINED_DAYS ||
+            (postMasteryChecks >= 2 && calendarDayDiff(masteredAt, e.timestamp) >= 14)
+          ) {
+            retained = true;
+          }
+        }
+      } else if (weakened) {
+        weakened = false;
+        mastered = true;
+        masteredAt = e.timestamp;
+        lastRetentionTs = e.timestamp;
+        postMasteryChecks = 0;
+        retained = false;
+      } else {
+        typed = true;
+      }
+    }
+
+    if (!mastered && !weakened && flashcard && mc && typed) {
+      mastered = true;
+      everMastered = true;
+      masteredAt = e.timestamp;
+      lastRetentionTs = e.timestamp;
+    }
+  }
+
+  return {
+    flashcard,
+    mc,
+    typed,
+    everMastered,
+    mastered,
+    retained,
+    weakened,
+    masteredAt,
+    lastRetentionTs,
+    postMasteryChecks,
+  };
+}
 
 export function mastery(word: Word): MasteryReport {
   const all = [...(word.evidence || [])]
@@ -145,7 +242,8 @@ export function mastery(word: Word): MasteryReport {
     completedChainEnd = Math.max(completedChainEnd, postFailureDated[postFailureDated.length - 1]!.timestamp);
   }
 
-  const failed = !!latestFailure && latestFailure.timestamp >= completedChainEnd;
+  const triadEval = evaluateTriadMastery(word, all);
+  const legacyFailed = !!latestFailure && latestFailure.timestamp >= completedChainEnd;
   const requirements = {
     contexts: contexts >= MASTERY_MIN_CONTEXTS,
     successes: successes >= MASTERY_MIN_SUCCESSES,
@@ -154,19 +252,24 @@ export function mastery(word: Word): MasteryReport {
     typed,
     novel,
     delayed: delayed >= MASTERY_DELAYED_WINDOWS.length || longGapFastMastered,
-    review: !failed,
+    review: triadEval.everMastered ? !triadEval.weakened : !legacyFailed,
   };
-  const mastered = Object.values(requirements).every(Boolean) || (longGapFastMastered && !failed);
+  const legacyMastered =
+    !triadEval.weakened &&
+    (Object.values(requirements).every(Boolean) || (longGapFastMastered && !legacyFailed));
+  const mastered = triadEval.mastered || legacyMastered;
+  const failed = triadEval.everMastered ? triadEval.weakened : legacyFailed;
   const masteryEarnedAt = Math.min(earliestPostFailureChainEnd, earliestLongGapEnd);
   const retentionAnchor = Number.isFinite(masteryEarnedAt) ? masteryEarnedAt : completedChainEnd;
-  const retained =
-    mastered &&
+  const legacyRetained =
+    legacyMastered &&
     retentionAnchor > 0 &&
     active.some(
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (e: any) => e.timestamp > retentionAnchor && calendarDayDiff(retentionAnchor, e.timestamp) >= MASTERY_RETAINED_DAYS,
     ) &&
-    !failed;
+    !legacyFailed;
+  const retained = mastered && (triadEval.retained || legacyRetained) && !failed;
   const consolidating =
     (activities >= MASTERY_MIN_ACTIVITIES && contexts >= MASTERY_MIN_CONTEXTS && active.length >= 1) ||
     (successes >= MASTERY_MIN_SUCCESSES && activeContexts >= MASTERY_MIN_CONTEXTS);
@@ -192,6 +295,13 @@ export function mastery(word: Word): MasteryReport {
     novel,
     failed,
     requirements,
+    triad: {
+      flashcard: triadEval.flashcard,
+      mc: triadEval.mc,
+      typed: triadEval.typed,
+      postMasteryChecks: triadEval.postMasteryChecks,
+      weakened: triadEval.weakened,
+    },
   };
 }
 
@@ -215,8 +325,53 @@ export function wordAcquisitionStatus(word: Word): WordAcquisitionState {
   }
   if (isAcquired(word)) return "acquired";
   if (isPreviouslyKnown(word)) return "previously_known";
+  if (isRecognizedWord(word)) return "recognized";
   if (hasWorkedOnWord(word)) return "learning";
   return "new";
+}
+
+/**
+ * Computes overall learner progress across a vocabulary slice:
+ * - WortWerk-mastered/retained and user-known ("previously_known"/"acquired") count 1.0
+ * - User-recognized ("recognized") counts 0.5 toward overall progress
+ */
+export function computeOverallVocabProgress(words: Word[]): OverallVocabProgress {
+  const list = Array.isArray(words) ? words : [];
+  const total = list.length;
+  let mastered = 0;
+  let known = 0;
+  let recognized = 0;
+  let learning = 0;
+  for (const w of list) {
+    const state = wordAcquisitionStatus(w);
+    if (state === "retained" || state === "mastered") {
+      mastered++;
+    } else if (state === "previously_known" || state === "acquired") {
+      known++;
+    } else if (state === "recognized") {
+      recognized++;
+    } else if (state === "learning") {
+      learning++;
+    }
+  }
+  const covered = mastered + known;
+  const effectivePoints = covered + recognized * 0.5;
+  const pct =
+    total === 0
+      ? 0
+      : effectivePoints > 0
+        ? Math.max(1, Math.min(100, Math.round((effectivePoints / total) * 100)))
+        : 0;
+  return {
+    total,
+    mastered,
+    known,
+    recognized,
+    learning,
+    covered,
+    effectivePoints,
+    pct,
+  };
 }
 
 /**
@@ -266,6 +421,58 @@ export function wordHistorySummary(word: Word): WordHistorySummary {
 
 export function masteryScheduleState(word: Word, nowTs = Date.now()): MasteryScheduleState {
   const m = mastery(word);
+  const all = [...(word?.evidence || [])]
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .filter((e: any) => e && typeof e.timestamp === "number" && Number.isFinite(e.timestamp))
+    .sort((a, b) => a.timestamp - b.timestamp);
+  const triadEval = evaluateTriadMastery(word, all);
+
+  // Weakened after losing Mastery: immediately eligible for retention recovery in Tests
+  if (triadEval.weakened) {
+    return {
+      stage: "needs_active",
+      inWindow: true,
+      daysLeftInWindow: 0,
+      elapsedInWindow: 1,
+      recommendedDays: 0,
+      chainStep: 0,
+    };
+  }
+
+  // Triad-mastered words follow the 3d -> 14d -> 20d -> 30d retention ladder
+  if (triadEval.mastered) {
+    const stepIdx = Math.min(triadEval.postMasteryChecks, MASTERY_RETENTION_CHECK_DAYS.length - 1);
+    const targetDays = MASTERY_RETENTION_CHECK_DAYS[stepIdx] ?? 30;
+    const anchorTs = triadEval.lastRetentionTs || triadEval.masteredAt;
+    const elapsed = anchorTs ? Math.max(0, calendarDayDiff(anchorTs, nowTs)) : 0;
+    if (elapsed >= targetDays) {
+      return {
+        stage: "retention_ready",
+        inWindow: true,
+        daysLeftInWindow: null,
+        elapsedInWindow: Math.max(0, elapsed - targetDays),
+        recommendedDays: 0,
+        chainStep: MASTERY_DELAYED_WINDOWS.length,
+      };
+    }
+    if (m.level === "Retained") {
+      return {
+        stage: "retained",
+        inWindow: false,
+        daysLeftInWindow: null,
+        recommendedDays: Math.max(1, targetDays - elapsed),
+        chainStep: MASTERY_DELAYED_WINDOWS.length,
+      };
+    }
+    return {
+      stage: "awaiting_retention",
+      inWindow: false,
+      daysLeftInWindow: null,
+      recommendedDays: Math.max(1, targetDays - elapsed),
+      chainStep: MASTERY_DELAYED_WINDOWS.length,
+    };
+  }
+
   if (m.level === "Retained") {
     return {
       stage: "retained",
@@ -276,10 +483,6 @@ export function masteryScheduleState(word: Word, nowTs = Date.now()): MasterySch
     };
   }
 
-  const all = [...(word?.evidence || [])]
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    .filter((e: any) => e && typeof e.timestamp === "number" && Number.isFinite(e.timestamp))
-    .sort((a, b) => a.timestamp - b.timestamp);
   const meaningful = all.filter(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (e: any) =>
@@ -467,7 +670,7 @@ export function computeAlignedNextReview(
     return nowTs;
   }
   const alignedMs = sched.recommendedDays * DAY;
-  if (sched.stage === "retained") {
+  if (sched.stage === "retained" && sched.recommendedDays >= MASTERY_RETAINED_MAINTENANCE_DAYS) {
     return nowTs + Math.max(alignedMs, fallbackMs);
   }
   return nowTs + alignedMs;
@@ -725,12 +928,16 @@ export function applyAnswer(
       learning.typedDays = days.slice(-10);
     }
   }
+  const prevMastery = mastery(word);
   if (correct) {
     learning.timesCorrect = (Number(learning.timesCorrect) || 0) + 1;
     const cur = learning.confidence || 0;
+    const nextMastery = mastery({ ...word, learning, evidence });
     const nDays = (learning.typedDays || []).length;
-    const cap = nDays >= 2 ? MASTERED_STAGE : nDays === 1 ? 4 : 3;
-    learning.confidence = clamp(Math.min(cur + boost, Math.max(cap, cur)), 0, MASTERED_STAGE);
+    const cap = nextMastery.mastered || nDays >= 2 ? MASTERED_STAGE : nDays === 1 ? 4 : 3;
+    learning.confidence = nextMastery.mastered
+      ? Math.max(cur, 4, clamp(cur + boost, 0, MASTERED_STAGE))
+      : clamp(Math.min(cur + boost, Math.max(cap, cur)), 0, MASTERED_STAGE);
     learning.nextReview = computeAlignedNextReview(
       { ...word, learning, evidence },
       true,
@@ -738,13 +945,12 @@ export function applyAnswer(
       currentTs,
     );
   } else {
-    learning.confidence = clamp((learning.confidence || 0) - 1, 0, MASTERED_STAGE);
-    learning.nextReview = computeAlignedNextReview(
-      { ...word, learning, evidence },
-      false,
-      DAY,
-      currentTs,
-    );
+    const penalty = prevMastery.mastered || isTyped ? 2 : 1;
+    learning.confidence = clamp((learning.confidence || 0) - penalty, 0, MASTERED_STAGE);
+    const nextMastery = mastery({ ...word, learning, evidence });
+    learning.nextReview = nextMastery.triad.weakened
+      ? currentTs
+      : computeAlignedNextReview({ ...word, learning, evidence }, false, DAY, currentTs);
   }
   return updatePreviouslyKnownOnAnswer({ ...word, learning, evidence }, correct, {
     neutral: isNeutral,

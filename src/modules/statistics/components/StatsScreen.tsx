@@ -27,7 +27,7 @@ import { useAppLang, wordPrimaryMeanings, type AppLang } from "@/core/i18n";
 import { TopBar } from "@/core/ui";
 import { dateStr, now } from "@/core/utils";
 import type { PracticeScope, ProgressMeta, Word } from "@/core/types";
-import { isKnownOrAcquired, isMasteredThroughWortwerk, mastery } from "@/modules/mastery-engine";
+import { computeOverallVocabProgress } from "@/modules/mastery-engine";
 import {
   learningRate30d,
   vocabProgressStats,
@@ -35,6 +35,7 @@ import {
   type LearningRateCriterion,
 } from "../services/analytics";
 import { BackupRestoreSection } from "./BackupRestoreSection";
+import { HomeProgressOverview } from "./HomeProgressOverview";
 
 function isB2Cefr(w: Word): boolean {
   return /^b2(\b|[.\s/+-]|$)/i.test(String(w?.cefr || "").trim());
@@ -138,7 +139,7 @@ export function StatsScreen({
     learningRate.days.findIndex((d) => d.date === activeLearningPoint?.date),
   );
   const learningAccent =
-    learningCriterion === "mastered" ? "#6FA96B" : learningCriterion === "started" ? "#4FA091" : "#CB9146";
+    learningCriterion === "mastered" ? "#2F5E45" : learningCriterion === "started" ? "#2A4B6C" : "#9A6B2F";
   const learningCriterionMeta: Record<LearningRateCriterion, { label: string; hint: string }> = {
     assimilated: {
       label: t("Αφομοίωση (1ο επίπ.)", "Assimilated (Lvl 1)"),
@@ -187,19 +188,27 @@ export function StatsScreen({
   const cefrBreakdown = cefrLevels
     .map((lvl) => {
       const words = vocab.filter((w) => (lvl === "B2" ? isB2Cefr(w) : w.cefr === lvl));
-      const mast = words.filter(isMasteredThroughWortwerk).length;
-      const inWork = words.filter((w) => !isKnownOrAcquired(w) && mastery(w).level !== "New" && !mastery(w).mastered).length;
-      return { level: lvl, total: words.length, mastered: mast, inWork };
+      const prog = computeOverallVocabProgress(words);
+      return {
+        level: lvl,
+        total: prog.total,
+        mastered: prog.mastered,
+        known: prog.known,
+        recognized: prog.recognized,
+        covered: prog.covered,
+        pct: prog.pct,
+        inWork: prog.learning,
+      };
     })
     .filter((row) => row.total > 0);
 
   const sectionTitle = {
     fontSize: 12,
-    color: "#A79F8E",
+    color: "#84776D",
     marginTop: 22,
     marginBottom: 10,
     textTransform: "uppercase" as const,
-    letterSpacing: 0.5,
+    letterSpacing: 0.7,
   };
 
   return (
@@ -229,8 +238,8 @@ export function StatsScreen({
           gap: 6,
           padding: 4,
           marginBottom: 14,
-          background: "#F4EFE4",
-          border: "1px solid #E8E0CE",
+          background: "#EAE2D3",
+          border: "1px solid #DDD3C1",
           borderRadius: 12,
         }}
       >
@@ -254,12 +263,12 @@ export function StatsScreen({
                 flex: 1,
                 padding: "9px 10px",
                 borderRadius: 9,
-                border: active ? "1px solid rgba(203,145,70,0.38)" : "1px solid transparent",
-                background: active ? "#FFFFFF" : "transparent",
-                color: active ? "#211F1C" : "#6B645A",
+                border: active ? "1px solid rgba(110, 36, 43, 0.28)" : "1px solid transparent",
+                background: active ? "#FCF9F2" : "transparent",
+                color: active ? "#211B18" : "#5C5149",
                 fontSize: 12.5,
                 fontWeight: active ? 700 : 600,
-                boxShadow: active ? "0 2px 6px rgba(33,31,28,0.07)" : "none",
+                boxShadow: active ? "0 2px 6px rgba(33, 27, 24, 0.08)" : "none",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -276,10 +285,10 @@ export function StatsScreen({
                   borderRadius: 6,
                   background: active
                     ? opt.key === "b2"
-                      ? "rgba(203,145,70,0.16)"
-                      : "#F4EFE4"
-                    : "rgba(33,31,28,0.06)",
-                  color: active && opt.key === "b2" ? "#9C6924" : "#6B645A",
+                      ? "rgba(110, 36, 43, 0.11)"
+                      : "#EFE8DA"
+                    : "rgba(33, 27, 24, 0.06)",
+                  color: active && opt.key === "b2" ? "#6E242B" : "#5C5149",
                 }}
               >
                 {opt.count}
@@ -292,45 +301,57 @@ export function StatsScreen({
       {isB2View ? (
         renderB2Panel?.({ vocab, testLogs, onStartB2Practice: onOpenB2Practice })
       ) : (
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-          <div className="ww-tag-card" style={{ padding: "16px" }}>
-            <div className="ww-tag-hole" />
-            <Flame size={18} color="#CB9146" />
-            <div className="ww-display" style={{ fontSize: 24, fontWeight: 700, marginTop: 6 }}>
-              {meta.streak || 0}
+        <>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 18 }}>
+            <div className="ww-tag-card" style={{ padding: "16px" }}>
+              <div className="ww-tag-hole" />
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#F4ECE0] text-[#9A6B2F]">
+                <Flame size={16} strokeWidth={1.85} aria-hidden="true" />
+              </span>
+              <div className="ww-display" style={{ fontSize: 24, fontWeight: 700, marginTop: 8 }}>
+                {meta.streak || 0}
+              </div>
+              <div style={{ fontSize: 11.5, color: "#5C5149" }}>{t("Tage Serie", "Day streak")}</div>
             </div>
-            <div style={{ fontSize: 11.5, color: "#8B8680" }}>{t("Tage Serie", "Day streak")}</div>
+            <div className="ww-tag-card" style={{ padding: "16px" }}>
+              <div className="ww-tag-hole" />
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#F4ECE0] text-[#9A6B2F]">
+                <Trophy size={16} strokeWidth={1.85} aria-hidden="true" />
+              </span>
+              <div className="ww-display" style={{ fontSize: 24, fontWeight: 700, marginTop: 8 }}>
+                {mastered}
+              </div>
+              <div style={{ fontSize: 11.5, color: "#5C5149" }}>
+                Mastered{retained > 0 ? ` (${retained} Retained)` : ""} · {t("Συν.:", "All:")} {progressStats.overallProgressPct}%
+              </div>
+            </div>
+            <div className="ww-tag-card" style={{ padding: "16px" }}>
+              <div className="ww-tag-hole" />
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#C6D5CA] bg-[#E8EFEA] text-[#2F5E45]">
+                <ListChecks size={16} strokeWidth={1.85} aria-hidden="true" />
+              </span>
+              <div className="ww-display" style={{ fontSize: 24, fontWeight: 700, marginTop: 8 }}>
+                {accuracy != null ? `${accuracy}%` : "—"}
+              </div>
+              <div style={{ fontSize: 11.5, color: "#5C5149" }}>
+                {t("Συνολική ακρίβεια · Ενεργή ανάκλ.:", "Overall accuracy · Active recall:")}{" "}
+                {activeRecallAccuracy != null ? `${activeRecallAccuracy}%` : "—"}
+              </div>
+            </div>
+            <div className="ww-tag-card" style={{ padding: "16px" }}>
+              <div className="ww-tag-hole" />
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#D4DCE4] bg-[#EBF0F4] text-[#2A4B6C]">
+                <Sparkles size={16} strokeWidth={1.85} aria-hidden="true" />
+              </span>
+              <div className="ww-display" style={{ fontSize: 17, fontWeight: 700, marginTop: 8 }}>
+                {formatDuration(timeToday, lang)}
+              </div>
+              <div style={{ fontSize: 11.5, color: "#5C5149" }}>{t("Χρόνος σήμερα", "Time today")}</div>
+            </div>
           </div>
-          <div className="ww-tag-card" style={{ padding: "16px" }}>
-            <div className="ww-tag-hole" />
-            <Trophy size={18} color="#CB9146" />
-            <div className="ww-display" style={{ fontSize: 24, fontWeight: 700, marginTop: 6 }}>
-              {mastered}
-            </div>
-            <div style={{ fontSize: 11.5, color: "#8B8680" }}>
-              Mastered{retained > 0 ? ` (${retained} Retained)` : ""}
-            </div>
-          </div>
-          <div className="ww-tag-card" style={{ padding: "16px" }}>
-            <div className="ww-tag-hole" />
-            <ListChecks size={18} color="#4FA091" />
-            <div className="ww-display" style={{ fontSize: 24, fontWeight: 700, marginTop: 6 }}>
-              {accuracy != null ? `${accuracy}%` : "—"}
-            </div>
-            <div style={{ fontSize: 11.5, color: "#8B8680" }}>
-              {t("Συνολική ακρίβεια · Ενεργή ανάκλ.:", "Overall accuracy · Active recall:")}{" "}
-              {activeRecallAccuracy != null ? `${activeRecallAccuracy}%` : "—"}
-            </div>
-          </div>
-          <div className="ww-tag-card" style={{ padding: "16px" }}>
-            <div className="ww-tag-hole" />
-            <Sparkles size={18} color="#8B7BC7" />
-            <div className="ww-display" style={{ fontSize: 17, fontWeight: 700, marginTop: 6 }}>
-              {formatDuration(timeToday, lang)}
-            </div>
-            <div style={{ fontSize: 11.5, color: "#8B8680" }}>{t("Χρόνος σήμερα", "Time today")}</div>
-          </div>
-        </div>
+
+          <HomeProgressOverview vocab={vocab} meta={meta} />
+        </>
       )}
 
       <div style={sectionTitle}>
@@ -345,13 +366,13 @@ export function StatsScreen({
             <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
               <span
                 className="ww-display ww-mono"
-                style={{ fontSize: 26, fontWeight: 700, color: "#211F1C", fontVariantNumeric: "tabular-nums" }}
+                style={{ fontSize: 26, fontWeight: 700, color: "#211B18", fontVariantNumeric: "tabular-nums" }}
               >
                 {learningRate.ratePerDay.toFixed(2)}
               </span>
-              <span style={{ fontSize: 12.5, color: "#8B8680" }}>{t("λέξεις / ημέρα", "words / day")}</span>
+              <span style={{ fontSize: 12.5, color: "#84776D" }}>{t("λέξεις / ημέρα", "words / day")}</span>
             </div>
-            <div style={{ fontSize: 11.5, color: "#8B8680", marginTop: 2 }}>
+            <div style={{ fontSize: 11.5, color: "#84776D", marginTop: 2 }}>
               {learningRate.totalWords}{" "}
               {learningRate.totalWords === 1 ? t("νέα λέξη", "new word") : t("νέες λέξεις", "new words")}{" "}
               {t("σε 30 ημ.", "in 30d")} · {learningRate.activeDays}{" "}
@@ -365,7 +386,7 @@ export function StatsScreen({
               gap: 4,
               fontSize: 11.5,
               fontWeight: 600,
-              color: learningTrendDelta > 0 ? "#3F8C5F" : learningTrendDelta < 0 ? "#CB9146" : "#8B8680",
+              color: learningTrendDelta > 0 ? "#2F5E45" : learningTrendDelta < 0 ? "#9A6B2F" : "#84776D",
               fontVariantNumeric: "tabular-nums",
             }}
           >
@@ -391,8 +412,8 @@ export function StatsScreen({
             display: "flex",
             gap: 4,
             padding: 3,
-            background: "#FAF7F0",
-            border: "1px solid #ECE4D3",
+            background: "#EAE2D3",
+            border: "1px solid #DDD3C1",
             borderRadius: 10,
             marginTop: 12,
           }}
@@ -416,9 +437,9 @@ export function StatsScreen({
                   fontSize: 11.5,
                   fontWeight: active ? 700 : 500,
                   whiteSpace: "nowrap",
-                  background: active ? "#FFFFFF" : "transparent",
-                  color: active ? "#211F1C" : "#8B8680",
-                  boxShadow: active ? "0 1px 3px rgba(33,31,28,0.08)" : "none",
+                  background: active ? "#FCF9F2" : "transparent",
+                  color: active ? "#211B18" : "#5C5149",
+                  boxShadow: active ? "0 1px 3px rgba(33, 27, 24, 0.08)" : "none",
                   border: "none",
                 }}
               >
@@ -427,7 +448,7 @@ export function StatsScreen({
             );
           })}
         </div>
-        <div style={{ fontSize: 11, color: "#8B8680", marginTop: 6 }}>
+        <div style={{ fontSize: 11, color: "#84776D", marginTop: 6 }}>
           {learningCriterionMeta[learningCriterion].hint}
         </div>
         {learningRate.ratePerDay > 0 && (
@@ -437,7 +458,7 @@ export function StatsScreen({
               color: "#4A453D",
               marginTop: 8,
               paddingTop: 8,
-              borderTop: "1px solid #ECE4D3",
+              borderTop: "1px solid #EAE2D3",
               fontVariantNumeric: "tabular-nums",
             }}
           >
@@ -462,7 +483,7 @@ export function StatsScreen({
         <div className="ww-tag-hole" />
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <div>
-            <div style={{ fontSize: 13.5, fontWeight: 700, color: "#211F1C" }}>
+            <div style={{ fontSize: 13.5, fontWeight: 700, color: "#211B18" }}>
               {learningRate.totalWords}{" "}
               {learningCriterion === "mastered"
                 ? t("κατακτημένες", "mastered")
@@ -471,7 +492,7 @@ export function StatsScreen({
                   : t("αφομοιωμένες", "assimilated")}{" "}
               {isB2View ? t("B2 λέξεις", "B2 words") : t("λέξεις", "words")}
             </div>
-            <div style={{ fontSize: 11, color: "#8B8680", marginTop: 1 }}>
+            <div style={{ fontSize: 11, color: "#84776D", marginTop: 1 }}>
               {t("Ημερήσια πρόοδος & σωρευτική πορεία 30 ημερών", "Daily progress & 30-day cumulative curve")}
             </div>
           </div>
@@ -488,9 +509,9 @@ export function StatsScreen({
                 width: 30,
                 height: 30,
                 borderRadius: 8,
-                border: "1px solid #E8E0CE",
-                background: "#FAF7F0",
-                color: activeLearningIdx <= 0 ? "#C9C1B2" : "#211F1C",
+                border: "1px solid #DDD3C1",
+                background: "#F3ECE0",
+                color: activeLearningIdx <= 0 ? "#C4B9A6" : "#211B18",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -504,9 +525,9 @@ export function StatsScreen({
               style={{
                 padding: "5px 9px",
                 borderRadius: 8,
-                border: "1px solid #E8E0CE",
-                background: activeLearningPoint?.isToday ? "#211F1C" : "#FAF7F0",
-                color: activeLearningPoint?.isToday ? "#FAF7F0" : "#4A453D",
+                border: "1px solid #DDD3C1",
+                background: activeLearningPoint?.isToday ? "#6E242B" : "#F3ECE0",
+                color: activeLearningPoint?.isToday ? "#FAF5EB" : "#3D3530",
                 fontSize: 11,
                 fontWeight: 600,
                 whiteSpace: "nowrap",
@@ -526,9 +547,9 @@ export function StatsScreen({
                 width: 30,
                 height: 30,
                 borderRadius: 8,
-                border: "1px solid #E8E0CE",
-                background: "#FAF7F0",
-                color: activeLearningIdx >= learningRate.days.length - 1 ? "#C9C1B2" : "#211F1C",
+                border: "1px solid #DDD3C1",
+                background: "#F3ECE0",
+                color: activeLearningIdx >= learningRate.days.length - 1 ? "#C4B9A6" : "#211B18",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -555,40 +576,40 @@ export function StatsScreen({
                   <stop offset="100%" stopColor={learningAccent} stopOpacity={0.02} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#ECE4D3" vertical={false} />
-              <XAxis dataKey="day" interval={6} tick={{ fill: "#8B8680", fontSize: 10 }} axisLine={false} tickLine={false} />
-              <YAxis yAxisId="daily" allowDecimals={false} tick={{ fill: "#A79F8E", fontSize: 10 }} axisLine={false} tickLine={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#E6DDD0" vertical={false} />
+              <XAxis dataKey="day" interval={6} tick={{ fill: "#84776D", fontSize: 10 }} axisLine={false} tickLine={false} />
+              <YAxis yAxisId="daily" allowDecimals={false} tick={{ fill: "#84776D", fontSize: 10 }} axisLine={false} tickLine={false} />
               <YAxis yAxisId="cum" orientation="right" hide domain={[0, "dataMax + 1"]} />
               <Tooltip
-                cursor={{ fill: "rgba(203,145,70,0.08)" }}
+                cursor={{ fill: "rgba(154, 107, 47, 0.08)" }}
                 content={({ active, payload }) => {
                   const pt = active && payload?.[0]?.payload;
                   if (!pt) return null;
                   return (
                     <div
                       style={{
-                        background: "#FFFFFF",
-                        border: "1px solid #E8E0CE",
+                        background: "#FCF9F2",
+                        border: "1px solid #DDD3C1",
                         borderRadius: 10,
                         padding: "8px 10px",
                         fontSize: 12,
-                        boxShadow: "0 4px 12px rgba(33,31,28,0.08)",
+                        boxShadow: "0 4px 12px rgba(33, 27, 24, 0.08)",
                         maxWidth: 220,
                       }}
                     >
-                      <div style={{ fontWeight: 600, color: "#211F1C" }}>
+                      <div style={{ fontWeight: 600, color: "#211B18" }}>
                         {pt.day}
                         {pt.isToday ? t(" · Σήμερα", " · Today") : ""}
                       </div>
                       <div style={{ color: learningAccent, fontWeight: 700, marginTop: 2 }}>
                         +{pt.count} {pt.count === 1 ? t("λέξη", "word") : t("λέξεις", "words")}
-                        <span style={{ color: "#8B8680", fontWeight: 500, fontSize: 11 }}>
+                        <span style={{ color: "#84776D", fontWeight: 500, fontSize: 11 }}>
                           {" "}
                           · {t("σύνολο", "total")} {pt.cumulative}
                         </span>
                       </div>
                       {pt.words.length > 0 && (
-                        <div style={{ color: "#4A453D", fontSize: 11, marginTop: 3, lineHeight: 1.35 }}>
+                        <div style={{ color: "#3D3530", fontSize: 11, marginTop: 3, lineHeight: 1.35 }}>
                           {pt.words.slice(0, 4).join(" · ")}
                           {pt.words.length > 4 ? ` (+${pt.words.length - 4})` : ""}
                         </div>
@@ -603,15 +624,15 @@ export function StatsScreen({
                 dataKey="cumulative"
                 stroke={learningAccent}
                 strokeWidth={1.75}
-                strokeOpacity={0.6}
+                strokeOpacity={0.65}
                 fill="url(#wwLearningCumGrad)"
                 dot={false}
-                activeDot={{ r: 4, fill: learningAccent, stroke: "#FFFFFF", strokeWidth: 1.5 }}
+                activeDot={{ r: 4, fill: learningAccent, stroke: "#FCF9F2", strokeWidth: 1.5 }}
               />
               <Bar yAxisId="daily" dataKey="count" radius={[3, 3, 0, 0]} maxBarSize={12}>
                 {learningRate.days.map((pt) => {
                   const isSelected = activeLearningPoint?.date === pt.date;
-                  const fill = pt.count === 0 ? "#ECE4D3" : isSelected ? learningAccent : `${learningAccent}99`;
+                  const fill = pt.count === 0 ? "#EAE2D3" : isSelected ? learningAccent : `${learningAccent}99`;
                   return <Cell key={pt.date} fill={fill} cursor="pointer" />;
                 })}
               </Bar>
@@ -644,9 +665,9 @@ export function StatsScreen({
                     ? `1.5px solid ${learningAccent}`
                     : hasActivity
                       ? `1px solid ${learningAccent}55`
-                      : "1px solid #ECE4D3",
-                  background: isSelected ? `${learningAccent}24` : hasActivity ? `${learningAccent}12` : "#FAF7F0",
-                  color: isSelected || hasActivity ? "#211F1C" : "#A79F8E",
+                      : "1px solid #DDD3C1",
+                  background: isSelected ? `${learningAccent}24` : hasActivity ? `${learningAccent}12` : "#F3ECE0",
+                  color: isSelected || hasActivity ? "#211B18" : "#84776D",
                   fontSize: 10.5,
                   fontWeight: isSelected || hasActivity ? 700 : 500,
                   lineHeight: 1.15,
@@ -655,7 +676,7 @@ export function StatsScreen({
                 }}
               >
                 <div>{dayNum}</div>
-                <div style={{ fontSize: 9.5, color: hasActivity ? learningAccent : "#C9C1B2", marginTop: 1 }}>
+                <div style={{ fontSize: 9.5, color: hasActivity ? learningAccent : "#C4B9A6", marginTop: 1 }}>
                   {hasActivity ? `+${pt.count}` : "·"}
                 </div>
               </button>
@@ -663,9 +684,9 @@ export function StatsScreen({
           })}
         </div>
 
-        <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid #ECE4D3" }}>
+        <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid #ECE4D5" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 12.5, fontWeight: 700, color: "#211F1C" }}>
+            <span style={{ fontSize: 12.5, fontWeight: 700, color: "#211B18" }}>
               {activeLearningPoint?.day}
               {activeLearningPoint?.isToday ? t(" · Σήμερα", " · Today") : ""}
             </span>
@@ -673,7 +694,7 @@ export function StatsScreen({
               className="ww-mono"
               style={{
                 fontSize: 12,
-                color: activeLearningPoint?.count ? learningAccent : "#8B8680",
+                color: activeLearningPoint?.count ? learningAccent : "#84776D",
                 fontWeight: 700,
                 fontVariantNumeric: "tabular-nums",
               }}
@@ -701,16 +722,16 @@ export function StatsScreen({
                       alignItems: "baseline",
                       gap: 10,
                       padding: "6px 0",
-                      borderBottom: idx < activeLearningPoint.entries.length - 1 ? "1px solid #F1EBDF" : "none",
+                      borderBottom: idx < activeLearningPoint.entries.length - 1 ? "1px solid #ECE4D5" : "none",
                     }}
                   >
                     <div style={{ minWidth: 0 }}>
-                      <span style={{ fontSize: 13, fontWeight: 600, color: "#211F1C" }}>{entry.word}</span>
+                      <span style={{ fontSize: 13, fontWeight: 600, color: "#211B18" }}>{entry.word}</span>
                       {entryMeaning && (
-                        <span style={{ fontSize: 11.5, color: "#4A453D", marginLeft: 8 }}>{entryMeaning}</span>
+                        <span style={{ fontSize: 11.5, color: "#3D3530", marginLeft: 8 }}>{entryMeaning}</span>
                       )}
                     </div>
-                    <div style={{ fontSize: 10.5, color: "#8B8680", whiteSpace: "nowrap", flexShrink: 0 }}>
+                    <div style={{ fontSize: 10.5, color: "#84776D", whiteSpace: "nowrap", flexShrink: 0 }}>
                       {[entry.cefr, entry.level].filter(Boolean).join(" · ")}
                     </div>
                   </div>
@@ -719,7 +740,7 @@ export function StatsScreen({
             </div>
           ) : (
             <div style={{ marginTop: 6, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-              <span style={{ fontSize: 11.5, color: "#8B8680", lineHeight: 1.45 }}>
+              <span style={{ fontSize: 11.5, color: "#84776D", lineHeight: 1.45 }}>
                 {learningRate.totalWords === 0 && learningCriterion === "mastered"
                   ? t(
                       "Καμία πλήρης κατάκτηση τις τελευταίες 30 ημέρες (απαιτεί ελέγχους 1/3/7 ημερών).",
@@ -757,7 +778,7 @@ export function StatsScreen({
                   style={{
                     fontSize: 11.5,
                     fontWeight: 600,
-                    color: "#CB9146",
+                    color: "#9A6B2F",
                     background: "transparent",
                     border: "none",
                     padding: "3px 0",
@@ -779,14 +800,14 @@ export function StatsScreen({
             <div className="ww-tag-hole" />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 10, gap: 8, flexWrap: "wrap" }}>
               <div>
-                <span className="ww-display" style={{ fontSize: 22, fontWeight: 700, color: "#211F1C" }}>
+                <span className="ww-display" style={{ fontSize: 22, fontWeight: 700, color: "#211B18" }}>
                   {weeklyXpTotal} XP
                 </span>
-                <span style={{ fontSize: 12, color: "#8B8680", marginLeft: 8 }}>
+                <span style={{ fontSize: 12, color: "#84776D", marginLeft: 8 }}>
                   {t("την τελευταία εβδομάδα", "in the last week")}
                 </span>
               </div>
-              <span className="ww-mono" style={{ fontSize: 11.5, color: "#CB9146", fontWeight: 600 }}>
+              <span className="ww-mono" style={{ fontSize: 11.5, color: "#9A6B2F", fontWeight: 600 }}>
                 {t("Σήμερα:", "Today:")} +{todayXp} XP
               </span>
             </div>
@@ -802,35 +823,35 @@ export function StatsScreen({
                 >
                   <defs>
                     <linearGradient id="wwXpGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#CB9146" stopOpacity={0.35} />
-                      <stop offset="100%" stopColor="#CB9146" stopOpacity={0.02} />
+                      <stop offset="0%" stopColor="#9A6B2F" stopOpacity={0.32} />
+                      <stop offset="100%" stopColor="#9A6B2F" stopOpacity={0.02} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ECE4D3" vertical={false} />
-                  <XAxis dataKey="day" tick={{ fill: "#8B8680", fontSize: 10.5 }} axisLine={false} tickLine={false} />
-                  <YAxis allowDecimals={false} tick={{ fill: "#A79F8E", fontSize: 10 }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E6DDD0" vertical={false} />
+                  <XAxis dataKey="day" tick={{ fill: "#84776D", fontSize: 10.5 }} axisLine={false} tickLine={false} />
+                  <YAxis allowDecimals={false} tick={{ fill: "#84776D", fontSize: 10 }} axisLine={false} tickLine={false} />
                   <Tooltip
-                    cursor={{ stroke: "#CB9146", strokeDasharray: "3 3" }}
+                    cursor={{ stroke: "#9A6B2F", strokeDasharray: "3 3" }}
                     content={({ active, payload }) => {
                       const pt = active && payload?.[0]?.payload;
                       if (!pt) return null;
                       return (
                         <div
                           style={{
-                            background: "#FFFFFF",
-                            border: "1px solid #E8E0CE",
+                            background: "#FCF9F2",
+                            border: "1px solid #DDD3C1",
                             borderRadius: 10,
                             padding: "8px 10px",
                             fontSize: 12,
-                            boxShadow: "0 4px 12px rgba(33,31,28,0.08)",
+                            boxShadow: "0 4px 12px rgba(33, 27, 24, 0.08)",
                           }}
                         >
-                          <div style={{ fontWeight: 600, color: "#211F1C" }}>
+                          <div style={{ fontWeight: 600, color: "#211B18" }}>
                             {pt.day}
                             {pt.isToday ? t(" · Σήμερα", " · Today") : ""}
                           </div>
-                          <div style={{ color: "#CB9146", fontWeight: 700, marginTop: 2 }}>+{pt.xp} XP</div>
-                          <div style={{ color: "#8B8680", fontSize: 11 }}>
+                          <div style={{ color: "#9A6B2F", fontWeight: 700, marginTop: 2 }}>+{pt.xp} XP</div>
+                          <div style={{ color: "#84776D", fontSize: 11 }}>
                             {pt.sessions} {pt.sessions === 1 ? t("συνεδρία", "session") : t("συνεδρίες", "sessions")}
                           </div>
                         </div>
@@ -840,11 +861,11 @@ export function StatsScreen({
                   <Area
                     type="monotone"
                     dataKey="xp"
-                    stroke="#CB9146"
+                    stroke="#9A6B2F"
                     strokeWidth={2.5}
                     fill="url(#wwXpGradient)"
-                    dot={{ r: 3.5, fill: "#FFFFFF", stroke: "#CB9146", strokeWidth: 2 }}
-                    activeDot={{ r: 6, fill: "#CB9146", stroke: "#FFFFFF", strokeWidth: 2 }}
+                    dot={{ r: 3.5, fill: "#FCF9F2", stroke: "#9A6B2F", strokeWidth: 2 }}
+                    activeDot={{ r: 6, fill: "#9A6B2F", stroke: "#FCF9F2", strokeWidth: 2 }}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -862,14 +883,14 @@ export function StatsScreen({
                       padding: "5px 2px",
                       borderRadius: 8,
                       fontSize: 10.5,
-                      border: active ? "1px solid #CB9146" : "1px solid #ECE4D3",
-                      background: active ? "rgba(203,145,70,0.14)" : "#FAF7F0",
-                      color: active ? "#211F1C" : "#8B8680",
+                      border: active ? "1px solid #9A6B2F" : "1px solid #E6DDD0",
+                      background: active ? "rgba(154, 107, 47, 0.14)" : "#F3ECE0",
+                      color: active ? "#211B18" : "#5C5149",
                       fontWeight: active ? 700 : 500,
                     }}
                   >
                     <div>{pt.isToday ? t("Σήμ.", "Today") : pt.day}</div>
-                    <div className="ww-mono" style={{ fontSize: 10, color: pt.xp > 0 ? "#B07A2A" : "#A79F8E" }}>
+                    <div className="ww-mono" style={{ fontSize: 10, color: pt.xp > 0 ? "#784A10" : "#84776D" }}>
                       {pt.xp}
                     </div>
                   </button>
@@ -881,12 +902,12 @@ export function StatsScreen({
                 style={{
                   marginTop: 8,
                   fontSize: 12,
-                  color: "#4A453D",
+                  color: "#3D3530",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
                   paddingTop: 8,
-                  borderTop: "1px solid #ECE4D3",
+                  borderTop: "1px solid #ECE4D5",
                 }}
               >
                 <span>
@@ -894,7 +915,7 @@ export function StatsScreen({
                   {activeXpPoint.isToday ? t(" (Σήμερα)", " (Today)") : ""}
                 </span>
                 <span>
-                  <strong style={{ color: "#CB9146" }}>+{activeXpPoint.xp} XP</strong> · {activeXpPoint.sessions}{" "}
+                  <strong style={{ color: "#9A6B2F" }}>+{activeXpPoint.xp} XP</strong> · {activeXpPoint.sessions}{" "}
                   {activeXpPoint.sessions === 1 ? t("συνεδρία", "session") : t("συνεδρίες", "sessions")}
                 </span>
               </div>
@@ -905,17 +926,17 @@ export function StatsScreen({
           <div className="ww-tag-card" style={{ padding: "16px 12px 8px", height: 160 }}>
             <div className="ww-tag-hole" />
             {chartData.length === 0 ? (
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "#A79F8E", fontSize: 12.5 }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "#84776D", fontSize: 12.5 }}>
                 {t("Noch keine Runden gespielt", "No rounds played yet")}
               </div>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={chartData} margin={{ top: 8, right: 4, left: -24, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#ECE4D3" vertical={false} />
-                  <XAxis dataKey="day" tick={{ fill: "#A79F8E", fontSize: 10 }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fill: "#A79F8E", fontSize: 10 }} axisLine={false} tickLine={false} domain={[0, 100]} />
-                  <Tooltip contentStyle={{ background: "#FFFFFF", border: "1px solid #E8E0CE", borderRadius: 8, fontSize: 12 }} />
-                  <Bar dataKey="accuracy" fill="#CB9146" radius={[4, 4, 0, 0]} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E6DDD0" vertical={false} />
+                  <XAxis dataKey="day" tick={{ fill: "#84776D", fontSize: 10 }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fill: "#84776D", fontSize: 10 }} axisLine={false} tickLine={false} domain={[0, 100]} />
+                  <Tooltip contentStyle={{ background: "#FCF9F2", border: "1px solid #DDD3C1", borderRadius: 8, fontSize: 12 }} />
+                  <Bar dataKey="accuracy" fill="#6E242B" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -925,23 +946,24 @@ export function StatsScreen({
           <div className="ww-tag-card" style={{ padding: "16px" }}>
             <div className="ww-tag-hole" />
             {[
-              { label: t("Retained (Διατήρηση)", "Retained"), value: retained, color: "#3F8C5F" },
-              { label: t("Mastered (Κατάκτηση)", "Mastered"), value: provisionallyMastered, color: "#6FA96B" },
-              { label: t("Consolidating (Αφομοίωση)", "Consolidating"), value: consolidating, color: "#CB9146" },
-              { label: t("Learning (Εκμάθηση)", "Learning"), value: learning, color: "#4FA091" },
-              { label: t("Acquired (εκτός Mastered)", "Acquired (not Mastered)"), value: acquiredCount, color: "#246E62" },
-              { label: t("Known (Γνωρίζω ήδη)", "Known (Already know)"), value: previouslyKnown, color: "#5A4999" },
-              { label: t("Γραφή Recall χωρίς βοήθεια", "Typed recall without hint"), value: typedMastered, color: "#8B7BC7" },
-              { label: t("Fällig (Οφειλόμενες)", "Due for review"), value: due, color: "#E0584A" },
+              { label: t("Retained (Διατήρηση)", "Retained"), value: retained, color: "#2F5E45" },
+              { label: t("Mastered (Κατάκτηση)", "Mastered"), value: provisionallyMastered, color: "#587A4F" },
+              { label: t("Consolidating (Αφομοίωση)", "Consolidating"), value: consolidating, color: "#9A6B2F" },
+              { label: t("Learning (Εκμάθηση)", "Learning"), value: learning, color: "#2A4B6C" },
+              { label: t("Acquired (εκτός Mastered)", "Acquired (not Mastered)"), value: acquiredCount, color: "#6E242B" },
+              { label: t("Known (Γνωρίζω ήδη / Τέλεια)", "Known (Already know)"), value: previouslyKnown, color: "#5C5149" },
+              { label: t("Recognized (Αναγνωρίζω)", "Recognized"), value: progressStats.recognized, color: "#B89352" },
+              { label: t("Γραφή Recall χωρίς βοήθεια", "Typed recall without hint"), value: typedMastered, color: "#784A10" },
+              { label: t("Fällig (Οφειλόμενες)", "Due for review"), value: due, color: "#A63428" },
             ].map((row) => (
               <div key={row.label} style={{ marginBottom: 10 }}>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 4 }}>
-                  <span style={{ color: "#4A453D" }}>{row.label}</span>
+                  <span style={{ color: "#3D3530" }}>{row.label}</span>
                   <span className="ww-mono" style={{ color: row.color }}>
                     {row.value}
                   </span>
                 </div>
-                <div style={{ height: 6, background: "#ECE4D3", borderRadius: 999, overflow: "hidden" }}>
+                <div style={{ height: 6, background: "#EAE2D3", borderRadius: 999, overflow: "hidden" }}>
                   <div
                     style={{
                       height: "100%",
@@ -971,10 +993,10 @@ export function StatsScreen({
                         alignItems: "center",
                         fontSize: 13,
                         padding: "5px 0",
-                        borderBottom: i < Math.min(testLogs.length, 5) - 1 ? "1px solid #ECE4D3" : "none",
+                        borderBottom: i < Math.min(testLogs.length, 5) - 1 ? "1px solid #ECE4D5" : "none",
                       }}
                     >
-                      <span style={{ color: "#8B8680", display: "inline-flex", alignItems: "center", gap: 6 }}>
+                      <span style={{ color: "#5C5149", display: "inline-flex", alignItems: "center", gap: 6 }}>
                         {tl.date}
                         {tl.scope === "b2" && (
                           <span
@@ -984,8 +1006,8 @@ export function StatsScreen({
                               fontWeight: 700,
                               padding: "1px 5px",
                               borderRadius: 4,
-                              background: "rgba(203,145,70,0.16)",
-                              color: "#9C6924",
+                              background: "rgba(110, 36, 43, 0.11)",
+                              color: "#6E242B",
                             }}
                           >
                             B2
@@ -994,7 +1016,7 @@ export function StatsScreen({
                       </span>
                       <span>
                         <strong>{Math.round(((tl.exact + tl.near) / tl.total) * 100)}%</strong>{" "}
-                        <span style={{ color: "#A79F8E" }}>
+                        <span style={{ color: "#84776D" }}>
                           ({tl.exact}+{tl.near}/{tl.total}
                           {tl.synonym ? t(` · ${tl.synonym} συν.`, ` · ${tl.synonym} syn.`) : ""})
                         </span>
@@ -1009,17 +1031,20 @@ export function StatsScreen({
           <div className="ww-tag-card" style={{ padding: "16px" }}>
             <div className="ww-tag-hole" />
             {cefrBreakdown.length === 0 && (
-              <div style={{ fontSize: 12.5, color: "#A79F8E" }}>
+              <div style={{ fontSize: 12.5, color: "#84776D" }}>
                 {t("Δεν υπάρχουν λέξεις με επίπεδο ακόμα.", "No words with CEFR levels yet.")}
               </div>
             )}
             {cefrBreakdown.map((row) => {
-              const pct = row.total ? Math.round((row.mastered / row.total) * 100) : 0;
+              const mastPct = row.total ? Math.round((row.mastered / row.total) * 100) : 0;
+              const knownPct = row.total ? Math.round((row.known / row.total) * 100) : 0;
+              const recPct = row.total ? Math.round((row.recognized / row.total) * 100) : 0;
               const workPct = row.total ? Math.round((row.inWork / row.total) * 100) : 0;
+              const remaining = Math.max(0, row.total - row.covered - row.recognized - row.inWork);
               return (
                 <div key={row.level} style={{ marginBottom: 14 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, marginBottom: 4, gap: 8 }}>
-                    <span style={{ color: "#4A453D", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 8 }}>
+                    <span style={{ color: "#3D3530", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 8 }}>
                       <span>{row.level}</span>
                       {row.level === "B2" && (
                         <button
@@ -1031,9 +1056,9 @@ export function StatsScreen({
                           style={{
                             padding: "2px 8px",
                             borderRadius: 6,
-                            border: "1px solid rgba(203,145,70,0.45)",
-                            background: "rgba(203,145,70,0.12)",
-                            color: "#9C6924",
+                            border: "1px solid rgba(110, 36, 43, 0.35)",
+                            background: "rgba(110, 36, 43, 0.09)",
+                            color: "#6E242B",
                             fontSize: 11,
                             fontWeight: 700,
                           }}
@@ -1042,18 +1067,22 @@ export function StatsScreen({
                         </button>
                       )}
                     </span>
-                    <span className="ww-mono" style={{ color: "#CB9146" }}>
-                      {pct}%{row.inWork > 0 ? t(` (+${row.inWork} σε εξέλιξη)`, ` (+${row.inWork} in progress)`) : ""}
+                    <span className="ww-mono" style={{ color: "#9A6B2F" }}>
+                      {row.pct}% ({row.covered}/{row.total})
                     </span>
                   </div>
-                  <div style={{ height: 6, background: "#ECE4D3", borderRadius: 999, overflow: "hidden", display: "flex" }}>
-                    <div style={{ height: "100%", width: `${pct}%`, background: "#6FA96B" }} />
-                    <div style={{ height: "100%", width: `${Math.min(100 - pct, workPct)}%`, background: "#CB9146", opacity: 0.7 }} />
+                  <div style={{ height: 6, background: "#EAE2D3", borderRadius: 999, overflow: "hidden", display: "flex" }}>
+                    <div style={{ height: "100%", width: `${mastPct}%`, background: "#2F5E45" }} />
+                    <div style={{ height: "100%", width: `${Math.min(100 - mastPct, knownPct)}%`, background: "#2A4B6C" }} />
+                    <div style={{ height: "100%", width: `${Math.min(100 - mastPct - knownPct, recPct)}%`, background: "#B89352" }} />
+                    <div style={{ height: "100%", width: `${Math.min(100 - mastPct - knownPct - recPct, workPct)}%`, background: "#9A6B2F", opacity: 0.65 }} />
                   </div>
-                  <div style={{ fontSize: 11, color: "#8B8680", marginTop: 4 }}>
-                    {row.mastered} {t("γνωστές", "mastered")}
+                  <div style={{ fontSize: 11, color: "#84776D", marginTop: 4 }}>
+                    {row.mastered} Mastered
+                    {row.known > 0 ? t(` · ${row.known} γνωστές`, ` · ${row.known} known`) : ""}
+                    {row.recognized > 0 ? t(` · ${row.recognized} αναγνωρίζω`, ` · ${row.recognized} recognized`) : ""}
                     {row.inWork > 0 ? t(` · ${row.inWork} σε εξέλιξη`, ` · ${row.inWork} in progress`) : ""} ·{" "}
-                    {row.total - row.mastered - row.inWork} {t("απομένουν", "remaining")} · {row.total}{" "}
+                    {remaining} {t("απομένουν", "remaining")} · {row.total}{" "}
                     {t("σύνολο", "total")}
                   </div>
                 </div>
@@ -1071,11 +1100,13 @@ export function StatsScreen({
               <div className="ww-display" style={{ fontSize: 22, fontWeight: 700 }}>
                 {formatDuration(totalTime, lang)}
               </div>
-              <div style={{ fontSize: 11.5, color: "#8B8680", marginTop: 2 }}>
+              <div style={{ fontSize: 11.5, color: "#84776D", marginTop: 2 }}>
                 {t("από τότε που ξεκίνησες", "since you started")}
               </div>
             </div>
-            <Trophy size={26} color="#CB9146" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#F4ECE0] text-[#9A6B2F]">
+              <Trophy size={22} strokeWidth={1.85} aria-hidden="true" />
+            </span>
           </div>
         </>
       )}

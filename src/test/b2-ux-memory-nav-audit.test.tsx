@@ -132,7 +132,7 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
           updateMeta={vi.fn()}
           practiceScope="b2"
           setPracticeScope={vi.fn()}
-          b2VocabOverride={[b2Word]}
+          scopedWordsOverride={[b2Word]}
         />
       </AppContext.Provider>,
     );
@@ -169,13 +169,15 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
       expect(screen.getByRole("navigation", { name: "Ενότητες WortWerk" })).toBeInTheDocument();
     });
 
-    // Navigate to Lernen -> Μόνο B2
+    // Navigate to Lernen -> B2 -> expand B2 Categories & JSON Import drawer
     const mainNav = screen.getByRole("navigation", { name: "Κύρια πλοήγηση" });
     fireEvent.click(within(mainNav).getByRole("button", { name: /Lernen/ }));
-    fireEvent.click(screen.getByRole("button", { name: /Μόνο B2/ }));
+    const scopeGroup = screen.getByRole("group", { name: "Επιλογή επιπέδου εξάσκησης" });
+    fireEvent.click(within(scopeGroup).getByRole("button", { name: /^B2\b/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Κατηγορίες B2 & Εισαγωγή JSON/ }));
 
     // Step 1 & 2: Import 2 brand-new B2 words via JSON and assign them to a new category
-    fireEvent.click(screen.getByRole("button", { name: /Εισαγωγή JSON/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Εισαγωγή JSON$/ }));
 
     const importBatch = [
       {
@@ -257,11 +259,14 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
       expect.arrayContaining([String(importedW1?.id), String(importedW2?.id)]),
     );
 
-    // Step 3 & 4 (Game 1 — Γράψιμο / Typed Recall): Answer 1 correct and 1 wrong, using manual Next
-    fireEvent.click(screen.getByRole("button", { name: /Γράψιμο/ }));
+    // Step 3 & 4 (Game 1 — Unified Schreiben): Answer W1 correctly and W2 wrongly, using manual Next
+    fireEvent.click(screen.getByRole("button", { name: /^Schreiben\b/ }));
 
     for (let q = 0; q < 2; q++) {
-      const promptIsW1 = Boolean(screen.queryByText(/η βιωσιμότητα/));
+      const promptIsW1 = Boolean(
+        screen.queryByText(/η βιωσιμότητα/) || screen.queryByText(/in der Wirtschaft eine große Rolle/),
+      );
+      const isCloze = Boolean(screen.queryByText(/______/));
       // Target German word must NOT be spoiled before answering
       expect(screen.queryByText(/die Nachhaltigkeit/i)).not.toBeInTheDocument();
       expect(screen.queryByText(/die Auswirkung/i)).not.toBeInTheDocument();
@@ -269,7 +274,13 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
       const input = screen.getByRole("textbox");
       // Answer W1 correctly and W2 wrongly to verify both outcomes persist
       fireEvent.change(input, {
-        target: { value: promptIsW1 ? "die Nachhaltigkeit" : "falsche Antwort" },
+        target: {
+          value: promptIsW1
+            ? isCloze
+              ? "Nachhaltigkeit"
+              : "die Nachhaltigkeit"
+            : "falsche Antwort",
+        },
       });
       fireEvent.click(screen.getByRole("button", { name: "OK" }));
       fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
@@ -277,15 +288,13 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
     // Finish round summary
     fireEvent.click(screen.getByRole("button", { name: /Weiter|Continue/ }));
 
-    // Step 3 & 4 (Game 2 — Lückentext / Fill Blank): Practice again in a second game!
-    fireEvent.click(screen.getByRole("button", { name: /Lückentext/ }));
+    // Step 3 & 4 (Game 2 — Multiple Choice): Practice again in a second game!
+    fireEvent.click(screen.getByRole("button", { name: /Multiple Choice/ }));
     for (let q = 0; q < 2; q++) {
-      const isW1Fill = Boolean(screen.queryByText(/in der Wirtschaft eine große Rolle/));
-      const input = screen.getByRole("textbox");
-      fireEvent.change(input, {
-        target: { value: isW1Fill ? "Nachhaltigkeit" : "Auswirkung" },
-      });
-      fireEvent.click(screen.getByRole("button", { name: "OK" }));
+      const isW1 = Boolean(screen.queryByText("die Nachhaltigkeit"));
+      fireEvent.click(
+        screen.getByRole("button", { name: isW1 ? "η βιωσιμότητα" : "η επίπτωση" }),
+      );
       fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
     }
     fireEvent.click(screen.getByRole("button", { name: /Weiter|Continue/ }));
@@ -301,7 +310,10 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
     const w2Before = vocabBeforeReload.find((w) => w.word === "die Auswirkung")!;
 
     expect(w1Before.evidence?.length).toBe(2);
-    expect(w1Before.evidence?.map((e: { mode: string }) => e.mode).sort()).toEqual(["fill", "recall"]);
+    expect(w1Before.evidence?.some((e: { mode: string }) => e.mode === "mc")).toBe(true);
+    expect(
+      w1Before.evidence?.some((e: { mode: string }) => ["fill", "context", "recall"].includes(e.mode)),
+    ).toBe(true);
     expect(w1Before.evidence?.every((e: { correct: boolean }) => e.correct)).toBe(true);
     expect(w1Before.learning?.timesSeen).toBe(2);
     expect(w1Before.learning?.timesCorrect).toBe(2);
@@ -323,7 +335,9 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
 
     const reloadedMainNav = screen.getByRole("navigation", { name: "Κύρια πλοήγηση" });
     fireEvent.click(within(reloadedMainNav).getByRole("button", { name: /Lernen/ }));
-    fireEvent.click(screen.getByRole("button", { name: /Μόνο B2/ }));
+    const reloadedScopeGroup = screen.getByRole("group", { name: "Επιλογή επιπέδου εξάσκησης" });
+    fireEvent.click(within(reloadedScopeGroup).getByRole("button", { name: /^B2\b/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Κατηγορίες B2 & Εισαγωγή JSON/ }));
 
     // Step 7: Category & words are restored in UI and storage
     const catButton = screen.getByRole("button", { name: /Audit B2 Batch/ });

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { RotateCcw } from "lucide-react";
 import {
   exampleTranslation,
   typeLabel,
@@ -105,7 +104,7 @@ export function McQ({ item, allWords, onAnswer, onRecord, onNext }: McQProps) {
         onClick={() => {
           if (picked) setFlipped((f) => !f);
         }}
-        className="ww-tag-card ww-pop"
+        className={`ww-tag-card ww-pop ${flipped ? "ww-vellum-back" : ""}`}
         style={{
           width: "100%",
           maxWidth: 340,
@@ -113,11 +112,9 @@ export function McQ({ item, allWords, onAnswer, onRecord, onNext }: McQProps) {
           boxSizing: "border-box",
           textAlign: "center",
           cursor: picked ? "pointer" : "default",
-          background: flipped ? "#211F1C" : "#FFFFFF",
-          color: flipped ? "#F5F0E6" : "#211F1C",
         }}
       >
-        <div className="ww-tag-hole" style={{ background: flipped ? "#211F1C" : "#F5F0E6" }} />
+        <div className="ww-tag-hole" />
         <InfoButton
           word={w}
           onHelp={() => {
@@ -126,14 +123,14 @@ export function McQ({ item, allWords, onAnswer, onRecord, onNext }: McQProps) {
         />
         {!flipped ? (
           <div key="front" className="ww-flip">
-            <Pill color="#246E62" bg="rgba(36,110,98,0.13)">
+            <Pill color="#2A4B6C" bg="rgba(42,75,108,0.12)">
               {w.cefr ? `${w.cefr} · ` : ""}
               {typeLabel(w.type, lang)}
             </Pill>
-            <div className="ww-display" style={{ fontSize: 28, fontWeight: 600, marginTop: 12, color: "#211F1C" }}>
+            <div className="ww-display" style={{ fontSize: 28, fontWeight: 600, marginTop: 12, color: "#211B18" }}>
               {w.word}
             </div>
-            <div style={{ fontSize: 12.5, color: "#5E584F", marginTop: 6 }}>
+            <div style={{ fontSize: 12.5, color: "#5C5149", marginTop: 6 }}>
               {picked
                 ? t("Πάτησε την κάρτα για αναστροφή και πληροφορίες", "Tap card to flip for word info")
                 : t("Was bedeutet das?", "What does this mean?")}
@@ -148,18 +145,18 @@ export function McQ({ item, allWords, onAnswer, onRecord, onNext }: McQProps) {
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, width: "100%", maxWidth: 340 }}>
         {options.map((opt, i) => {
-          let bg = "#FFFFFF";
-          let border = "#E8E0CE";
-          let color = "#211F1C";
+          let bg = "#FCF9F2";
+          let border = "#DDD3C1";
+          let color = "#211B18";
           if (picked) {
             if (opt === correctAnswer) {
-              bg = "rgba(43,110,71,0.15)";
-              border = "#2B6E47";
-              color = "#1D5234";
+              bg = "rgba(47,94,69,0.13)";
+              border = "#2F5E45";
+              color = "#224633";
             } else if (opt === picked) {
-              bg = "rgba(184,59,46,0.14)";
-              border = "#B83B2E";
-              color = "#8E261B";
+              bg = "rgba(166,52,40,0.12)";
+              border = "#A63428";
+              color = "#7E241B";
             }
           }
           return (
@@ -168,6 +165,7 @@ export function McQ({ item, allWords, onAnswer, onRecord, onNext }: McQProps) {
               type="button"
               onClick={() => pick(opt)}
               disabled={!!picked}
+              className="transition-colors hover:border-[#C4B49A]"
               style={{
                 padding: "14px 10px",
                 borderRadius: 12,
@@ -193,75 +191,38 @@ export function McQ({ item, allWords, onAnswer, onRecord, onNext }: McQProps) {
             maxWidth: 340,
             padding: "12px 14px",
             borderRadius: 12,
-            background: isCorrect ? "rgba(43,110,71,0.10)" : "rgba(184,59,46,0.09)",
-            border: `1px solid ${isCorrect ? "#B5D4B8" : "#E5B4AC"}`,
-            borderLeft: `3.5px solid ${isCorrect ? "#2B6E47" : "#B83B2E"}`,
+            background: isCorrect ? "rgba(47,94,69,0.09)" : "rgba(166,52,40,0.09)",
+            border: `1px solid ${isCorrect ? "rgba(47,94,69,0.32)" : "rgba(166,52,40,0.32)"}`,
             fontSize: 13,
             lineHeight: 1.5,
-            color: "#211F1C",
+            color: "#211B18",
           }}
         >
-          <div style={{ fontWeight: 700, color: isCorrect ? "#2B6E47" : "#B83B2E" }}>
+          <div style={{ fontWeight: 700, color: isCorrect ? "#2F5E45" : "#A63428" }}>
             {isCorrect
               ? t("✓ Σωστά!", "✓ Correct!")
               : t(`Λάθος — σωστό: ${correctAnswer}`, `Incorrect — correct: ${correctAnswer}`)}
           </div>
           {allMeanings && (correctList.length > 1 || !isCorrect) && (
-            <div style={{ color: "#3D3933", marginTop: 3 }}>{allMeanings}</div>
+            <div style={{ color: "#3D3530", marginTop: 3 }}>{allMeanings}</div>
           )}
           {firstExample?.de && (
-            <div style={{ fontSize: 12.5, color: "#57524A", marginTop: 5 }}>
+            <div style={{ fontSize: 12.5, color: "#5C5149", marginTop: 5 }}>
               „{firstExample.de}“{" "}
               {exampleTranslation(firstExample, lang) ? `— ${exampleTranslation(firstExample, lang)}` : ""}
             </div>
           )}
           {!isCorrect && hook && (
-            <div style={{ fontSize: 12.5, color: "#8A5B1A", marginTop: 5 }}>💡 {hook}</div>
+            <div style={{ fontSize: 12.5, color: "#784A10", marginTop: 5 }}>{hook}</div>
           )}
         </div>
-      )}
-      {picked && (
-        <button
-          type="button"
-          onClick={() => setFlipped((f) => !f)}
-          style={{
-            width: "100%",
-            maxWidth: 340,
-            padding: "10px 14px",
-            borderRadius: 12,
-            background: "#F5F0E6",
-            border: "1px solid #DFD5C0",
-            color: "#211F1C",
-            fontWeight: 600,
-            fontSize: 13,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 6,
-          }}
-        >
-          <RotateCcw size={14} />
-          {flipped
-            ? t("Επιστροφή στην ερώτηση", "Back to question")
-            : t("Αναστροφή κάρτας · Πληροφορίες λέξης", "Flip card · Word info")}
-        </button>
       )}
       {picked && (
         <button
           ref={continueRef}
           type="button"
           onClick={handleNext}
-          style={{
-            width: "100%",
-            maxWidth: 340,
-            padding: "14px 0",
-            borderRadius: 12,
-            background: "#211F1C",
-            border: "none",
-            color: "#F5F0E6",
-            fontWeight: 700,
-            fontSize: 14,
-          }}
+          className="ww-btn-primary w-full max-w-[340px] py-3.5 text-[14px] font-bold"
         >
           {t("Επόμενο", "Next")}
         </button>

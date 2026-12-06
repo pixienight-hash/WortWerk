@@ -33,7 +33,7 @@ export function FavStar({
         ...(style || {}),
       }}
     >
-      <Star size={size} fill={on ? "#CB9146" : "none"} color={on ? "#CB9146" : "#A79F8E"} />
+      <Star size={size} fill={on ? "#9A6B2F" : "none"} color={on ? "#9A6B2F" : "#9A8D80"} />
     </button>
   );
 }

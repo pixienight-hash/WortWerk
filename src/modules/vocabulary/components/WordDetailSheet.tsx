@@ -2,6 +2,7 @@ import { createPortal } from "react-dom";
 import { CheckCircle2, Shuffle, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
+  EtymologyText,
   FavStar,
   Pill,
   auditWordEnglishLocalization,
@@ -87,13 +88,12 @@ export function WordDetailSheet({
       style={{
         position: "fixed",
         inset: 0,
-        background: "rgba(10,12,16,0.6)",
+        background: "rgba(20, 15, 13, 0.62)",
         display: "flex",
         alignItems: "flex-end",
         justifyContent: "center",
         zIndex: 100,
         textAlign: "left",
-        fontFamily: "'Inter', -apple-system, sans-serif",
       }}
     >
       <div
@@ -104,9 +104,10 @@ export function WordDetailSheet({
           maxHeight: "78vh",
           overflowY: "auto",
           borderRadius: "20px 20px 0 0",
+          borderTop: "2px solid rgba(110, 36, 43, 0.78)",
           padding: "22px 22px 30px",
-          background: "#FFFFFF",
-          color: "#211F1C",
+          background: "#FCF9F2",
+          color: "#211B18",
           boxSizing: "border-box",
         }}
       >
@@ -120,40 +121,45 @@ export function WordDetailSheet({
         >
           <div style={{ minWidth: 0 }}>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-              <Pill color="#8A5B1A" bg="rgba(203,145,70,0.18)">
+              <Pill color="#9A6B2F" bg="rgba(154, 107, 47, 0.14)">
                 {word.cefr ? word.cefr + " · " : ""}
                 {wordTypeLabel(word.type, lang)}
               </Pill>
               {acqState === "retained" && (
-                <Pill color="#2B6E47" bg="rgba(43,110,71,0.14)">
+                <Pill color="#2F5E45" bg="rgba(47, 94, 69, 0.14)">
                   {t("Mastered · Διατηρημένη", "Mastered · Retained")}
                 </Pill>
               )}
               {acqState === "mastered" && (
-                <Pill color="#2B6E47" bg="rgba(43,110,71,0.14)">
+                <Pill color="#2F5E45" bg="rgba(47, 94, 69, 0.14)">
                   {t("Mastered", "Mastered")}
                 </Pill>
               )}
               {acqState === "acquired" && (
-                <Pill color="#246E62" bg="rgba(36,110,98,0.14)">
+                <Pill color="#9A6B2F" bg="rgba(154, 107, 47, 0.14)">
                   {t("Acquired (εκτός Mastered)", "Acquired (not Mastered)")}
                 </Pill>
               )}
               {acqState === "previously_known" && (
-                <Pill color="#5A4999" bg="rgba(90,73,153,0.14)">
+                <Pill color="#2A4B6C" bg="rgba(42, 75, 108, 0.13)">
                   {t("Known · Γνωρίζω ήδη", "Known · Already know")}
+                </Pill>
+              )}
+              {acqState === "recognized" && (
+                <Pill color="#784A10" bg="rgba(184, 147, 82, 0.18)">
+                  {t("Αναγνωρίζω · Παθητική γνώση", "Recognized · Passive knowledge")}
                 </Pill>
               )}
               {live.queued && <Pill>{t("σε αναμονή", "queued")}</Pill>}
             </div>
             <div
               className="ww-display"
-              style={{ fontSize: 26, fontWeight: 600, marginTop: 8, color: "#211F1C" }}
+              style={{ fontSize: 26, fontWeight: 600, marginTop: 8, color: "#211B18" }}
             >
               {word.word}
             </div>
             {word.plural && (
-              <div style={{ fontSize: 12.5, color: "#57524A" }}>Plural: {word.plural}</div>
+              <div style={{ fontSize: 12.5, color: "#5C5149" }}>Plural: {word.plural}</div>
             )}
           </div>
           <div style={{ display: "flex", gap: 8, flexShrink: 0 }}>
@@ -161,11 +167,11 @@ export function WordDetailSheet({
               word={word}
               size={16}
               style={{
-                background: "rgba(203,145,70,0.10)",
-                border: "1px solid #E8D6B0",
+                background: "rgba(154, 107, 47, 0.12)",
+                border: "1px solid #DFC592",
                 borderRadius: "50%",
-                width: 30,
-                height: 30,
+                width: 34,
+                height: 34,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -173,32 +179,23 @@ export function WordDetailSheet({
             />
             <button
               type="button"
+              aria-label={t("Κλείσιμο", "Close")}
               onClick={(e) => {
                 e.stopPropagation();
                 onClose();
               }}
-              style={{
-                background: "#ECE4D3",
-                border: "none",
-                borderRadius: "50%",
-                width: 30,
-                height: 30,
-                color: "#4A453D",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
+              className="ww-icon-btn h-[34px] w-[34px]"
             >
-              <X size={16} />
+              <X size={16} strokeWidth={2} />
             </button>
           </div>
         </div>
 
-        <div style={{ marginTop: 16, fontSize: 16, fontWeight: 600, color: "#211F1C" }}>
+        <div style={{ marginTop: 16, fontSize: 16, fontWeight: 600, color: "#211B18" }}>
           {primaryMeanings}
         </div>
         {secondaryMeanings && (
-          <div style={{ fontSize: 13, color: "#57524A" }}>{secondaryMeanings}</div>
+          <div style={{ fontSize: 13, color: "#5C5149" }}>{secondaryMeanings}</div>
         )}
 
         {live.lite && (
@@ -206,8 +203,9 @@ export function WordDetailSheet({
             style={{
               marginTop: 14,
               fontSize: 12.5,
-              color: "#57524A",
-              background: "#F5F0E6",
+              color: "#5C5149",
+              background: "#F3ECE0",
+              border: "1px solid #E3DAC8",
               padding: 12,
               borderRadius: 10,
               lineHeight: 1.5,
@@ -225,9 +223,10 @@ export function WordDetailSheet({
             style={{
               marginTop: 14,
               fontSize: 12.5,
-              color: "#3D3933",
+              color: "#3D3530",
               lineHeight: 1.5,
-              background: "#F5F0E6",
+              background: "#F3ECE0",
+              border: "1px solid #E3DAC8",
               padding: 12,
               borderRadius: 10,
             }}
@@ -240,10 +239,16 @@ export function WordDetailSheet({
         {examples.map((ex: any, i: number) => (
           <div
             key={i}
-            style={{ marginTop: 14, fontSize: 13.5, lineHeight: 1.6, color: "#211F1C" }}
+            style={{
+              marginTop: 14,
+              fontSize: 13.5,
+              lineHeight: 1.6,
+              color: "#211B18",
+              textAlign: "center",
+            }}
           >
             „{ex.de}“
-            <div style={{ color: "#57524A", fontSize: 12.5 }}>
+            <div style={{ color: "#5C5149", fontSize: 12.5 }}>
               {exampleTranslation(ex, lang)}
             </div>
           </div>
@@ -253,20 +258,20 @@ export function WordDetailSheet({
           <div style={{ marginTop: 14, display: "flex", gap: 20, flexWrap: "wrap" }}>
             {(word.synonyms || []).length > 0 && (
               <div>
-                <div style={{ ...sectionLabel, color: "#5E584F" }}>
+                <div style={{ ...sectionLabel, color: "#84776D" }}>
                   ≈ {t("Synonyme", "Synonyms")}
                 </div>
-                <div style={{ fontSize: 13, color: "#211F1C" }}>
+                <div style={{ fontSize: 13, color: "#211B18" }}>
                   {word.synonyms.map((s: string) => localizeInlineNote(s, lang)).join(", ")}
                 </div>
               </div>
             )}
             {(word.antonyms || []).length > 0 && (
               <div>
-                <div style={{ ...sectionLabel, color: "#5E584F" }}>
+                <div style={{ ...sectionLabel, color: "#84776D" }}>
                   ↔ {t("Antonyme", "Antonyms")}
                 </div>
-                <div style={{ fontSize: 13, color: "#211F1C" }}>
+                <div style={{ fontSize: 13, color: "#211B18" }}>
                   {word.antonyms.map((a: string) => localizeInlineNote(a, lang)).join(", ")}
                 </div>
               </div>
@@ -275,8 +280,8 @@ export function WordDetailSheet({
         )}
 
         {hookText && (
-          <div style={{ marginTop: 14, fontSize: 13, color: "#7A5114", fontStyle: "italic" }}>
-            💡 {hookText}
+          <div style={{ marginTop: 14, fontSize: 13, color: "#784A10", fontStyle: "italic" }}>
+            {hookText}
           </div>
         )}
 
@@ -285,17 +290,18 @@ export function WordDetailSheet({
             style={{
               marginTop: 14,
               fontSize: 12.5,
-              color: "#3D3933",
+              color: "#3D3530",
               lineHeight: 1.5,
-              background: "#F5F0E6",
+              background: "#F3ECE0",
+              border: "1px solid #E3DAC8",
               padding: 12,
               borderRadius: 10,
             }}
           >
-            <div style={{ ...sectionLabel, color: "#5E584F" }}>
-              📜 {t("Herkunft & Geschichte", "Origin & Etymology")}
+            <div style={{ ...sectionLabel, color: "#7A5D3A" }}>
+              {t("Herkunft & Geschichte", "Origin & Etymology")}
             </div>
-            {etymText}
+            <EtymologyText text={etymText} tone="light" />
           </div>
         )}
 
@@ -304,16 +310,16 @@ export function WordDetailSheet({
             style={{
               marginTop: 14,
               fontSize: 12.5,
-              color: "#211F1C",
+              color: "#211B18",
               lineHeight: 1.5,
-              background: "rgba(203,145,70,0.12)",
+              background: "rgba(154, 107, 47, 0.10)",
               border: "1px solid #DFC592",
               padding: 12,
               borderRadius: 10,
             }}
           >
-            <div style={{ ...sectionLabel, color: "#8A5B1A" }}>
-              🌟 {t("Wissenswertes", "Good to know")}
+            <div style={{ ...sectionLabel, color: "#784A10" }}>
+              {t("Wissenswertes", "Good to know")}
             </div>
             {factText}
           </div>
@@ -325,9 +331,9 @@ export function WordDetailSheet({
             style={{
               marginTop: 14,
               fontSize: 12,
-              color: "#57524A",
-              background: "#FAF7F0",
-              border: "1px solid #E5DBC8",
+              color: "#5C5149",
+              background: "#F7F2E7",
+              border: "1px solid #E3DAC8",
               padding: "10px 12px",
               borderRadius: 10,
               fontStyle: "italic",
@@ -348,9 +354,9 @@ export function WordDetailSheet({
           style={{
             marginTop: 14,
             fontSize: 12,
-            color: "#4A453D",
-            background: "#FAF7F0",
-            border: "1px solid #ECE4D3",
+            color: "#3D3530",
+            background: "#F7F2E7",
+            border: "1px solid #E3DAC8",
             padding: "10px 12px",
             borderRadius: 10,
             lineHeight: 1.55,
@@ -362,7 +368,7 @@ export function WordDetailSheet({
             {history.scoredAttempts > 0 ? `/${history.scoredAttempts}` : ""} ·{" "}
             <strong>{t("Τελευταία:", "Last:")}</strong> {lastReviewedLabel}
           </div>
-          <div style={{ color: "#5E584F", marginTop: 2 }}>
+          <div style={{ color: "#5C5149", marginTop: 2 }}>
             {t(
               `Συναντήσεις: ${history.distinctEncounters} · Ενεργά συμφραζόμενα: ${history.activeContexts}/4 · Επιτυχημένες χρήσεις: ${history.successfulUses}/4`,
               `Encounters: ${history.distinctEncounters} · Active contexts: ${history.activeContexts}/4 · Successful uses: ${history.successfulUses}/4`,
@@ -379,9 +385,9 @@ export function WordDetailSheet({
               width: "100%",
               padding: "10px 12px",
               borderRadius: 12,
-              background: acquired ? "rgba(36,110,98,0.14)" : "#F5F0E6",
-              border: `1px solid ${acquired ? "#4FA091" : "#E5DBC8"}`,
-              color: acquired ? "#246E62" : "#4A453D",
+              background: acquired ? "rgba(47, 94, 69, 0.12)" : "#F3ECE0",
+              border: `1px solid ${acquired ? "#2F5E45" : "#DDD3C1"}`,
+              color: acquired ? "#2F5E45" : "#211B18",
               fontWeight: 600,
               fontSize: 12.5,
               display: "flex",
@@ -408,11 +414,11 @@ export function WordDetailSheet({
               marginTop: 14,
               padding: "10px 12px",
               borderRadius: 10,
-              background: "#F5FAF8",
-              border: "1px solid #DCEAE6",
+              background: "#F3ECE0",
+              border: "1px solid #DDD3C1",
             }}
           >
-            <div style={{ ...sectionLabel, color: "#246E62", marginBottom: 6 }}>
+            <div style={{ ...sectionLabel, color: "#6E242B", marginBottom: 6 }}>
               {t("Κατηγορίες B2 (πολλαπλή επιλογή)", "B2 Categories (multi-select)")}
             </div>
             <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -435,9 +441,9 @@ export function WordDetailSheet({
                       borderRadius: 8,
                       fontSize: 11.5,
                       fontWeight: 600,
-                      border: `1px solid ${inCat ? "#246E62" : "#D9D0BE"}`,
-                      background: inCat ? "#246E62" : "#FFFFFF",
-                      color: inCat ? "#FFFFFF" : "#4A453D",
+                      border: `1px solid ${inCat ? "#6E242B" : "#DDD3C1"}`,
+                      background: inCat ? "#6E242B" : "#FCF9F2",
+                      color: inCat ? "#FAF5EB" : "#3D3530",
                       cursor: "pointer",
                     }}
                   >
@@ -465,9 +471,9 @@ export function WordDetailSheet({
               width: "100%",
               padding: "12px 0",
               borderRadius: 12,
-              background: "rgba(184,59,46,0.10)",
-              border: "1px solid #E5B4AC",
-              color: "#B83B2E",
+              background: "rgba(166, 52, 40, 0.10)",
+              border: "1px solid #DFABA4",
+              color: "#A63428",
               fontWeight: 600,
               fontSize: 13,
               display: "flex",

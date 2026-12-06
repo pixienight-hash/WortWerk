@@ -9,15 +9,15 @@ export const MAX_WORDS = 10000;
 export const DAY = 24 * 60 * 60 * 1000;
 
 export const CONFIDENCE_COLORS = [
-  "#E0584A",
-  "#E0794A",
-  "#CB9146",
-  "#B8A23E",
-  "#8FAE5A",
-  "#6FA96B",
+  "#A63428",
+  "#B85A3A",
+  "#B88635",
+  "#9A6B2F",
+  "#587A4F",
+  "#2F5E45",
 ] as const;
 
-export type PracticeScope = "all" | "b2";
+export type PracticeScope = "all" | "b1" | "b2";
 export type DailyPlanStepId = "reviews" | "newWords" | "masteryBoost";
 export type PracticeGame = "flashcard" | "mc" | "fill" | "context" | "recall";
 export const ALL_PRACTICE_GAMES: readonly PracticeGame[] = [
@@ -89,6 +89,7 @@ export interface ProgressMeta {
   activeFocus?: {
     scope: PracticeScope;
     categoryId?: string | null;
+    weekId?: string | null;
   };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [key: string]: any;

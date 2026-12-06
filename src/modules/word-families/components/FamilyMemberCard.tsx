@@ -39,7 +39,7 @@ export function FamilyMemberCard({
       className="ww-tag-card"
       style={{
         padding: "14px 16px",
-        borderLeft: `3px solid ${isBase ? "#5E584F" : accentColor}`,
+        border: `1px solid ${isBase ? "rgba(110, 36, 43, 0.28)" : "#DDD3C1"}`,
         textAlign: "left",
         width: "100%",
         cursor: linkedWord ? "pointer" : "default",
@@ -55,24 +55,24 @@ export function FamilyMemberCard({
       >
         <div style={{ minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
-            <span className="ww-display" style={{ fontSize: 17, fontWeight: 600, color: "#211F1C" }}>
+            <span className="ww-display" style={{ fontSize: 17, fontWeight: 600, color: "#211B18" }}>
               {item.word}
             </span>
             {item.prefix && !isBase && (
-              <Pill color={accentColor} bg="rgba(90,73,153,0.13)">
+              <Pill color={accentColor} bg="rgba(110, 36, 43, 0.10)">
                 {item.prefix}
               </Pill>
             )}
             {item.separable && (
-              <Pill color="#246E62" bg="rgba(36,110,98,0.14)">
+              <Pill color="#2A4B6C" bg="rgba(42, 75, 108, 0.11)">
                 {t("trennbar", "separable")}
               </Pill>
             )}
           </div>
-          <div style={{ fontSize: 13, color: "#3D3933", marginTop: 4 }}>{displayMeaning}</div>
+          <div style={{ fontSize: 13, color: "#3D3530", marginTop: 4 }}>{displayMeaning}</div>
         </div>
         {linkedWord && (
-          <ChevronRight size={16} color="#5E584F" style={{ flexShrink: 0, marginTop: 4 }} />
+          <ChevronRight size={16} color="#84776D" style={{ flexShrink: 0, marginTop: 4 }} />
         )}
       </div>
       {info && (
@@ -80,9 +80,9 @@ export function FamilyMemberCard({
           style={{
             marginTop: 10,
             fontSize: 12,
-            color: "#57524A",
+            color: "#5C5149",
             lineHeight: 1.5,
-            borderTop: "1px solid #ECE4D3",
+            borderTop: "1px solid #ECE4D5",
             paddingTop: 8,
           }}
         >

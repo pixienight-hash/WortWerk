@@ -13,6 +13,7 @@ export const MASTERY_LONG_GAP_DAYS = 14;
 export const MASTERY_RETAINED_DAYS = 20;
 
 export const MASTERY_TARGET_STEP_DAYS: readonly number[] = [3, 7];
+export const MASTERY_RETENTION_CHECK_DAYS: readonly number[] = [3, 14, 20, 30];
 export const MASTERY_RETENTION_TARGET_DAYS = 21;
 export const MASTERY_RETAINED_MAINTENANCE_DAYS = 30;
 
@@ -34,8 +35,20 @@ export type WordAcquisitionState =
   | "mastered"
   | "acquired"
   | "previously_known"
+  | "recognized"
   | "learning"
   | "new";
+
+export interface OverallVocabProgress {
+  total: number;
+  mastered: number;
+  known: number;
+  recognized: number;
+  learning: number;
+  covered: number;
+  effectivePoints: number;
+  pct: number;
+}
 
 export type MasteryLevel =
   | "New"
@@ -55,6 +68,14 @@ export interface MasteryRequirements {
   review: boolean;
 }
 
+export interface MasteryTriadState {
+  flashcard: boolean;
+  mc: boolean;
+  typed: boolean;
+  postMasteryChecks: number;
+  weakened: boolean;
+}
+
 export interface MasteryReport {
   level: MasteryLevel;
   mastered: boolean;
@@ -68,6 +89,7 @@ export interface MasteryReport {
   novel: boolean;
   failed: boolean;
   requirements: MasteryRequirements;
+  triad: MasteryTriadState;
 }
 
 export type MasteryScheduleStage =

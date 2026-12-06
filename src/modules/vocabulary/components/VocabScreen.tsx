@@ -80,13 +80,16 @@ export function VocabScreen({
 
   const chip = (active: boolean, color: string, bg: string): React.CSSProperties => ({
     padding: "6px 12px",
-    borderRadius: 999,
+    borderRadius: 10,
     whiteSpace: "nowrap",
     fontSize: 12,
-    fontWeight: 500,
-    border: `1px solid ${active ? color : "#D9D0BE"}`,
-    background: active ? bg : "transparent",
-    color: active ? color : "#57524A",
+    fontWeight: active ? 600 : 500,
+    border: `1px solid ${active ? color : "#DDD3C1"}`,
+    background: active ? bg : "#FCF9F2",
+    color: active ? color : "#5C5149",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 5,
   });
 
   return (
@@ -100,49 +103,25 @@ export function VocabScreen({
               type="button"
               onClick={() => setShowPreviouslyKnown(true)}
               aria-label={t("Γνωρίζω ήδη", "Already know")}
-              style={{
-                height: 44,
-                padding: "0 12px",
-                borderRadius: 22,
-                background: "rgba(36,110,98,0.14)",
-                border: "1px solid #B6DAD3",
-                color: "#1E5C52",
-                fontSize: 12.5,
-                fontWeight: 600,
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                whiteSpace: "nowrap",
-              }}
+              className="ww-btn-secondary inline-flex h-[42px] items-center gap-1.5 whitespace-nowrap px-3.5 text-[12.5px] font-semibold"
             >
-              <ListChecks size={16} />
+              <ListChecks size={15} strokeWidth={1.9} className="text-[#6E242B]" aria-hidden="true" />
               <span>{t("Γνωρίζω ήδη", "Already know")}</span>
             </button>
             <button
               type="button"
               onClick={() => setAddMode("form")}
               aria-label={t("Νέα λέξη", "New word")}
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: "50%",
-                background: "#CB9146",
-                border: "none",
-                color: "#211F1C",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                flexShrink: 0,
-              }}
+              className="ww-btn-primary flex h-[42px] w-[42px] shrink-0 items-center justify-center"
             >
-              <Plus size={18} />
+              <Plus size={18} strokeWidth={2.1} aria-hidden="true" />
             </button>
           </div>
         }
       />
 
       <div style={{ position: "relative", marginTop: 6 }}>
-        <Search size={16} color="#5E584F" style={{ position: "absolute", left: 12, top: 12 }} />
+        <Search size={16} color="#84776D" style={{ position: "absolute", left: 12, top: 12 }} />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -151,9 +130,9 @@ export function VocabScreen({
             width: "100%",
             padding: "11px 12px 11px 36px",
             borderRadius: 12,
-            border: "1px solid #D9D0BE",
-            background: "#FFFFFF",
-            color: "#211F1C",
+            border: "1px solid #DDD3C1",
+            background: "#FCF9F2",
+            color: "#211B18",
             fontSize: 14,
             outline: "none",
           }}
@@ -169,7 +148,7 @@ export function VocabScreen({
             type="button"
             key={tp}
             onClick={() => setFilterType(tp)}
-            style={chip(filterType === tp, "#8A5B1A", "rgba(203,145,70,0.18)")}
+            style={chip(filterType === tp, "#6E242B", "rgba(110, 36, 43, 0.11)")}
           >
             {tp === "Alle" ? t("Alle", "All") : lang === "en" ? wordTypeLabel(tp, lang) : tp}
           </button>
@@ -177,24 +156,27 @@ export function VocabScreen({
         <button
           type="button"
           onClick={() => setWeakFirst((v) => !v)}
-          style={chip(weakFirst, "#B83B2E", "rgba(184,59,46,0.12)")}
+          style={chip(weakFirst, "#A63428", "rgba(166, 52, 40, 0.11)")}
         >
-          🔴 {t("Αδύναμες πρώτα", "Weakest first")}
+          {t("Αδύναμες πρώτα", "Weakest first")}
         </button>
         <button
           type="button"
           onClick={() => setFavOnly((v) => !v)}
-          style={chip(favOnly, "#8A5B1A", "rgba(203,145,70,0.18)")}
+          style={chip(favOnly, "#9A6B2F", "rgba(154, 107, 47, 0.13)")}
         >
-          ★ {t("Αγαπημένα", "Favorites")} ({favCount})
+          <Star size={12} fill={favOnly ? "#9A6B2F" : "none"} color={favOnly ? "#9A6B2F" : "#84776D"} />
+          <span>
+            {t("Αγαπημένα", "Favorites")} ({favCount})
+          </span>
         </button>
         {queuedCount > 0 && (
           <button
             type="button"
             onClick={() => setQueuedView((v) => !v)}
-            style={chip(queuedView, "#5A4999", "rgba(90,73,153,0.13)")}
+            style={chip(queuedView, "#2A4B6C", "rgba(42, 75, 108, 0.11)")}
           >
-            📥 {t("Σε αναμονή", "Queued")} ({queuedCount})
+            {t("Σε αναμονή", "Queued")} ({queuedCount})
           </button>
         )}
       </div>
@@ -210,7 +192,7 @@ export function VocabScreen({
               key={lvl}
               onClick={() => setFilterLevel(lvl)}
               style={{
-                ...chip(filterLevel === lvl, "#246E62", "rgba(36,110,98,0.14)"),
+                ...chip(filterLevel === lvl, "#2F5E45", "rgba(47, 94, 69, 0.12)"),
                 fontWeight: 600,
               }}
             >
@@ -223,7 +205,7 @@ export function VocabScreen({
       <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 14 }}>
         {filtered.length === 0 && (
           <div
-            style={{ textAlign: "center", color: "#5E584F", fontSize: 13, padding: "30px 0" }}
+            style={{ textAlign: "center", color: "#84776D", fontSize: 13, padding: "30px 0" }}
           >
             {t("Δεν βρέθηκαν λέξεις.", "No words found.")}
           </div>
@@ -248,15 +230,15 @@ export function VocabScreen({
               justifyContent: "space-between",
               textAlign: "left",
               width: "100%",
-              color: "#211F1C",
+              color: "#211B18",
             }}
           >
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontWeight: 600, fontSize: 14.5, color: "#211F1C" }}>
+              <div style={{ fontWeight: 600, fontSize: 14.5, color: "#211B18" }}>
                 {w.word}
                 {w.queued && (
                   <span
-                    style={{ marginLeft: 6, fontSize: 10.5, color: "#5A4999", fontWeight: 600 }}
+                    style={{ marginLeft: 6, fontSize: 10.5, color: "#2A4B6C", fontWeight: 600 }}
                   >
                     {t("αναμονή", "queued")}
                   </span>
@@ -266,16 +248,25 @@ export function VocabScreen({
                   if (st === "previously_known") {
                     return (
                       <span
-                        style={{ marginLeft: 6, fontSize: 10.5, color: "#5A4999", fontWeight: 600 }}
+                        style={{ marginLeft: 6, fontSize: 10.5, color: "#2A4B6C", fontWeight: 600 }}
                       >
                         {t("γνωστή", "known")}
+                      </span>
+                    );
+                  }
+                  if (st === "recognized") {
+                    return (
+                      <span
+                        style={{ marginLeft: 6, fontSize: 10.5, color: "#784A10", fontWeight: 600 }}
+                      >
+                        {t("αναγνωρίζω", "recognized")}
                       </span>
                     );
                   }
                   if (st === "acquired") {
                     return (
                       <span
-                        style={{ marginLeft: 6, fontSize: 10.5, color: "#246E62", fontWeight: 600 }}
+                        style={{ marginLeft: 6, fontSize: 10.5, color: "#9A6B2F", fontWeight: 600 }}
                       >
                         Acquired
                       </span>
@@ -284,7 +275,7 @@ export function VocabScreen({
                   if (st === "mastered" || st === "retained") {
                     return (
                       <span
-                        style={{ marginLeft: 6, fontSize: 10.5, color: "#2B6E47", fontWeight: 600 }}
+                        style={{ marginLeft: 6, fontSize: 10.5, color: "#2F5E45", fontWeight: 600 }}
                       >
                         Mastered
                       </span>
@@ -296,7 +287,7 @@ export function VocabScreen({
               <div
                 style={{
                   fontSize: 12.5,
-                  color: "#57524A",
+                  color: "#5C5149",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
                   whiteSpace: "nowrap",
@@ -317,12 +308,12 @@ export function VocabScreen({
               >
                 <Star
                   size={16}
-                  fill={w.fav ? "#CB9146" : "none"}
-                  color={w.fav ? "#CB9146" : "#8B8273"}
+                  fill={w.fav ? "#9A6B2F" : "none"}
+                  color={w.fav ? "#9A6B2F" : "#9A8D80"}
                 />
               </span>
               <ConfidenceBar confidence={(w.learning && w.learning.confidence) || 0} />
-              <ChevronRight size={16} color="#5E584F" />
+              <ChevronRight size={16} color="#84776D" />
             </div>
           </button>
         ))}
@@ -333,9 +324,9 @@ export function VocabScreen({
             style={{
               padding: "12px 0",
               borderRadius: 12,
-              background: "#FFFFFF",
-              border: "1px solid #D9D0BE",
-              color: "#4A453D",
+              background: "#FCF9F2",
+              border: "1px solid #DDD3C1",
+              color: "#211B18",
               fontSize: 13,
               fontWeight: 600,
             }}

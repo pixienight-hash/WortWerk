@@ -1,63 +1,260 @@
 import React from "react";
-import { Home, BookOpen, Sparkles, Layers, BarChart3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CONFIDENCE_COLORS, type AppTab } from "@/core/types";
 import { clamp } from "@/core/utils";
 import { useAppLang } from "@/core/i18n";
+import {
+  BotanicalBranchIcon,
+  CodexLexiconIcon,
+  LedgerAstrolabeIcon,
+  LibraryArchIcon,
+  QuillCrestIcon,
+} from "@/core/ui/library-icons";
 export { FavStar } from "@/core/ui/fav-star";
+export { EtymologyText } from "@/core/ui/etymology-text";
+export {
+  LibraryArchIcon,
+  CodexLexiconIcon,
+  QuillCrestIcon,
+  BotanicalBranchIcon,
+  LedgerAstrolabeIcon,
+  ScrollQuoteIcon,
+  WeakeningEmberIcon,
+  ReturningHourglassIcon,
+  LitLanternIcon,
+  BrassFleuronArrow,
+  type LibraryIconProps,
+} from "@/core/ui/library-icons";
 
 export function GlobalStyle() {
+  const reliefSvg = encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+      <g fill="none" stroke="#9A6B2F" stroke-opacity="0.075" stroke-width="0.75">
+        <path d="M36 6 L66 36 L36 66 L6 36 Z"/>
+        <circle cx="36" cy="36" r="11"/>
+        <circle cx="0" cy="0" r="9"/><circle cx="72" cy="0" r="9"/>
+        <circle cx="0" cy="72" r="9"/><circle cx="72" cy="72" r="9"/>
+        <path d="M36 0 V14 M36 58 V72 M0 36 H14 M58 36 H72"/>
+      </g>
+    </svg>`,
+  );
   return (
     <style>{`
-      @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
       * { box-sizing: border-box; }
       .ww-root {
-        font-family: 'Inter', -apple-system, sans-serif;
-        background: #F5F0E6;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #F6F0E4;
         background-image:
-          linear-gradient(rgba(203,145,70,0.05) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(203,145,70,0.05) 1px, transparent 1px);
-        background-size: 28px 28px;
+          radial-gradient(ellipse 92% 45% at 50% 0%, rgba(196, 158, 98, 0.14), transparent 70%),
+          radial-gradient(ellipse 75% 42% at 88% 100%, rgba(110, 36, 43, 0.055), transparent 72%),
+          url("data:image/svg+xml,${reliefSvg}");
+        background-size: auto, auto, 72px 72px;
         min-height: 100vh;
-        color: #211F1C;
+        color: #211B18;
         display: flex;
         flex-direction: column;
+        position: relative;
+        -webkit-font-smoothing: antialiased;
       }
-      .ww-display { font-family: 'Fraunces', serif; }
-      .ww-mono { font-family: 'Space Mono', monospace; }
+      @media (min-width: 780px) {
+        .ww-root::before {
+          content: "";
+          position: fixed;
+          inset: 10px;
+          border-radius: 20px;
+          border: 1px solid rgba(154, 107, 47, 0.18);
+          box-shadow: inset 0 0 0 4px rgba(246, 240, 228, 0.45), inset 0 0 0 5px rgba(110, 36, 43, 0.07);
+          pointer-events: none;
+          z-index: 15;
+        }
+      }
+      .ww-display { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.02em; }
+      .ww-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
       .ww-root ::-webkit-scrollbar { width: 6px; height: 6px; }
-      .ww-root ::-webkit-scrollbar-thumb { background: #D9D2C0; border-radius: 4px; }
+      .ww-root ::-webkit-scrollbar-thumb { background: #CFC5B4; border-radius: 999px; }
       button { font-family: inherit; cursor: pointer; }
+      button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+        outline: 2px solid #6E242B;
+        outline-offset: 2px;
+      }
       input, select, textarea { font-family: inherit; }
       .ww-tag-card {
         position: relative;
-        border-radius: 20px;
-        background: #FFFFFF;
-        color: #211F1C;
-        border: 1px solid rgba(0,0,0,0.06);
-        box-shadow: 0 1px 2px rgba(60,50,30,0.05), 0 6px 16px rgba(60,50,30,0.06);
+        border-radius: 16px;
+        background: #FCF9F2;
+        color: #211B18;
+        border: 1px solid #DFD4C0;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.85),
+          inset 0 -1px 0 rgba(154, 107, 47, 0.08),
+          0 1px 3px rgba(33, 27, 24, 0.03),
+          0 8px 22px rgba(33, 27, 24, 0.045);
       }
       .ww-tag-hole { display: none; }
       .ww-hero-card {
-        border-radius: 24px;
-        background: linear-gradient(160deg, #211F1C, #2A2824);
-        box-shadow: 0 10px 28px rgba(33,31,28,0.25);
+        border-radius: 18px;
+        background: linear-gradient(142deg, #4B1D23 0%, #64252D 54%, #3D191E 100%);
+        border: 1px solid rgba(216, 183, 128, 0.34);
+        box-shadow:
+          inset 0 1px 0 rgba(232, 203, 151, 0.16),
+          0 12px 28px rgba(75, 29, 35, 0.20);
       }
+      .ww-folio-card {
+        border-radius: 18px;
+        background: linear-gradient(180deg, #FCF9F2 0%, #F7F1E3 100%);
+        color: #211B18;
+        border: 1px solid #D8CBB4;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          inset 0 -1px 0 rgba(154, 107, 47, 0.12),
+          0 2px 6px rgba(33, 27, 24, 0.04),
+          0 14px 30px rgba(33, 27, 24, 0.05);
+      }
+      .ww-vellum-back {
+        background: linear-gradient(160deg, #FCF8EE 0%, #F3E9D6 100%);
+        color: #211B18;
+        border: 1px solid #D5C5AA;
+        border-top: 2px solid #6E242B;
+        box-shadow: 0 6px 18px rgba(33, 27, 24, 0.06);
+      }
+      .ww-btn-primary {
+        border-radius: 13px;
+        background: linear-gradient(180deg, #792A32 0%, #5B1C23 100%);
+        color: #FAF5EB;
+        border: 1px solid rgba(216, 183, 128, 0.45);
+        box-shadow:
+          inset 0 1px 0 rgba(248, 228, 188, 0.24),
+          inset 0 -1px 0 rgba(33, 14, 16, 0.35),
+          0 4px 12px rgba(91, 28, 35, 0.22);
+        transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+      }
+      .ww-btn-primary:hover:not(:disabled) {
+        background: linear-gradient(180deg, #832F38 0%, #632028 100%);
+        border-color: rgba(232, 203, 151, 0.65);
+        box-shadow:
+          inset 0 1px 0 rgba(248, 228, 188, 0.30),
+          0 6px 16px rgba(91, 28, 35, 0.26);
+      }
+      .ww-btn-primary:active:not(:disabled) { transform: scale(0.99); }
+      .ww-btn-primary:disabled { background: #D7CCBA; color: #5C5149; border-color: transparent; box-shadow: none; }
+      .ww-btn-ivory {
+        border-radius: 13px;
+        background: linear-gradient(180deg, #FCF8EE 0%, #EFE4CE 100%);
+        color: #211B18;
+        border: 1px solid rgba(216, 183, 128, 0.80);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.95),
+          inset 0 0 0 2px rgba(154, 107, 47, 0.14),
+          0 8px 20px rgba(24, 10, 12, 0.30);
+        transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+      }
+      .ww-btn-ivory:hover:not(:disabled) {
+        background: linear-gradient(180deg, #FFFDF7 0%, #F4E9D4 100%);
+        border-color: #E8CB97;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 1),
+          inset 0 0 0 2px rgba(154, 107, 47, 0.22),
+          0 10px 24px rgba(24, 10, 12, 0.36);
+      }
+      .ww-btn-ivory:active:not(:disabled) { transform: scale(0.99); }
+      .ww-btn-ivory:disabled {
+        background: #5E3A3E;
+        color: #C5B3A9;
+        border-color: transparent;
+        box-shadow: none;
+      }
+      .ww-btn-secondary {
+        border-radius: 12px;
+        background: linear-gradient(180deg, #FAF5EB 0%, #EDE2CE 100%);
+        color: #211B18;
+        border: 1px solid #D3C3A7;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.85),
+          0 1px 3px rgba(33, 27, 24, 0.05);
+        transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+      }
+      .ww-btn-secondary:hover:not(:disabled) {
+        background: linear-gradient(180deg, #FCF8EE 0%, #E7D9C0 100%);
+        border-color: #B89352;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          0 2px 6px rgba(154, 107, 47, 0.14);
+      }
+      .ww-seal-medallion {
+        border-radius: 999px;
+        background: linear-gradient(180deg, #FCF8EE 0%, #EDE1CA 100%);
+        border: 1px solid #CBB690;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.92),
+          inset 0 0 0 2px rgba(154, 107, 47, 0.09),
+          0 1px 3px rgba(33, 27, 24, 0.08);
+      }
+      .ww-tray {
+        border-radius: 13px;
+        background: linear-gradient(180deg, #E8DEC9 0%, #EFE6D5 100%);
+        border: 1px solid #D4C5AA;
+        box-shadow: inset 0 1px 3px rgba(33, 27, 24, 0.08);
+      }
+      .ww-tray-tab-active {
+        background: linear-gradient(180deg, #FCF9F2 0%, #F4EBD8 100%);
+        color: #211B18;
+        border: 1px solid rgba(184, 147, 82, 0.55);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.92),
+          0 2px 6px rgba(33, 27, 24, 0.09);
+      }
+      .ww-icon-btn {
+        border-radius: 999px;
+        background: linear-gradient(180deg, #FAF5EB 0%, #EDE2CE 100%);
+        color: #5C5149;
+        border: 1px solid #D3C3A7;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+      }
+      .ww-icon-btn:hover:not(:disabled) { background: #E7D9C0; color: #211B18; border-color: #B89352; }
       @keyframes ww-pop {
-        0% { transform: scale(0.96); opacity: 0.7; }
+        0% { transform: scale(0.975); opacity: 0.72; }
         100% { transform: scale(1); opacity: 1; }
       }
-      .ww-pop { animation: ww-pop 0.18s ease-out backwards; }
+      .ww-pop { animation: ww-pop 0.16s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
       @keyframes ww-flip-in {
-        0% { transform: scale(0.97); opacity: 0.75; }
+        0% { transform: scale(0.975); opacity: 0.78; }
         100% { transform: scale(1); opacity: 1; }
       }
-      .ww-flip { animation: ww-flip-in 0.2s ease-out backwards; }
+      .ww-flip { animation: ww-flip-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
       @media (prefers-reduced-motion: reduce) {
         .ww-pop, .ww-flip { animation: none; }
       }
       .ww-scrollbar-none::-webkit-scrollbar { display: none; }
     `}</style>
+  );
+}
+
+export function OrnateCorners({
+  tone = "brass",
+}: {
+  tone?: "brass" | "gold-light";
+}) {
+  const stroke = tone === "gold-light" ? "rgba(232, 203, 151, 0.48)" : "rgba(154, 107, 47, 0.42)";
+  const cornerCls = "pointer-events-none absolute h-5 w-5";
+  const path = (
+    <svg viewBox="0 0 24 24" fill="none" className="h-full w-full" aria-hidden="true">
+      <path d="M2 16 V4 C2 2.9 2.9 2 4 2 H16" stroke={stroke} strokeWidth="1.2" />
+      <path d="M5 12 V6 C5 5.45 5.45 5 6 5 H12" stroke={stroke} strokeWidth="0.9" />
+      <circle cx="5.5" cy="5.5" r="1.1" fill={stroke} />
+    </svg>
+  );
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+      <span className={`${cornerCls} top-2 left-2`}>{path}</span>
+      <span className={`${cornerCls} top-2 right-2 scale-x-[-1]`}>{path}</span>
+      <span className={`${cornerCls} bottom-2 left-2 scale-y-[-1]`}>{path}</span>
+      <span className={`${cornerCls} right-2 bottom-2 scale-[-1]`}>{path}</span>
+    </div>
   );
 }
 
@@ -71,7 +268,7 @@ export function ConfidenceDots({ confidence = 1 }: { confidence?: number }) {
             width: 5,
             height: 5,
             borderRadius: "50%",
-            background: i < confidence ? "#CB9146" : "#D9D2C0",
+            background: i < confidence ? "#9A6B2F" : "#DDD3C1",
           }}
         />
       ))}
@@ -96,7 +293,7 @@ export function ConfidenceBar({
       style={{
         width,
         height: 5,
-        background: "#ECE4D3",
+        background: "#EAE2D3",
         borderRadius: 999,
         overflow: "hidden",
         flexShrink: 0,
@@ -117,8 +314,8 @@ export function ConfidenceBar({
 
 export function Pill({
   children,
-  color = "#57524A",
-  bg = "rgba(87,82,74,0.12)",
+  color = "#5C5149",
+  bg = "rgba(92,81,73,0.12)",
   outline = false,
 }: {
   children: React.ReactNode;
@@ -132,9 +329,9 @@ export function Pill({
       style={{
         fontSize: 10,
         letterSpacing: 0.4,
-        color: outline ? "#211F1C" : color,
+        color: outline ? "#211B18" : color,
         background: outline ? "transparent" : bg,
-        border: outline ? "1.5px solid #211F1C" : "none",
+        border: outline ? "1.5px solid #211B18" : "none",
         padding: "3px 7px",
         borderRadius: 999,
         textTransform: "uppercase",
@@ -169,7 +366,7 @@ export function TopBar({
         <div className="ww-display" style={{ fontSize: 26, fontWeight: 600, lineHeight: 1.1 }}>
           {title}
         </div>
-        {subtitle && <div style={{ fontSize: 13, color: "#57524A", marginTop: 3 }}>{subtitle}</div>}
+        {subtitle && <div style={{ fontSize: 13, color: "#5C5149", marginTop: 3 }}>{subtitle}</div>}
       </div>
       {right}
     </div>
@@ -183,7 +380,7 @@ export function PctBar({ pct, width = 120 }: { pct: number; width?: number }) {
       style={{
         width,
         height: 5,
-        background: "#ECE4D3",
+        background: "#EAE2D3",
         borderRadius: 999,
         overflow: "hidden",
         flexShrink: 0,
@@ -217,11 +414,11 @@ export function BottomNav({
     icon: React.ComponentType<{ size?: number; strokeWidth?: number }>;
     isCenter?: boolean;
   }[] = [
-    { id: "home", label: "Home", icon: Home },
-    { id: "vocab", label: "Wörter", icon: BookOpen },
-    { id: "learn", label: "Lernen", icon: Sparkles, isCenter: true },
-    { id: "families", label: t("Οικογένειες", "Families"), icon: Layers },
-    { id: "stats", label: "Fortschritt", icon: BarChart3 },
+    { id: "home", label: "Home", icon: LibraryArchIcon },
+    { id: "vocab", label: "Wörter", icon: CodexLexiconIcon },
+    { id: "learn", label: "Lernen", icon: QuillCrestIcon, isCenter: true },
+    { id: "families", label: t("Οικογένειες", "Families"), icon: BotanicalBranchIcon },
+    { id: "stats", label: "Fortschritt", icon: LedgerAstrolabeIcon },
   ];
   return (
     <nav
@@ -231,13 +428,14 @@ export function BottomNav({
         bottom: 0,
         left: 0,
         right: 0,
-        background: "rgba(253,250,243,0.94)",
-        backdropFilter: "blur(10px)",
-        borderTop: "1px solid #ECE4D3",
+        background: "linear-gradient(180deg, rgba(248, 242, 231, 0.96) 0%, rgba(241, 232, 215, 0.98) 100%)",
+        backdropFilter: "blur(14px)",
+        borderTop: "1px solid rgba(154, 107, 47, 0.28)",
+        boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 -6px 20px rgba(33, 27, 24, 0.05)",
         display: "grid",
         gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
         alignItems: "end",
-        padding: "6px 6px calc(8px + env(safe-area-inset-bottom))",
+        padding: "6px 8px calc(8px + env(safe-area-inset-bottom))",
         zIndex: 20,
       }}
     >
@@ -263,25 +461,34 @@ export function BottomNav({
               minWidth: 0,
               minHeight: 48,
               height: "auto",
-              color: active ? "#B5542E" : "#8B8680",
+              color: active ? "#6E242B" : "#6B5F57",
+              transition: "color 150ms ease",
             }}
           >
             {it.isCenter ? (
               <span
                 style={{
                   position: "relative",
-                  width: 36,
-                  height: 36,
+                  width: 40,
+                  height: 40,
                   borderRadius: 999,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  background: active ? "#211F1C" : "#ECE4D3",
-                  color: active ? "#F5F0E6" : "#211F1C",
-                  transition: "background 160ms ease, color 160ms ease",
+                  background: active
+                    ? "linear-gradient(160deg, #792A32 0%, #561A20 100%)"
+                    : "linear-gradient(180deg, #FCF8EE 0%, #EDE1CA 100%)",
+                  color: active ? "#FAF5EB" : "#5D252C",
+                  border: active
+                    ? "1.5px solid rgba(232, 203, 151, 0.72)"
+                    : "1px solid #CBB690",
+                  boxShadow: active
+                    ? "inset 0 1px 0 rgba(248, 228, 188, 0.25), 0 4px 12px rgba(91, 28, 35, 0.28)"
+                    : "inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 6px rgba(33, 27, 24, 0.08)",
+                  transition: "background 160ms ease, color 160ms ease, box-shadow 160ms ease, border-color 160ms ease",
                 }}
               >
-                <Icon size={18} strokeWidth={active ? 2.3 : 1.9} />
+                <Icon size={18} strokeWidth={active ? 1.85 : 1.65} />
                 {dueCount > 0 && (
                   <span
                     className="ww-mono"
@@ -289,9 +496,10 @@ export function BottomNav({
                       position: "absolute",
                       top: -4,
                       right: -6,
-                      background: "#C1543C",
-                      color: "#FFFFFF",
+                      background: "#211B18",
+                      color: "#F3E5C8",
                       fontSize: 9,
+                      fontWeight: 700,
                       borderRadius: 999,
                       minWidth: 16,
                       height: 16,
@@ -299,6 +507,7 @@ export function BottomNav({
                       alignItems: "center",
                       justifyContent: "center",
                       padding: "0 4px",
+                      border: "1.5px solid #FCF9F2",
                     }}
                   >
                     {dueCount}
@@ -306,12 +515,27 @@ export function BottomNav({
                 )}
               </span>
             ) : (
-              <Icon size={20} strokeWidth={active ? 2.3 : 1.8} />
+              <span
+                style={{
+                  width: 30,
+                  height: 26,
+                  borderRadius: 8,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  background: active ? "rgba(154, 107, 47, 0.13)" : "transparent",
+                  border: active ? "1px solid rgba(154, 107, 47, 0.30)" : "1px solid transparent",
+                  transition: "background 150ms ease, border-color 150ms ease",
+                }}
+              >
+                <Icon size={18} strokeWidth={active ? 1.85 : 1.55} />
+              </span>
             )}
             <span
               style={{
-                fontSize: 10,
-                fontWeight: active || it.isCenter ? 600 : 400,
+                fontSize: 10.5,
+                fontWeight: active || it.isCenter ? 600 : 500,
+                letterSpacing: active ? "0.01em" : undefined,
                 whiteSpace: "nowrap",
               }}
             >

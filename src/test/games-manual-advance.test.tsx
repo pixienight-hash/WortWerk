@@ -178,15 +178,16 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     vi.advanceTimersByTime(10000);
     expect(onNext).not.toHaveBeenCalled();
 
-    // Flip card to inspect article, plural, meaning, etymology, and example
-    fireEvent.click(screen.getByRole("button", { name: /Αναστροφή κάρτας/ }));
+    // Redundant flip button must not exist; tapping the card itself flips to inspect full info
+    expect(screen.queryByRole("button", { name: /Αναστροφή κάρτας/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText("die Entscheidung"));
     expect(screen.getByText(/Άρθρο: die/)).toBeInTheDocument();
     expect(screen.getByText(/die Entscheidungen/)).toBeInTheDocument();
     expect(screen.getByText(/Από το ρήμα entscheiden/)).toBeInTheDocument();
     expect(screen.getAllByText(/Παράδειγμα: η απόφαση/).length).toBeGreaterThanOrEqual(2);
 
-    // Flip back to question
-    fireEvent.click(screen.getByRole("button", { name: /Επιστροφή στην ερώτηση/ }));
+    // Tap card back to return to question
+    fireEvent.click(screen.getByText(/Πάτησε για επιστροφή στην ερώτηση/));
     expect(screen.getByText("die Entscheidung")).toBeInTheDocument();
 
     // Inspect word detail modal penalty-free
@@ -223,8 +224,9 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     vi.advanceTimersByTime(10000);
     expect(onNext).not.toHaveBeenCalled();
 
-    // Flip card to inspect article, plural, etymology, example
-    fireEvent.click(screen.getByRole("button", { name: /Αναστροφή κάρτας/ }));
+    // Tap card to inspect article, plural, etymology, example (no redundant flip button)
+    expect(screen.queryByRole("button", { name: /Αναστροφή κάρτας/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText(/Πάτησε την κάρτα για αναστροφή/));
     expect(screen.getByText(/Άρθρο: die/)).toBeInTheDocument();
     expect(screen.getByText(/die Entscheidungen/)).toBeInTheDocument();
     expect(screen.getByText(/Από το ρήμα entscheiden/)).toBeInTheDocument();
@@ -262,8 +264,9 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     vi.advanceTimersByTime(10000);
     expect(onNext).not.toHaveBeenCalled();
 
-    // Flip card to inspect word info
-    fireEvent.click(screen.getByRole("button", { name: /Αναστροφή κάρτας/ }));
+    // Tap card to inspect word info (no redundant flip button)
+    expect(screen.queryByRole("button", { name: /Αναστροφή κάρτας/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText(/Πάτησε την κάρτα για αναστροφή/));
     expect(screen.getByText(/Άρθρο: die/)).toBeInTheDocument();
     expect(screen.getByText(/die Maßnahmen/)).toBeInTheDocument();
     expect(screen.getByText(/Σύνθετο από Maß \+ nehmen/)).toBeInTheDocument();
@@ -397,22 +400,65 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     expect(screen.getByText(/Σωστά!/)).toBeInTheDocument();
     expect(screen.queryByText(/Η σημερινή εξάσκηση ολοκληρώθηκε!/)).not.toBeInTheDocument();
 
-    // Flip card before moving on
-    fireEvent.click(screen.getByRole("button", { name: /Αναστροφή κάρτας/ }));
+    // Tap card to flip before moving on
+    expect(screen.queryByRole("button", { name: /Αναστροφή κάρτας/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText(/Πάτησε την κάρτα για αναστροφή/));
     expect(screen.getByText(/die Entscheidungen/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
     expect(screen.getByText(/Η σημερινή εξάσκηση ολοκληρώθηκε!/)).toBeInTheDocument();
   });
 
-  it("TestSession (B2 scope) waits for 'Επόμενο' on every question including flashcards and never double-records", () => {
-    const onUpdateWords = vi.fn();
+  it("TestSession (B2 scope) shows each word once per Test and advances across Flashcard -> MC -> Schreiben tests with manual 'Επόμενο'", () => {
+    let liveWord = POOL[0]!;
+    const onUpdateWords = vi.fn((updates: Record<string, Word>) => {
+      if (updates["w-1"]) liveWord = updates["w-1"]!;
+    });
     const onFinish = vi.fn();
     const onExit = vi.fn();
 
-    wrap(
+    // Test 1: New word appears once on Flashcard -> tap Gut -> shows summary immediately
+    const { unmount } = render(
+      <LanguageProvider>
+        <AppContext.Provider
+          value={{
+            vocab: POOL,
+            toggleFav: vi.fn(),
+            importWords: vi.fn(() => ({ added: 0 })),
+            activateMore: vi.fn(() => 0),
+            restoreBackup: vi.fn(() => ({ added: 0 })),
+            deleteWord: vi.fn(),
+            queuedCount: 0,
+          }}
+        >
+          <WordInspectorContext.Provider
+            value={{ openWordDetail: vi.fn(), openWordFamily: vi.fn(), closeAll: vi.fn() }}
+          >
+            <TestSession
+              words={[liveWord]}
+              scope="b2"
+              distractorPool={POOL}
+              onFinish={onFinish}
+              onUpdateWords={onUpdateWords}
+              onExit={onExit}
+            />
+          </WordInspectorContext.Provider>
+        </AppContext.Provider>
+      </LanguageProvider>,
+    );
+
+    expect(screen.getByText(/Πάτησε για αναστροφή κάρτας/)).toBeInTheDocument();
+    expect(screen.getByText(/1\/1/)).toBeInTheDocument();
+    fireEvent.click(screen.getByText("die Entscheidung"));
+    fireEvent.click(screen.getByRole("button", { name: /Gut/ }));
+    expect(onUpdateWords).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/Αποτέλεσμα τεστ B2/)).toBeInTheDocument();
+    unmount();
+
+    // Test 2: Appears once on MC -> waits for manual 'Επόμενο' -> summary
+    const r2 = wrap(
       <TestSession
-        words={[POOL[0]!]}
+        words={[liveWord]}
         scope="b2"
         distractorPool={POOL}
         onFinish={onFinish}
@@ -420,26 +466,35 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
         onExit={onExit}
       />,
     );
+    fireEvent.click(screen.getByRole("button", { name: "η απόφαση" }));
+    expect(onUpdateWords).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText(/Αποτέλεσμα τεστ B2/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
+    expect(screen.getByText(/Αποτέλεσμα τεστ B2/)).toBeInTheDocument();
+    r2.unmount();
 
-    // 1st question is one of the 5 games; answer it and assert it stays on 1 / 1 until 'Επόμενο'
-    const okBtn = screen.queryByRole("button", { name: "OK" });
-    if (okBtn) {
-      const input = screen.getByRole("textbox");
-      fireEvent.change(input, { target: { value: "die Entscheidung" } });
-      fireEvent.click(okBtn);
-    } else if (screen.queryByText(/Πάτησε για αναστροφή κάρτας/)) {
-      fireEvent.click(screen.getByText("die Entscheidung"));
-      fireEvent.click(screen.getByRole("button", { name: /Gut/ }));
-    } else {
-      fireEvent.click(screen.getByRole("button", { name: "η απόφαση" }));
-    }
-
-    expect(onUpdateWords).toHaveBeenCalledTimes(1);
+    // Test 3: Appears once on Schreiben -> type exact answer, waits for manual 'Επόμενο' -> Mastered!
+    wrap(
+      <TestSession
+        words={[liveWord]}
+        scope="b2"
+        distractorPool={POOL}
+        onFinish={onFinish}
+        onUpdateWords={onUpdateWords}
+        onExit={onExit}
+      />,
+    );
+    const input = screen.getByRole("textbox");
+    const isCloze = Boolean(screen.queryByText(/______/));
+    fireEvent.change(input, { target: { value: isCloze ? "Entscheidung" : "die Entscheidung" } });
+    fireEvent.click(screen.getByRole("button", { name: "OK" }));
+    expect(onUpdateWords).toHaveBeenCalledTimes(3);
     expect(screen.queryByText(/Αποτέλεσμα τεστ B2/)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
     expect(screen.getByText(/Αποτέλεσμα τεστ B2/)).toBeInTheDocument();
-    expect(onUpdateWords).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/1 νέα κατάκτηση \(Mastered\)!/)).toBeInTheDocument();
+    expect(onUpdateWords).toHaveBeenCalledTimes(3);
   });
 
   it("SentencePracticeRunner & ExpressionPracticeView support post-answer card flip, record once, and advance strictly on 'Επόμενο'", () => {
@@ -489,9 +544,12 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     expect(onRecordSentence).toHaveBeenCalledTimes(1);
     expect(screen.getByText("1 / 2")).toBeInTheDocument();
 
-    // Flip card to inspect sentence info
-    fireEvent.click(screen.getByRole("button", { name: /Αναστροφή κάρτας/ }));
-    expect(screen.getByRole("button", { name: /Επιστροφή στην ερώτηση/ })).toBeInTheDocument();
+    // Tap card to inspect sentence info (no redundant flip button)
+    expect(screen.queryByRole("button", { name: /Αναστροφή κάρτας/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText(/Πάτησε την κάρτα για αναστροφή/));
+    expect(screen.getByText(/Πάτησε για επιστροφή στην ερώτηση/)).toBeInTheDocument();
+    fireEvent.click(screen.getByText(/Πάτησε για επιστροφή στην ερώτηση/));
+    expect(screen.getByText(/Πάτησε την κάρτα για αναστροφή/)).toBeInTheDocument();
 
     // Advance on 'Επόμενο'
     fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
@@ -538,8 +596,11 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     expect(onRecordExpr).toHaveBeenCalledTimes(1);
     expect(screen.getByText("1 / 2")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Αναστροφή κάρτας/ }));
-    expect(screen.getByRole("button", { name: /Επιστροφή στην ερώτηση/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Αναστροφή κάρτας/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText(/Πάτησε την κάρτα για αναστροφή/));
+    expect(screen.getByText(/Πάτησε για επιστροφή στην ερώτηση/)).toBeInTheDocument();
+    fireEvent.click(screen.getByText(/Πάτησε για επιστροφή στην ερώτηση/));
+    expect(screen.getByText(/Πάτησε την κάρτα για αναστροφή/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
     expect(screen.getByText("2 / 2")).toBeInTheDocument();

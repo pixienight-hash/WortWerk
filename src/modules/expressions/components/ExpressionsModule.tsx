@@ -181,7 +181,7 @@ export function ExpressionsModule({ onDueCountChange }: ExpressionsModuleProps) 
 
       <nav
         aria-label={t("Πλοήγηση Εκφράσεων", "Expressions navigation")}
-        className="sticky right-0 bottom-0 left-0 z-20 grid grid-cols-4 items-end border-t border-[#ECE4D3] bg-[#FDFAF3]/95 px-1.5 pt-1.5 pb-[calc(8px+env(safe-area-inset-bottom))] backdrop-blur-md"
+        className="sticky right-0 bottom-0 left-0 z-20 grid grid-cols-4 items-end border-t border-[#211B18]/8 bg-[#F7F2E8]/95 px-2 pt-1.5 pb-[calc(8px+env(safe-area-inset-bottom))] backdrop-blur-md"
       >
         {navItems.map((it) => {
           const Icon = it.icon;
@@ -195,29 +195,31 @@ export function ExpressionsModule({ onDueCountChange }: ExpressionsModuleProps) 
                 if (it.id !== "add") setEditingEntry(null);
                 setSubTab(it.id);
               }}
-              className={`relative flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 px-0.5 py-1 transition ${
-                active ? "text-[#B5542E]" : "text-[#8B8680]"
+              className={`relative flex min-h-[46px] min-w-0 flex-col items-center justify-center gap-[3px] px-0.5 py-1 transition ${
+                active ? "text-[#6E242B]" : "text-[#6B5F57]"
               }`}
             >
               {it.isCenter ? (
                 <span
-                  className={`relative flex h-9 w-9 items-center justify-center rounded-full transition ${
-                    active ? "bg-[#211F1C] text-[#F5F0E6]" : "bg-[#ECE4D3] text-[#211F1C]"
+                  className={`relative flex h-[38px] w-[38px] items-center justify-center rounded-full border transition ${
+                    active
+                      ? "border-[#D8B780]/45 bg-[#6E242B] text-[#FAF5EB] shadow-[0_4px_12px_rgba(110,36,43,0.25)]"
+                      : "border-[#D8CEBC] bg-[#EFE8DA] text-[#211B18]"
                   }`}
                 >
-                  <Icon size={18} strokeWidth={active ? 2.3 : 1.9} />
+                  <Icon size={17} strokeWidth={active ? 2.2 : 1.9} />
                   {dueCount > 0 && (
-                    <span className="ww-mono absolute -top-1 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C1543C] px-1 text-[9px] text-white">
+                    <span className="ww-mono absolute -top-1 -right-1.5 flex h-4 min-w-4 items-center justify-center rounded-full border-[1.5px] border-[#FCF9F2] bg-[#211B18] px-1 text-[9px] font-bold text-[#FAF5EB]">
                       {dueCount}
                     </span>
                   )}
                 </span>
               ) : (
-                <Icon size={20} strokeWidth={active ? 2.3 : 1.8} />
+                <Icon size={19} strokeWidth={active ? 2.2 : 1.8} />
               )}
               <span
-                className={`max-w-full truncate text-[10px] ${
-                  active || it.isCenter ? "font-semibold" : "font-normal"
+                className={`max-w-full truncate text-[10.5px] ${
+                  active || it.isCenter ? "font-semibold" : "font-medium"
                 }`}
               >
                 {it.label}

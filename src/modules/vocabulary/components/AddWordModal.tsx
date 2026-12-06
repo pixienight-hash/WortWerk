@@ -309,16 +309,16 @@ export function AddWordModal({
     width: "100%",
     padding: "11px 12px",
     borderRadius: 10,
-    border: "1px solid #E8E0CE",
-    background: "#F5F0E6",
-    color: "#211F1C",
+    border: "1px solid #DDD3C1",
+    background: "#F3ECE0",
+    color: "#211B18",
     fontSize: 13.5,
     outline: "none",
     marginTop: 4,
   };
   const labelStyle: React.CSSProperties = {
     fontSize: 11.5,
-    color: "#8B8680",
+    color: "#84776D",
     marginTop: 12,
     display: "block",
   };
@@ -332,13 +332,14 @@ export function AddWordModal({
       }}
       style={{
         flex: 1,
-        padding: "10px 0",
-        borderRadius: 10,
+        padding: "8px 0",
+        borderRadius: 9,
         fontSize: 12.5,
-        fontWeight: 600,
-        border: `1px solid ${mode === id ? color : "#E8E0CE"}`,
-        background: mode === id ? color + "1F" : "transparent",
-        color: mode === id ? color : "#8B8680",
+        fontWeight: mode === id ? 700 : 600,
+        border: "none",
+        background: mode === id ? "#FCF9F2" : "transparent",
+        color: mode === id ? color : "#5C5149",
+        boxShadow: mode === id ? "0 1px 3px rgba(33,27,24,0.08)" : "none",
       }}
     >
       {label}
@@ -351,10 +352,10 @@ export function AddWordModal({
   const hasLite = rows ? rows.some((r) => r.e.lite) : false;
   const statusTag = (s: ParsedPreviewRow["status"]) =>
     s === "new"
-      ? { t: t("νέα", "new"), c: "#3F8C5F" }
+      ? { t: t("νέα", "new"), c: "#2F5E45" }
       : s === "upgrade"
-        ? { t: t("αναβάθμιση", "upgrade"), c: "#8B7BC7" }
-        : { t: t("υπάρχει ήδη", "exists"), c: "#A79F8E" };
+        ? { t: t("αναβάθμιση", "upgrade"), c: "#2A4B6C" }
+        : { t: t("υπάρχει ήδη", "exists"), c: "#84776D" };
 
   return (
     <div
@@ -362,7 +363,7 @@ export function AddWordModal({
       style={{
         position: "fixed",
         inset: 0,
-        background: "rgba(10,12,16,0.6)",
+        background: "rgba(20, 15, 13, 0.62)",
         zIndex: 60,
         display: "flex",
         alignItems: "flex-end",
@@ -375,38 +376,41 @@ export function AddWordModal({
           width: "100%",
           maxHeight: "90vh",
           overflowY: "auto",
-          background: "#FFFFFF",
+          background: "#FCF9F2",
+          color: "#211B18",
+          borderTop: "2px solid rgba(110, 36, 43, 0.78)",
           borderRadius: "20px 20px 0 0",
           padding: "20px 22px 34px",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div className="ww-display" style={{ fontSize: 20, fontWeight: 600 }}>
+          <div className="ww-display" style={{ fontSize: 20, fontWeight: 600, color: "#211B18" }}>
             {t("Νέες λέξεις", "Add Words")}
           </div>
           <button
             type="button"
+            aria-label={t("Κλείσιμο", "Close")}
             onClick={onClose}
-            style={{
-              background: "#ECE4D3",
-              border: "none",
-              borderRadius: "50%",
-              width: 30,
-              height: 30,
-              color: "#8B8680",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
+            className="ww-icon-btn h-[34px] w-[34px] shrink-0"
           >
-            <X size={16} />
+            <X size={16} strokeWidth={2} />
           </button>
         </div>
 
-        <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
-          {tabBtn("text", t("📝 Κείμενο/λίστα", "📝 Text/List"), "#4FA091")}
-          {tabBtn("form", t("✍️ Φόρμα", "✍️ Form"), "#CB9146")}
-          {tabBtn("json", "📋 JSON", "#8B7BC7")}
+        <div
+          style={{
+            display: "flex",
+            gap: 4,
+            marginTop: 14,
+            padding: 4,
+            borderRadius: 12,
+            background: "#EAE2D3",
+            border: "1px solid #DDD3C1",
+          }}
+        >
+          {tabBtn("text", t("Κείμενο / λίστα", "Text / List"), "#6E242B")}
+          {tabBtn("form", t("Φόρμα", "Form"), "#784A10")}
+          {tabBtn("json", "JSON", "#6E242B")}
         </div>
 
         {msg && (
@@ -415,7 +419,7 @@ export function AddWordModal({
             style={{
               marginTop: 12,
               fontSize: 13,
-              color: msg.ok ? "#3F8C5F" : "#E0584A",
+              color: msg.ok ? "#2F5E45" : "#A63428",
               lineHeight: 1.5,
             }}
           >
@@ -430,14 +434,14 @@ export function AddWordModal({
               marginTop: 12,
               padding: "14px 14px",
               borderRadius: 14,
-              background: "rgba(47,111,78,0.10)",
-              border: "1px solid rgba(47,111,78,0.28)",
+              background: "rgba(47, 94, 69, 0.10)",
+              border: "1px solid rgba(47, 94, 69, 0.28)",
               display: "flex",
               flexDirection: "column",
               gap: 10,
             }}
           >
-            <div style={{ fontSize: 12.5, color: "#1E5C52", lineHeight: 1.45 }}>
+            <div style={{ fontSize: 12.5, color: "#2F5E45", lineHeight: 1.45 }}>
               {importedAction.b2Count > 0
                 ? t(
                     `Και οι ${importedAction.b2Count} B2 λέξεις προστέθηκαν στον σημερινό στόχο του Heute lernen.`,
@@ -459,9 +463,9 @@ export function AddWordModal({
                   flex: 1,
                   padding: "12px 14px",
                   borderRadius: 12,
-                  background: "#2F6F4E",
+                  background: "#2F5E45",
                   border: "none",
-                  color: "#FFFFFF",
+                  color: "#FAF5EB",
                   fontWeight: 700,
                   fontSize: 13.5,
                   display: "flex",
@@ -481,9 +485,9 @@ export function AddWordModal({
                 style={{
                   padding: "12px 14px",
                   borderRadius: 12,
-                  background: "#ECE4D3",
+                  background: "#EAE2D3",
                   border: "none",
-                  color: "#4A453D",
+                  color: "#3D3530",
                   fontWeight: 600,
                   fontSize: 13,
                 }}
@@ -611,9 +615,9 @@ export function AddWordModal({
                   width: "100%",
                   padding: "14px 0",
                   borderRadius: 12,
-                  background: text.trim() ? "#4FA091" : "#D9D2C0",
+                  background: text.trim() ? "#6E242B" : "#DDD3C1",
                   border: "none",
-                  color: "#14201A",
+                  color: text.trim() ? "#FAF5EB" : "#84776D",
                   fontWeight: 700,
                   fontSize: 14,
                 }}
@@ -647,7 +651,7 @@ export function AddWordModal({
                         key={i}
                         style={{
                           padding: "10px 0",
-                          borderBottom: "1px solid #ECE4D3",
+                          borderBottom: "1px solid #EAE2D3",
                           opacity: r.include ? 1 : 0.55,
                         }}
                       >
@@ -684,7 +688,7 @@ export function AddWordModal({
                               ...inputStyle,
                               marginTop: 0,
                               flex: 1,
-                              borderColor: r.greekText.trim() ? "#E8E0CE" : "#E0584A",
+                              borderColor: r.greekText.trim() ? "#DDD3C1" : "#A63428",
                             }}
                           />
                           <select
@@ -749,9 +753,9 @@ export function AddWordModal({
                     width: "100%",
                     padding: "14px 0",
                     borderRadius: 12,
-                    background: includedCount ? "#4FA091" : "#D9D2C0",
+                    background: includedCount ? "#6E242B" : "#DDD3C1",
                     border: "none",
-                    color: "#14201A",
+                    color: includedCount ? "#FAF5EB" : "#84776D",
                     fontWeight: 700,
                     fontSize: 14,
                   }}
@@ -801,9 +805,9 @@ export function AddWordModal({
                 width: "100%",
                 padding: "10px 12px",
                 borderRadius: 10,
-                border: "1px dashed #8B7BC7",
-                background: "rgba(139,123,199,0.08)",
-                color: "#4E3D8A",
+                border: "1px dashed #2A4B6C",
+                background: "rgba(42, 75, 108, 0.08)",
+                color: "#2A4B6C",
                 fontWeight: 600,
                 fontSize: 12.5,
                 display: "flex",
@@ -819,11 +823,11 @@ export function AddWordModal({
               value={jsonText}
               onChange={(e) => setJsonText(e.target.value)}
               placeholder='[{"word": "der Tisch", "meaning": {"greek": ["το τραπέζι"], "english": ["the table"]}}]'
+              className="ww-mono"
               style={{
                 ...inputStyle,
                 minHeight: 200,
                 marginTop: 10,
-                fontFamily: "'Space Mono', monospace",
                 fontSize: 12,
                 resize: "vertical",
               }}
@@ -832,17 +836,7 @@ export function AddWordModal({
               type="button"
               onClick={() => submitJson()}
               disabled={!jsonText.trim()}
-              style={{
-                marginTop: 14,
-                width: "100%",
-                padding: "14px 0",
-                borderRadius: 12,
-                background: jsonText.trim() ? "#8B7BC7" : "#D9D2C0",
-                border: "none",
-                color: "#211F1C",
-                fontWeight: 700,
-                fontSize: 14,
-              }}
+              className="ww-btn-primary mt-3.5 w-full py-3.5 text-[14px] font-bold"
             >
               {t("Προσθήκη", "Import")}
             </button>
@@ -983,9 +977,9 @@ export function AddWordModal({
                 width: "100%",
                 padding: "14px 0",
                 borderRadius: 12,
-                background: form.word.trim() ? "#CB9146" : "#D9D2C0",
+                background: form.word.trim() ? "#6E242B" : "#DDD3C1",
                 border: "none",
-                color: "#211F1C",
+                color: form.word.trim() ? "#FAF5EB" : "#84776D",
                 fontWeight: 700,
                 fontSize: 14,
               }}

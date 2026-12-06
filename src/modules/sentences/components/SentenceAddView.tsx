@@ -257,10 +257,10 @@ export default function SentenceAddView({
     <div className="px-5 pt-4 pb-8">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <h1 className="ww-display text-[26px] font-semibold leading-tight text-[#211F1C]">
+          <h1 className="ww-display text-[26px] font-semibold leading-tight text-[#211B18]">
             {editingEntry ? t("Επεξεργασία πρότασης", "Edit sentence") : "Neue hinzufügen"}
           </h1>
-          <p className="mt-0.5 text-[13px] text-[#8B8680]">
+          <p className="mt-0.5 text-[13px] text-[#5C5149]">
             {editingEntry
               ? t(
                   `Επεξεργασία ${editingEntry.id} · η πρόοδος εκμάθησης διατηρείται`,
@@ -276,7 +276,7 @@ export default function SentenceAddView({
           <button
             type="button"
             onClick={onCancelEdit}
-            className="rounded-full border border-[#E8E0CE] bg-white px-4 py-2 text-xs font-semibold text-[#4A453D]"
+            className="ww-btn-secondary px-4 py-2 text-xs font-semibold"
           >
             {t("Ακύρωση", "Cancel")}
           </button>
@@ -284,17 +284,17 @@ export default function SentenceAddView({
       </div>
 
       {!editingEntry && (
-        <div className="mt-4 flex gap-2">
+        <div className="mt-4 flex gap-1.5 rounded-2xl border border-[#DDD3C1] bg-[#EAE2D3] p-1">
           <button
             type="button"
             onClick={() => {
               setMode("json");
               setMessage(null);
             }}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-xl border py-2.5 text-xs font-semibold transition ${
+            className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2 text-xs font-semibold transition ${
               mode === "json"
-                ? "border-[#8B7BC7] bg-[#8B7BC7]/15 text-[#5D4C9E]"
-                : "border-[#E8E0CE] bg-white text-[#8B8680]"
+                ? "bg-[#FCF9F2] text-[#6E242B] shadow-xs"
+                : "text-[#5C5149] hover:text-[#211B18]"
             }`}
           >
             <FileJson size={15} /> {t("Εισαγωγή JSON", "Import JSON")}
@@ -305,10 +305,10 @@ export default function SentenceAddView({
               setMode("form");
               setMessage(null);
             }}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-xl border py-2.5 text-xs font-semibold transition ${
+            className={`flex flex-1 items-center justify-center gap-2 rounded-xl py-2 text-xs font-semibold transition ${
               mode === "form"
-                ? "border-[#CB9146] bg-[#CB9146]/15 text-[#8A5B1A]"
-                : "border-[#E8E0CE] bg-white text-[#8B8680]"
+                ? "bg-[#FCF9F2] text-[#6E242B] shadow-xs"
+                : "text-[#5C5149] hover:text-[#211B18]"
             }`}
           >
             <PenLine size={15} /> {t("Φόρμα καταχώρισης", "Manual form")}
@@ -321,8 +321,8 @@ export default function SentenceAddView({
           role="status"
           className={`ww-pop mt-4 flex items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-xs font-semibold ${
             message.ok
-              ? "border-[#3F8C5F]/40 bg-[#3F8C5F]/10 text-[#1F5637]"
-              : "border-[#C1543C]/40 bg-[#C1543C]/10 text-[#8A2F1C]"
+              ? "border-[#2F5E45]/40 bg-[#2F5E45]/10 text-[#1E402D]"
+              : "border-[#A63428]/40 bg-[#A63428]/10 text-[#7A2319]"
           }`}
         >
           <span>{message.text}</span>
@@ -338,7 +338,7 @@ export default function SentenceAddView({
       {!editingEntry && mode === "json" && (
         <div className="ww-tag-card mt-4 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs leading-relaxed text-[#6B655D]">
+            <p className="text-xs leading-relaxed text-[#5C5149]">
               {isEn ? (
                 <>
                   Paste a <strong>single entry</strong> or a <strong>JSON array</strong> of
@@ -359,11 +359,11 @@ export default function SentenceAddView({
                   setReviewRows(null);
                   setMessage(null);
                 }}
-                className="rounded-full border border-[#E8E0CE] bg-[#F5F0E6] px-3 py-1.5 text-[11px] font-semibold text-[#4A453D]"
+                className="ww-btn-secondary px-3 py-1.5 text-[11px] font-semibold"
               >
                 {t("Φόρτωση παραδείγματος", "Load sample")}
               </button>
-              <label className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#E8E0CE] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#4A453D]">
+              <label className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#DDD3C1] bg-[#FCF9F2] px-3 py-1.5 text-[11px] font-semibold text-[#5C5149] transition hover:border-[#C2B39B]">
                 <Upload size={12} /> {t("Αρχείο .json", ".json file")}
                 <input
                   type="file"
@@ -386,7 +386,7 @@ export default function SentenceAddView({
             placeholder={
               '[\n  {\n    "sentence": "Könnten Sie mir bitte das Salz reichen?",\n    "type": "polite_request",\n    "cefr": "A2",\n    "meaning": { "el": "Θα μπορούσατε να μου δώσετε το αλάτι;", "en": "Could you please pass me the salt?" }\n  }\n]'
             }
-            className="ww-mono mt-3 w-full rounded-2xl border border-[#E8E0CE] bg-[#FAF8F4] p-3.5 text-xs text-[#211F1C] outline-none focus:border-[#8B7BC7]"
+            className="ww-mono mt-3 w-full rounded-2xl border border-[#DDD3C1] bg-[#F5F1E8] p-3.5 text-xs text-[#211B18] outline-none focus:border-[#6E242B]"
           />
 
           {!reviewRows && (
@@ -394,7 +394,7 @@ export default function SentenceAddView({
               type="button"
               onClick={handleValidateJson}
               disabled={!jsonText.trim()}
-              className="mt-3 w-full rounded-full bg-[#211F1C] py-3.5 text-sm font-semibold text-[#F5F0E6] disabled:bg-[#D9D2C0] disabled:text-[#8B8680]"
+              className="ww-btn-primary mt-3 w-full py-3.5 text-sm font-semibold"
             >
               {t("Έλεγχος JSON & Διπλοτύπων", "Validate JSON & Check Duplicates")}
             </button>
@@ -402,8 +402,8 @@ export default function SentenceAddView({
 
           {/* Review & Duplicate Warning Panel */}
           {reviewRows && (
-            <div className="ww-pop mt-4 rounded-2xl border border-[#E8E0CE] bg-[#FAF8F4] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#211F1C]">
+            <div className="ww-pop mt-4 rounded-2xl border border-[#DDD3C1] bg-[#F5F1E8] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#211B18]">
                 <span>
                   {t(
                     `Έλεγχος εισαγωγής: ${reviewRows.length} εγγραφές (${newCount} νέες · ${dupCount} διπλότυπες)`,
@@ -415,7 +415,7 @@ export default function SentenceAddView({
               {dupCount > 0 && (
                 <div
                   role="alert"
-                  className="mt-2.5 flex items-start gap-2 rounded-xl border border-[#CB9146]/50 bg-[#CB9146]/12 p-3 text-xs text-[#7A5114]"
+                  className="mt-2.5 flex items-start gap-2 rounded-xl border border-[#9A6B2F]/45 bg-[#F6E9CE]/75 p-3 text-xs text-[#704C1B]"
                 >
                   <AlertTriangle size={16} className="mt-0.5 shrink-0" />
                   <span>
@@ -436,15 +436,15 @@ export default function SentenceAddView({
                 </div>
               )}
 
-              <div className="mt-3 max-h-72 divide-y divide-[#ECE4D3] overflow-y-auto">
+              <div className="mt-3 max-h-72 divide-y divide-[#EAE2D3] overflow-y-auto">
                 {reviewRows.map((row, idx) => (
                   <div key={idx} className="space-y-1.5 py-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="text-sm font-semibold text-[#211F1C]">
+                        <div className="text-sm font-semibold text-[#211B18]">
                           {row.entry.sentence}
                         </div>
-                        <div className="text-xs text-[#6B655D]">
+                        <div className="text-xs text-[#5C5149]">
                           {sentencePrimaryMeaning(row.entry, lang)} · {row.entry.cefr} ·{" "}
                           {SENTENCE_TYPE_LABELS[row.entry.type].de}
                         </div>
@@ -452,8 +452,8 @@ export default function SentenceAddView({
                       <span
                         className={`ww-mono shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                           row.isDuplicate
-                            ? "bg-[#CB9146]/20 text-[#8A5B1A]"
-                            : "bg-[#3F8C5F]/15 text-[#1F5637]"
+                            ? "bg-[#9A6B2F]/18 text-[#704C1B]"
+                            : "bg-[#2F5E45]/15 text-[#1E402D]"
                         }`}
                       >
                         {row.isDuplicate ? t("Διπλότυπο", "Duplicate") : t("Νέα", "New")}
@@ -461,7 +461,7 @@ export default function SentenceAddView({
                     </div>
 
                     {row.duplicateMatch && (
-                      <div className="text-[11px] text-[#8A5B1A]">
+                      <div className="text-[11px] text-[#704C1B]">
                         {t("Ταιριάζει με ", "Matches ")}
                         {row.duplicateSource === "existing"
                           ? t("υπάρχουσα", "existing entry")
@@ -482,7 +482,7 @@ export default function SentenceAddView({
                           prev ? prev.map((r, j) => (j === idx ? { ...r, action } : r)) : null,
                         );
                       }}
-                      className="w-full rounded-xl border border-[#E8E0CE] bg-white px-3 py-2 text-xs text-[#211F1C]"
+                      className="w-full rounded-xl border border-[#DDD3C1] bg-[#FCF9F2] px-3 py-2 text-xs text-[#211B18]"
                     >
                       <option value="skip">{t("Παράλειψη", "Skip")}</option>
                       {row.isDuplicate && row.duplicateSource === "existing" && (
@@ -507,14 +507,14 @@ export default function SentenceAddView({
                 <button
                   type="button"
                   onClick={handleConfirmJsonImport}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#3F8C5F] py-3 text-xs font-semibold text-white"
+                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2F5E45] py-3 text-xs font-semibold text-[#FAF5EB] transition hover:bg-[#264D38]"
                 >
                   <Check size={15} /> {t("Επιβεβαίωση εισαγωγής", "Confirm import")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setReviewRows(null)}
-                  className="rounded-full border border-[#E8E0CE] bg-white px-4 py-3 text-xs font-semibold text-[#4A453D]"
+                  className="ww-btn-secondary px-4 py-3 text-xs font-semibold"
                 >
                   {t("Ακύρωση", "Cancel")}
                 </button>
@@ -531,7 +531,7 @@ export default function SentenceAddView({
           className="ww-tag-card mt-4 space-y-3.5 p-5"
         >
           <div>
-            <label className="text-xs font-semibold text-[#4A453D]">
+            <label className="text-xs font-semibold text-[#5C5149]">
               {t("Γερμανική πρόταση *", "German sentence *")}
             </label>
             <input
@@ -546,17 +546,17 @@ export default function SentenceAddView({
                 "π.χ. Könnten Sie mir bitte das Salz reichen?",
                 "e.g. Könnten Sie mir bitte das Salz reichen?",
               )}
-              className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#211F1C] outline-none focus:border-[#CB9146]"
+              className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3.5 py-2.5 text-sm text-[#211B18] outline-none focus:border-[#6E242B]"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-[#4A453D]">{t("Τύπος", "Type")}</label>
+              <label className="text-xs font-semibold text-[#5C5149]">{t("Τύπος", "Type")}</label>
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value as SentenceType)}
-                className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3 py-2.5 text-xs text-[#211F1C]"
+                className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3 py-2.5 text-xs text-[#211B18]"
               >
                 {(editingEntry &&
                 !(SENTENCE_ONLY_TYPES as readonly string[]).includes(editingEntry.type)
@@ -571,13 +571,13 @@ export default function SentenceAddView({
               </select>
             </div>
             <div>
-              <label className="text-xs font-semibold text-[#4A453D]">
+              <label className="text-xs font-semibold text-[#5C5149]">
                 {t("Επίπεδο CEFR", "CEFR Level")}
               </label>
               <select
                 value={cefr}
                 onChange={(e) => setCefr(e.target.value as SentenceCefr)}
-                className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3 py-2.5 text-xs text-[#211F1C]"
+                className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3 py-2.5 text-xs text-[#211B18]"
               >
                 {SENTENCE_CEFR_LEVELS.map((lvl) => (
                   <option key={lvl} value={lvl}>
@@ -589,7 +589,7 @@ export default function SentenceAddView({
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-[#4A453D]">
+            <label className="text-xs font-semibold text-[#5C5149]">
               {t("Ελληνική σημασία *", "Greek meaning")}
             </label>
             <input
@@ -600,12 +600,12 @@ export default function SentenceAddView({
                 "π.χ. Θα μπορούσατε να μου δώσετε το αλάτι, παρακαλώ;",
                 "e.g. Θα μπορούσατε να μου δώσετε το αλάτι, παρακαλώ;",
               )}
-              className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#211F1C] outline-none focus:border-[#CB9146]"
+              className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3.5 py-2.5 text-sm text-[#211B18] outline-none focus:border-[#6E242B]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-[#4A453D]">
+            <label className="text-xs font-semibold text-[#5C5149]">
               {t("Αγγλική σημασία", "English meaning *")}
             </label>
             <input
@@ -613,13 +613,13 @@ export default function SentenceAddView({
               value={meaningEn}
               onChange={(e) => setMeaningEn(e.target.value)}
               placeholder="e.g. Could you please pass me the salt?"
-              className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#211F1C] outline-none focus:border-[#CB9146]"
+              className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3.5 py-2.5 text-sm text-[#211B18] outline-none focus:border-[#6E242B]"
             />
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-semibold text-[#4A453D]">
+              <label className="text-xs font-semibold text-[#5C5149]">
                 {t("Περίσταση (Context)", "Context")}
               </label>
               <input
@@ -627,11 +627,11 @@ export default function SentenceAddView({
                 value={context}
                 onChange={(e) => setContext(e.target.value)}
                 placeholder={t("π.χ. Am Esstisch / Im Büro", "e.g. Am Esstisch / Im Büro")}
-                className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#211F1C] outline-none focus:border-[#CB9146]"
+                className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3.5 py-2.5 text-sm text-[#211B18] outline-none focus:border-[#6E242B]"
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-[#4A453D]">
+              <label className="text-xs font-semibold text-[#5C5149]">
                 {t("Γραμματική", "Grammar")}
               </label>
               <input
@@ -642,13 +642,13 @@ export default function SentenceAddView({
                   "π.χ. Konjunktiv II – höfliche Bitte",
                   "e.g. Konjunktiv II – höfliche Bitte",
                 )}
-                className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#211F1C] outline-none focus:border-[#CB9146]"
+                className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3.5 py-2.5 text-sm text-[#211B18] outline-none focus:border-[#6E242B]"
               />
             </div>
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-[#4A453D]">
+            <label className="text-xs font-semibold text-[#5C5149]">
               {t("Χρήση (Usage)", "Usage")}
             </label>
             <input
@@ -659,12 +659,12 @@ export default function SentenceAddView({
                 "Πότε και πώς χρησιμοποιείται αυτή η έκφραση;",
                 "When and how is this expression used?",
               )}
-              className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#211F1C] outline-none focus:border-[#CB9146]"
+              className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3.5 py-2.5 text-sm text-[#211B18] outline-none focus:border-[#6E242B]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-[#4A453D]">
+            <label className="text-xs font-semibold text-[#5C5149]">
               {t("Δομή (Structure)", "Structure")}
             </label>
             <input
@@ -675,12 +675,12 @@ export default function SentenceAddView({
                 "π.χ. Könnten Sie mir bitte + [Akkusativ] + reichen?",
                 "e.g. Könnten Sie mir bitte + [Akkusativ] + reichen?",
               )}
-              className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#211F1C] outline-none focus:border-[#CB9146]"
+              className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3.5 py-2.5 text-sm text-[#211B18] outline-none focus:border-[#6E242B]"
             />
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-[#4A453D]">
+            <label className="text-xs font-semibold text-[#5C5149]">
               {t(
                 "Παραδείγματα (ένα ανά γραμμή: Γερμανικά | Ελληνικά)",
                 "Examples (one per line: German | Translation)",
@@ -691,47 +691,47 @@ export default function SentenceAddView({
               value={examplesText}
               onChange={(e) => setExamplesText(e.target.value)}
               placeholder="Entschuldigung, könnten Sie mir bitte das Salz reichen? | Excuse me, could you..."
-              className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] p-3 text-xs text-[#211F1C] outline-none focus:border-[#CB9146]"
+              className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] p-3 text-xs text-[#211B18] outline-none focus:border-[#6E242B]"
             />
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-semibold text-[#4A453D]">
+              <label className="text-xs font-semibold text-[#5C5149]">
                 {t("Εναλλακτικές (με κόμμα)", "Alternatives (comma-separated)")}
               </label>
               <input
                 type="text"
                 value={alternatives}
                 onChange={(e) => setAlternatives(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3.5 py-2.5 text-xs text-[#211F1C]"
+                className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3.5 py-2.5 text-xs text-[#211B18]"
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-[#4A453D]">
+              <label className="text-xs font-semibold text-[#5C5149]">
                 {t("Συνώνυμα (με κόμμα)", "Synonyms (comma-separated)")}
               </label>
               <input
                 type="text"
                 value={synonyms}
                 onChange={(e) => setSynonyms(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3.5 py-2.5 text-xs text-[#211F1C]"
+                className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3.5 py-2.5 text-xs text-[#211B18]"
               />
             </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="text-xs font-semibold text-[#4A453D]">Memory Hook</label>
+              <label className="text-xs font-semibold text-[#5C5149]">Memory Hook</label>
               <input
                 type="text"
                 value={memoryHook}
                 onChange={(e) => setMemoryHook(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3.5 py-2.5 text-xs text-[#211F1C]"
+                className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3.5 py-2.5 text-xs text-[#211B18]"
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-[#4A453D]">
+              <label className="text-xs font-semibold text-[#5C5149]">
                 {t("Tags (με κόμμα)", "Tags (comma-separated)")}
               </label>
               <input
@@ -739,7 +739,7 @@ export default function SentenceAddView({
                 value={tags}
                 onChange={(e) => setTags(e.target.value)}
                 placeholder="Alltag, Höflichkeit, B2"
-                className="mt-1 w-full rounded-xl border border-[#E8E0CE] bg-[#FAF8F4] px-3.5 py-2.5 text-xs text-[#211F1C]"
+                className="mt-1 w-full rounded-xl border border-[#DDD3C1] bg-[#F5F1E8] px-3.5 py-2.5 text-xs text-[#211B18]"
               />
             </div>
           </div>
@@ -747,7 +747,7 @@ export default function SentenceAddView({
           {formDuplicateWarning && (
             <div
               role="alert"
-              className="rounded-2xl border border-[#CB9146]/50 bg-[#CB9146]/12 p-3.5 text-xs text-[#7A5114]"
+              className="rounded-2xl border border-[#9A6B2F]/45 bg-[#F6E9CE]/75 p-3.5 text-xs text-[#704C1B]"
             >
               <div className="flex items-start gap-2 font-semibold">
                 <AlertTriangle size={16} className="mt-0.5 shrink-0" />
@@ -762,14 +762,14 @@ export default function SentenceAddView({
                 <button
                   type="button"
                   onClick={(e) => handleSubmitForm(e, true)}
-                  className="rounded-full bg-[#CB9146] px-4 py-2 text-xs font-semibold text-[#211F1C]"
+                  className="rounded-xl bg-[#9A6B2F] px-4 py-2 text-xs font-semibold text-[#FAF5EB] transition hover:bg-[#825924]"
                 >
                   {t("Προσθήκη ούτως ή άλλως", "Add anyway")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setFormDuplicateWarning(null)}
-                  className="rounded-full border border-[#E8E0CE] bg-white px-4 py-2 text-xs font-semibold text-[#4A453D]"
+                  className="ww-btn-secondary px-4 py-2 text-xs font-semibold"
                 >
                   {t("Ακύρωση", "Cancel")}
                 </button>
@@ -779,7 +779,7 @@ export default function SentenceAddView({
 
           <button
             type="submit"
-            className="w-full rounded-full bg-[#211F1C] py-3.5 text-sm font-semibold text-[#F5F0E6]"
+            className="ww-btn-primary w-full py-3.5 text-sm font-semibold"
           >
             {editingEntry
               ? t("Αποθήκευση αλλαγών", "Save changes")

@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { RotateCcw } from "lucide-react";
 import { typeLabel, useAppLang, wordPrimaryMeanings } from "@/core/i18n";
 import { Pill } from "@/core/ui";
 import { now } from "@/core/utils";
@@ -147,7 +146,7 @@ export function RecallQ({ item, onAnswer, onRecord, onNext, allWords, testMode =
         onClick={() => {
           if (result) setFlipped((f) => !f);
         }}
-        className="ww-tag-card ww-pop"
+        className={`ww-tag-card ww-pop ${flipped ? "ww-vellum-back" : ""}`}
         style={{
           width: "100%",
           maxWidth: 340,
@@ -155,8 +154,6 @@ export function RecallQ({ item, onAnswer, onRecord, onNext, allWords, testMode =
           boxSizing: "border-box",
           textAlign: "center",
           cursor: result ? "pointer" : "default",
-          background: flipped ? "#211F1C" : "#FFFFFF",
-          color: flipped ? "#F5F0E6" : "#211F1C",
         }}
       >
         <InfoButton
@@ -167,15 +164,15 @@ export function RecallQ({ item, onAnswer, onRecord, onNext, allWords, testMode =
         />
         {!flipped ? (
           <div key="front" className="ww-flip">
-            <Pill color="#5A4999" bg="rgba(90,73,153,0.13)">
+            <Pill color="#2A4B6C" bg="rgba(42,75,108,0.12)">
               {testMode ? t("Τεστ", "Test") : t("Ενεργητική ανάκληση", "Active recall")} · {w.cefr ? `${w.cefr} · ` : ""}
               {typeLabel(w.type, lang)}
               {recallCue.cueLabel ? ` · ${recallCue.cueLabel}` : ""}
             </Pill>
-            <div className="ww-display" style={{ fontSize: 22, fontWeight: 600, marginTop: 14, color: "#211F1C" }}>
+            <div className="ww-display" style={{ fontSize: 22, fontWeight: 600, marginTop: 14, color: "#211B18" }}>
               {promptText}
             </div>
-            <div style={{ fontSize: 12.5, color: "#5E584F", marginTop: 8 }}>
+            <div style={{ fontSize: 12.5, color: "#5C5149", marginTop: 8 }}>
               {result
                 ? t("Πάτησε την κάρτα για αναστροφή και πληροφορίες", "Tap card to flip for word info")
                 : t(
@@ -192,7 +189,7 @@ export function RecallQ({ item, onAnswer, onRecord, onNext, allWords, testMode =
         )}
       </div>
       {synonymFirst && !result && (
-        <div className="ww-pop" style={{ fontSize: 13.5, color: "#8A5B1A", textAlign: "center", maxWidth: 340, lineHeight: 1.5 }}>
+        <div className="ww-pop" style={{ fontSize: 13.5, color: "#9A6B2F", textAlign: "center", maxWidth: 340, lineHeight: 1.5 }}>
           {t(
             "✓ Δεκτό συνώνυμο! Ψάχνουμε όμως άλλη λέξη — δοκίμασε ξανά (χωρίς ποινή).",
             "✓ Valid synonym! We're looking for a different word — try again (no penalty).",
@@ -215,8 +212,8 @@ export function RecallQ({ item, onAnswer, onRecord, onNext, allWords, testMode =
             borderRadius: 12,
             fontWeight: 600,
             border: `1.5px solid ${typedBorder(result)}`,
-            background: "#FFFFFF",
-            color: "#211F1C",
+            background: "#FCF9F2",
+            color: "#211B18",
             fontSize: 17,
             outline: "none",
           }}
@@ -225,14 +222,7 @@ export function RecallQ({ item, onAnswer, onRecord, onNext, allWords, testMode =
           <button
             type="button"
             onClick={submit}
-            style={{
-              padding: "0 18px",
-              borderRadius: 12,
-              background: "#5A4999",
-              border: "none",
-              color: "#FFFFFF",
-              fontWeight: 600,
-            }}
+            className="ww-btn-primary px-5 text-[14px] font-semibold"
           >
             OK
           </button>
@@ -241,46 +231,10 @@ export function RecallQ({ item, onAnswer, onRecord, onNext, allWords, testMode =
       {result && <TypedFeedback result={result} answer={w.word} detail={detail} word={w} />}
       {result && (
         <button
-          type="button"
-          onClick={() => setFlipped((f) => !f)}
-          style={{
-            width: "100%",
-            maxWidth: 340,
-            padding: "10px 14px",
-            borderRadius: 12,
-            background: "#F5F0E6",
-            border: "1px solid #DFD5C0",
-            color: "#211F1C",
-            fontWeight: 600,
-            fontSize: 13,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 6,
-          }}
-        >
-          <RotateCcw size={14} />
-          {flipped
-            ? t("Επιστροφή στην ερώτηση", "Back to question")
-            : t("Αναστροφή κάρτας · Πληροφορίες λέξης", "Flip card · Word info")}
-        </button>
-      )}
-      {result && (
-        <button
           ref={continueRef}
           type="button"
           onClick={finish}
-          style={{
-            width: "100%",
-            maxWidth: 340,
-            padding: "14px 0",
-            borderRadius: 12,
-            background: "#211F1C",
-            border: "none",
-            color: "#F5F0E6",
-            fontWeight: 700,
-            fontSize: 14,
-          }}
+          className="ww-btn-primary w-full max-w-[340px] py-3.5 text-[14px] font-bold"
         >
           {t("Επόμενο", "Next")}
         </button>

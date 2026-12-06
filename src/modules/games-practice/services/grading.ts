@@ -491,8 +491,8 @@ export function nearReasonText(
 }
 
 export function typedBorder(result: string | null): string {
-  if (result === "exact") return "#2B6E47";
-  if (result === "near" || result === "hinted" || result === "synonym") return "#8A5B1A";
-  if (result === "wrong" || result === "article") return "#B83B2E";
-  return "#D9D0BE";
+  if (result === "exact") return "#2F5E45";
+  if (result === "near" || result === "hinted" || result === "synonym") return "#9A6B2F";
+  if (result === "wrong" || result === "article") return "#A63428";
+  return "#DDD3C1";
 }

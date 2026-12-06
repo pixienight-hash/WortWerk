@@ -67,11 +67,16 @@ export function B2CategoriesPanel({
   );
 
   const categoryStats = useMemo(() => {
-    const map = new Map<string, { count: number; mastered: number; pct: number }>();
+    const map = new Map<string, { count: number; mastered: number; covered: number; pct: number }>();
     for (const cat of categories) {
       const words = filterVocabByB2Category(allVocab, store, cat.id);
       const goal = b2GoalProgress(words, Date.now(), { skipCefrFilter: true });
-      map.set(cat.id, { count: words.length, mastered: goal.mastered, pct: goal.masteredPct });
+      map.set(cat.id, {
+        count: words.length,
+        mastered: goal.mastered,
+        covered: goal.covered,
+        pct: goal.overallProgressPct,
+      });
     }
     return map;
   }, [categories, allVocab, store]);
@@ -158,12 +163,12 @@ export function B2CategoriesPanel({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <FolderOpen size={15} className="text-[#246E62]" aria-hidden="true" />
-          <span className="ww-mono text-[11px] font-bold uppercase tracking-wider text-[#246E62]">
+          <FolderOpen size={15} className="text-[#6E242B]" aria-hidden="true" />
+          <span className="ww-mono text-[11px] font-bold uppercase tracking-wider text-[#6E242B]">
             {t("Κατηγορίες B2", "B2 Categories")}
           </span>
           {categories.length > 0 && (
-            <span className="ww-mono text-[11px] text-[#6B655B]">({categories.length})</span>
+            <span className="ww-mono text-[11px] text-[#5C5149]">({categories.length})</span>
           )}
         </div>
 
@@ -174,25 +179,25 @@ export function B2CategoriesPanel({
               setShowCreateForm((v) => !v);
               setFormError(null);
             }}
-            className="inline-flex items-center gap-1 rounded-lg border border-[#D9D0BE] bg-[#FAF7F0] px-2.5 py-1.5 text-[11.5px] font-semibold text-[#211F1C] transition-colors hover:bg-[#EFEAE0]"
+            className="ww-btn-secondary inline-flex items-center gap-1 px-3 py-1.5 text-[11.5px] font-semibold"
           >
-            <FolderPlus size={13} aria-hidden="true" />
+            <FolderPlus size={13} strokeWidth={1.9} aria-hidden="true" />
             <span>{t("Νέα", "New")}</span>
           </button>
           <button
             type="button"
             onClick={() => setShowImportModal(true)}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#246E62] px-2.5 py-1.5 text-[11.5px] font-bold text-white transition-opacity hover:opacity-95"
+            className="ww-btn-primary inline-flex items-center gap-1 px-3 py-1.5 text-[11.5px] font-bold"
           >
-            <Upload size={13} aria-hidden="true" />
+            <Upload size={13} strokeWidth={2} aria-hidden="true" />
             <span>{t("Εισαγωγή JSON", "Import JSON")}</span>
           </button>
         </div>
       </div>
 
       {showCreateForm && (
-        <div className="mt-3 rounded-xl border border-[#DCEAE6] bg-[#F5FAF8] p-3">
-          <div className="text-xs font-bold text-[#1E5C52]">
+        <div className="mt-3 rounded-xl border border-[#DDD3C1] bg-[#F3ECE0] p-3">
+          <div className="text-xs font-bold text-[#6E242B]">
             {t("Νέα κατηγορία B2", "New B2 category")}
           </div>
           <input
@@ -201,7 +206,7 @@ export function B2CategoriesPanel({
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder={t("π.χ. Wirtschaft & Arbeit", "e.g. Wirtschaft & Arbeit")}
-            className="mt-2 w-full rounded-lg border border-[#D9D0BE] bg-white px-2.5 py-2 text-xs text-[#211F1C] outline-none focus:border-[#246E62]"
+            className="mt-2 w-full rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5 py-2 text-xs text-[#211B18] outline-none focus:border-[#6E242B]"
           />
           <input
             type="text"
@@ -209,14 +214,14 @@ export function B2CategoriesPanel({
             value={newDesc}
             onChange={(e) => setNewDesc(e.target.value)}
             placeholder={t("Περιγραφή (προαιρετική)", "Description (optional)")}
-            className="mt-1.5 w-full rounded-lg border border-[#D9D0BE] bg-white px-2.5 py-2 text-xs text-[#211F1C] outline-none focus:border-[#246E62]"
+            className="mt-1.5 w-full rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5 py-2 text-xs text-[#211B18] outline-none focus:border-[#6E242B]"
           />
-          {formError && <p className="mt-1.5 text-[11.5px] font-medium text-[#B83B2E]">{formError}</p>}
+          {formError && <p className="mt-1.5 text-[11.5px] font-medium text-[#A63428]">{formError}</p>}
           <div className="mt-2 flex gap-2">
             <button
               type="button"
               onClick={handleCreateCategory}
-              className="rounded-lg bg-[#246E62] px-3 py-1.5 text-xs font-bold text-white"
+              className="rounded-lg bg-[#6E242B] px-3 py-1.5 text-xs font-bold text-[#FAF5EB]"
             >
               {t("Δημιουργία", "Create")}
             </button>
@@ -226,7 +231,7 @@ export function B2CategoriesPanel({
                 setShowCreateForm(false);
                 setFormError(null);
               }}
-              className="rounded-lg border border-[#D9D0BE] bg-white px-3 py-1.5 text-xs font-semibold text-[#57524A]"
+              className="rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-3 py-1.5 text-xs font-semibold text-[#5C5149]"
             >
               {t("Ακύρωση", "Cancel")}
             </button>
@@ -247,11 +252,11 @@ export function B2CategoriesPanel({
             setEditingId(null);
             setConfirmDeleteId(null);
           }}
-          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors"
           style={{
-            borderColor: selectedCategoryId === null ? "#211F1C" : "#D9D0BE",
-            background: selectedCategoryId === null ? "#211F1C" : "#FAF7F0",
-            color: selectedCategoryId === null ? "#F5F0E6" : "#4A453D",
+            borderColor: selectedCategoryId === null ? "#6E242B" : "#DDD3C1",
+            background: selectedCategoryId === null ? "#6E242B" : "#F3ECE0",
+            color: selectedCategoryId === null ? "#FAF5EB" : "#3D3530",
           }}
         >
           <span>{t("Όλες οι B2", "All B2")}</span>
@@ -271,11 +276,11 @@ export function B2CategoriesPanel({
                 setEditingId(null);
                 setConfirmDeleteId(null);
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors"
               style={{
-                borderColor: active ? "#246E62" : "#D9D0BE",
-                background: active ? "#246E62" : "#FAF7F0",
-                color: active ? "#FFFFFF" : "#211F1C",
+                borderColor: active ? "#6E242B" : "#DDD3C1",
+                background: active ? "#6E242B" : "#F3ECE0",
+                color: active ? "#FAF5EB" : "#211B18",
               }}
             >
               <span>{cat.name}</span>
@@ -286,7 +291,7 @@ export function B2CategoriesPanel({
       </div>
 
       {categories.length === 0 && !showCreateForm && (
-        <p className="mt-2.5 text-[11.5px] leading-relaxed text-[#6B655B]">
+        <p className="mt-2.5 text-[11.5px] leading-relaxed text-[#5C5149]">
           {t(
             "Οργάνωσε τις B2 λέξεις σε θεματικές κατηγορίες ή εισήγαγε ένα αρχείο JSON απευθείας σε νέα κατηγορία.",
             "Organize B2 words into thematic categories or import a JSON file directly into a new category.",
@@ -295,7 +300,7 @@ export function B2CategoriesPanel({
       )}
 
       {activeCategory && (
-        <div className="mt-3 rounded-xl border border-[#ECE4D3] bg-[#FAF7F0] p-3">
+        <div className="mt-3 rounded-xl border border-[#DDD3C1] bg-[#F3ECE0] p-3">
           {editingId === activeCategory.id ? (
             <div className="space-y-2">
               <input
@@ -303,7 +308,7 @@ export function B2CategoriesPanel({
                 aria-label={t("Νέο όνομα κατηγορίας", "Rename category")}
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
-                className="w-full rounded-lg border border-[#D9D0BE] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#211F1C] outline-none focus:border-[#246E62]"
+                className="w-full rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5 py-1.5 text-xs font-semibold text-[#211B18] outline-none focus:border-[#6E242B]"
               />
               <input
                 type="text"
@@ -311,21 +316,21 @@ export function B2CategoriesPanel({
                 value={editDesc}
                 onChange={(e) => setEditDesc(e.target.value)}
                 placeholder={t("Περιγραφή (προαιρετική)", "Description (optional)")}
-                className="w-full rounded-lg border border-[#D9D0BE] bg-white px-2.5 py-1.5 text-xs text-[#211F1C] outline-none focus:border-[#246E62]"
+                className="w-full rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5 py-1.5 text-xs text-[#211B18] outline-none focus:border-[#6E242B]"
               />
-              {editError && <p className="text-[11.5px] font-medium text-[#B83B2E]">{editError}</p>}
+              {editError && <p className="text-[11.5px] font-medium text-[#A63428]">{editError}</p>}
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={handleSaveRename}
-                  className="rounded-lg bg-[#246E62] px-3 py-1.5 text-xs font-bold text-white"
+                  className="rounded-lg bg-[#6E242B] px-3 py-1.5 text-xs font-bold text-[#FAF5EB]"
                 >
                   {t("Αποθήκευση", "Save")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditingId(null)}
-                  className="rounded-lg border border-[#D9D0BE] bg-white px-3 py-1.5 text-xs font-semibold text-[#57524A]"
+                  className="rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-3 py-1.5 text-xs font-semibold text-[#5C5149]"
                 >
                   {t("Ακύρωση", "Cancel")}
                 </button>
@@ -335,13 +340,13 @@ export function B2CategoriesPanel({
             <>
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="text-sm font-bold text-[#211F1C]">{activeCategory.name}</div>
+                  <div className="text-sm font-bold text-[#211B18]">{activeCategory.name}</div>
                   {activeCategory.description && (
-                    <div className="mt-0.5 text-xs text-[#57524A]">{activeCategory.description}</div>
+                    <div className="mt-0.5 text-xs text-[#5C5149]">{activeCategory.description}</div>
                   )}
-                  <div className="ww-mono mt-1 text-[10.5px] text-[#6B655B]">
+                  <div className="ww-mono mt-1 text-[10.5px] text-[#5C5149]">
                     {activeCategoryWords.length} {t("λέξεις", "words")} ·{" "}
-                    {categoryStats.get(activeCategory.id)?.mastered ?? 0} {t("κατακτημένες", "mastered")} (
+                    {categoryStats.get(activeCategory.id)?.covered ?? 0} {t("γνωστές & κατακτημένες", "known & mastered")} (
                     {categoryStats.get(activeCategory.id)?.pct ?? 0}%) ·{" "}
                     {t("Δημιουργία:", "Created:")} {localDay(activeCategory.createdAt)}
                   </div>
@@ -351,7 +356,7 @@ export function B2CategoriesPanel({
                     type="button"
                     aria-label={t("Μετονομασία κατηγορίας", "Rename category")}
                     onClick={startEditing}
-                    className="rounded-lg border border-[#D9D0BE] bg-white p-1.5 text-[#4A453D] hover:bg-[#EFEAE0]"
+                    className="rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] p-1.5 text-[#3D3530] hover:bg-[#EAE2D3]"
                   >
                     <Pencil size={13} />
                   </button>
@@ -359,7 +364,7 @@ export function B2CategoriesPanel({
                     type="button"
                     aria-label={t("Διαγραφή κατηγορίας", "Delete category")}
                     onClick={() => setConfirmDeleteId(activeCategory.id)}
-                    className="rounded-lg border border-[#E5B4AC] bg-white p-1.5 text-[#B83B2E] hover:bg-[#FFF3F1]"
+                    className="rounded-lg border border-[#A63428]/30 bg-[#FCF9F2] p-1.5 text-[#A63428] hover:bg-[#A63428]/10"
                   >
                     <Trash2 size={13} />
                   </button>
@@ -367,7 +372,7 @@ export function B2CategoriesPanel({
               </div>
 
               {confirmDeleteId === activeCategory.id && (
-                <div className="mt-2.5 rounded-lg border border-[#E5B4AC] bg-[#FFF5F3] p-2.5 text-xs text-[#7D241B]">
+                <div className="mt-2.5 rounded-lg border border-[#A63428]/30 bg-[#A63428]/8 p-2.5 text-xs text-[#7B261E]">
                   <p className="font-medium leading-relaxed">
                     {t(
                       `Διαγραφή της κατηγορίας «${activeCategory.name}»; Θα αφαιρεθεί μόνο η κατηγορία — καμία λέξη και καμία πρόοδος δεν θα χαθεί.`,
@@ -378,14 +383,14 @@ export function B2CategoriesPanel({
                     <button
                       type="button"
                       onClick={handleConfirmDelete}
-                      className="rounded-lg bg-[#B83B2E] px-3 py-1.5 text-xs font-bold text-white"
+                      className="rounded-lg bg-[#A63428] px-3 py-1.5 text-xs font-bold text-[#FAF5EB]"
                     >
                       {t("Επιβεβαίωση διαγραφής", "Confirm delete")}
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteId(null)}
-                      className="rounded-lg border border-[#D9D0BE] bg-white px-3 py-1.5 text-xs font-semibold text-[#4A453D]"
+                      className="rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-3 py-1.5 text-xs font-semibold text-[#3D3530]"
                     >
                       {t("Ακύρωση", "Cancel")}
                     </button>
@@ -397,7 +402,7 @@ export function B2CategoriesPanel({
                 <button
                   type="button"
                   onClick={() => onPracticeCategory(prioritizedCategoryWords)}
-                  className="mt-2.5 flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#246E62] px-3 py-2 text-xs font-bold text-white transition-opacity hover:opacity-95"
+                  className="mt-2.5 flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg bg-[#6E242B] px-3 py-2 text-xs font-bold text-[#FAF5EB] transition-opacity hover:opacity-95"
                 >
                   <Play size={13} aria-hidden="true" />
                   <span>
@@ -409,12 +414,12 @@ export function B2CategoriesPanel({
                 </button>
               )}
 
-              <div className="mt-2.5 border-t border-[#ECE4D3] pt-2">
+              <div className="mt-2.5 border-t border-[#DDD3C1] pt-2">
                 <button
                   type="button"
                   aria-expanded={showCategoryWords}
                   onClick={() => setShowCategoryWords((v) => !v)}
-                  className="flex w-full items-center justify-between text-xs font-semibold text-[#246E62]"
+                  className="flex w-full items-center justify-between text-xs font-semibold text-[#6E242B]"
                 >
                   <span>
                     {t(
@@ -426,9 +431,9 @@ export function B2CategoriesPanel({
                 </button>
 
                 {showCategoryWords && (
-                  <div className="mt-2 max-h-64 divide-y divide-[#ECE4D3] overflow-y-auto rounded-lg border border-[#ECE4D3] bg-white px-2.5">
+                  <div className="mt-2 max-h-64 divide-y divide-[#EAE2D3] overflow-y-auto rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5">
                     {activeCategoryWords.length === 0 ? (
-                      <div className="py-4 text-center text-xs text-[#6B655B]">
+                      <div className="py-4 text-center text-xs text-[#5C5149]">
                         {t(
                           "Δεν υπάρχουν λέξεις σε αυτή την κατηγορία ακόμα.",
                           "No words in this category yet.",
@@ -451,29 +456,39 @@ export function B2CategoriesPanel({
                               className="min-w-0 flex-1 text-left"
                             >
                               <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="text-xs font-semibold text-[#211F1C]">
+                                <span className="text-xs font-semibold text-[#211B18]">
                                   {w.word}
                                 </span>
                                 {(st === "mastered" || st === "retained") && (
-                                  <span className="text-[10px] font-semibold text-[#2B6E47]">
+                                  <span className="text-[10px] font-semibold text-[#2F5E45]">
                                     Mastered
                                   </span>
                                 )}
+                                {st === "previously_known" && (
+                                  <span className="text-[10px] font-semibold text-[#6E242B]">
+                                    {t("γνωστή", "known")}
+                                  </span>
+                                )}
+                                {st === "recognized" && (
+                                  <span className="text-[10px] font-semibold text-[#784A10]">
+                                    {t("αναγνωρίζω", "recognized")}
+                                  </span>
+                                )}
                                 {st === "acquired" && (
-                                  <span className="text-[10px] font-semibold text-[#246E62]">
+                                  <span className="text-[10px] font-semibold text-[#9A6B2F]">
                                     Acquired
                                   </span>
                                 )}
                                 {otherCats.map((oc) => (
                                   <span
                                     key={oc.id}
-                                    className="rounded bg-[#F5F0E6] px-1.5 py-0.5 text-[9.5px] font-medium text-[#57524A]"
+                                    className="rounded bg-[#EAE2D3] px-1.5 py-0.5 text-[9.5px] font-medium text-[#5C5149]"
                                   >
                                     +{oc.name}
                                   </span>
                                 ))}
                               </div>
-                              <div className="truncate text-[11px] text-[#6B655B]">
+                              <div className="truncate text-[11px] text-[#5C5149]">
                                 {wordPrimaryMeanings(w, lang).join(", ")}
                               </div>
                             </button>
@@ -484,7 +499,7 @@ export function B2CategoriesPanel({
                                 `Remove ${w.word} from category`,
                               )}
                               onClick={() => removeWordFromCategory(activeCategory.id, w.id)}
-                              className="shrink-0 rounded-md p-1 text-[#8B8273] hover:bg-[#F5F0E6] hover:text-[#B83B2E]"
+                              className="shrink-0 rounded-md p-1 text-[#84776D] hover:bg-[#EAE2D3] hover:text-[#A63428]"
                             >
                               <X size={13} />
                             </button>

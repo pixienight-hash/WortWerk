@@ -37,13 +37,12 @@ export function WordFamilyModal({
       style={{
         position: "fixed",
         inset: 0,
-        background: "rgba(10,12,16,0.75)",
+        background: "rgba(20, 15, 13, 0.72)",
         zIndex: 110,
         display: "flex",
         alignItems: "flex-end",
         justifyContent: "center",
         textAlign: "left",
-        fontFamily: "'Inter', -apple-system, sans-serif",
       }}
     >
       <div
@@ -53,8 +52,9 @@ export function WordFamilyModal({
           width: "100%",
           maxHeight: "86vh",
           overflowY: "auto",
-          background: "#FFFFFF",
-          color: "#211F1C",
+          background: "#FCF9F2",
+          color: "#211B18",
+          borderTop: "2px solid rgba(110, 36, 43, 0.78)",
           borderRadius: "20px 20px 0 0",
           padding: "22px 22px 34px",
           boxSizing: "border-box",
@@ -62,37 +62,27 @@ export function WordFamilyModal({
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
           <div>
-            <Pill color="#5A4999" bg="rgba(90,73,153,0.13)">
+            <Pill color="#6E242B" bg="rgba(110, 36, 43, 0.11)">
               {t("Wortfamilie", "Word Family")}
             </Pill>
-            <div className="ww-display" style={{ fontSize: 22, fontWeight: 600, marginTop: 8 }}>
+            <div className="ww-display" style={{ fontSize: 22, fontWeight: 600, marginTop: 8, color: "#211B18" }}>
               {t("Stamm:", "Stem:")} {word.stem || word.word}
             </div>
-            <div style={{ fontSize: 12.5, color: "#57524A", marginTop: 2 }}>
+            <div style={{ fontSize: 12.5, color: "#5C5149", marginTop: 2 }}>
               {totalCount} {t("verwandte Wörter", "related words")}
               {linkHint(vocab, word, lang)}
             </div>
           </div>
           <button
             type="button"
+            aria-label={t("Κλείσιμο", "Close")}
             onClick={(e) => {
               e.stopPropagation();
               onClose();
             }}
-            style={{
-              background: "#ECE4D3",
-              border: "none",
-              borderRadius: "50%",
-              width: 30,
-              height: 30,
-              color: "#4A453D",
-              flexShrink: 0,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
+            className="ww-icon-btn h-[34px] w-[34px] shrink-0"
           >
-            <X size={16} />
+            <X size={16} strokeWidth={2} />
           </button>
         </div>
 
@@ -101,24 +91,25 @@ export function WordFamilyModal({
             {verbs.length > 0 && (
               <>
                 <div
+                  className="ww-mono"
                   style={{
-                    fontSize: 11.5,
-                    color: "#5E584F",
+                    fontSize: 11,
+                    color: "#6E242B",
                     fontWeight: 600,
                     textTransform: "uppercase",
-                    letterSpacing: 0.5,
+                    letterSpacing: 0.7,
                     marginTop: 20,
                     marginBottom: 8,
                   }}
                 >
-                  🔹 {t("Ρήματα", "Verbs")}
+                  {t("Ρήματα", "Verbs")}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {verbs.map((item, i) => (
                     <FamilyMemberCard
                       key={i}
                       item={item}
-                      accentColor="#5A4999"
+                      accentColor="#6E242B"
                       isBase={item.prefix === "-"}
                       vocab={vocab}
                       onNavigate={navigate}
@@ -130,24 +121,25 @@ export function WordFamilyModal({
             {nouns.length > 0 && (
               <>
                 <div
+                  className="ww-mono"
                   style={{
-                    fontSize: 11.5,
-                    color: "#5E584F",
+                    fontSize: 11,
+                    color: "#9A6B2F",
                     fontWeight: 600,
                     textTransform: "uppercase",
-                    letterSpacing: 0.5,
+                    letterSpacing: 0.7,
                     marginTop: 20,
                     marginBottom: 8,
                   }}
                 >
-                  🔸 {t("Ουσιαστικά", "Nouns")}
+                  {t("Ουσιαστικά", "Nouns")}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {nouns.map((item, i) => (
                     <FamilyMemberCard
                       key={i}
                       item={item}
-                      accentColor="#8A5B1A"
+                      accentColor="#9A6B2F"
                       isBase={false}
                       vocab={vocab}
                       onNavigate={navigate}
@@ -159,24 +151,25 @@ export function WordFamilyModal({
             {adjectives.length > 0 && (
               <>
                 <div
+                  className="ww-mono"
                   style={{
-                    fontSize: 11.5,
-                    color: "#5E584F",
+                    fontSize: 11,
+                    color: "#2F5E45",
                     fontWeight: 600,
                     textTransform: "uppercase",
-                    letterSpacing: 0.5,
+                    letterSpacing: 0.7,
                     marginTop: 20,
                     marginBottom: 8,
                   }}
                 >
-                  🔺 {t("Επίθετα", "Adjectives")}
+                  {t("Επίθετα", "Adjectives")}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {adjectives.map((item, i) => (
                     <FamilyMemberCard
                       key={i}
                       item={item}
-                      accentColor="#246E62"
+                      accentColor="#2F5E45"
                       isBase={false}
                       vocab={vocab}
                       onNavigate={navigate}
@@ -192,7 +185,7 @@ export function WordFamilyModal({
               <FamilyMemberCard
                 key={i}
                 item={pf}
-                accentColor="#5A4999"
+                accentColor="#6E242B"
                 isBase={pf.prefix === "-"}
                 vocab={vocab}
                 onNavigate={navigate}

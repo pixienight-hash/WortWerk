@@ -73,9 +73,9 @@ export function BackupRestoreSection({ vocab, allVocab }: BackupRestoreSectionPr
           width: "100%",
           padding: "14px 0",
           borderRadius: 12,
-          background: "#FFFFFF",
-          border: "1px solid #E8E0CE",
-          color: "#211F1C",
+          background: "#FCF9F2",
+          border: "1px solid #DDD3C1",
+          color: "#211B18",
           fontWeight: 600,
           fontSize: 13.5,
           display: "flex",
@@ -84,7 +84,7 @@ export function BackupRestoreSection({ vocab, allVocab }: BackupRestoreSectionPr
           gap: 8,
         }}
       >
-        <RotateCcw size={15} />{" "}
+        <RotateCcw size={15} color="#6E242B" />{" "}
         {t(
           `Εξαγωγή αντιγράφου ασφαλείας (${(allVocab || vocab).length} λέξεις)`,
           `Export full backup (${(allVocab || vocab).length} words)`,
@@ -98,16 +98,20 @@ export function BackupRestoreSection({ vocab, allVocab }: BackupRestoreSectionPr
           width: "100%",
           padding: "14px 0",
           borderRadius: 12,
-          background: "#FFFFFF",
-          border: "1px solid #E8E0CE",
-          color: "#211F1C",
+          background: "#FCF9F2",
+          border: "1px solid #DDD3C1",
+          color: "#211B18",
           fontWeight: 600,
           fontSize: 13.5,
         }}
       >
         {t("Επαναφορά / συγχώνευση από αντίγραφο", "Restore / merge from backup")}
       </button>
-      <Button variant="outline" className="mt-3 w-full" onClick={() => exportBackup(true)}>
+      <Button
+        variant="outline"
+        className="mt-3 w-full border-[#DDD3C1] bg-[#FCF9F2] text-[#211B18] hover:bg-[#F3ECE0]"
+        onClick={() => exportBackup(true)}
+      >
         {t("Εξαγωγή μόνο λεξιλογίου", "Export vocabulary only")}
       </Button>
       <div className="mt-3 flex flex-wrap gap-3 text-xs text-muted-foreground">
@@ -149,14 +153,14 @@ export function BackupRestoreSection({ vocab, allVocab }: BackupRestoreSectionPr
           style={{
             marginTop: 10,
             fontSize: 12.5,
-            color: restoreMsg.indexOf("✓") === 0 ? "#3F8C5F" : "#E0584A",
+            color: restoreMsg.indexOf("✓") === 0 ? "#2F5E45" : "#A63428",
             lineHeight: 1.5,
           }}
         >
           {restoreMsg}
         </div>
       )}
-      <div style={{ fontSize: 11.5, color: "#A79F8E", marginTop: 8, lineHeight: 1.5 }}>
+      <div style={{ fontSize: 11.5, color: "#84776D", marginTop: 8, lineHeight: 1.5 }}>
         {t(
           "Η επαναφορά δεν σβήνει τίποτα: προσθέτει ό,τι λείπει και κρατά την καλύτερη πρόοδο κάθε λέξης.",
           "Restore never deletes anything: it adds missing entries and keeps the best progress for each word.",

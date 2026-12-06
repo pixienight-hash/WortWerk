@@ -1,33 +1,33 @@
 import { useMemo, useState } from "react";
-import { BookOpen, Loader2, MessageSquareQuote, Sparkles } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import {
   BottomNav,
+  CodexLexiconIcon,
   GlobalStyle,
-  now,
+  QuillCrestIcon,
+  ScrollQuoteIcon,
   useAppLang,
   type AppTab,
-  type DailyPlanStepId,
   type PracticeScope,
+  type Word,
 } from "@/core";
-import { isDue, isKnownOrAcquired, mastery } from "@/modules/mastery-engine";
+import {
+  applyWordFamiliarity,
+  isDue,
+} from "@/modules/mastery-engine";
 import { VocabScreen } from "@/modules/vocabulary";
 import { FamiliesScreen } from "@/modules/word-families";
-import {
-  LearnScreen,
-  applyDailyBonus,
-  buildDailyStudyPlan,
-} from "@/modules/games-practice";
-import type { PendingPlanLaunch } from "@/modules/games-practice/components/LearnScreen";
+import { LearnScreen } from "@/modules/games-practice";
+import type { PendingTestLaunch } from "@/modules/games-practice/components/LearnScreen";
 import {
   B2CategoriesPanel,
-  B2GoalTracker,
   B2ProgressPanel,
   filterVocabByB2Category,
   filterVocabByPracticeScope,
   useB2Categories,
 } from "@/modules/b2-practice";
 import { HomeScreen, StatsScreen } from "@/modules/statistics";
-import type { HomeFocusOption } from "@/modules/statistics/components/HomeScreen";
+import type { HomeModuleOption } from "@/modules/statistics/components/HomeScreen";
 import { SentencesModule } from "@/modules/sentences";
 import { ExpressionsModule } from "@/modules/expressions";
 import { AppProvider, useAppRuntime } from "./AppProvider";
@@ -42,15 +42,70 @@ function AppShellContent() {
   const [activeModule, setActiveModule] = useState<TopModule>("woerter");
   const [tab, setTab] = useState<AppTab>("home");
   const [autoStartDaily, setAutoStartDaily] = useState(false);
-  const [pendingPlanLaunch, setPendingPlanLaunch] = useState<PendingPlanLaunch | null>(null);
-  const [practiceScope, setPracticeScope] = useState<PracticeScope>("all");
+  const [pendingTestLaunch, setPendingTestLaunch] = useState<PendingTestLaunch | null>(null);
+  const [testOriginHome, setTestOriginHome] = useState(false);
+  const [practiceScope, setPracticeScope] = useState<PracticeScope>("b2");
+  const [, setSelectedWeekId] = useState<string | null>(null);
 
-  const activeB2Category =
-    b2Cats.categories.find((c) => c.id === b2Cats.selectedCategoryId) || null;
+  const allActiveB1Vocab = useMemo(
+    () => filterVocabByPracticeScope(activeVocab, "b1"),
+    [activeVocab],
+  );
   const allActiveB2Vocab = useMemo(
     () => filterVocabByPracticeScope(activeVocab, "b2"),
     [activeVocab],
   );
+
+  // Build uniform B2 module buttons (Module 1, Module 2, Όλο το B2)
+  const b2ModuleOptions: HomeModuleOption[] = useMemo(() => {
+    const opts: HomeModuleOption[] = [];
+    for (const cat of b2Cats.categories) {
+      const words = filterVocabByB2Category(activeVocab, b2Cats.store, cat.id);
+      if (words.length === 0) continue;
+      opts.push({
+        id: cat.id,
+        label: cat.name,
+        words,
+      });
+    }
+    if (allActiveB2Vocab.length > 0) {
+      opts.push({
+        id: null,
+        label: t("Όλο το B2", "All B2"),
+        words: allActiveB2Vocab,
+      });
+    }
+    return opts;
+  }, [b2Cats.categories, b2Cats.store, activeVocab, allActiveB2Vocab, t]);
+
+  // Resolve active level (B1 | B2) & B2 module from saved focus or sensible default
+  const resolvedLevel: "b1" | "b2" = useMemo(() => {
+    const saved = meta?.activeFocus?.scope;
+    if (saved === "b1" || saved === "b2") return saved;
+    return allActiveB2Vocab.length > 0 ? "b2" : "b1";
+  }, [meta?.activeFocus?.scope, allActiveB2Vocab.length]);
+
+  const resolvedB2CategoryId: string | null = useMemo(() => {
+    if (b2Cats.selectedCategoryId && b2ModuleOptions.some((m) => m.id === b2Cats.selectedCategoryId)) {
+      return b2Cats.selectedCategoryId;
+    }
+    if (meta?.activeFocus && meta.activeFocus.scope === "b2") {
+      if (meta.activeFocus.categoryId === null) return null;
+      if (
+        meta.activeFocus.categoryId &&
+        b2ModuleOptions.some((m) => m.id === meta.activeFocus?.categoryId)
+      ) {
+        return meta.activeFocus.categoryId;
+      }
+    }
+    return b2ModuleOptions[0]?.id ?? null;
+  }, [meta?.activeFocus, b2Cats.selectedCategoryId, b2ModuleOptions]);
+
+  const resolvedWeekId: string | null = null;
+
+  const activeB2Category =
+    b2Cats.categories.find((c) => c.id === resolvedB2CategoryId) || null;
+
   const scopedB2Vocab = useMemo(
     () =>
       activeB2Category
@@ -59,95 +114,16 @@ function AppShellContent() {
     [activeVocab, activeB2Category, b2Cats.store, allActiveB2Vocab],
   );
 
-  // Build up to 3 clean focus choices for Home's Daily Study Plan (e.g. Module 1, Module 2, Όλο το B2)
-  const focusOptions: HomeFocusOption[] = useMemo(() => {
-    const remainingOf = (list: typeof activeVocab) =>
-      list.filter((w) => w && !w.queued && !isKnownOrAcquired(w) && !mastery(w).mastered).length;
-    const moduleOpts: HomeFocusOption[] = [];
-    for (const cat of b2Cats.categories) {
-      const words = filterVocabByB2Category(activeVocab, b2Cats.store, cat.id);
-      if (words.length === 0) continue;
-      moduleOpts.push({
-        id: `b2:${cat.id}`,
-        scope: "b2",
-        categoryId: cat.id,
-        label: cat.name,
-        remainingCount: remainingOf(words),
-      });
+  // Derive active slice for LearnScreen when a B2 module is selected
+  const activeLearnSlice = useMemo(() => {
+    if (practiceScope === "all") {
+      return { words: null as Word[] | null, label: null as string | null };
     }
-    const opts: HomeFocusOption[] = [...moduleOpts.slice(0, 2)];
-    if (allActiveB2Vocab.length > 0) {
-      opts.push({
-        id: "b2:all",
-        scope: "b2",
-        categoryId: null,
-        label: t("Όλο το B2", "All B2"),
-        remainingCount: remainingOf(allActiveB2Vocab),
-      });
+    if (practiceScope === "b2" && activeB2Category) {
+      return { words: scopedB2Vocab, label: `B2 · ${activeB2Category.name}` };
     }
-    if (opts.length < 3) {
-      opts.push({
-        id: "all",
-        scope: "all",
-        categoryId: null,
-        label: t("Όλες οι λέξεις", "All words"),
-        remainingCount: remainingOf(activeVocab),
-      });
-    }
-    return opts.slice(0, 3);
-  }, [b2Cats.categories, b2Cats.store, activeVocab, allActiveB2Vocab, t]);
-
-  // Resolve active focus: persisted user choice > smart default (B2 Module with most remaining work) > B2 > All
-  const resolvedFocus: HomeFocusOption = useMemo(() => {
-    const saved = meta?.activeFocus;
-    if (saved) {
-      const savedId =
-        saved.scope === "b2"
-          ? saved.categoryId
-            ? `b2:${saved.categoryId}`
-            : "b2:all"
-          : "all";
-      const match = focusOptions.find((o) => o.id === savedId);
-      if (match) return match;
-    }
-    const moduleOpts = focusOptions.filter((o) => o.scope === "b2" && o.categoryId !== null && o.remainingCount > 0);
-    if (moduleOpts.length > 0) {
-      // Suggest the B2 module with the most remaining unmastered words (e.g. freshly imported Module 2)
-      return [...moduleOpts].sort((a, b) => b.remainingCount - a.remainingCount)[0]!;
-    }
-    const b2Opt = focusOptions.find((o) => o.id === "b2:all" && o.remainingCount > 0);
-    if (b2Opt) return b2Opt;
-    return focusOptions[focusOptions.length - 1] ?? {
-      id: "all",
-      scope: "all",
-      categoryId: null,
-      label: t("Όλες οι λέξεις", "All words"),
-      remainingCount: 0,
-    };
-  }, [meta?.activeFocus, focusOptions, t]);
-
-  const focusVocab = useMemo(() => {
-    if (resolvedFocus.scope === "b2") {
-      return resolvedFocus.categoryId
-        ? filterVocabByB2Category(activeVocab, b2Cats.store, resolvedFocus.categoryId)
-        : allActiveB2Vocab;
-    }
-    return activeVocab;
-  }, [resolvedFocus, activeVocab, b2Cats.store, allActiveB2Vocab]);
-
-  const dailyStudyPlan = useMemo(() => {
-    if (!meta) return null;
-    return buildDailyStudyPlan({
-      allVocab: activeVocab,
-      b2Vocab: allActiveB2Vocab,
-      focusVocab,
-      focusScope: resolvedFocus.scope,
-      focusCategoryId: resolvedFocus.categoryId,
-      focusLabel: resolvedFocus.label.replace(/^B2 · /, ""),
-      meta,
-      nowTs: now(),
-    });
-  }, [activeVocab, allActiveB2Vocab, focusVocab, resolvedFocus, meta]);
+    return { words: null as Word[] | null, label: null as string | null };
+  }, [practiceScope, scopedB2Vocab, activeB2Category]);
 
   if (loading || vocab === null || meta === null) {
     return (
@@ -156,13 +132,27 @@ function AppShellContent() {
         style={{ display: "flex", alignItems: "center", justifyContent: "center" }}
       >
         <GlobalStyle />
-        <Loader2 size={26} color="#CB9146" style={{ animation: "ww-spin 1s linear infinite" }} />
+        <Loader2 size={26} color="#6E242B" style={{ animation: "ww-spin 1s linear infinite" }} />
         <style>{`@keyframes ww-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
       </div>
     );
   }
 
   const dueCount = activeVocab.filter((w) => isDue(w)).length;
+
+  function persistFocus(nextScope: PracticeScope, nextCategoryId: string | null, nextWeekId: string | null) {
+    setPracticeScope(nextScope);
+    setSelectedWeekId(nextWeekId);
+    b2Cats.setSelectedCategoryId(nextScope === "b2" ? nextCategoryId : null);
+    updateMeta({
+      ...meta!,
+      activeFocus: {
+        scope: nextScope,
+        categoryId: nextScope === "b2" ? nextCategoryId : null,
+        weekId: nextWeekId,
+      },
+    });
+  }
 
   return (
     <div className="ww-root">
@@ -172,101 +162,104 @@ function AppShellContent() {
           position: "sticky",
           top: 0,
           zIndex: 25,
-          background: "rgba(253,250,243,0.94)",
-          backdropFilter: "blur(10px)",
-          borderBottom: "1px solid #ECE4D3",
-          padding: "8px 12px",
+          background: "linear-gradient(180deg, rgba(247, 241, 230, 0.96) 0%, rgba(242, 233, 217, 0.95) 100%)",
+          backdropFilter: "blur(14px)",
+          borderBottom: "1px solid rgba(154, 107, 47, 0.24)",
+          boxShadow: "0 2px 12px rgba(33, 27, 24, 0.04)",
+          padding: "8px 14px",
         }}
       >
         <div
           style={{
-            maxWidth: 768,
+            maxWidth: 740,
             margin: "0 auto",
             display: "flex",
             alignItems: "center",
-            gap: 8,
+            gap: 10,
           }}
         >
           <nav
             aria-label={t("Ενότητες WortWerk", "WortWerk modules")}
+            className="ww-tray"
             style={{
               flex: 1,
               minWidth: 0,
               display: "grid",
               gridTemplateColumns: "1fr 1fr 1fr",
-              gap: 4,
-              background: "#ECE4D3",
+              gap: 3,
               padding: 3,
-              borderRadius: 999,
             }}
           >
             <button
               type="button"
               aria-pressed={activeModule === "woerter"}
               onClick={() => setActiveModule("woerter")}
+              className={activeModule === "woerter" ? "ww-tray-tab-active" : undefined}
               style={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: 5,
-                padding: "8px 8px",
-                borderRadius: 999,
-                border: "none",
+                gap: 6,
+                padding: "7px 8px",
+                borderRadius: 9,
+                border: activeModule === "woerter" ? undefined : "1px solid transparent",
                 fontSize: 12,
                 fontWeight: 600,
                 whiteSpace: "nowrap",
-                background: activeModule === "woerter" ? "#211F1C" : "transparent",
-                color: activeModule === "woerter" ? "#F5F0E6" : "#5E584F",
-                transition: "background 150ms ease, color 150ms ease",
+                background: activeModule === "woerter" ? undefined : "transparent",
+                color: activeModule === "woerter" ? "#6E242B" : "#5C5149",
+                transition: "background 150ms ease, color 150ms ease, box-shadow 150ms ease",
               }}
             >
-              <BookOpen size={13} />
+              <CodexLexiconIcon size={14} strokeWidth={1.65} />
               <span>Wörter</span>
             </button>
             <button
               type="button"
               aria-pressed={activeModule === "saetze"}
               onClick={() => setActiveModule("saetze")}
+              className={activeModule === "saetze" ? "ww-tray-tab-active" : undefined}
               style={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: 5,
-                padding: "8px 8px",
-                borderRadius: 999,
-                border: "none",
+                gap: 6,
+                padding: "7px 8px",
+                borderRadius: 9,
+                border: activeModule === "saetze" ? undefined : "1px solid transparent",
                 fontSize: 12,
                 fontWeight: 600,
                 whiteSpace: "nowrap",
-                background: activeModule === "saetze" ? "#211F1C" : "transparent",
-                color: activeModule === "saetze" ? "#F5F0E6" : "#5E584F",
-                transition: "background 150ms ease, color 150ms ease",
+                background: activeModule === "saetze" ? undefined : "transparent",
+                color: activeModule === "saetze" ? "#6E242B" : "#5C5149",
+                transition: "background 150ms ease, color 150ms ease, box-shadow 150ms ease",
               }}
             >
-              <MessageSquareQuote size={13} />
+              <ScrollQuoteIcon size={14} strokeWidth={1.65} />
               <span>Sätze</span>
             </button>
             <button
               type="button"
               aria-pressed={activeModule === "ausdruecke"}
               onClick={() => setActiveModule("ausdruecke")}
+              className={activeModule === "ausdruecke" ? "ww-tray-tab-active" : undefined}
               style={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: 5,
-                padding: "8px 8px",
-                borderRadius: 999,
-                border: "none",
+                gap: 6,
+                padding: "7px 8px",
+                borderRadius: 9,
+                border: activeModule === "ausdruecke" ? undefined : "1px solid transparent",
                 fontSize: 12,
                 fontWeight: 600,
                 whiteSpace: "nowrap",
-                background: activeModule === "ausdruecke" ? "#211F1C" : "transparent",
-                color: activeModule === "ausdruecke" ? "#F5F0E6" : "#5E584F",
-                transition: "background 150ms ease, color 150ms ease",
+                background: activeModule === "ausdruecke" ? undefined : "transparent",
+                color: activeModule === "ausdruecke" ? "#6E242B" : "#5C5149",
+                transition: "background 150ms ease, color 150ms ease, box-shadow 150ms ease",
               }}
             >
-              <Sparkles size={13} />
+              <QuillCrestIcon size={14} strokeWidth={1.65} />
               <span>Ausdrücke</span>
             </button>
           </nav>
@@ -274,13 +267,13 @@ function AppShellContent() {
           <div
             role="group"
             aria-label={t("Γλώσσα εφαρμογής", "App language")}
+            className="ww-tray"
             style={{
               display: "inline-flex",
               alignItems: "center",
               flexShrink: 0,
-              background: "#ECE4D3",
               padding: 3,
-              borderRadius: 999,
+              borderRadius: 11,
               gap: 2,
             }}
           >
@@ -288,15 +281,15 @@ function AppShellContent() {
               type="button"
               aria-pressed={lang === "el"}
               onClick={() => setLang("el")}
-              className="ww-mono"
+              className={`ww-mono ${lang === "el" ? "ww-tray-tab-active" : ""}`}
               style={{
-                padding: "6px 9px",
-                borderRadius: 999,
-                border: "none",
+                padding: "5px 8px",
+                borderRadius: 8,
+                border: lang === "el" ? undefined : "1px solid transparent",
                 fontSize: 11,
                 fontWeight: 700,
-                background: lang === "el" ? "#211F1C" : "transparent",
-                color: lang === "el" ? "#F5F0E6" : "#5E584F",
+                background: lang === "el" ? undefined : "transparent",
+                color: lang === "el" ? "#6E242B" : "#6B5F57",
                 transition: "background 150ms ease, color 150ms ease",
               }}
             >
@@ -306,15 +299,15 @@ function AppShellContent() {
               type="button"
               aria-pressed={lang === "en"}
               onClick={() => setLang("en")}
-              className="ww-mono"
+              className={`ww-mono ${lang === "en" ? "ww-tray-tab-active" : ""}`}
               style={{
-                padding: "6px 9px",
-                borderRadius: 999,
-                border: "none",
+                padding: "5px 8px",
+                borderRadius: 8,
+                border: lang === "en" ? undefined : "1px solid transparent",
                 fontSize: 11,
                 fontWeight: 700,
-                background: lang === "en" ? "#211F1C" : "transparent",
-                color: lang === "en" ? "#F5F0E6" : "#5E584F",
+                background: lang === "en" ? undefined : "transparent",
+                color: lang === "en" ? "#6E242B" : "#6B5F57",
                 transition: "background 150ms ease, color 150ms ease",
               }}
             >
@@ -336,75 +329,42 @@ function AppShellContent() {
                 vocab={activeVocab}
                 meta={meta}
                 goTo={setTab}
-                focusOptions={focusOptions}
-                activeFocusId={resolvedFocus.id}
-                {...(dailyStudyPlan ? { studyPlan: dailyStudyPlan } : {})}
-                onSelectFocus={(scope, categoryId) => {
-                  updateMeta({ ...meta, activeFocus: { scope, categoryId } });
-                  setPracticeScope(scope);
-                  b2Cats.selectCategory(scope === "b2" ? categoryId : null);
+                selectedLevel={resolvedLevel}
+                selectedB2CategoryId={resolvedB2CategoryId}
+                selectedWeekId={resolvedWeekId}
+                b2ModuleOptions={b2ModuleOptions}
+                b1Vocab={allActiveB1Vocab}
+                b2Vocab={allActiveB2Vocab}
+                onSelectLevel={(lvl) => {
+                  const defaultCat = lvl === "b2" ? (b2ModuleOptions[0]?.id ?? null) : null;
+                  persistFocus(lvl, defaultCat, null);
                 }}
-                onStartPlanStep={(stepId: DailyPlanStepId) => {
-                  if (!dailyStudyPlan) {
-                    setPracticeScope(resolvedFocus.scope);
-                    b2Cats.selectCategory(resolvedFocus.scope === "b2" ? resolvedFocus.categoryId : null);
-                    setAutoStartDaily(true);
-                    setTab("learn");
-                    return;
-                  }
-                  if (stepId === "reviews") {
-                    setPracticeScope(resolvedFocus.scope);
-                    setPendingPlanLaunch({
-                      step: "reviews",
-                      words: dailyStudyPlan.reviews.remaining,
-                      label:
-                        resolvedFocus.scope === "b2"
-                          ? t("Επαναλήψεις B2", "B2 Reviews")
-                          : t("Επαναλήψεις", "Reviews"),
-                      nonce: Date.now(),
-                    });
-                    setTab("learn");
-                    return;
-                  }
-                  if (stepId === "newWords") {
-                    setPracticeScope(resolvedFocus.scope);
-                    b2Cats.selectCategory(resolvedFocus.scope === "b2" ? resolvedFocus.categoryId : null);
-                    setPendingPlanLaunch({
-                      step: "newWords",
-                      words: dailyStudyPlan.newWords.words,
-                      label: resolvedFocus.label,
-                      nonce: Date.now(),
-                    });
-                    setTab("learn");
-                    return;
-                  }
-                  setPracticeScope(resolvedFocus.scope);
-                  setPendingPlanLaunch({
-                    step: "masteryBoost",
-                    words: dailyStudyPlan.masteryBoost.words,
-                    label: t("Κλείδωμα Κατάκτησης", "Mastery Lock-in"),
+                onSelectB2Module={(catId) => {
+                  persistFocus("b2", catId, null);
+                }}
+                onSelectWeek={(weekId) => {
+                  persistFocus(resolvedLevel, resolvedLevel === "b2" ? resolvedB2CategoryId : null, weekId);
+                }}
+                onStartTest={(words, label, count) => {
+                  setPracticeScope(resolvedLevel);
+                  b2Cats.setSelectedCategoryId(resolvedLevel === "b2" ? resolvedB2CategoryId : null);
+                  setTestOriginHome(true);
+                  setPendingTestLaunch({
+                    words,
+                    label,
+                    count,
                     nonce: Date.now(),
                   });
                   setTab("learn");
                 }}
-                onStartDaily={() => {
-                  setPracticeScope(resolvedFocus.scope);
-                  b2Cats.selectCategory(resolvedFocus.scope === "b2" ? resolvedFocus.categoryId : null);
-                  setAutoStartDaily(true);
+                onOpenLearn={() => {
+                  setTestOriginHome(false);
+                  setPracticeScope(resolvedLevel);
+                  b2Cats.setSelectedCategoryId(resolvedLevel === "b2" ? resolvedB2CategoryId : null);
                   setTab("learn");
                 }}
-                onOpenB2Practice={() => {
-                  setPracticeScope("b2");
-                  setAutoStartDaily(false);
-                  setTab("learn");
-                }}
-                onSetDailyGoal={(goal) => updateMeta({ ...meta, dailyWordGoal: goal })}
-                onAddDailyBonus={() => {
-                  updateMeta(applyDailyBonus(meta));
-                  setPracticeScope(resolvedFocus.scope);
-                  b2Cats.selectCategory(resolvedFocus.scope === "b2" ? resolvedFocus.categoryId : null);
-                  setAutoStartDaily(true);
-                  setTab("learn");
+                onChangeWordFamiliarity={(wordId, level) => {
+                  updateVocab((prev) => applyWordFamiliarity(prev, wordId, level));
                 }}
               />
             )}
@@ -414,6 +374,7 @@ function AppShellContent() {
                 updateVocab={updateVocab}
                 onStartToday={(scope) => {
                   setPracticeScope(scope || "all");
+                  setSelectedWeekId(null);
                   setAutoStartDaily(true);
                   setTab("learn");
                 }}
@@ -428,25 +389,47 @@ function AppShellContent() {
                 updateMeta={updateMeta}
                 autoStartDaily={autoStartDaily}
                 onAutoStartConsumed={() => setAutoStartDaily(false)}
-                pendingPlanLaunch={pendingPlanLaunch}
-                onPlanLaunchConsumed={() => setPendingPlanLaunch(null)}
+                pendingTestLaunch={pendingTestLaunch}
+                onTestLaunchConsumed={() => setPendingTestLaunch(null)}
+                onTestSessionComplete={() => {
+                  if (testOriginHome) {
+                    setTestOriginHome(false);
+                    setTab("home");
+                  }
+                }}
                 practiceScope={practiceScope}
-                setPracticeScope={setPracticeScope}
-                b2VocabOverride={scopedB2Vocab}
-                b2CategoryLabel={activeB2Category?.name || null}
-                renderB2Categories={({ onPracticeCategory }) => (
+                setPracticeScope={(nextScope) => {
+                  setPracticeScope(nextScope);
+                  setSelectedWeekId(null);
+                  if (nextScope !== "b2") {
+                    b2Cats.setSelectedCategoryId(null);
+                  }
+                }}
+                scopedWordsOverride={activeLearnSlice.words}
+                activeSliceLabel={activeLearnSlice.label}
+                onClearSliceFilter={() => {
+                  setSelectedWeekId(null);
+                  b2Cats.setSelectedCategoryId(null);
+                  if (meta?.activeFocus) {
+                    updateMeta({
+                      ...meta,
+                      activeFocus: { ...meta.activeFocus, categoryId: null, weekId: null },
+                    });
+                  }
+                }}
+                renderB2Categories={() => (
                   <B2CategoriesPanel
-                    allVocab={activeVocab}
+                    allVocab={vocab}
                     b2Vocab={allActiveB2Vocab}
-                    onPracticeCategory={onPracticeCategory}
-                  />
-                )}
-                renderB2Tracker={({ onPracticeModule }) => (
-                  <B2GoalTracker
-                    vocab={scopedB2Vocab}
-                    categoryName={activeB2Category?.name || null}
-                    skipCefrFilter={Boolean(activeB2Category)}
-                    onPracticeModule={onPracticeModule}
+                    onPracticeCategory={(catWords) => {
+                      if (!catWords.length) return;
+                      setPendingTestLaunch({
+                        words: catWords,
+                        label: activeB2Category ? `B2 · ${activeB2Category.name}` : "B2",
+                        count: Math.min(20, catWords.length),
+                        nonce: Date.now(),
+                      });
+                    }}
                   />
                 )}
               />

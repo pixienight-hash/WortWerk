@@ -66,18 +66,18 @@ export default function PreviouslyKnownModal({ vocab, onClose, onSave }: Props) 
       aria-modal="true"
       aria-label={t("Γνωρίζω ήδη", "Already know")}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-[#211F1C]/45 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[#181210]/55 sm:items-center sm:p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[88vh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-3xl bg-[#FFFFFF] text-[#211F1C] shadow-xl sm:rounded-3xl"
+        className="flex max-h-[88vh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-3xl border border-[#DDD3C1] border-t-2 border-t-[#6E242B]/80 bg-[#FCF9F2] text-[#211B18] shadow-xl sm:rounded-3xl"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[#ECE4D3] px-5 pb-3.5 pt-5">
+        <div className="flex items-start justify-between gap-3 border-b border-[#E3DAC8] px-5 pb-3.5 pt-5">
           <div className="min-w-0">
-            <h2 className="ww-display text-[22px] font-bold leading-tight text-[#211F1C]">
+            <h2 className="ww-display text-[22px] font-bold leading-tight text-[#211B18]">
               {t("Γνωρίζω ήδη", "Already know")}
             </h2>
-            <p className="mt-1 text-xs leading-relaxed text-[#6B655B]">
+            <p className="mt-1 text-xs leading-relaxed text-[#5C5149]">
               {t(
                 "Επίλεξε λέξεις που ήδη ξέρεις καλά. Θα εμφανίζονται σπάνια στα τεστ (~10%) χωρίς να μετρούν ως κατάκτηση του WortWerk.",
                 "Select words you already know well. They will appear rarely in tests (~10%) without counting as WortWerk mastery.",
@@ -88,18 +88,18 @@ export default function PreviouslyKnownModal({ vocab, onClose, onSave }: Props) 
             type="button"
             onClick={onClose}
             aria-label={t("Κλείσιμο", "Close")}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F5F0E6] text-[#4A453D] transition-colors hover:bg-[#ECE4D3]"
+            className="ww-icon-btn h-9 w-9 shrink-0"
           >
-            <X size={18} aria-hidden="true" />
+            <X size={17} strokeWidth={2} aria-hidden="true" />
           </button>
         </div>
 
-        <div className="border-b border-[#ECE4D3] bg-[#FAF7F0] px-5 py-3">
+        <div className="border-b border-[#E3DAC8] bg-[#F3ECE0] px-5 py-3">
           <div className="relative">
             <Search
               size={15}
               aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#5E584F]"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#84776D]"
             />
             <input
               type="text"
@@ -110,14 +110,14 @@ export default function PreviouslyKnownModal({ vocab, onClose, onSave }: Props) 
                 "Αναζήτηση λέξης (Deutsch / Ελληνικά)…",
                 "Search word (German / English)…",
               )}
-              className="h-10 w-full rounded-xl border border-[#E8E0CE] bg-[#FFFFFF] pl-9 pr-3 text-sm text-[#211F1C] outline-none focus:border-[#4FA091]"
+              className="h-10 w-full rounded-xl border border-[#DDD3C1] bg-[#FCF9F2] pl-9 pr-3 text-sm text-[#211B18] outline-none focus:border-[#6E242B]"
             />
           </div>
 
           <div
             role="group"
             aria-label={t("Φίλτρο προβολής", "View filter")}
-            className="mt-2.5 grid grid-cols-2 gap-1 rounded-lg bg-[#ECE4D3]/60 p-1"
+            className="mt-2.5 grid grid-cols-2 gap-1 rounded-lg border border-[#DDD3C1] bg-[#EAE2D3] p-1"
           >
             <button
               type="button"
@@ -125,8 +125,8 @@ export default function PreviouslyKnownModal({ vocab, onClose, onSave }: Props) 
               onClick={() => setViewMode("list")}
               className={`min-h-[34px] rounded-md px-2 text-xs font-semibold transition-colors ${
                 viewMode === "list"
-                  ? "bg-[#FFFFFF] text-[#211F1C] shadow-xs"
-                  : "text-[#6B655B] hover:text-[#211F1C]"
+                  ? "bg-[#FCF9F2] text-[#211B18] shadow-xs"
+                  : "text-[#5C5149] hover:text-[#211B18]"
               }`}
             >
               {t("Λίστα", "List")} ({listCount})
@@ -137,8 +137,8 @@ export default function PreviouslyKnownModal({ vocab, onClose, onSave }: Props) 
               onClick={() => setViewMode("known")}
               className={`min-h-[34px] rounded-md px-2 text-xs font-semibold transition-colors ${
                 viewMode === "known"
-                  ? "bg-[#FFFFFF] text-[#211F1C] shadow-xs"
-                  : "text-[#6B655B] hover:text-[#211F1C]"
+                  ? "bg-[#FCF9F2] text-[#211B18] shadow-xs"
+                  : "text-[#5C5149] hover:text-[#211B18]"
               }`}
             >
               {t("Γνωστές", "Known")} ({selectedIds.size})
@@ -148,7 +148,7 @@ export default function PreviouslyKnownModal({ vocab, onClose, onSave }: Props) 
 
         <div className="flex-1 overflow-y-auto px-3 py-2">
           {filtered.length === 0 ? (
-            <div className="py-10 text-center text-xs text-[#57524A]">
+            <div className="py-10 text-center text-xs text-[#5C5149]">
               {viewMode === "known"
                 ? t(
                     "Δεν έχεις προσθέσει ακόμα γνωστές λέξεις.",
@@ -159,7 +159,7 @@ export default function PreviouslyKnownModal({ vocab, onClose, onSave }: Props) 
                   : t("Όλες οι λέξεις βρίσκονται στις Γνωστές.", "All words are in Known.")}
             </div>
           ) : (
-            <ul className="divide-y divide-[#F1EBDF]">
+            <ul className="divide-y divide-[#ECE4D5]">
               {filtered.map((w) => {
                 const id = String(w.id);
                 const checked = selectedIds.has(id);
@@ -169,26 +169,26 @@ export default function PreviouslyKnownModal({ vocab, onClose, onSave }: Props) 
                   .join(" · ");
                 return (
                   <li key={id}>
-                    <label className="flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 transition-colors hover:bg-[#FAF7F0]">
+                    <label className="flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 transition-colors hover:bg-[#F7F2E7]">
                       <input
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleWord(id)}
-                        className="h-5 w-5 shrink-0 cursor-pointer rounded border-[#C9C1B2] accent-[#246E62]"
+                        className="h-5 w-5 shrink-0 cursor-pointer rounded border-[#C9C1B2] accent-[#6E242B]"
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline justify-between gap-2">
-                          <span className="truncate text-[14.5px] font-semibold text-[#211F1C]">
+                          <span className="truncate text-[14.5px] font-semibold text-[#211B18]">
                             {w.word}
                           </span>
                           {metaLine && (
-                            <span className="ww-mono shrink-0 text-[10.5px] text-[#57524A]">
+                            <span className="ww-mono shrink-0 text-[10.5px] text-[#84776D]">
                               {metaLine}
                             </span>
                           )}
                         </div>
                         {meaningLine && (
-                          <div className="truncate text-xs text-[#57524A]">{meaningLine}</div>
+                          <div className="truncate text-xs text-[#5C5149]">{meaningLine}</div>
                         )}
                       </div>
                     </label>
@@ -199,14 +199,14 @@ export default function PreviouslyKnownModal({ vocab, onClose, onSave }: Props) 
           )}
         </div>
 
-        <div className="border-t border-[#ECE4D3] bg-[#FFFFFF] px-5 pb-[calc(14px+env(safe-area-inset-bottom))] pt-3">
-          <div className="mb-2.5 flex items-center justify-between text-xs text-[#6B655B] tabular-nums">
+        <div className="border-t border-[#E3DAC8] bg-[#F3ECE0] px-5 pb-[calc(14px+env(safe-area-inset-bottom))] pt-3">
+          <div className="mb-2.5 flex items-center justify-between text-xs text-[#5C5149] tabular-nums">
             <span>
               {t("Γνωστές", "Known")}:{" "}
-              <strong className="font-semibold text-[#211F1C]">{selectedIds.size}</strong>
+              <strong className="font-semibold text-[#211B18]">{selectedIds.size}</strong>
             </span>
             {changesCount.total > 0 && (
-              <span className="ww-mono text-[11px] font-semibold text-[#246E62]">
+              <span className="ww-mono text-[11px] font-semibold text-[#6E242B]">
                 {changesCount.added > 0 ? `+${changesCount.added}` : ""}
                 {changesCount.added > 0 && changesCount.removed > 0 ? " / " : ""}
                 {changesCount.removed > 0 ? `-${changesCount.removed}` : ""}
@@ -217,16 +217,16 @@ export default function PreviouslyKnownModal({ vocab, onClose, onSave }: Props) 
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] flex-1 rounded-full border border-[#E8E0CE] bg-[#FAF7F0] px-4 text-sm font-semibold text-[#4A453D] transition-colors hover:bg-[#ECE4D3]"
+              className="ww-btn-secondary min-h-[44px] flex-1 bg-[#FCF9F2] px-4 text-sm font-semibold text-[#3D3530]"
             >
               {t("Ακύρωση", "Cancel")}
             </button>
             <button
               type="button"
               onClick={() => onSave(selectedIds)}
-              className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#211F1C] px-4 text-sm font-bold text-[#F5F0E6] transition-opacity hover:opacity-95"
+              className="ww-btn-primary flex min-h-[44px] flex-1 items-center justify-center gap-1.5 px-4 text-sm font-bold"
             >
-              <Check size={16} aria-hidden="true" />
+              <Check size={16} strokeWidth={2.2} aria-hidden="true" />
               <span>{t("Αποθήκευση", "Save")}</span>
             </button>
           </div>

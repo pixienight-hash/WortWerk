@@ -514,6 +514,51 @@ export function buildAllGamesQuestions(
 
 export const MASTERY_TEST_GAMES: readonly PracticeGame[] = ["recall", "fill", "context"];
 
+export type ProgressiveTestStep = "flashcard" | "mc" | "schreiben";
+
+/**
+ * Determines the next progressive step for a word inside a TestSession:
+ * - Mastered (due for retention check) or weakened words -> "schreiben"
+ * - New words (no Gut/Super flashcard yet) -> "flashcard"
+ * - Words with flashcard done but no MC yet -> "mc"
+ * - Words with flashcard + MC done -> "schreiben"
+ */
+export function nextTestStepForWord(word: Word): ProgressiveTestStep {
+  const m = mastery(word);
+  if (m.mastered || m.triad.weakened || m.triad.typed) return "schreiben";
+  if (!m.triad.flashcard) return "flashcard";
+  if (!m.triad.mc) return "mc";
+  return "schreiben";
+}
+
+/**
+ * Builds a unified Schreiben writing round combining Lückentext (fill),
+ * New Context (context), and Typed Recall (recall) across words so every round
+ * feels varied while storing accurate underlying evidence modes.
+ */
+export function buildSchreibenQuestions(
+  words: Word[],
+  opts?: {
+    rng?: () => number;
+    shuffleOrder?: boolean;
+  },
+): PracticeQuestion[] {
+  if (!words || !words.length) return [];
+  const rng = opts?.rng ?? secureRandom;
+  const rotation: PracticeGame[] = ["fill", "context", "recall"];
+  const questions = words.map((w, idx) => {
+    const eligible = eligibleGamesForWord(w, MASTERY_TEST_GAMES);
+    const hasPriorActive = Array.isArray(w?.evidence) && w.evidence.some((e: unknown) => isActiveRecallSuccess(w, e));
+    if (hasPriorActive) {
+      return buildPracticeQuestion(w, preferredActiveGameForWord(w, MASTERY_TEST_GAMES));
+    }
+    const desired = rotation[idx % rotation.length]!;
+    const picked = eligible.includes(desired) ? desired : preferredActiveGameForWord(w, MASTERY_TEST_GAMES);
+    return buildPracticeQuestion(w, picked);
+  });
+  return opts?.shuffleOrder === false ? questions : trueShuffle(questions, rng);
+}
+
 /**
  * Builds a Mastery-advancing test where every word is tested with an active-recall /
  * production exercise (recall, fill, or novel context) targeted to its next missing
@@ -537,6 +582,9 @@ export function buildMasteryTestQuestions(
 export function buildQuestions(words: Word[], mode: string): PracticeQuestion[] {
   if (mode === "mix" || mode === "daily") {
     return buildAllGamesQuestions(words, { shuffleOrder: true, prioritizeMasteryWindows: true });
+  }
+  if (mode === "schreiben") {
+    return buildSchreibenQuestions(words, { shuffleOrder: true });
   }
   return words.map((w) => buildPracticeQuestion(w, mode as PracticeGame));
 }

@@ -21,6 +21,7 @@ import {
   isKnownOrAcquired,
   isMasteredToday,
   isPreviouslyKnown,
+  isRecognizedWord,
   isScheduledReviewDue,
   isUnworkedWord,
   mastery,
@@ -88,6 +89,7 @@ export function sortWordsByReviewPriority(
   if (!words || !words.length) return [];
   const shuffled = trueShuffle(words, rng);
   const urgencyScore = (w: Word): number => {
+    if (mastery(w).triad.weakened) return -1;
     const sched = masteryScheduleState(w, nowTs);
     if (sched.inWindow) {
       if (sched.daysLeftInWindow !== null) {
@@ -281,7 +283,11 @@ export function getHeuteLernenPlan(
       (Number(a?.learning?.lastReviewed) || 0) - (Number(b?.learning?.lastReviewed) || 0) ||
       stableKey(a).localeCompare(stableKey(b)),
   );
-  unworked.sort((a, b) => stableKey(a).localeCompare(stableKey(b)));
+  unworked.sort(
+    (a, b) =>
+      Number(isRecognizedWord(a)) - Number(isRecognizedWord(b)) ||
+      stableKey(a).localeCompare(stableKey(b)),
+  );
 
   const selected: Word[] = [];
   const seen = new Set<string>();
@@ -383,13 +389,11 @@ export function getMasteryTestPool(vocab: Word[], nowTs = Date.now()): MasteryTe
       continue;
     }
     const m = mastery(w);
-    if (m.level === "Retained") {
-      fallback.push(w);
-      continue;
-    }
     const sched = masteryScheduleState(w, nowTs);
-    if (sched.inWindow) {
+    if (sched.inWindow || m.triad.weakened) {
       inWindow.push(w);
+    } else if (m.level === "Retained") {
+      fallback.push(w);
     } else if (m.mastered) {
       awaitingRetention.push(w);
     } else if (isScheduledReviewDue(w, nowTs) || hasWorkedOnWord(w)) {
@@ -426,7 +430,13 @@ function selectPrioritizedMasteryBatch(
   const orderedInProgress = trueShuffle(pool.dueOrInProgress, rng).sort(
     (a, b) => masteryReadinessScore(b) - masteryReadinessScore(a),
   );
-  const orderedUnworked = trueShuffle(pool.unworked, rng);
+  const orderedUnworked = [
+    ...trueShuffle(
+      pool.unworked.filter((w) => !isRecognizedWord(w)),
+      rng,
+    ),
+    ...trueShuffle(pool.unworked.filter(isRecognizedWord), rng),
+  ];
   const orderedAwaiting = trueShuffle(pool.awaitingRetention, rng);
   const orderedFallback = trueShuffle(pool.fallback, rng);
 
@@ -769,3 +779,271 @@ export function buildDailyStudyPlan(input: BuildDailyStudyPlanInput): DailyStudy
     },
   };
 }
+
+export interface StudyWeekCohort {
+  id: string;
+  index: number;
+  labelEl: string;
+  labelEn: string;
+  dateHintEl: string;
+  dateHintEn: string;
+  words: Word[];
+  total: number;
+  mastered: number;
+  dueCount: number;
+}
+
+const GREEK_MONTHS = ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαϊ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"];
+const ENGLISH_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function formatShortIsoDate(iso: string, months: string[]): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return "";
+  const day = Number(m[3]);
+  const monthIdx = Number(m[2]) - 1;
+  const month = months[monthIdx];
+  if (!month || !Number.isFinite(day)) return "";
+  return `${day} ${month}`;
+}
+
+function formatDateRangeHint(dates: string[], months: string[]): string {
+  const valid = Array.from(new Set(dates.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)))).sort();
+  if (!valid.length) return "";
+  const first = formatShortIsoDate(valid[0]!, months);
+  const last = formatShortIsoDate(valid[valid.length - 1]!, months);
+  if (!first) return "";
+  return first === last ? first : `${first} – ${last}`;
+}
+
+/**
+ * Pure, view-only helper that divides a module or level's vocabulary into chronological
+ * study weeks based on each word's `dateAdded` without mutating stored data.
+ * Main date cohorts (>= 7 words) stay intact as one week each (never artificially split),
+ * while tiny stray date buckets (< 7 words) fold into the nearest main cohort so no
+ * spurious extra weeks are invented. Future imports on new dates automatically append Week 3+.
+ */
+export function groupVocabIntoStudyWeeks(words: Word[], nowTs = Date.now()): StudyWeekCohort[] {
+  const active = (Array.isArray(words) ? words : []).filter((w) => w && !w.queued);
+  if (!active.length) return [];
+
+  const withIndex = active.map((word, origIdx) => {
+    const raw = typeof word?.dateAdded === "string" ? word.dateAdded.trim() : "";
+    const dateKey = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : "";
+    return { word, origIdx, dateKey };
+  });
+
+  withIndex.sort((a, b) => {
+    if (a.dateKey !== b.dateKey) {
+      if (!a.dateKey) return -1;
+      if (!b.dateKey) return 1;
+      return a.dateKey.localeCompare(b.dateKey);
+    }
+    return a.origIdx - b.origIdx;
+  });
+
+  // 1) Group chronologically by exact dateAdded
+  const rawBuckets: { dateKey: string; words: Word[] }[] = [];
+  for (const item of withIndex) {
+    const prev = rawBuckets[rawBuckets.length - 1];
+    if (prev && prev.dateKey === item.dateKey) {
+      prev.words.push(item.word);
+    } else {
+      rawBuckets.push({ dateKey: item.dateKey, words: [item.word] });
+    }
+  }
+
+  // 2) Identify main date cohorts (>= 7 words) and fold tiny stray buckets into nearest main cohort
+  const MIN_MAIN_COHORT = 7;
+  const mainIndices = rawBuckets
+    .map((b, idx) => (b.words.length >= MIN_MAIN_COHORT ? idx : -1))
+    .filter((idx) => idx >= 0);
+
+  type WeekBucket = { mainDates: string[]; allDates: string[]; words: Word[] };
+  const cohorts: WeekBucket[] = [];
+
+  if (mainIndices.length === 0) {
+    // Small deck with no bucket >= 7 words: group into a single clean cohort
+    cohorts.push({
+      mainDates: rawBuckets.map((b) => b.dateKey).filter(Boolean),
+      allDates: rawBuckets.map((b) => b.dateKey).filter(Boolean),
+      words: rawBuckets.flatMap((b) => b.words),
+    });
+  } else {
+    const byMainIdx = new Map<number, WeekBucket>();
+    for (const mIdx of mainIndices) {
+      const b = rawBuckets[mIdx]!;
+      byMainIdx.set(mIdx, {
+        mainDates: b.dateKey ? [b.dateKey] : [],
+        allDates: b.dateKey ? [b.dateKey] : [],
+        words: [...b.words],
+      });
+    }
+
+    for (let i = 0; i < rawBuckets.length; i++) {
+      if (byMainIdx.has(i)) continue;
+      const stray = rawBuckets[i]!;
+      // Attach stray early/undated entries to the next main cohort; trailing stray entries to the last main cohort
+      const nextMain = mainIndices.find((mIdx) => mIdx > i);
+      const targetMainIdx = nextMain !== undefined ? nextMain : mainIndices[mainIndices.length - 1]!;
+      const target = byMainIdx.get(targetMainIdx)!;
+      if (stray.dateKey) target.allDates.push(stray.dateKey);
+      // Preserve order: stray entries before target main cohort prepend, after append
+      if (i < targetMainIdx) {
+        target.words.unshift(...stray.words);
+      } else {
+        target.words.push(...stray.words);
+      }
+    }
+
+    for (const mIdx of mainIndices) {
+      cohorts.push(byMainIdx.get(mIdx)!);
+    }
+  }
+
+  return cohorts.map((b, i) => {
+    const index = i + 1;
+    let masteredCount = 0;
+    let dueCount = 0;
+    for (const w of b.words) {
+      const m = mastery(w);
+      if (m.mastered) masteredCount++;
+      if (m.triad.weakened || masteryScheduleState(w, nowTs).inWindow || isScheduledReviewDue(w, nowTs)) {
+        dueCount++;
+      }
+    }
+    const hintDates = b.mainDates.length > 0 ? b.mainDates : b.allDates;
+    return {
+      id: `week-${index}`,
+      index,
+      labelEl: `${index}η Εβδομάδα`,
+      labelEn: `Week ${index}`,
+      dateHintEl: formatDateRangeHint(hintDates, GREEK_MONTHS),
+      dateHintEn: formatDateRangeHint(hintDates, ENGLISH_MONTHS),
+      words: b.words,
+      total: b.words.length,
+      mastered: masteredCount,
+      dueCount,
+    };
+  });
+}
+
+export interface TodayStudyBriefing {
+  weakening: Word[];
+  returning: Word[];
+  newToLearnToday: Word[];
+  allRemainingToLearnCount: number;
+  todayQueue: Word[];
+}
+
+function wordLatestScoredOutcome(word: Word): { correct: boolean; timestamp: number } | null {
+  const evs = Array.isArray(word?.evidence) ? word.evidence : [];
+  let latest: { correct: boolean; timestamp: number } | null = null;
+  for (const e of evs) {
+    if (!e || e.neutral || e.status === "synonym") continue;
+    if (e.category !== "recognition" && e.category !== "recall/production") continue;
+    const ts = Number(e.timestamp) || 0;
+    if (!latest || ts >= latest.timestamp) {
+      latest = { correct: Boolean(e.correct), timestamp: ts };
+    }
+  }
+  return latest;
+}
+
+/**
+ * Computes today's actionable study briefing for Home without mutating stored data:
+ * 1) `weakening`: words losing mastery, recently answered wrongly, or overdue in a window
+ * 2) `returning`: words returning today for 3/14/20-day retention checks or scheduled reviews
+ * 3) `newToLearnToday`: active unmastered & unworked words queued up as today's learning batch
+ */
+export function getTodayStudyBriefing(
+  vocab: Word[],
+  nowTs = Date.now(),
+  dailyNewCap = HEUTE_LERNEN_DEFAULT_WORDS,
+): TodayStudyBriefing {
+  const active = (Array.isArray(vocab) ? vocab : []).filter(
+    (w) => w && !w.queued && !isKnownOrAcquired(w),
+  );
+  const todayKey = localDay(nowTs);
+  const stableOrder = (w: Word) => hash(`${todayKey}:${w.id || normalizedWord(w.word)}`);
+
+  const weakeningRaw: Word[] = [];
+  const returningRaw: Word[] = [];
+  const continuingRaw: Word[] = [];
+  const unworkedRaw: Word[] = [];
+
+  for (const w of active) {
+    const m = mastery(w);
+    const sched = masteryScheduleState(w, nowTs);
+    const latestScored = wordLatestScoredOutcome(w);
+    const recentMistake =
+      latestScored !== null &&
+      latestScored.correct === false &&
+      nowTs - latestScored.timestamp <= 30 * DAY;
+    const overdueWindow =
+      sched.inWindow &&
+      ((sched.daysLeftInWindow !== null && sched.daysLeftInWindow <= 0) ||
+        (sched.elapsedInWindow ?? 0) >= 2);
+
+    if (m.triad.weakened || m.failed || recentMistake || overdueWindow) {
+      weakeningRaw.push(w);
+      continue;
+    }
+
+    if (sched.inWindow || isScheduledReviewDue(w, nowTs)) {
+      returningRaw.push(w);
+      continue;
+    }
+
+    if (m.mastered) {
+      continue;
+    }
+
+    if (hasWorkedOnWord(w)) {
+      continuingRaw.push(w);
+    } else {
+      unworkedRaw.push(w);
+    }
+  }
+
+  const weakening = weakeningRaw.sort((a, b) => {
+    const aw = mastery(a).triad.weakened ? 0 : 1;
+    const bw = mastery(b).triad.weakened ? 0 : 1;
+    if (aw !== bw) return aw - bw;
+    return stableOrder(a).localeCompare(stableOrder(b));
+  });
+
+  const returning = sortWordsByReviewPriority(returningRaw, nowTs, () => 0.5);
+
+  const sortedContinuing = [...continuingRaw].sort(
+    (a, b) =>
+      masteryReadinessScore(b) - masteryReadinessScore(a) ||
+      stableOrder(a).localeCompare(stableOrder(b)),
+  );
+  const sortedUnworked = [...unworkedRaw].sort(
+    (a, b) =>
+      Number(isRecognizedWord(a)) - Number(isRecognizedWord(b)) ||
+      stableOrder(a).localeCompare(stableOrder(b)),
+  );
+
+  const allToLearn = [...sortedContinuing, ...sortedUnworked];
+  const cap = Math.max(0, Math.floor(dailyNewCap));
+  const newToLearnToday = allToLearn.slice(0, cap);
+
+  const todayQueue: Word[] = [];
+  const seen = new Set<string>();
+  for (const w of [...weakening, ...returning, ...newToLearnToday]) {
+    const k = String(w.id || normalizedWord(w.word));
+    if (seen.has(k)) continue;
+    seen.add(k);
+    todayQueue.push(w);
+  }
+
+  return {
+    weakening,
+    returning,
+    newToLearnToday,
+    allRemainingToLearnCount: allToLearn.length,
+    todayQueue,
+  };
+}
+

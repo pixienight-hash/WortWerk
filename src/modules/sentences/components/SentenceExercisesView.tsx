@@ -36,6 +36,7 @@ const EXERCISE_CARDS: Array<{
   weightEn: string;
   color: string;
   bg: string;
+  border: string;
   icon: typeof BookOpenCheck;
 }> = [
   {
@@ -48,8 +49,9 @@ const EXERCISE_CARDS: Array<{
     descEn: "See the German sentence and choose the right English or Greek meaning.",
     weightEl: "Αναγνώριση",
     weightEn: "Recognition",
-    color: "#246E62",
-    bg: "rgba(36,110,98,0.13)",
+    color: "#2F5E45",
+    bg: "#E8EFEA",
+    border: "#C6D5CA",
     icon: BookOpenCheck,
   },
   {
@@ -61,8 +63,9 @@ const EXERCISE_CARDS: Array<{
     descEn: "See the English meaning and recall the German sentence.",
     weightEl: "Ενεργή ανάκληση",
     weightEn: "Active recall",
-    color: "#8A5B1A",
-    bg: "rgba(203,145,70,0.18)",
+    color: "#784A10",
+    bg: "#F3E8D2",
+    border: "#DFCCA8",
     icon: Brain,
   },
   {
@@ -74,8 +77,9 @@ const EXERCISE_CARDS: Array<{
     descEn: "The sentence appears with one or more blanks to fill in.",
     weightEl: "Ενεργή ανάκληση",
     weightEn: "Active recall",
-    color: "#5A4999",
-    bg: "rgba(90,73,153,0.13)",
+    color: "#2A4B6C",
+    bg: "#E9EEF4",
+    border: "#C7D2DE",
     icon: PenLine,
   },
   {
@@ -88,8 +92,9 @@ const EXERCISE_CARDS: Array<{
     descEn: "See an everyday or workplace situation and pick the fitting sentence.",
     weightEl: "Εφαρμογή σε πλαίσιο",
     weightEn: "Contextual choice",
-    color: "#2A627D",
-    bg: "rgba(42,98,125,0.13)",
+    color: "#3B5F7A",
+    bg: "#EAEFF3",
+    border: "#CBD6DF",
     icon: MessageSquareText,
   },
   {
@@ -102,8 +107,9 @@ const EXERCISE_CARDS: Array<{
     descEn: "Type the entire sentence from memory with strict structure & spelling evaluation.",
     weightEl: "Απαραίτητο για Mastered",
     weightEn: "Required for Mastered",
-    color: "#9B411E",
-    bg: "rgba(155,65,30,0.13)",
+    color: "#6E242B",
+    bg: "#F4E7E4",
+    border: "#DEC3BF",
     icon: Keyboard,
   },
   {
@@ -115,8 +121,9 @@ const EXERCISE_CARDS: Array<{
     descEn: "Combination of all 5 exercises in one complete practice round.",
     weightEl: "Ολοκληρωμένη εξάσκηση",
     weightEn: "Complete practice",
-    color: "#211F1C",
-    bg: "rgba(33,31,28,0.10)",
+    color: "#211B18",
+    bg: "#EFE8DA",
+    border: "#D8CEBC",
     icon: Shuffle,
   },
 ];
@@ -179,19 +186,19 @@ export default function SentenceExercisesView({ sentences, onRecordAnswer }: Pro
   }
 
   const chipClass = (isActive: boolean) =>
-    `whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+    `whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
       isActive
-        ? "border-[#211F1C] bg-[#211F1C] text-[#F5F0E6]"
-        : "border-[#E8E0CE] bg-white/70 text-[#6B655D]"
+        ? "border-[#6E242B] bg-[#6E242B] text-[#FAF5EB] shadow-xs"
+        : "border-[#DDD3C1] bg-[#FCF9F2] text-[#5C5149] hover:border-[#C2B39B]"
     }`;
 
   return (
     <div className="px-5 pt-4 pb-8">
       <div>
-        <h1 className="ww-display text-[26px] font-semibold leading-tight text-[#211F1C]">
+        <h1 className="ww-display text-[26px] font-semibold leading-tight text-[#211B18]">
           Übungen
         </h1>
-        <p className="mt-0.5 text-[13px] text-[#57524A]">
+        <p className="mt-0.5 text-[13px] text-[#5C5149]">
           {t(
             `5 εξειδικευμένες ασκήσεις για προτάσεις · ${filteredPool.length} διαθέσιμες`,
             `5 dedicated exercises for sentences · ${filteredPool.length} available`,
@@ -241,7 +248,7 @@ export default function SentenceExercisesView({ sentences, onRecordAnswer }: Pro
           ))}
         </div>
 
-        <div className="flex items-center justify-between pt-1 text-xs text-[#8B8680]">
+        <div className="flex items-center justify-between pt-1 text-xs text-[#84776D]">
           <span>{t("Πλήθος ερωτήσεων ανά γύρο:", "Questions per round:")}</span>
           <div className="flex gap-1.5">
             {[5, 8, 12, 20].map((n) => (
@@ -249,10 +256,10 @@ export default function SentenceExercisesView({ sentences, onRecordAnswer }: Pro
                 key={n}
                 type="button"
                 onClick={() => setSessionSize(n)}
-                className={`ww-mono rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                className={`ww-mono rounded-xl px-2.5 py-1 text-[11px] font-semibold transition ${
                   sessionSize === n
-                    ? "bg-[#211F1C] text-[#F5F0E6]"
-                    : "border border-[#E8E0CE] bg-white text-[#6B655D]"
+                    ? "bg-[#6E242B] text-[#FAF5EB] shadow-xs"
+                    : "border border-[#DDD3C1] bg-[#FCF9F2] text-[#5C5149] hover:border-[#C2B39B]"
                 }`}
               >
                 {n}
@@ -276,19 +283,19 @@ export default function SentenceExercisesView({ sentences, onRecordAnswer }: Pro
               type="button"
               disabled={disabled}
               onClick={() => startExercise(card.id, title)}
-              className="ww-tag-card flex flex-col justify-between p-4 text-left transition hover:border-[#D9CEB8] disabled:opacity-45"
+              className="ww-tag-card flex flex-col justify-between p-4 text-left transition hover:border-[#C2B39B] disabled:opacity-45"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="flex h-10 w-10 items-center justify-center rounded-2xl"
-                      style={{ color: card.color, background: card.bg }}
+                      className="flex h-10 w-10 items-center justify-center rounded-xl border"
+                      style={{ color: card.color, background: card.bg, borderColor: card.border }}
                     >
-                      <Icon size={18} />
+                      <Icon size={18} strokeWidth={1.85} />
                     </span>
                     <div>
-                      <div className="ww-display text-[17px] font-semibold text-[#211F1C]">
+                      <div className="ww-display text-[17px] font-semibold text-[#211B18]">
                         {title}
                       </div>
                       <span
@@ -299,9 +306,9 @@ export default function SentenceExercisesView({ sentences, onRecordAnswer }: Pro
                       </span>
                     </div>
                   </div>
-                  <ChevronRight size={16} className="text-[#5E584F]" />
+                  <ChevronRight size={16} className="text-[#84776D]" />
                 </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-[#4A453D]">{desc}</p>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#5C5149]">{desc}</p>
               </div>
             </button>
           );

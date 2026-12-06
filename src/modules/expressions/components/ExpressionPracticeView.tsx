@@ -142,15 +142,15 @@ export function ExpressionPracticeView({
             type="button"
             onClick={() => setFlashcards(null)}
             aria-label={t("Κλείσιμο", "Close")}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ECE4D3] text-[#4A453D]"
+            className="ww-icon-btn h-9 w-9"
           >
             <X size={16} />
           </button>
           <div className="text-center">
-            <div className="text-xs font-semibold text-[#211F1C]">
+            <div className="text-xs font-semibold text-[#211B18]">
               {t("Flashcards Εκφράσεων", "Expression Flashcards")}
             </div>
-            <div className="ww-mono text-[11px] text-[#57524A]">
+            <div className="ww-mono text-[11px] text-[#5C5149]">
               {cardIdx + 1} / {flashcards.length}
             </div>
           </div>
@@ -158,7 +158,7 @@ export function ExpressionPracticeView({
             type="button"
             onClick={() => speakGerman(card.sentence)}
             aria-label={t("Ακρόαση", "Listen")}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#211F1C] shadow-xs"
+            className="ww-icon-btn h-9 w-9 text-[#211B18]"
           >
             <Volume2 size={16} />
           </button>
@@ -176,7 +176,7 @@ export function ExpressionPracticeView({
             >
               {typeMeta.de}
             </span>
-            <span className="ww-mono rounded-full bg-[#ECE4D3] px-2 py-0.5 text-[10px] font-semibold text-[#3D3933]">
+            <span className="ww-mono rounded-full bg-[#EAE2D3] px-2 py-0.5 text-[10px] font-semibold text-[#5C5149]">
               {card.cefr}
             </span>
             <span
@@ -188,23 +188,25 @@ export function ExpressionPracticeView({
           </div>
 
           <div className="my-6">
-            <div className="ww-display text-2xl font-bold leading-snug text-[#211F1C]">
+            <div className="ww-display text-2xl font-bold leading-snug text-[#211B18]">
               {card.sentence}
             </div>
-            {card.context && <div className="mt-2 text-xs text-[#57524A]">{card.context}</div>}
+            {card.context && <div className="mt-2 text-xs text-[#5C5149]">{card.context}</div>}
             {flipped ? (
-              <div className="ww-pop mt-5 space-y-2 border-t border-[#ECE4D3] pt-4">
-                <div className="text-base font-semibold text-[#2B6E47]">{primaryM}</div>
-                {secondaryM && <div className="text-xs text-[#57524A]">{secondaryM}</div>}
+              <div className="ww-pop mt-5 space-y-2 border-t border-[#EAE2D3] pt-4">
+                <div className="text-base font-semibold text-[#2F5E45]">{primaryM}</div>
+                {secondaryM && <div className="text-xs text-[#5C5149]">{secondaryM}</div>}
                 {sentenceUsage(card, lang) && (
-                  <div className="text-xs text-[#4A453D]">{sentenceUsage(card, lang)}</div>
+                  <div className="text-xs text-[#5C5149]">{sentenceUsage(card, lang)}</div>
                 )}
                 {sentenceMemoryHook(card, lang) && (
-                  <div className="text-xs text-[#7A5114]">💡 {sentenceMemoryHook(card, lang)}</div>
+                  <div className="rounded-xl bg-[#F6E9CE]/75 px-3 py-2 text-xs text-[#704C1B]">
+                    {sentenceMemoryHook(card, lang)}
+                  </div>
                 )}
               </div>
             ) : (
-              <div className="mt-6 text-xs text-[#5E584F]">
+              <div className="mt-6 text-xs text-[#84776D]">
                 {t("Πάτησε για να αποκαλύψεις τη σημασία…", "Tap to reveal meaning…")}
               </div>
             )}
@@ -217,21 +219,14 @@ export function ExpressionPracticeView({
             type="button"
             disabled={cardIdx === 0}
             onClick={() => advance(-1)}
-            className="flex items-center gap-1 rounded-full border border-[#E8E0CE] bg-white px-4 py-3 text-xs font-semibold text-[#211F1C] disabled:opacity-40"
+            className="ww-btn-secondary flex flex-1 items-center justify-center gap-1 px-4 py-3 text-xs font-semibold disabled:opacity-40"
           >
             <ChevronLeft size={15} /> {t("Προηγ.", "Prev")}
           </button>
           <button
             type="button"
-            onClick={() => setFlipped((f) => !f)}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#E8E0CE] bg-[#F5F0E6] py-3 text-xs font-semibold text-[#211F1C]"
-          >
-            <RotateCcw size={14} /> {flipped ? t("Απόκρυψη", "Hide") : t("Αποκάλυψη", "Reveal")}
-          </button>
-          <button
-            type="button"
             onClick={() => advance(1)}
-            className="flex items-center gap-1 rounded-full bg-[#211F1C] px-5 py-3 text-xs font-semibold text-[#F5F0E6]"
+            className="ww-btn-primary flex flex-1 items-center justify-center gap-1 px-5 py-3 text-xs font-semibold"
           >
             {cardIdx + 1 >= flashcards.length ? t("Τέλος", "Done") : t("Επόμενη", "Next")}{" "}
             <ChevronRight size={15} />
@@ -251,49 +246,49 @@ export function ExpressionPracticeView({
       return (
         <div className="px-5 py-6">
           <div className="ww-pop ww-tag-card p-6 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#3F8C5F]/15 text-[#3F8C5F]">
-              <Trophy size={26} />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#C6D5CA] bg-[#E8EFEA] text-[#2F5E45]">
+              <Trophy size={26} strokeWidth={1.85} />
             </div>
-            <h2 className="ww-display mt-3 text-2xl font-bold text-[#211F1C]">
+            <h2 className="ww-display mt-3 text-2xl font-bold text-[#211B18]">
               {t("Ολοκλήρωση εξάσκησης", "Practice complete")}
             </h2>
-            <p className="mt-1 text-sm text-[#8B8680]">{session.title}</p>
+            <p className="mt-1 text-sm text-[#84776D]">{session.title}</p>
             <div className="mt-5 grid grid-cols-3 gap-2.5">
-              <div className="rounded-2xl bg-[#3F8C5F]/10 p-3">
-                <div className="ww-display text-2xl font-bold text-[#3F8C5F]">{exactCount}</div>
-                <div className="text-[11px] font-medium text-[#3F8C5F]">
+              <div className="rounded-2xl bg-[#2F5E45]/10 p-3">
+                <div className="ww-display text-2xl font-bold text-[#2F5E45]">{exactCount}</div>
+                <div className="text-[11px] font-medium text-[#2F5E45]">
                   {t("Ακριβείς", "Exact")}
                 </div>
               </div>
-              <div className="rounded-2xl bg-[#CB9146]/12 p-3">
-                <div className="ww-display text-2xl font-bold text-[#9A6824]">{typoCount}</div>
-                <div className="text-[11px] font-medium text-[#9A6824]">
+              <div className="rounded-2xl bg-[#F6E9CE]/75 p-3">
+                <div className="ww-display text-2xl font-bold text-[#704C1B]">{typoCount}</div>
+                <div className="text-[11px] font-medium text-[#704C1B]">
                   {t("Μικρό λάθος", "Typo")}
                 </div>
               </div>
-              <div className="rounded-2xl bg-[#C1543C]/10 p-3">
-                <div className="ww-display text-2xl font-bold text-[#C1543C]">{wrongCount}</div>
-                <div className="text-[11px] font-medium text-[#C1543C]">
+              <div className="rounded-2xl bg-[#A63428]/10 p-3">
+                <div className="ww-display text-2xl font-bold text-[#A63428]">{wrongCount}</div>
+                <div className="text-[11px] font-medium text-[#A63428]">
                   {t("Λάθη", "Wrong")}
                 </div>
               </div>
             </div>
-            <div className="mt-4 rounded-2xl bg-[#F5F0E6] px-4 py-3 text-sm text-[#4A453D]">
+            <div className="mt-4 rounded-2xl bg-[#F3ECE0] px-4 py-3 text-sm text-[#5C5149]">
               {t("Επιτυχία:", "Accuracy:")}{" "}
-              <strong className="ww-mono text-[#211F1C]">{pct}%</strong>
+              <strong className="ww-mono text-[#211B18]">{pct}%</strong>
             </div>
             <div className="mt-5 flex gap-2.5">
               <button
                 type="button"
                 onClick={() => startMode(session.mode, session.title)}
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#E8E0CE] bg-[#F5F0E6] py-3 text-sm font-semibold text-[#211F1C]"
+                className="ww-btn-secondary flex flex-1 items-center justify-center gap-1.5 py-3 text-sm font-semibold"
               >
                 <RotateCcw size={15} /> {t("Νέος γύρος", "New round")}
               </button>
               <button
                 type="button"
                 onClick={() => setSession(null)}
-                className="flex-1 rounded-full bg-[#211F1C] py-3 text-sm font-semibold text-[#F5F0E6]"
+                className="ww-btn-primary flex-1 py-3 text-sm font-semibold"
               >
                 {t("Τέλος", "Done")}
               </button>
@@ -371,20 +366,20 @@ export function ExpressionPracticeView({
             type="button"
             onClick={() => setSession(null)}
             aria-label={t("Κλείσιμο", "Close")}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ECE4D3] text-[#4A453D]"
+            className="ww-icon-btn h-9 w-9"
           >
             <X size={16} />
           </button>
           <div className="flex-1">
-            <div className="mb-1 flex items-center justify-between text-xs text-[#8B8680]">
-              <span className="font-semibold text-[#211F1C]">{session.title}</span>
+            <div className="mb-1 flex items-center justify-between text-xs text-[#84776D]">
+              <span className="font-semibold text-[#211B18]">{session.title}</span>
               <span className="ww-mono">
                 {qIdx + 1} / {session.questions.length}
               </span>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#ECE4D3]">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EAE2D3]">
               <div
-                className="h-full rounded-full bg-[#211F1C] transition-all"
+                className="h-full rounded-full bg-[#6E242B] transition-all"
                 style={{
                   width: `${Math.round(((qIdx + (checked ? 1 : 0)) / session.questions.length) * 100)}%`,
                 }}
@@ -394,6 +389,15 @@ export function ExpressionPracticeView({
         </div>
 
         <div className="ww-pop ww-tag-card mt-4 p-5">
+          <div
+            onClick={(e) => {
+              if (!checked) return;
+              const targetEl = e.target as HTMLElement;
+              if (targetEl.closest("button, input, textarea, select, a")) return;
+              setSessionFlipped((f) => !f);
+            }}
+            className={checked ? "cursor-pointer" : undefined}
+          >
           <div className="flex flex-wrap items-center gap-1.5">
             <span
               className="ww-mono rounded-full px-2 py-0.5 text-[10px] font-semibold"
@@ -401,80 +405,89 @@ export function ExpressionPracticeView({
             >
               {typeMeta.de}
             </span>
-            <span className="ww-mono rounded-full bg-[#ECE4D3] px-2 py-0.5 text-[10px] font-semibold text-[#4A453D]">
+            <span className="ww-mono rounded-full bg-[#EAE2D3] px-2 py-0.5 text-[10px] font-semibold text-[#5C5149]">
               {current.entry.cefr}
             </span>
           </div>
 
           {checked && sessionFlipped ? (
-            <div className="ww-flip mt-4 rounded-2xl bg-[#211F1C] p-5 text-[#F5F0E6]">
+            <div className="ww-flip ww-vellum-back mt-4 rounded-2xl p-5">
               <div className="flex items-start justify-between gap-2">
-                <div className="ww-display text-xl font-bold leading-snug text-white">
+                <div className="ww-display text-xl font-bold leading-snug text-[#211B18]">
                   {current.entry.sentence}
                 </div>
                 <button
                   type="button"
-                  onClick={() => speakGerman(current.entry.sentence)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    speakGerman(current.entry.sentence);
+                  }}
                   aria-label={t("Ακρόαση", "Listen")}
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-white"
+                  className="ww-icon-btn h-8 w-8 shrink-0 text-[#6E242B]"
                 >
                   <Volume2 size={15} />
                 </button>
               </div>
-              <div className="mt-3 text-base font-semibold text-[#F7DF9E]">{primaryM}</div>
-              {secondaryM && <div className="mt-1 text-xs text-[#E4DFD2]">{secondaryM}</div>}
+              <div className="mt-3 text-base font-semibold text-[#6E242B]">{primaryM}</div>
+              {secondaryM && <div className="mt-1 text-xs text-[#5C5149]">{secondaryM}</div>}
               {current.entry.context && (
-                <div className="mt-3 border-t border-white/15 pt-2.5 text-xs text-[#DFD7C4]">
-                  <strong className="text-white">{t("Περίσταση:", "Context:")}</strong>{" "}
+                <div className="mt-3 border-t border-[#DDD3C1] pt-2.5 text-xs text-[#5C5149]">
+                  <strong className="text-[#211B18]">{t("Περίσταση:", "Context:")}</strong>{" "}
                   {current.entry.context}
                 </div>
               )}
               {sentenceUsage(current.entry, lang) && (
-                <div className="mt-2 text-xs leading-relaxed text-[#EAE4D8]">
-                  <strong className="text-white">{t("Χρήση:", "Usage:")}</strong>{" "}
+                <div className="mt-2 text-xs leading-relaxed text-[#3D3530]">
+                  <strong className="text-[#211B18]">{t("Χρήση:", "Usage:")}</strong>{" "}
                   {sentenceUsage(current.entry, lang)}
                 </div>
               )}
               {current.entry.grammar && (
-                <div className="mt-2 text-xs leading-relaxed text-[#EAE4D8]">
-                  <strong className="text-white">{t("Γραμματική:", "Grammar:")}</strong>{" "}
+                <div className="mt-2 text-xs leading-relaxed text-[#3D3530]">
+                  <strong className="text-[#211B18]">{t("Γραμματική:", "Grammar:")}</strong>{" "}
                   {current.entry.grammar}
                 </div>
               )}
               {current.entry.alternatives && current.entry.alternatives.length > 0 && (
-                <div className="mt-2 text-xs leading-relaxed text-[#DFD7C4]">
-                  <strong className="text-white">{t("Εναλλακτικές:", "Alternatives:")}</strong>{" "}
+                <div className="mt-2 text-xs leading-relaxed text-[#5C5149]">
+                  <strong className="text-[#211B18]">{t("Εναλλακτικές:", "Alternatives:")}</strong>{" "}
                   {current.entry.alternatives.join(" · ")}
                 </div>
               )}
               {sentenceMemoryHook(current.entry, lang) && (
-                <div className="mt-2 text-xs italic text-[#F7DF9E]">
-                  💡 {sentenceMemoryHook(current.entry, lang)}
+                <div className="mt-2.5 rounded-xl bg-[#EFE6D5] px-3 py-2 text-xs italic text-[#784A10]">
+                  {sentenceMemoryHook(current.entry, lang)}
                 </div>
               )}
+              <div className="mt-3 border-t border-[#DDD3C1]/70 pt-2 text-center text-xs text-[#5C5149]">
+                {t("Πάτησε για επιστροφή στην ερώτηση", "Tap to return to question")}
+              </div>
             </div>
           ) : (current.mode === "bedeutung" || current.mode === "situation") && current.options ? (
             <div className="mt-4">
-              <div className="rounded-2xl bg-[#F5F0E6] p-4">
+              <div className="rounded-2xl bg-[#F3ECE0] p-4">
                 {current.mode === "bedeutung" ? (
                   <div className="flex items-start justify-between gap-2">
-                    <div className="ww-display text-xl font-semibold text-[#211F1C]">
+                    <div className="ww-display text-xl font-semibold text-[#211B18]">
                       {current.entry.sentence}
                     </div>
                     <button
                       type="button"
-                      onClick={() => speakGerman(current.entry.sentence)}
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#4A453D]"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        speakGerman(current.entry.sentence);
+                      }}
+                      className="ww-icon-btn h-9 w-9 shrink-0"
                     >
                       <Volume2 size={15} />
                     </button>
                   </div>
                 ) : (
                   <div>
-                    <div className="text-xs font-semibold text-[#245A73]">
+                    <div className="text-xs font-semibold text-[#2A4B6C]">
                       {current.entry.context || typeMeta.de}
                     </div>
-                    <div className="mt-1 text-sm font-medium text-[#211F1C]">
+                    <div className="mt-1 text-sm font-medium text-[#211B18]">
                       {sentenceUsage(current.entry, lang) || primaryM}
                     </div>
                   </div>
@@ -484,11 +497,11 @@ export function ExpressionPracticeView({
               <div className="mt-4 flex flex-col gap-2">
                 {current.options.map((opt) => {
                   const isSel = selectedOptId === opt.id;
-                  let cls = "border-[#E8E0CE] bg-white text-[#211F1C]";
+                  let cls = "border-[#DDD3C1] bg-[#FCF9F2] text-[#211B18]";
                   if (checked) {
-                    if (opt.isCorrect) cls = "border-[#2B6E47] bg-[#2B6E47]/10 text-[#1B4D30]";
-                    else if (isSel) cls = "border-[#B83B2E] bg-[#B83B2E]/10 text-[#7D231A]";
-                    else cls = "border-[#ECE4D3] bg-[#FAF8F4] text-[#57524A]";
+                    if (opt.isCorrect) cls = "border-[#2F5E45] bg-[#2F5E45]/10 text-[#1F4230]";
+                    else if (isSel) cls = "border-[#A63428] bg-[#A63428]/10 text-[#7A231A]";
+                    else cls = "border-[#EAE2D3] bg-[#F5F1E8] text-[#5C5149]";
                   }
                   return (
                     <button
@@ -506,15 +519,15 @@ export function ExpressionPracticeView({
             </div>
           ) : (
             <form onSubmit={handleTyped} className="mt-4">
-              <div className="rounded-2xl bg-[#F5F0E6] p-4">
-                <div className="ww-mono text-[10px] uppercase text-[#57524A]">
+              <div className="rounded-2xl bg-[#F3ECE0] p-4">
+                <div className="ww-mono text-[10px] uppercase text-[#5C5149]">
                   {current.entry.context || typeMeta.de}
                 </div>
-                <div className="ww-display mt-1 text-lg font-semibold text-[#211F1C]">
+                <div className="ww-display mt-1 text-lg font-semibold text-[#211B18]">
                   {primaryM}
                 </div>
                 {sentenceUsage(current.entry, lang) && (
-                  <div className="mt-1.5 text-xs text-[#4A453D]">
+                  <div className="mt-1.5 text-xs text-[#5C5149]">
                     {sentenceUsage(current.entry, lang)}
                   </div>
                 )}
@@ -526,7 +539,7 @@ export function ExpressionPracticeView({
                 value={typed}
                 onChange={(e) => setTyped(e.target.value)}
                 placeholder={t("Πληκτρολόγησε τη γερμανική έκφραση…", "Type the German expression…")}
-                className="mt-3 w-full resize-none rounded-2xl border border-[#E8E0CE] bg-[#FAF8F4] p-3.5 text-sm font-medium text-[#211F1C] outline-none focus:border-[#211F1C]"
+                className="mt-3 w-full resize-none rounded-2xl border border-[#DDD3C1] bg-[#F5F1E8] p-3.5 text-sm font-medium text-[#211B18] outline-none focus:border-[#6E242B]"
               />
 
               {!checked && (
@@ -537,7 +550,7 @@ export function ExpressionPracticeView({
                         key={u}
                         type="button"
                         onClick={() => setTyped((p) => p + u)}
-                        className="rounded-lg border border-[#E8E0CE] bg-[#F5F0E6] px-2.5 py-1 text-xs font-semibold text-[#211F1C]"
+                        className="rounded-lg border border-[#DDD3C1] bg-[#F3ECE0] px-2.5 py-1 text-xs font-semibold text-[#211B18]"
                       >
                         {u}
                       </button>
@@ -546,7 +559,7 @@ export function ExpressionPracticeView({
                   <button
                     type="submit"
                     disabled={!typed.trim()}
-                    className="mt-4 w-full rounded-full bg-[#211F1C] py-3.5 text-sm font-semibold text-[#F5F0E6] disabled:bg-[#D9D2C0]"
+                    className="ww-btn-primary mt-4 w-full py-3.5 text-sm font-semibold"
                   >
                     {t("Έλεγχος απάντησης", "Check answer")}
                   </button>
@@ -554,43 +567,39 @@ export function ExpressionPracticeView({
               )}
             </form>
           )}
+          {checked && !sessionFlipped && (
+            <div className="mt-3 text-center text-xs text-[#5C5149]">
+              {t("Πάτησε την κάρτα για αναστροφή και πληροφορίες", "Tap card to flip for info")}
+            </div>
+          )}
+          </div>
 
           {checked && (
             <div
               className={`ww-pop mt-4 rounded-2xl border p-4 ${
                 checked.verdict === "exact"
-                  ? "border-[#3F8C5F]/40 bg-[#3F8C5F]/10"
+                  ? "border-[#2F5E45]/40 bg-[#2F5E45]/10"
                   : checked.verdict === "typo"
-                    ? "border-[#CB9146]/50 bg-[#CB9146]/12"
-                    : "border-[#C1543C]/40 bg-[#C1543C]/10"
+                    ? "border-[#9A6B2F]/45 bg-[#F6E9CE]/70"
+                    : "border-[#A63428]/40 bg-[#A63428]/10"
               }`}
             >
-              <div className="flex items-center gap-2 text-sm font-bold">
-                {checked.verdict === "exact" && <Check size={16} className="text-[#3F8C5F]" />}
+              <div className="flex items-center gap-2 text-sm font-bold text-[#211B18]">
+                {checked.verdict === "exact" && <Check size={16} className="text-[#2F5E45]" />}
                 {checked.verdict === "typo" && (
-                  <AlertTriangle size={16} className="text-[#9A6824]" />
+                  <AlertTriangle size={16} className="text-[#704C1B]" />
                 )}
-                {checked.verdict === "wrong" && <X size={16} className="text-[#C1543C]" />}
+                {checked.verdict === "wrong" && <X size={16} className="text-[#A63428]" />}
                 <span>{checked.feedback}</span>
               </div>
-              <div className="mt-2.5 rounded-xl bg-white/80 px-3 py-2 text-sm text-[#211F1C]">
+              <div className="mt-2.5 rounded-xl border border-[#DDD3C1] bg-[#FCF9F2] px-3 py-2 text-sm text-[#211B18]">
                 <div className="font-semibold">{current.entry.sentence}</div>
-                <div className="text-xs text-[#57524A]">{primaryM}</div>
+                <div className="text-xs text-[#5C5149]">{primaryM}</div>
               </div>
-              <button
-                type="button"
-                onClick={() => setSessionFlipped((f) => !f)}
-                className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-full border border-[#DFD5C0] bg-[#F5F0E6] py-2.5 text-xs font-semibold text-[#211F1C]"
-              >
-                <RotateCcw size={14} />
-                {sessionFlipped
-                  ? t("Επιστροφή στην ερώτηση", "Back to question")
-                  : t("Αναστροφή κάρτας · Πληροφορίες", "Flip card · Info")}
-              </button>
               <button
                 type="button"
                 onClick={handleNext}
-                className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#211F1C] py-3 text-sm font-semibold text-[#F5F0E6]"
+                className="ww-btn-primary mt-3 flex w-full items-center justify-center gap-1.5 py-3 text-sm font-semibold"
               >
                 {t("Επόμενο", "Next")}
                 <ChevronRight size={16} />
@@ -604,38 +613,38 @@ export function ExpressionPracticeView({
 
   return (
     <div className="px-5 pt-4 pb-8">
-      <h1 className="ww-display text-[26px] font-semibold leading-tight text-[#211F1C]">
+      <h1 className="ww-display text-[26px] font-semibold leading-tight text-[#211B18]">
         {t("Εξάσκηση Εκφράσεων", "Expressions Practice")}
       </h1>
-      <p className="mt-0.5 text-[13px] text-[#57524A]">
+      <p className="mt-0.5 text-[13px] text-[#5C5149]">
         {t(
           `${dueExpressions.length} προς επανάληψη · ${expressions.length} σύνολο`,
           `${dueExpressions.length} due for review · ${expressions.length} total`,
         )}
       </p>
 
-      <div className="ww-hero-card mt-4 p-6 text-[#F5F0E6]">
-        <div className="text-xs text-[#F5F0E6]/80">
+      <div className="ww-hero-card mt-4 p-6 text-[#FAF5EB]">
+        <div className="ww-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D8B780]">
           {t("Εστιασμένη εξάσκηση ιδιωματισμών & εκφράσεων", "Focused idioms & expressions drill")}
         </div>
-        <div className="ww-display mt-1 text-2xl font-bold">
+        <div className="ww-display mt-1.5 text-2xl font-bold text-[#FAF5EB]">
           {t("Μικτός γύρος εκφράσεων", "Mixed expressions round")}
         </div>
         <button
           type="button"
           disabled={expressions.length === 0}
           onClick={() => startMode("guided", t("Μικτός γύρος εκφράσεων", "Mixed expressions"))}
-          className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-full bg-[#F5F0E6] py-3.5 text-sm font-bold text-[#211F1C] disabled:opacity-50"
+          className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#D8B780]/55 bg-[#FAF5EB] py-3.5 text-sm font-bold text-[#211B18] shadow-[0_4px_14px_rgba(33,27,24,0.16)] transition hover:bg-[#FFFDF7] disabled:opacity-50"
         >
-          {t("Έναρξη", "Start")} <ChevronRight size={16} />
+          {t("Έναρξη", "Start")} <ChevronRight size={16} className="text-[#6E242B]" />
         </button>
         <button
           type="button"
           disabled={expressions.length === 0}
           onClick={startFlashcards}
-          className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-full border border-[#F5F0E6]/25 bg-[#F5F0E6]/10 py-3 text-xs font-semibold text-[#F5F0E6] disabled:opacity-50"
+          className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#D8B780]/40 bg-[#FAF5EB]/12 py-3 text-xs font-semibold text-[#FAF5EB] transition hover:bg-[#FAF5EB]/18 disabled:opacity-50"
         >
-          <Layers size={14} /> Flashcards
+          <Layers size={14} className="text-[#D8B780]" /> Flashcards
         </button>
       </div>
 
@@ -647,32 +656,36 @@ export function ExpressionPracticeView({
               title: "Bedeutung",
               desc: t("Επίλεξε τη σωστή σημασία της έκφρασης.", "Choose the right meaning."),
               icon: BookOpenCheck,
-              color: "#246E62",
-              bg: "rgba(36,110,98,0.13)",
+              color: "#2F5E45",
+              bg: "#E8EFEA",
+              border: "#C6D5CA",
             },
             {
               mode: "situation" as const,
               title: "Situation",
               desc: t("Βρες την έκφραση για τη δοσμένη περίσταση.", "Pick the expression for the context."),
               icon: MessageSquareText,
-              color: "#2A627D",
-              bg: "rgba(42,98,125,0.13)",
+              color: "#2A4B6C",
+              bg: "#E9EEF4",
+              border: "#C7D2DE",
             },
             {
               mode: "erinnern" as const,
               title: "Erinnern",
               desc: t("Ανακάλεσε τη γερμανική έκφραση από τη σημασία.", "Recall the German expression."),
               icon: Brain,
-              color: "#8A5B1A",
-              bg: "rgba(203,145,70,0.18)",
+              color: "#784A10",
+              bg: "#F3E8D2",
+              border: "#DFCCA8",
             },
             {
               mode: "schreiben" as const,
               title: "Schreiben",
               desc: t("Γράψε την έκφραση με ακρίβεια από μνήμης.", "Type the expression from memory."),
               icon: Keyboard,
-              color: "#9B411E",
-              bg: "rgba(155,65,30,0.13)",
+              color: "#6E242B",
+              bg: "#F4E7E4",
+              border: "#DEC3BF",
             },
           ] as const
         ).map((item) => {
@@ -683,23 +696,23 @@ export function ExpressionPracticeView({
               type="button"
               disabled={expressions.length === 0}
               onClick={() => startMode(item.mode, item.title)}
-              className="ww-tag-card flex items-start justify-between gap-2 p-4 text-left disabled:opacity-50"
+              className="ww-tag-card flex items-start justify-between gap-2 p-4 text-left transition hover:border-[#C2B39B] disabled:opacity-50"
             >
               <div className="flex items-start gap-2.5">
                 <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl"
-                  style={{ color: item.color, background: item.bg }}
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border"
+                  style={{ color: item.color, background: item.bg, borderColor: item.border }}
                 >
-                  <Icon size={18} />
+                  <Icon size={18} strokeWidth={1.85} />
                 </span>
                 <div>
-                  <div className="ww-display text-[17px] font-semibold text-[#211F1C]">
+                  <div className="ww-display text-[17px] font-semibold text-[#211B18]">
                     {item.title}
                   </div>
-                  <p className="mt-1 text-xs text-[#4A453D]">{item.desc}</p>
+                  <p className="mt-1 text-xs text-[#5C5149]">{item.desc}</p>
                 </div>
               </div>
-              <ChevronRight size={16} className="mt-1 text-[#5E584F]" />
+              <ChevronRight size={16} className="mt-1 text-[#84776D]" />
             </button>
           );
         })}

@@ -189,7 +189,7 @@ export function B2JsonImportModal({
       style={{
         position: "fixed",
         inset: 0,
-        background: "rgba(10,12,16,0.6)",
+        background: "rgba(24,18,16,0.62)",
         zIndex: 70,
         display: "flex",
         alignItems: "flex-end",
@@ -202,17 +202,18 @@ export function B2JsonImportModal({
           width: "100%",
           maxHeight: "90vh",
           overflowY: "auto",
-          background: "#FFFFFF",
+          background: "#FCF9F2",
+          borderTop: "2px solid #6E242B",
           borderRadius: "20px 20px 0 0",
           padding: "20px 22px 32px",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
-            <div className="ww-display" style={{ fontSize: 19, fontWeight: 700, color: "#211F1C" }}>
+            <div className="ww-display" style={{ fontSize: 19, fontWeight: 700, color: "#211B18" }}>
               {t("Εισαγωγή JSON στο B2", "B2 JSON Import")}
             </div>
-            <div style={{ fontSize: 11.5, color: "#6B655B", marginTop: 2 }}>
+            <div style={{ fontSize: 11.5, color: "#5C5149", marginTop: 2 }}>
               {t(
                 "Ίδιο WortWerk JSON format — χωρίς πεδίο κατηγορίας. Οι αγγλικές μεταφράσεις (meaning.english, examples[].en, usageEn) εμφανίζονται μόνο στην έκδοση EN.",
                 "Exact WortWerk JSON format — no category field needed. English translations (meaning.english, examples[].en, usageEn) appear only in EN mode.",
@@ -223,20 +224,9 @@ export function B2JsonImportModal({
             type="button"
             aria-label={t("Κλείσιμο", "Close")}
             onClick={onClose}
-            style={{
-              background: "#ECE4D3",
-              border: "none",
-              borderRadius: "50%",
-              width: 30,
-              height: 30,
-              color: "#4A453D",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-            }}
+            className="ww-icon-btn h-[34px] w-[34px] shrink-0"
           >
-            <X size={16} />
+            <X size={16} strokeWidth={2} />
           </button>
         </div>
 
@@ -244,9 +234,9 @@ export function B2JsonImportModal({
           <div
             className="ww-pop mt-3 rounded-xl border px-3 py-2.5 text-xs font-medium leading-relaxed"
             style={{
-              background: msg.ok ? "rgba(47,111,78,0.10)" : "rgba(184,59,46,0.08)",
-              borderColor: msg.ok ? "rgba(47,111,78,0.28)" : "rgba(184,59,46,0.28)",
-              color: msg.ok ? "#1E5C52" : "#B83B2E",
+              background: msg.ok ? "rgba(47,94,69,0.10)" : "rgba(166,52,40,0.09)",
+              borderColor: msg.ok ? "rgba(47,94,69,0.30)" : "rgba(166,52,40,0.30)",
+              color: msg.ok ? "#2F5E45" : "#A63428",
             }}
           >
             {msg.text}
@@ -299,7 +289,7 @@ export function B2JsonImportModal({
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#4FA091] bg-[#F5FAF8] py-3 text-xs font-bold text-[#1E5C52] transition-colors hover:bg-[#EAF5F2]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#6E242B]/45 bg-[#F3ECE0] py-3 text-xs font-bold text-[#6E242B] transition-colors hover:bg-[#EAE2D3]"
             >
               <Upload size={15} aria-hidden="true" />
               <span>
@@ -310,7 +300,7 @@ export function B2JsonImportModal({
             </button>
 
             <div>
-              <label className="block text-[11.5px] font-medium text-[#6B655B]">
+              <label className="block text-[11.5px] font-medium text-[#5C5149]">
                 {t("Ή επικόλλησε JSON απευθείας:", "Or paste JSON directly:")}
               </label>
               <textarea
@@ -324,10 +314,10 @@ export function B2JsonImportModal({
                   marginTop: 6,
                   padding: "11px 12px",
                   borderRadius: 10,
-                  border: "1px solid #E8E0CE",
-                  background: "#F5F0E6",
-                  color: "#211F1C",
-                  fontFamily: "'Space Mono', monospace",
+                  border: "1px solid #DDD3C1",
+                  background: "#F3ECE0",
+                  color: "#211B18",
+                  fontFamily: "'JetBrains Mono', monospace",
                   fontSize: 12,
                   outline: "none",
                   resize: "vertical",
@@ -340,31 +330,14 @@ export function B2JsonImportModal({
                 type="button"
                 disabled={!jsonText.trim()}
                 onClick={() => parseTextToReview(jsonText)}
-                style={{
-                  flex: 1,
-                  padding: "13px 0",
-                  borderRadius: 12,
-                  background: jsonText.trim() ? "#246E62" : "#D9D2C0",
-                  border: "none",
-                  color: jsonText.trim() ? "#FFFFFF" : "#6B655B",
-                  fontWeight: 700,
-                  fontSize: 13.5,
-                }}
+                className="ww-btn-primary flex-1 py-3.5 text-[13.5px] font-bold"
               >
                 {t("Συνέχεια σε επιλογή κατηγορίας", "Continue to category selection")}
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                style={{
-                  padding: "13px 16px",
-                  borderRadius: 12,
-                  background: "#ECE4D3",
-                  border: "none",
-                  color: "#4A453D",
-                  fontWeight: 600,
-                  fontSize: 13,
-                }}
+                className="ww-btn-secondary px-4 py-3.5 text-[13px] font-semibold"
               >
                 {t("Κλείσιμο", "Close")}
               </button>

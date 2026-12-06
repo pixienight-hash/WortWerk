@@ -39,10 +39,10 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
   return (
     <div className="px-5 pt-4 pb-8">
       <div>
-        <h1 className="ww-display text-[26px] font-semibold leading-tight text-[#211F1C]">
+        <h1 className="ww-display text-[26px] font-semibold leading-tight text-[#211B18]">
           Fortschritt
         </h1>
-        <p className="mt-0.5 text-[13px] text-[#8B8680]">
+        <p className="mt-0.5 text-[13px] text-[#5C5149]">
           {t("Ανεξάρτητα στατιστικά προτάσεων", "Independent sentence statistics")}
         </p>
       </div>
@@ -50,46 +50,54 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
       {/* Primary KPI Grid */}
       <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         <div className="ww-tag-card p-4">
-          <div className="flex items-center gap-1.5 text-[#8B8680]">
-            <Target size={14} />
+          <div className="flex items-center gap-2 text-[#5C5149]">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-[#DFD4C0] bg-[#F4ECE0] text-[#6E242B]">
+              <Target size={14} strokeWidth={1.85} />
+            </span>
             <span className="text-[11px]">{t("Σύνολο προτάσεων", "Total sentences")}</span>
           </div>
-          <div className="ww-display mt-1 text-2xl font-bold text-[#211F1C]">{stats.total}</div>
+          <div className="ww-display mt-2 text-2xl font-bold text-[#211B18]">{stats.total}</div>
         </div>
 
         <div className="ww-tag-card p-4">
-          <div className="flex items-center gap-1.5 text-[#3F8C5F]">
-            <CheckCircle2 size={14} />
+          <div className="flex items-center gap-2 text-[#2F5E45]">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-[#C6D5CA] bg-[#E8EFEA] text-[#2F5E45]">
+              <CheckCircle2 size={14} strokeWidth={1.85} />
+            </span>
             <span className="text-[11px]">{t("Ποσοστό επιτυχίας", "Success rate")}</span>
           </div>
-          <div className="ww-display mt-1 text-2xl font-bold text-[#211F1C]">
+          <div className="ww-display mt-2 text-2xl font-bold text-[#211B18]">
             {stats.successRate !== null ? `${stats.successRate}%` : "—"}
           </div>
-          <div className="ww-mono text-[10px] text-[#8B8680]">
+          <div className="ww-mono text-[10px] text-[#84776D]">
             {stats.totalCorrect}/{stats.totalAttempts} {t("απαντήσεις", "answers")}
           </div>
         </div>
 
         <div className="ww-tag-card p-4">
-          <div className="flex items-center gap-1.5 text-[#4FA091]">
-            <RefreshCw size={14} />
+          <div className="flex items-center gap-2 text-[#2A4B6C]">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-[#C7D2DE] bg-[#E9EEF4] text-[#2A4B6C]">
+              <RefreshCw size={14} strokeWidth={1.85} />
+            </span>
             <span className="text-[11px]">{t("Επαναλήφθηκαν", "Reviewed")}</span>
           </div>
-          <div className="ww-display mt-1 text-2xl font-bold text-[#211F1C]">
+          <div className="ww-display mt-2 text-2xl font-bold text-[#211B18]">
             {stats.reviewedCount}
           </div>
-          <div className="ww-mono text-[10px] text-[#8B8680]">
+          <div className="ww-mono text-[10px] text-[#84776D]">
             {stats.dueCount} {t("οφείλονται", "due")}
           </div>
         </div>
 
         <div className="ww-tag-card p-4">
-          <div className="flex items-center gap-1.5 text-[#C1543C]">
-            <Flame size={14} />
+          <div className="flex items-center gap-2 text-[#784A10]">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-[#DFCCA8] bg-[#F3E8D2] text-[#784A10]">
+              <Flame size={14} strokeWidth={1.85} />
+            </span>
             <span className="text-[11px]">{t("Σειρά ημερών", "Day streak")}</span>
           </div>
-          <div className="ww-display mt-1 text-2xl font-bold text-[#211F1C]">{stats.streak}</div>
-          <div className="ww-mono text-[10px] text-[#8B8680]">
+          <div className="ww-display mt-2 text-2xl font-bold text-[#211B18]">{stats.streak}</div>
+          <div className="ww-mono text-[10px] text-[#84776D]">
             {t("Σήμερα:", "Today:")} {stats.todayUnique} {t("προτ.", "sent.")}
           </div>
         </div>
@@ -98,16 +106,16 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
       {/* Mastery Status Breakdown */}
       <div className="ww-tag-card mt-4 p-5">
         <div className="flex items-center justify-between">
-          <h2 className="ww-display text-lg font-semibold text-[#211F1C]">
+          <h2 className="ww-display text-lg font-semibold text-[#211B18]">
             {t("Επίπεδα Κατάκτησης", "Mastery Levels")}
           </h2>
-          <span className="ww-mono text-xs font-semibold text-[#3F8C5F]">
+          <span className="ww-mono text-xs font-semibold text-[#2F5E45]">
             {overallMasteryPct}% Mastered+
           </span>
         </div>
 
         {/* Stacked progress bar */}
-        <div className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-[#ECE4D3]">
+        <div className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-[#EAE2D3]">
           {STATUS_ORDER.map((st) => {
             const count = stats.byStatus[st];
             if (!count || stats.total === 0) return null;
@@ -133,7 +141,7 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
             return (
               <div
                 key={st}
-                className="rounded-2xl border border-[#ECE4D3] bg-[#FAF8F4] p-3 text-center"
+                className="rounded-2xl border border-[#DDD3C1] bg-[#F5F1E8] p-3 text-center"
               >
                 <div
                   className="ww-mono text-[10px] font-semibold uppercase"
@@ -141,7 +149,7 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
                 >
                   {metaSt.label}
                 </div>
-                <div className="ww-display mt-1 text-2xl font-bold text-[#211F1C]">{count}</div>
+                <div className="ww-display mt-1 text-2xl font-bold text-[#211B18]">{count}</div>
               </div>
             );
           })}
@@ -150,28 +158,28 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
 
       {/* Daily & Overall Progress */}
       <div className="ww-tag-card mt-4 p-5">
-        <h2 className="ww-display text-lg font-semibold text-[#211F1C]">
+        <h2 className="ww-display text-lg font-semibold text-[#211B18]">
           {t("Ημερήσια & Συνολική Πρόοδος", "Daily & Overall Progress")}
         </h2>
 
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-2xl bg-[#F5F0E6] p-3">
-            <div className="ww-display text-xl font-bold text-[#211F1C]">{stats.todayAttempts}</div>
-            <div className="text-[11px] text-[#8B8680]">
+          <div className="rounded-2xl bg-[#F3ECE0] p-3">
+            <div className="ww-display text-xl font-bold text-[#211B18]">{stats.todayAttempts}</div>
+            <div className="text-[11px] text-[#5C5149]">
               {t("Προσπάθειες σήμερα", "Attempts today")}
             </div>
           </div>
-          <div className="rounded-2xl bg-[#F5F0E6] p-3">
-            <div className="ww-display text-xl font-bold text-[#211F1C]">{stats.todayUnique}</div>
-            <div className="text-[11px] text-[#8B8680]">
+          <div className="rounded-2xl bg-[#F3ECE0] p-3">
+            <div className="ww-display text-xl font-bold text-[#211B18]">{stats.todayUnique}</div>
+            <div className="text-[11px] text-[#5C5149]">
               {t("Προτάσεις σήμερα", "Sentences today")}
             </div>
           </div>
-          <div className="rounded-2xl bg-[#F5F0E6] p-3">
-            <div className="ww-display text-xl font-bold text-[#3F8C5F]">
+          <div className="rounded-2xl bg-[#F3ECE0] p-3">
+            <div className="ww-display text-xl font-bold text-[#2F5E45]">
               {stats.todayAccuracy !== null ? `${stats.todayAccuracy}%` : "—"}
             </div>
-            <div className="text-[11px] text-[#8B8680]">
+            <div className="text-[11px] text-[#5C5149]">
               {t("Ακρίβεια σήμερα", "Accuracy today")}
             </div>
           </div>
@@ -182,20 +190,20 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
             <BarChart data={weekly} margin={{ top: 8, right: 6, left: -24, bottom: 0 }}>
               <XAxis
                 dataKey="label"
-                tick={{ fontSize: 11, fill: "#8B8680" }}
+                tick={{ fontSize: 11, fill: "#84776D" }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
                 allowDecimals={false}
-                tick={{ fontSize: 11, fill: "#8B8680" }}
+                tick={{ fontSize: 11, fill: "#84776D" }}
                 axisLine={false}
                 tickLine={false}
               />
               <Tooltip
                 contentStyle={{
-                  background: "#FFFFFF",
-                  border: "1px solid #ECE4D3",
+                  background: "#FCF9F2",
+                  border: "1px solid #DDD3C1",
                   borderRadius: 12,
                   fontSize: 12,
                 }}
@@ -203,13 +211,13 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
               <Bar
                 dataKey="attempts"
                 name={t("Προσπάθειες", "Attempts")}
-                fill="#ECE4D3"
+                fill="#EAE2D3"
                 radius={[6, 6, 0, 0]}
               />
               <Bar
                 dataKey="correct"
                 name={t("Σωστές", "Correct")}
-                fill="#4FA091"
+                fill="#2F5E45"
                 radius={[6, 6, 0, 0]}
               />
             </BarChart>
@@ -220,7 +228,7 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
       {/* CEFR & Category Breakdown */}
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div className="ww-tag-card p-5">
-          <h2 className="ww-display text-base font-semibold text-[#211F1C]">
+          <h2 className="ww-display text-base font-semibold text-[#211B18]">
             {t("Ανά επίπεδο CEFR (έτοιμο για B2 / C1)", "By CEFR level (B2 / C1 ready)")}
           </h2>
           <div className="mt-3 space-y-2.5">
@@ -231,14 +239,14 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
               return (
                 <div key={lvl}>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="ww-mono font-semibold text-[#211F1C]">{lvl}</span>
-                    <span className="text-[#8B8680]">
+                    <span className="ww-mono font-semibold text-[#211B18]">{lvl}</span>
+                    <span className="text-[#84776D]">
                       {row.mastered}/{row.total} Mastered ({pct}%)
                     </span>
                   </div>
-                  <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#ECE4D3]">
+                  <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#EAE2D3]">
                     <div
-                      className="h-full rounded-full bg-[#3F8C5F]"
+                      className="h-full rounded-full bg-[#2F5E45]"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -249,7 +257,7 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
         </div>
 
         <div className="ww-tag-card p-5">
-          <h2 className="ww-display text-base font-semibold text-[#211F1C]">
+          <h2 className="ww-display text-base font-semibold text-[#211B18]">
             {t("Κατανομή ανά κατηγορία", "Breakdown by category")}
           </h2>
           <div className="mt-3 space-y-2">
@@ -258,11 +266,11 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
               const metaT = SENTENCE_TYPE_LABELS[tp];
               return (
                 <div key={tp} className="flex items-center justify-between text-xs">
-                  <span className="flex items-center gap-2 text-[#4A453D]">
+                  <span className="flex items-center gap-2 text-[#5C5149]">
                     <span className="h-2 w-2 rounded-full" style={{ background: metaT.color }} />
                     {metaT.de}
                   </span>
-                  <span className="ww-mono font-semibold text-[#211F1C]">{count}</span>
+                  <span className="ww-mono font-semibold text-[#211B18]">{count}</span>
                 </div>
               );
             })}
@@ -271,8 +279,8 @@ export default function SentenceStatsView({ sentences, meta }: Props) {
       </div>
 
       {/* Mastery Rules Reference */}
-      <div className="ww-tag-card mt-4 p-4 text-xs leading-relaxed text-[#6B655D]">
-        <div className="font-semibold text-[#211F1C]">
+      <div className="ww-tag-card mt-4 p-4 text-xs leading-relaxed text-[#5C5149]">
+        <div className="font-semibold text-[#211B18]">
           {t("Πώς κατακτάται μια πρόταση;", "How is a sentence mastered?")}
         </div>
         <ul className="mt-1.5 list-disc space-y-1 pl-4">

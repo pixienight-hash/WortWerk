@@ -39,11 +39,11 @@ export function B2CategoryAssignStep({
         "Ανάθεση όλων των εισαγόμενων λέξεων σε κατηγορία",
         "Assign all imported words to a category",
       )}
-      className="my-3 rounded-xl border border-[#DCEAE6] bg-[#F5FAF8] p-3.5 text-[#211F1C]"
+      className="my-3 rounded-xl border border-[#DDD3C1] bg-[#F3ECE0] p-3.5 text-[#211B18]"
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E5C52]">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-[#6E242B]">
             <Tag size={14} aria-hidden="true" />
             <span>
               {t(
@@ -52,7 +52,7 @@ export function B2CategoryAssignStep({
               )}
             </span>
           </div>
-          <p className="mt-1 text-[11.5px] leading-relaxed text-[#4A453D]">
+          <p className="mt-1 text-[11.5px] leading-relaxed text-[#5C5149]">
             {t(
               `Εφαρμόζεται και στις ${wordCount} λέξεις αυτής της εισαγωγής (χωρίς αλλαγή στο JSON ή στα δεδομένα των λέξεων).`,
               `Applied to all ${wordCount} words in this import batch (without modifying the JSON or word data).`,
@@ -78,9 +78,9 @@ export function B2CategoryAssignStep({
           }}
           className="flex items-center justify-center gap-1 rounded-lg border px-2 py-2 text-[11.5px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45"
           style={{
-            borderColor: mode === "existing" ? "#246E62" : "#D9D0BE",
-            background: mode === "existing" ? "#246E62" : "#FFFFFF",
-            color: mode === "existing" ? "#FFFFFF" : "#4A453D",
+            borderColor: mode === "existing" ? "#6E242B" : "#DDD3C1",
+            background: mode === "existing" ? "#6E242B" : "#FCF9F2",
+            color: mode === "existing" ? "#FAF5EB" : "#3D3530",
           }}
         >
           <Layers size={12} aria-hidden="true" />
@@ -93,9 +93,9 @@ export function B2CategoryAssignStep({
           onClick={() => onModeChange("new")}
           className="flex items-center justify-center gap-1 rounded-lg border px-2 py-2 text-[11.5px] font-semibold transition-colors"
           style={{
-            borderColor: mode === "new" ? "#246E62" : "#D9D0BE",
-            background: mode === "new" ? "#246E62" : "#FFFFFF",
-            color: mode === "new" ? "#FFFFFF" : "#4A453D",
+            borderColor: mode === "new" ? "#6E242B" : "#DDD3C1",
+            background: mode === "new" ? "#6E242B" : "#FCF9F2",
+            color: mode === "new" ? "#FAF5EB" : "#3D3530",
           }}
         >
           <FolderPlus size={12} aria-hidden="true" />
@@ -108,9 +108,9 @@ export function B2CategoryAssignStep({
           onClick={() => onModeChange("none")}
           className="flex items-center justify-center gap-1 rounded-lg border px-2 py-2 text-[11.5px] font-semibold transition-colors"
           style={{
-            borderColor: mode === "none" ? "#211F1C" : "#D9D0BE",
-            background: mode === "none" ? "#211F1C" : "#FFFFFF",
-            color: mode === "none" ? "#F5F0E6" : "#4A453D",
+            borderColor: mode === "none" ? "#211B18" : "#DDD3C1",
+            background: mode === "none" ? "#211B18" : "#FCF9F2",
+            color: mode === "none" ? "#FAF5EB" : "#3D3530",
           }}
         >
           <span>{t("Καμία", "None")}</span>
@@ -119,14 +119,14 @@ export function B2CategoryAssignStep({
 
       {mode === "existing" && categories.length > 0 && (
         <div className="mt-2.5">
-          <label className="block text-[11px] font-semibold text-[#4A453D]">
+          <label className="block text-[11px] font-semibold text-[#3D3530]">
             {t("Επιλογή υπάρχουσας κατηγορίας B2", "Select existing B2 category")}
           </label>
           <select
             aria-label={t("Επιλογή κατηγορίας B2", "Select B2 category")}
             value={selectedCategoryId}
             onChange={(e) => onSelectedCategoryIdChange(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-[#D9D0BE] bg-white px-2.5 py-2 text-xs font-medium text-[#211F1C] outline-none focus:border-[#246E62]"
+            className="mt-1 w-full rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5 py-2 text-xs font-medium text-[#211B18] outline-none focus:border-[#6E242B]"
           >
             <option value="">{t("— Επίλεξε κατηγορία —", "— Choose category —")}</option>
             {categories.map((cat) => (
@@ -141,7 +141,7 @@ export function B2CategoryAssignStep({
       {mode === "new" && (
         <div className="mt-2.5 space-y-2">
           <div>
-            <label className="block text-[11px] font-semibold text-[#4A453D]">
+            <label className="block text-[11px] font-semibold text-[#3D3530]">
               {t("Όνομα νέας κατηγορίας *", "New category name *")}
             </label>
             <input
@@ -150,11 +150,11 @@ export function B2CategoryAssignStep({
               value={newName}
               onChange={(e) => onNewNameChange(e.target.value)}
               placeholder={t("π.χ. Wirtschaft & Arbeit", "e.g. Wirtschaft & Arbeit")}
-              className="mt-1 w-full rounded-lg border border-[#D9D0BE] bg-white px-2.5 py-2 text-xs text-[#211F1C] outline-none focus:border-[#246E62]"
+              className="mt-1 w-full rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5 py-2 text-xs text-[#211B18] outline-none focus:border-[#6E242B]"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold text-[#4A453D]">
+            <label className="block text-[11px] font-semibold text-[#3D3530]">
               {t("Περιγραφή (προαιρετική)", "Description (optional)")}
             </label>
             <input
@@ -163,13 +163,13 @@ export function B2CategoryAssignStep({
               value={newDescription}
               onChange={(e) => onNewDescriptionChange(e.target.value)}
               placeholder={t("π.χ. Κεφάλαιο 3 · Β2 κείμενα", "e.g. Chapter 3 · B2 texts")}
-              className="mt-1 w-full rounded-lg border border-[#D9D0BE] bg-white px-2.5 py-2 text-xs text-[#211F1C] outline-none focus:border-[#246E62]"
+              className="mt-1 w-full rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5 py-2 text-xs text-[#211B18] outline-none focus:border-[#6E242B]"
             />
           </div>
         </div>
       )}
 
-      {error && <p className="mt-2 text-xs font-medium text-[#B83B2E]">{error}</p>}
+      {error && <p className="mt-2 text-xs font-medium text-[#A63428]">{error}</p>}
     </section>
   );
 }
