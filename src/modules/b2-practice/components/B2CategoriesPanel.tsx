@@ -13,7 +13,7 @@ import {
 import { localDay, useAppLang, useWordInspector, wordPrimaryMeanings, type Word } from "@/core";
 import {
   hasWorkedOnWord,
-  isPreviouslyKnown,
+  isKnownOrAcquired,
   mastery,
   masteryScheduleState,
   wordAcquisitionStatus,
@@ -96,9 +96,9 @@ export function B2CategoriesPanel({
 
     for (const w of activeCategoryWords) {
       if (w.queued) continue;
-      if (!isPreviouslyKnown(w) && masteryScheduleState(w, nowTs).inWindow) {
+      if (!isKnownOrAcquired(w) && masteryScheduleState(w, nowTs).inWindow) {
         inWindow.push(w);
-      } else if (!isPreviouslyKnown(w) && !mastery(w).mastered) {
+      } else if (!isKnownOrAcquired(w) && !mastery(w).mastered) {
         if (hasWorkedOnWord(w)) inProgress.push(w);
         else unworked.push(w);
       } else {

@@ -38,6 +38,13 @@ export interface PendingTestLaunch {
   nonce: number;
 }
 
+export interface PendingPracticeLaunch {
+  words: Word[];
+  label?: string | null;
+  mode?: FreePracticeMode;
+  nonce: number;
+}
+
 export interface LearnScreenProps {
   vocab: Word[];
   updateVocab: (updater: (prev: Word[]) => Word[]) => void;
@@ -48,6 +55,9 @@ export interface LearnScreenProps {
   pendingTestLaunch?: PendingTestLaunch | null;
   onTestLaunchConsumed?: () => void;
   onTestSessionComplete?: () => void;
+  pendingPracticeLaunch?: PendingPracticeLaunch | null;
+  onPracticeLaunchConsumed?: () => void;
+  onPracticeSessionComplete?: () => void;
   practiceScope?: PracticeScope;
   setPracticeScope?: (scope: PracticeScope) => void;
   scopedWordsOverride?: Word[] | null | undefined;
@@ -69,6 +79,9 @@ export function LearnScreen({
   pendingTestLaunch = null,
   onTestLaunchConsumed,
   onTestSessionComplete,
+  pendingPracticeLaunch = null,
+  onPracticeLaunchConsumed,
+  onPracticeSessionComplete,
   practiceScope = "all",
   setPracticeScope,
   scopedWordsOverride = null,
@@ -80,6 +93,7 @@ export function LearnScreen({
   const { lang, t } = useAppLang();
   const [mode, setMode] = useState<FreePracticeMode | "daily" | null>(null);
   const [customWords, setCustomWords] = useState<Word[] | null>(null);
+  const [customLabel, setCustomLabel] = useState<string | null>(null);
   const [result, setResult] = useState<VocabSessionResult | null>(null);
   const [activeTest, setActiveTest] = useState<{ words: Word[]; label: string | null } | null>(null);
   const [note, setNote] = useState("");
@@ -130,6 +144,19 @@ export function LearnScreen({
   }, [pendingTestLaunch?.nonce]);
 
   useEffect(() => {
+    if (pendingPracticeLaunch && !mode && !result && !activeTest) {
+      setNote("");
+      if (pendingPracticeLaunch.words.length > 0) {
+        setCustomWords(pendingPracticeLaunch.words);
+        setCustomLabel(pendingPracticeLaunch.label ?? scopeLabel);
+        setMode(pendingPracticeLaunch.mode ?? "mix");
+      }
+      onPracticeLaunchConsumed?.();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingPracticeLaunch?.nonce]);
+
+  useEffect(() => {
     if (autoStartDaily && !mode && !result && !activeTest) {
       setNote("");
       if (masteryTestPool.eligible.length > 0) {
@@ -149,6 +176,7 @@ export function LearnScreen({
       return;
     }
     setNote("");
+    setCustomLabel(null);
     setCustomWords(trueShuffle(favs).slice(0, 15));
     setMode("mix");
   }
@@ -240,15 +268,17 @@ export function LearnScreen({
       <VocabSession
         vocab={scopedVocab}
         distractorPool={distractorPool}
-        scopeLabel={scopeLabel}
+        scopeLabel={customLabel || scopeLabel}
         mode={mode}
-        size={Math.min(12, Math.max(1, scopedVocab.length))}
+        size={customWords ? customWords.length : Math.min(12, Math.max(1, scopedVocab.length))}
         customWords={customWords}
         onFinish={registerVocabSession}
         onUpdateWords={applyUpdates}
         onExit={() => {
           setMode(null);
           setCustomWords(null);
+          setCustomLabel(null);
+          onPracticeSessionComplete?.();
         }}
       />
     );
@@ -262,6 +292,8 @@ export function LearnScreen({
           setResult(null);
           setMode(null);
           setCustomWords(null);
+          setCustomLabel(null);
+          onPracticeSessionComplete?.();
         }}
         onRetryMissed={(missedWords) => {
           setResult(null);
@@ -465,6 +497,7 @@ export function LearnScreen({
                   return;
                 }
                 setNote("");
+                setCustomLabel(null);
                 setCustomWords(null);
                 setMode(m.id);
               }}

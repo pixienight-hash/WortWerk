@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { render, waitFor } from "@testing-library/react";
-import VOCAB_SEED from "@/data/vocab-seed.json";
+import { VOCAB_SEED } from "@/test/helpers/composed-seed";
 import MODULE1_SEED from "@/data/b2-module1-seed.json";
 import MODULE2_SEED from "@/data/b2-module2-seed.json";
 import {

@@ -1,4 +1,5 @@
 import { DAY, type Word } from "@/core/types";
+import { wordPrimaryMeanings } from "@/core/language-engine/resolvers";
 
 export { DAY };
 
@@ -170,9 +171,14 @@ export function pos(v: any): string {
 }
 
 export function senses(w: Word): string[] {
-  return list(w.meaning?.greek?.length ? w.meaning.greek : w.meaning?.english)
-    .map(normalizedWord)
-    .sort();
+  const inlineGreek = list(w?.meaning?.greek);
+  if (inlineGreek.length) return inlineGreek.map(normalizedWord).sort();
+  const packEl = wordPrimaryMeanings(w, "el");
+  if (packEl.length) return packEl.map(normalizedWord).sort();
+  const inlineEn = list(w?.meaning?.english);
+  if (inlineEn.length) return inlineEn.map(normalizedWord).sort();
+  const packEn = wordPrimaryMeanings(w, "en");
+  return packEn.map(normalizedWord).sort();
 }
 
 export function secureRandom(): number {

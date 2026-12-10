@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { normalizeEntry, normalizedWord, classify, safeMerge, parseImport, fullBackup, restoreState, applyImport, reviewEntries, makeEvidence, mastery, isPreviouslyKnown, isMasteredThroughWortwerk, applyPreviouslyKnownSelection, updatePreviouslyKnownOnAnswer, PREVIOUSLY_KNOWN_STATUS, applyWordFamiliarity, wordAcquisitionStatus, computeOverallVocabProgress, vocabProgressStats, todayAccuracy, isMasteredToday, todayWordProgress, todayBatchProgress, compareTyped, checkTyped, diagnoseTyped, weeklyXpTimeline, wordAssimilationTimestamp, learningRate30d, isB2Word, filterVocabByPracticeScope, findAllContextExamples, findContextExample, buildAllGamesQuestions, pickRandomTestWords, b2ProgressSummary, b2GoalProgress, homeProgressSummary, ALL_PRACTICE_GAMES, MAX_JSON_BYTES } from '@/lib/wortwerk-data';
-import VOCAB_SEED from '@/data/vocab-seed.json';
+import { normalizeEntry, normalizedWord, classify, safeMerge, parseImport, fullBackup, restoreState, applyImport, reviewEntries, makeEvidence, mastery, isPreviouslyKnown, isMasteredThroughWortwerk, applyPreviouslyKnownSelection, updatePreviouslyKnownOnAnswer, PREVIOUSLY_KNOWN_STATUS, applyWordFamiliarity, getWordFamiliarity, wordAcquisitionStatus, computeOverallVocabProgress, vocabProgressStats, todayAccuracy, isMasteredToday, todayWordProgress, todayBatchProgress, compareTyped, checkTyped, diagnoseTyped, weeklyXpTimeline, wordAssimilationTimestamp, learningRate30d, isB2Word, filterVocabByPracticeScope, findAllContextExamples, findContextExample, buildAllGamesQuestions, pickRandomTestWords, b2ProgressSummary, b2GoalProgress, homeProgressSummary, ALL_PRACTICE_GAMES, MAX_JSON_BYTES } from '@/lib/wortwerk-data';
+import { VOCAB_SEED } from '@/test/helpers/composed-seed';
 
 const word = () => normalizeEntry({ word: 'der Tisch', type: 'Nomen', meaning: { greek: ['τραπέζι'] }, learning: { timesSeen: 54, timesCorrect: 40, confidence: 4, nextReview: 123 }, fav: true, tags: ['custom'], dateAdded: '2026-01-01' });
 const DAY = 86400000; const base = new Date(2026, 0, 1, 12).getTime();
@@ -860,5 +860,59 @@ describe('Context extraction & unified vocabProgressStats', () => {
     expect(b2.words.find((w) => w.id === 'b2-r')?.readinessPct).toBeGreaterThanOrEqual(50);
     expect(b2.words.find((w) => w.id === 'b2-k')?.acquisitionState).toBe('previously_known');
     expect(b2.words.find((w) => w.id === 'b2-k')?.readinessPct).toBe(100);
+  });
+
+  it('excludes known and untouched words from due counts while counting known words in tierMaster and B2 POS coverage', () => {
+    const t = base + 15 * DAY;
+    const untouched = normalizeEntry({ id: 'u1', word: 'begegnen', type: 'Verb', cefr: 'B2', meaning: { greek: ['συναντώ'] }, learning: { confidence: 0, timesSeen: 0, timesCorrect: 0, nextReview: 0 } });
+    const knownWasDue = normalizeEntry({
+      id: 'k1',
+      word: 'vermeiden',
+      type: 'Verb',
+      cefr: 'B2',
+      status: PREVIOUSLY_KNOWN_STATUS,
+      meaning: { greek: ['αποφεύγω'] },
+      learning: { confidence: 1, timesSeen: 4, timesCorrect: 2, nextReview: t - DAY },
+    });
+    knownWasDue.evidence = [evidence(knownWasDue, 0, 'recall', 'k-ctx', 0)];
+    const activeDue = normalizeEntry({
+      id: 'd1',
+      word: 'erfordern',
+      type: 'Verb',
+      cefr: 'B2',
+      meaning: { greek: ['απαιτώ'] },
+      learning: { confidence: 1, timesSeen: 2, timesCorrect: 1, nextReview: t - DAY },
+    });
+    activeDue.evidence = [evidence(activeDue, 0, 'mc', 'd-ctx', 0)];
+    const baseMastered = positive();
+    const wortwerkMastered = {
+      ...baseMastered,
+      id: 'm1',
+      word: 'bewältigen',
+      type: 'Verb',
+      cefr: 'B2',
+      learning: { ...baseMastered.learning, nextReview: t + 10 * DAY },
+    };
+
+    const list = [untouched, knownWasDue, activeDue, wortwerkMastered];
+
+    expect(getWordFamiliarity(untouched)).toBe('unknown');
+    expect(getWordFamiliarity(knownWasDue)).toBe('perfect');
+    expect(getWordFamiliarity(wortwerkMastered)).toBe('perfect');
+
+    const stats = vocabProgressStats(list, t);
+    expect(stats.due).toBe(1); // only activeDue; untouched & knownWasDue excluded
+    expect(stats.tierMaster).toBe(2); // knownWasDue + wortwerkMastered
+    expect(stats.tierRecognizable).toBe(0);
+    expect(stats.tierUnknown).toBe(2);
+
+    const b2 = b2ProgressSummary(list, t);
+    expect(b2.due).toBe(1);
+    expect(b2.tierMaster).toBe(2);
+    expect(b2.tierUnknown).toBe(2);
+    const verbPos = b2.byPos.find((p) => p.type === 'Verb');
+    expect(verbPos).toBeDefined();
+    expect(verbPos?.covered).toBe(2);
+    expect(verbPos?.overallPct).toBe(50);
   });
 });

@@ -13,12 +13,14 @@ import {
 } from "../services/sentence-engine";
 import {
   useAppLang,
-  exampleTranslation,
+  phraseExampleTranslation,
+  phraseTypeLabel,
   sentencePrimaryMeaning,
   sentenceSecondaryMeaning,
   sentenceUsage,
   sentenceMemoryHook,
 } from "@/core/i18n";
+import { composePhraseWithPacks, preloadAllBuiltinPacks } from "@/core/language-engine";
 import { speakGerman } from "@/core/storage/phrase-store";
 
 interface Props {
@@ -59,18 +61,24 @@ export default function SentenceListView({ sentences, onOpenAdd, onEdit, onDelet
       if (!q) return true;
       return (
         s.sentence.toLowerCase().includes(q) ||
+        sentencePrimaryMeaning(s, lang).toLowerCase().includes(q) ||
+        sentencePrimaryMeaning(s, "el").toLowerCase().includes(q) ||
+        sentencePrimaryMeaning(s, "en").toLowerCase().includes(q) ||
         s.meaning.el.toLowerCase().includes(q) ||
         s.meaning.en.toLowerCase().includes(q) ||
         s.context.toLowerCase().includes(q) ||
+        sentenceUsage(s, lang).toLowerCase().includes(q) ||
         s.usage.toLowerCase().includes(q) ||
         (s.usageEn || "").toLowerCase().includes(q) ||
         s.tags.some((tg) => tg.toLowerCase().includes(q))
       );
     });
-  }, [sentences, query, typeFilter, cefrFilter, statusFilter]);
+  }, [sentences, query, typeFilter, cefrFilter, statusFilter, lang]);
 
-  function exportSentencesJson() {
-    const blob = new Blob([JSON.stringify(sentences, null, 2)], { type: "application/json" });
+  async function exportSentencesJson() {
+    await preloadAllBuiltinPacks();
+    const exported = sentences.map((s) => composePhraseWithPacks(s));
+    const blob = new Blob([JSON.stringify(exported, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -298,7 +306,8 @@ export default function SentenceListView({ sentences, onOpenAdd, onEdit, onDelet
                         className="ww-mono rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
                         style={{ color: typeMeta.color, background: typeMeta.bg }}
                       >
-                        {typeMeta.de} · {isEn ? typeMeta.en : typeMeta.el}
+                        {typeMeta.de} ·{" "}
+                        {phraseTypeLabel(selected.type, lang, isEn ? typeMeta.en : typeMeta.el)}
                       </span>
                       <span className="ww-mono rounded-full bg-[#EAE2D3] px-2 py-0.5 text-[10px] font-semibold text-[#5C5149]">
                         {selected.cefr}
@@ -395,7 +404,7 @@ export default function SentenceListView({ sentences, onOpenAdd, onEdit, onDelet
                       </div>
                       <div className="mt-1.5 space-y-2">
                         {selected.examples.map((ex, idx) => {
-                          const trans = exampleTranslation(ex, lang);
+                          const trans = phraseExampleTranslation(selected, idx, ex, lang);
                           return (
                             <div
                               key={idx}

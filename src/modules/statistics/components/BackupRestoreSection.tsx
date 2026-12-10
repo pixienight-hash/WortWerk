@@ -1,12 +1,27 @@
-import { useRef, useState, type ChangeEvent } from "react";
-import { RotateCcw } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { Download, Globe, RotateCcw, Upload } from "lucide-react";
+import VOCAB_CORE from "@/data/core/vocab-core.json";
+import SENTENCES_CORE from "@/data/core/sentences-core.json";
+import PREFIXES_CORE from "@/data/core/prefixes-core.json";
 import { Button } from "@/components/ui/button";
 import { useAppLang } from "@/core/i18n";
+import {
+  auditLanguagePackCompleteness,
+  composeWordWithPacks,
+  ensureLanguagePackLoaded,
+  exportLanguagePack,
+  importLanguagePack,
+  preloadAllBuiltinPacks,
+} from "@/core/language-engine";
 import { useAppContext } from "@/core/navigation";
 import { MAX_JSON_BYTES, type Word } from "@/core/types";
 import { dateStr, now } from "@/core/utils";
 import { ImportReview, parseImport, reviewEntries } from "@/modules/vocabulary";
 import { vocabularyBackup } from "../services/backup";
+
+const PREFIX_KEYS = (
+  Array.isArray(PREFIXES_CORE) ? PREFIXES_CORE : Object.keys(PREFIXES_CORE as Record<string, unknown>)
+) as string[];
 
 export interface BackupRestoreSectionProps {
   vocab: Word[];
@@ -14,16 +29,37 @@ export interface BackupRestoreSectionProps {
 }
 
 export function BackupRestoreSection({ vocab, allVocab }: BackupRestoreSectionProps) {
-  const { t } = useAppLang();
+  const { lang, availableLanguages, packRevision, t } = useAppLang();
   const ctx = useAppContext();
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const packFileRef = useRef<HTMLInputElement | null>(null);
   const [restoreMsg, setRestoreMsg] = useState("");
   const [restoreReview, setRestoreReview] = useState<any[] | null>(null);
   const [restorePayload, setRestorePayload] = useState<any>(null);
+  const [packMsg, setPackMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
-  function exportBackup(vocabularyOnly = false) {
+  useEffect(() => {
+    void preloadAllBuiltinPacks();
+  }, []);
+
+  const packReports = useMemo(() => {
+    void packRevision;
+    return availableLanguages.map((desc) => ({
+      descriptor: desc,
+      report: auditLanguagePackCompleteness(
+        desc.code,
+        VOCAB_CORE as any[],
+        SENTENCES_CORE as any[],
+        PREFIX_KEYS,
+      ),
+    }));
+  }, [availableLanguages, packRevision]);
+
+  async function exportBackup(vocabularyOnly = false) {
+    await preloadAllBuiltinPacks();
+    const sourceWords = (allVocab || vocab).map((w) => composeWordWithPacks(w));
     const payload =
-      vocabularyOnly || !ctx.getBackup ? vocabularyBackup(allVocab || vocab) : ctx.getBackup();
+      vocabularyOnly || !ctx.getBackup ? vocabularyBackup(sourceWords) : ctx.getBackup();
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -33,6 +69,70 @@ export function BackupRestoreSection({ vocab, allVocab }: BackupRestoreSectionPr
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+  }
+
+  async function handleExportLanguagePack(code: string) {
+    await ensureLanguagePackLoaded(code);
+    const pack = exportLanguagePack(code);
+    const blob = new Blob([JSON.stringify(pack, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `wortwerk-pack-${code}-${dateStr(now())}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function onImportPackFile(e: ChangeEvent<HTMLInputElement>) {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (f.size > MAX_JSON_BYTES) {
+      setPackMsg({
+        ok: false,
+        text: t("Το αρχείο υπερβαίνει το όριο 10 MiB.", "File exceeds the 10 MiB limit."),
+      });
+      e.target.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onerror = () =>
+      setPackMsg({
+        ok: false,
+        text: t("Δεν διαβάστηκε το αρχείο Language Pack.", "Could not read Language Pack file."),
+      });
+    reader.onload = () => {
+      try {
+        const res = importLanguagePack(String(reader.result));
+        if (!res.ok) {
+          setPackMsg({
+            ok: false,
+            text: res.validation.errors.join(" "),
+          });
+          return;
+        }
+        const st = res.validation.stats;
+        const unknownNote =
+          st.unknownVocabIds.length || st.unknownPhraseIds.length
+            ? ` (${t("άγνωστα IDs", "unknown IDs")}: ${st.unknownVocabIds.length + st.unknownPhraseIds.length})`
+            : "";
+        setPackMsg({
+          ok: true,
+          text: t(
+            `✓ Εισήχθη Language Pack «${res.pack?.nativeName}» (${st.lang}): ${st.matchedVocabIds} λέξεις, ${st.matchedPhraseIds} φράσεις${unknownNote}.`,
+            `✓ Imported Language Pack "${res.pack?.nativeName}" (${st.lang}): ${st.matchedVocabIds} words, ${st.matchedPhraseIds} phrases${unknownNote}.`,
+          ),
+        });
+      } catch (err: any) {
+        setPackMsg({
+          ok: false,
+          text: err?.message || t("Μη έγκυρο Language Pack.", "Invalid Language Pack."),
+        });
+      }
+    };
+    reader.readAsText(f, "UTF-8");
+    e.target.value = "";
   }
 
   function onFile(e: ChangeEvent<HTMLInputElement>) {
@@ -67,7 +167,7 @@ export function BackupRestoreSection({ vocab, allVocab }: BackupRestoreSectionPr
     <>
       <button
         type="button"
-        onClick={() => exportBackup(false)}
+        onClick={() => void exportBackup(false)}
         style={{
           marginTop: 24,
           width: "100%",
@@ -110,7 +210,7 @@ export function BackupRestoreSection({ vocab, allVocab }: BackupRestoreSectionPr
       <Button
         variant="outline"
         className="mt-3 w-full border-[#DDD3C1] bg-[#FCF9F2] text-[#211B18] hover:bg-[#F3ECE0]"
-        onClick={() => exportBackup(true)}
+        onClick={() => void exportBackup(true)}
       >
         {t("Εξαγωγή μόνο λεξιλογίου", "Export vocabulary only")}
       </Button>
@@ -125,6 +225,78 @@ export function BackupRestoreSection({ vocab, allVocab }: BackupRestoreSectionPr
           {t("Ενοποιημένο λεξιλόγιο", "Unified vocabulary")}
         </a>
       </div>
+
+      {/* Language Packs Export / Import & Completeness */}
+      <div className="ww-tag-card mt-4 p-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-[#211B18]">
+            <Globe size={15} color="#6E242B" />
+            <span>{t("Πακέτα Γλωσσών (Language Packs)", "Language Packs")}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => packFileRef.current?.click()}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5 py-1 text-[11.5px] font-semibold text-[#211B18] hover:bg-[#F3ECE0]"
+          >
+            <Upload size={12} color="#6E242B" />
+            {t("Εισαγωγή (.json)", "Import (.json)")}
+          </button>
+        </div>
+
+        <div className="mt-3 space-y-2">
+          {packReports.map(({ descriptor, report }) => (
+            <div
+              key={descriptor.code}
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDD3C1] bg-[#FAF6ED] px-3 py-2 text-xs"
+            >
+              <div className="min-w-0">
+                <div className="font-semibold text-[#211B18]">
+                  {descriptor.nativeName}{" "}
+                  <span className="ww-mono text-[10.5px] text-[#84776D]">
+                    ({descriptor.code})
+                    {descriptor.code === lang ? ` · ${t("ενεργή", "active")}` : ""}
+                  </span>
+                </div>
+                <div className="mt-0.5 text-[11px] text-[#5C5149]">
+                  {t(
+                    `Λέξεις ${report.vocabTranslated}/${report.totalVocab} (${report.vocabPct}%) · Φράσεις ${report.phrasesTranslated}/${report.totalPhrases} (${report.phrasesPct}%) · Προθέματα ${report.prefixesTranslated}/${report.totalPrefixes}`,
+                    `Words ${report.vocabTranslated}/${report.totalVocab} (${report.vocabPct}%) · Phrases ${report.phrasesTranslated}/${report.totalPhrases} (${report.phrasesPct}%) · Prefixes ${report.prefixesTranslated}/${report.totalPrefixes}`,
+                  )}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => void handleExportLanguagePack(descriptor.code)}
+                aria-label={t(
+                  `Εξαγωγή Language Pack ${descriptor.nativeName}`,
+                  `Export Language Pack ${descriptor.nativeName}`,
+                )}
+                className="inline-flex items-center gap-1 rounded-lg border border-[#DDD3C1] bg-[#FCF9F2] px-2.5 py-1 text-[11px] font-semibold text-[#6E242B] hover:bg-[#F3ECE0]"
+              >
+                <Download size={12} />
+                {t("Εξαγωγή", "Export")}
+              </button>
+            </div>
+          ))}
+        </div>
+
+        {packMsg && (
+          <div
+            className="ww-pop mt-2.5 text-[12px] leading-snug"
+            style={{ color: packMsg.ok ? "#2F5E45" : "#A63428" }}
+          >
+            {packMsg.text}
+          </div>
+        )}
+      </div>
+
+      <input
+        ref={packFileRef}
+        type="file"
+        accept="application/json,.json"
+        onChange={onImportPackFile}
+        style={{ display: "none" }}
+      />
       <input ref={fileRef} type="file" accept="application/json,.json" onChange={onFile} style={{ display: "none" }} />
       {restoreReview && (
         <ImportReview

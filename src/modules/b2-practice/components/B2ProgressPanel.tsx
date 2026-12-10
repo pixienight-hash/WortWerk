@@ -22,9 +22,15 @@ import { useB2Categories } from "../context/B2CategoriesContext";
 import { b2ProgressSummary, filterVocabByPracticeScope, type B2StageKey } from "../services/b2-analytics";
 import { filterVocabByB2Category } from "../services/b2-categories";
 
-type HeroMetric = "readiness" | "assimilated" | "mastered";
+type HeroMetric = "readiness" | "mastered" | "assimilated";
 type AnalyticsTab = "games" | "daily7d" | "pos" | "tests";
-type StageFilter = "all" | "due" | "previously_known" | "recognized" | B2StageKey;
+type StageFilter =
+  | "all"
+  | "due"
+  | "tier_master"
+  | "recognized"
+  | "tier_unknown"
+  | B2StageKey;
 type WordSort = "closest" | "weakest" | "az";
 
 export type B2TestLog = {
@@ -123,7 +129,7 @@ const POS_LABELS: Record<string, { el: string; en: string }> = {
 };
 
 function formatDayShort(dateStr: string, fallback: string, lang: AppLang): string {
-  if (lang !== "en") return fallback;
+  if (lang === "el") return fallback;
   const parts = dateStr.split("-").map(Number);
   const year = parts[0];
   const month = parts[1];
@@ -132,7 +138,11 @@ function formatDayShort(dateStr: string, fallback: string, lang: AppLang): strin
     return fallback;
   }
   const d = new Date(year, month - 1, day);
-  return d.toLocaleDateString("en-US", { weekday: "short" });
+  try {
+    return d.toLocaleDateString(lang === "en" ? "en-US" : lang, { weekday: "short" });
+  } catch {
+    return fallback;
+  }
 }
 
 export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2ProgressPanelProps) {
@@ -172,9 +182,9 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
     () =>
       summary.byGame.map((g) => ({
         ...g,
-        displayLabel: lang === "en" ? GAME_LABELS_EN[g.mode] || g.label : g.label,
+        displayLabel: t(g.label, GAME_LABELS_EN[g.mode] || g.label),
       })),
-    [summary.byGame, lang],
+    [summary.byGame, t],
   );
 
   const localizedDaily7d = useMemo(
@@ -202,32 +212,38 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
   const heroStats = useMemo(() => {
     const total = summary.total;
     if (heroMetric === "mastered") {
-      const pct = total > 0 ? Math.round((summary.mastered / total) * 100) : 0;
+      const pct = total > 0 ? Math.round((summary.tierMaster / total) * 100) : 0;
       return {
         pct,
-        primary: `${summary.mastered} / ${total}`,
-        subtitle: t("Πλήρως τεκμηριωμένες B2 λέξεις", "Fully verified B2 words"),
+        primary: `${summary.tierMaster} / ${total}`,
+        subtitle: t(
+          `${summary.mastered} από ασκήσεις · ${summary.previouslyKnown + summary.acquired} γνωστές από σένα`,
+          `${summary.mastered} via practice · ${summary.previouslyKnown + summary.acquired} marked known`,
+        ),
         color: "#7BAE8B",
       };
     }
     if (heroMetric === "assimilated") {
-      const pct = total > 0 ? Math.round((summary.assimilated / total) * 100) : 0;
+      const pct = total > 0 ? Math.round((summary.tierRecognizable / total) * 100) : 0;
       return {
         pct,
-        primary: `${summary.assimilated} / ${total}`,
-        subtitle: t("B2 λέξεις με 3+ ακριβείς ανακλήσεις", "B2 words with 3+ accurate recalls"),
+        primary: `${summary.tierRecognizable} / ${total}`,
+        subtitle: t(
+          `Παθητική αναγνώριση (50% στη συν. πρόοδο) · ${summary.started} σε μελέτη`,
+          `Passive recognition (50% weight) · ${summary.started} in study`,
+        ),
         color: "#D8B780",
       };
     }
     return {
       pct: summary.overallProgressPct,
       primary: t(
-        `${summary.covered} / ${total} γνωστές & κατακτημένες`,
-        `${summary.covered} / ${total} known & mastered`,
+        `${summary.tierMaster} Master · ${summary.tierRecognizable} αναγνωρ. · ${summary.tierUnknown} άγνωστες`,
+        `${summary.tierMaster} Master · ${summary.tierRecognizable} recog. · ${summary.tierUnknown} unknown`,
       ),
       subtitle: t(
-        `${summary.recognized} αναγνωρίζω · ${summary.started} σε εξέλιξη · ετοιμ. ${summary.avgReadinessPct}%`,
-        `${summary.recognized} recognized · ${summary.started} in progress · readiness ${summary.avgReadinessPct}%`,
+        `Πραγματική πρόοδος B2 · ${summary.due} οφειλόμενες`,
+        `Real B2 progress · ${summary.due} due`,
       ),
       color: "#D8B780",
     };
@@ -253,21 +269,22 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
   const filteredWords = useMemo(() => {
     const q = normalizedWord(search);
     const list = summary.words.filter((item) => {
+      const isMasterItem =
+        item.mastered ||
+        item.acquisitionState === "previously_known" ||
+        item.acquisitionState === "acquired";
+      const isRecognizedItem = item.acquisitionState === "recognized";
       if (stageFilter === "due" && !item.due) return false;
-      if (stageFilter === "recognized" && item.acquisitionState !== "recognized") return false;
-      if (
-        stageFilter === "previously_known" &&
-        item.acquisitionState !== "previously_known" &&
-        item.acquisitionState !== "acquired"
-      ) {
-        return false;
-      }
+      if (stageFilter === "tier_master" && !isMasterItem) return false;
+      if (stageFilter === "recognized" && !isRecognizedItem) return false;
+      if (stageFilter === "tier_unknown" && (isMasterItem || isRecognizedItem)) return false;
       if (
         stageFilter !== "all" &&
         stageFilter !== "due" &&
+        stageFilter !== "tier_master" &&
         stageFilter !== "recognized" &&
-        stageFilter !== "previously_known" &&
-        (item.acquisitionState === "recognized" ||
+        stageFilter !== "tier_unknown" &&
+        (isRecognizedItem ||
           item.acquisitionState === "previously_known" ||
           item.acquisitionState === "acquired" ||
           item.level !== stageFilter)
@@ -289,6 +306,19 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
     return [...list].sort((a, b) => {
       if (sortBy === "az") return a.label.localeCompare(b.label, "de");
       if (sortBy === "weakest") {
+        const aMaster =
+          a.mastered ||
+          a.acquisitionState === "previously_known" ||
+          a.acquisitionState === "acquired"
+            ? 1
+            : 0;
+        const bMaster =
+          b.mastered ||
+          b.acquisitionState === "previously_known" ||
+          b.acquisitionState === "acquired"
+            ? 1
+            : 0;
+        if (aMaster !== bMaster) return aMaster - bMaster;
         const aHas = a.attempts > 0 ? 0 : 1;
         const bHas = b.attempts > 0 ? 0 : 1;
         if (aHas !== bHas) return aHas - bHas;
@@ -459,9 +489,9 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
             >
               {(
                 [
-                  { id: "readiness", label: t("Ετοιμ.", "Ready") },
-                  { id: "assimilated", label: t("Αφομ.", "Assim.") },
-                  { id: "mastered", label: t("Κατάκτ.", "Master.") },
+                  { id: "readiness", label: t("Πρόοδος", "Progress") },
+                  { id: "mastered", label: "Master" },
+                  { id: "assimilated", label: t("Αναγνωρ.", "Recog.") },
                 ] as const
               ).map((opt) => {
                 const active = heroMetric === opt.id;
@@ -526,12 +556,12 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
         <div className="flex items-center justify-between gap-2">
           <div>
             <div className="text-sm font-bold text-[#211B18]">
-              {t("Στάδια κατάκτησης B2", "B2 Mastery Stages")}
+              {t("Αξιολόγηση B2", "B2 Evaluation")}
             </div>
             <div className="text-[11px] text-[#5C5149]">
               {t(
-                "Πάτησε ένα στάδιο για δυναμικό φιλτράρισμα των B2 λέξεων",
-                "Tap a stage to filter B2 words dynamically",
+                "Πάτησε μια βαθμίδα για φιλτράρισμα των B2 λέξεων",
+                "Tap a tier to filter B2 words",
               )}
             </div>
           </div>
@@ -541,39 +571,27 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
               onClick={() => setStageFilter("all")}
               className="text-[11px] font-semibold text-[#6E242B] underline"
             >
-              {t("Όλα", "All")}
+              {t("Όλες", "All")}
             </button>
           )}
         </div>
 
         <div className="mt-3 flex h-3 w-full overflow-hidden rounded-full bg-[#EAE2D3]">
-          {STAGE_META.map((st) => {
-            const count = summary.stages[st.key] || 0;
-            const widthPct = summary.total > 0 ? (count / summary.total) * 100 : 0;
-            if (widthPct <= 0) return null;
-            return (
-              <div
-                key={st.key}
-                title={`${lang === "en" ? st.labelEn : st.labelEl}: ${count}`}
-                style={{ width: `${widthPct}%`, background: st.color, transition: "width 350ms ease" }}
-              />
-            );
-          })}
-          {(summary.previouslyKnown + summary.acquired) > 0 && summary.total > 0 && (
+          {summary.tierMaster > 0 && summary.total > 0 && (
             <div
-              title={`${t("Γνωστές", "Known")}: ${summary.previouslyKnown + summary.acquired}`}
+              title={`Master: ${summary.tierMaster}`}
               style={{
-                width: `${((summary.previouslyKnown + summary.acquired) / summary.total) * 100}%`,
-                background: "#6E242B",
+                width: `${(summary.tierMaster / summary.total) * 100}%`,
+                background: "#2F5E45",
                 transition: "width 350ms ease",
               }}
             />
           )}
-          {summary.recognized > 0 && summary.total > 0 && (
+          {summary.tierRecognizable > 0 && summary.total > 0 && (
             <div
-              title={`${t("Αναγνωρίζω", "Recognized")}: ${summary.recognized}`}
+              title={`${t("Αναγνωρίσιμες", "Recognizable")}: ${summary.tierRecognizable}`}
               style={{
-                width: `${(summary.recognized / summary.total) * 100}%`,
+                width: `${(summary.tierRecognizable / summary.total) * 100}%`,
                 background: "#B89352",
                 transition: "width 350ms ease",
               }}
@@ -581,74 +599,78 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
           )}
         </div>
 
-        <div className="mt-3 grid grid-cols-5 gap-1.5">
-          {STAGE_META.map((st) => {
-            const count = summary.stages[st.key] || 0;
-            const active = stageFilter === st.key;
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          {(
+            [
+              {
+                id: "tier_unknown" as const,
+                label: t("Άγνωστες", "Unknown"),
+                count: summary.tierUnknown,
+                color: "#5C5149",
+                activeBg: "rgba(92,81,73,0.12)",
+              },
+              {
+                id: "recognized" as const,
+                label: t("Αναγνωρίσιμες", "Recognizable"),
+                count: summary.tierRecognizable,
+                color: "#784A10",
+                activeBg: "rgba(184,147,82,0.22)",
+              },
+              {
+                id: "tier_master" as const,
+                label: "Master",
+                count: summary.tierMaster,
+                color: "#2F5E45",
+                activeBg: "rgba(47,94,69,0.14)",
+              },
+            ] as const
+          ).map((tier) => {
+            const active = stageFilter === tier.id;
+            const pct = summary.total > 0 ? Math.round((tier.count / summary.total) * 100) : 0;
             return (
               <button
-                key={st.key}
+                key={tier.id}
                 type="button"
                 aria-pressed={active}
                 onClick={() => {
-                  setStageFilter(active ? "all" : st.key);
+                  setStageFilter(active ? "all" : tier.id);
                   setShowAllWords(false);
                 }}
-                className="rounded-lg px-1 py-2 text-center transition-all"
+                className="rounded-xl px-2 py-2.5 text-center transition-all"
                 style={{
-                  border: active ? `1.5px solid ${st.color}` : "1px solid #DDD3C1",
-                  background: active ? st.bg : "#F3ECE0",
+                  border: active ? `1.5px solid ${tier.color}` : "1px solid #DDD3C1",
+                  background: active ? tier.activeBg : "#F3ECE0",
                 }}
               >
-                <div className="ww-mono text-sm font-bold" style={{ color: count > 0 ? st.color : "#84776D" }}>
-                  {count}
+                <div
+                  className="ww-mono text-base font-bold tabular-nums"
+                  style={{ color: tier.count > 0 ? tier.color : "#84776D" }}
+                >
+                  {tier.count}
                 </div>
-                <div className="mt-0.5 truncate text-[10px] font-medium text-[#3D3530]">
-                  {lang === "en" ? st.shortEn : st.shortEl}
-                </div>
+                <div className="mt-0.5 text-[11px] font-semibold text-[#211B18]">{tier.label}</div>
+                <div className="ww-mono text-[10px] tabular-nums text-[#5C5149]">{pct}%</div>
               </button>
             );
           })}
         </div>
 
-        {(summary.previouslyKnown + summary.acquired > 0 || summary.recognized > 0) && (
-          <div className="mt-2 grid grid-cols-2 gap-1.5 border-t border-[#DDD3C1] pt-2.5">
-            <button
-              type="button"
-              aria-pressed={stageFilter === "previously_known"}
-              onClick={() => {
-                setStageFilter(stageFilter === "previously_known" ? "all" : "previously_known");
-                setShowAllWords(false);
-              }}
-              className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-all"
-              style={{
-                border: stageFilter === "previously_known" ? "1.5px solid #6E242B" : "1px solid #DDD3C1",
-                background: stageFilter === "previously_known" ? "rgba(110, 36, 43, 0.11)" : "#F3ECE0",
-                color: "#3D3530",
-              }}
-            >
-              <span>{t("Γνωρίζω ήδη / Τέλεια", "Known / Perfect")}</span>
-              <strong className="ww-mono text-[#6E242B]">
-                {summary.previouslyKnown + summary.acquired}
-              </strong>
-            </button>
-            <button
-              type="button"
-              aria-pressed={stageFilter === "recognized"}
-              onClick={() => {
-                setStageFilter(stageFilter === "recognized" ? "all" : "recognized");
-                setShowAllWords(false);
-              }}
-              className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-all"
-              style={{
-                border: stageFilter === "recognized" ? "1.5px solid #8A6128" : "1px solid #DDD3C1",
-                background: stageFilter === "recognized" ? "rgba(184, 147, 82, 0.22)" : "#F3ECE0",
-                color: "#3D3530",
-              }}
-            >
-              <span>{t("Αναγνωρίζω", "Recognized")}</span>
-              <strong className="ww-mono text-[#784A10]">{summary.recognized}</strong>
-            </button>
+        {(summary.learning > 0 || summary.consolidating > 0 || summary.mastered > 0) && (
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#DDD3C1] pt-2 text-[11px] text-[#5C5149] tabular-nums">
+            <span>
+              {t(
+                `Master: ${summary.mastered} από ασκήσεις · ${summary.previouslyKnown + summary.acquired} γνωστές από σένα`,
+                `Master: ${summary.mastered} via practice · ${summary.previouslyKnown + summary.acquired} marked known`,
+              )}
+            </span>
+            {(summary.learning > 0 || summary.consolidating > 0) && (
+              <span>
+                {t(
+                  `${summary.consolidating} αφομοίωση · ${summary.learning} εκμάθηση`,
+                  `${summary.consolidating} consolidating · ${summary.learning} learning`,
+                )}
+              </span>
+            )}
           </div>
         )}
       </div>
@@ -927,12 +949,11 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
               )}
             </div>
             {summary.byPos.map((row) => {
-              const mastPct = row.total ? Math.round((row.mastered / row.total) * 100) : 0;
-              const assimPct = row.total ? Math.round(((row.assimilated - row.mastered) / row.total) * 100) : 0;
-              const startPct = row.total ? Math.round(((row.started - row.assimilated) / row.total) * 100) : 0;
+              const masterPct = row.total ? (row.covered / row.total) * 100 : 0;
+              const recPct = row.total ? (row.recognized / row.total) * 100 : 0;
               const active = posFilter === row.type;
               const posEntry = POS_LABELS[row.type];
-              const posLabel = posEntry ? (lang === "en" ? posEntry.en : posEntry.el) : row.type;
+              const posLabel = posEntry ? t(posEntry.el, posEntry.en) : row.type;
               return (
                 <button
                   key={row.type}
@@ -951,20 +972,17 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                     <span className="font-semibold text-[#211B18]">
                       {posLabel} <span className="font-normal text-[#5C5149]">({row.type})</span>
                     </span>
-                    <span className="ww-mono text-[11px] font-semibold text-[#6E242B]">
-                      {row.assimilated}/{row.total} ({row.pct}%)
+                    <span className="ww-mono text-[11px] font-semibold tabular-nums text-[#2F5E45]">
+                      {row.overallPct}% · {row.covered}/{row.total} Master
                     </span>
                   </div>
                   <div className="mt-1.5 flex h-2 w-full overflow-hidden rounded-full bg-[#EAE2D3]">
-                    <div style={{ width: `${mastPct}%`, background: "#2F5E45", transition: "width 350ms ease" }} />
-                    <div style={{ width: `${assimPct}%`, background: "#9A6B2F", transition: "width 350ms ease" }} />
-                    <div style={{ width: `${startPct}%`, background: "#2A4B6C", opacity: 0.8, transition: "width 350ms ease" }} />
+                    <div style={{ width: `${masterPct}%`, background: "#2F5E45", transition: "width 350ms ease" }} />
+                    <div style={{ width: `${Math.min(100 - masterPct, recPct)}%`, background: "#B89352", transition: "width 350ms ease" }} />
                   </div>
-                  <div className="mt-1 text-[10.5px] text-[#5C5149]">
-                    {t(
-                      `${row.mastered} κατακτημένες · ${row.assimilated} αφομοιωμένες · ${row.remaining} νέες`,
-                      `${row.mastered} mastered · ${row.assimilated} assimilated · ${row.remaining} new`,
-                    )}
+                  <div className="mt-1 text-[10.5px] text-[#5C5149] tabular-nums">
+                    {row.covered} Master · {row.recognized} {t("αναγνωρίσιμες", "recognizable")} · {row.unknown}{" "}
+                    {t("άγνωστες", "unknown")}
                   </div>
                 </button>
               );
@@ -1131,20 +1149,22 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                 {t("Φίλτρο:", "Filter:")}{" "}
                 {stageFilter === "due"
                   ? t("Οφείλονται", "Due")
-                  : stageFilter === "recognized"
-                    ? t("Αναγνωρίζω", "Recognized")
-                    : stageFilter === "previously_known"
-                      ? t("Γνωρίζω ήδη / Τέλεια", "Known / Perfect")
-                      : (() => {
-                          const st = STAGE_META.find((s) => s.key === stageFilter);
-                          return st ? (lang === "en" ? st.labelEn : st.labelEl) : stageFilter;
-                        })()}
+                  : stageFilter === "tier_master"
+                    ? "Master"
+                    : stageFilter === "recognized"
+                      ? t("Αναγνωρίσιμες", "Recognizable")
+                      : stageFilter === "tier_unknown"
+                        ? t("Άγνωστες", "Unknown")
+                        : (() => {
+                            const st = STAGE_META.find((s) => s.key === stageFilter);
+                            return st ? t(st.labelEl, st.labelEn) : stageFilter;
+                          })()}
               </span>
             )}
             {posFilter !== "all" && (
               <span className="rounded-full bg-[#EAE2D3] px-2 py-0.5 text-[#3D3530]">
                 {t("Είδος:", "Type:")}{" "}
-                {activePosEntry ? (lang === "en" ? activePosEntry.en : activePosEntry.el) : posFilter}
+                {activePosEntry ? t(activePosEntry.el, activePosEntry.en) : posFilter}
               </span>
             )}
             <button
@@ -1172,16 +1192,19 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
               const stageInfo = STAGE_META.find((s) => s.key === item.level) || STAGE_META[STAGE_META.length - 1]!;
               const isKnownItem =
                 item.acquisitionState === "previously_known" || item.acquisitionState === "acquired";
+              const isMasterItem = item.mastered || isKnownItem;
               const isRecognizedItem = item.acquisitionState === "recognized";
-              const badgeColor = isKnownItem
-                ? "#6E242B"
+              const badgeColor = item.mastered
+                ? "#2F5E45"
+                : isKnownItem
+                  ? "#6E242B"
+                  : isRecognizedItem
+                    ? "#784A10"
+                    : stageInfo.color;
+              const statusRightLabel = isMasterItem
+                ? "Master"
                 : isRecognizedItem
-                  ? "#784A10"
-                  : stageInfo.color;
-              const statusRightLabel = isKnownItem
-                ? t("Γνωστή", "Known")
-                : isRecognizedItem
-                  ? t("Αναγνωρ.", "Recog.")
+                  ? t("Αναγνωρίσιμη", "Recognizable")
                   : `${item.criteriaMet}/${item.criteriaTotal}`;
               const meaningLine =
                 wordPrimaryMeanings(item.word, lang).join(", ") ||
@@ -1198,10 +1221,9 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
                       <div className="flex items-center gap-1.5">
                         <span className="truncate text-[13.5px] font-semibold text-[#211B18]">{item.label}</span>
                         {item.due && (
-                          <span
-                            title={t("Οφείλεται σήμερα", "Due today")}
-                            className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#A63428]"
-                          />
+                          <span className="text-[10.5px] font-semibold text-[#A63428]">
+                            · {t("Οφείλεται", "Due")}
+                          </span>
                         )}
                       </div>
                       <div className="truncate text-[11.5px] text-[#5C5149]">

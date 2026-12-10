@@ -1,22 +1,49 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
 import { STORAGE_KEYS } from "@/core/storage";
+import {
+  ensureLanguagePackLoaded,
+  getLanguageEngineRevision,
+  getLanguageOverlay,
+  getLoadedLanguagePack,
+  getRegisteredLanguages,
+  getUiString,
+  isLanguagePackLoaded,
+  isRegisteredLanguage,
+  normalizeLangCode,
+  subscribeLanguageEngine,
+  type LanguageDescriptor,
+} from "@/core/language-engine";
 
-export type AppLang = "el" | "en";
+export type AppLang = string;
 
 export const APP_LANG_STORAGE_KEY = STORAGE_KEYS.APP_LANG;
 
 export interface AppLanguageContextValue {
   lang: AppLang;
   isEn: boolean;
+  isLoadingPack: boolean;
+  packRevision: number;
+  availableLanguages: LanguageDescriptor[];
   setLang: (next: AppLang) => void;
-  t: (el: string, en: string) => string;
+  t: (el: string, en: string, varsOrKey?: Record<string, string | number> | string) => string;
+  tPack: (
+    key: string,
+    vars?: Record<string, string | number>,
+    fallbackEl?: string,
+    fallbackEn?: string,
+  ) => string;
 }
 
 const DEFAULT_CONTEXT: AppLanguageContextValue = {
   lang: "el",
   isEn: false,
+  isLoadingPack: false,
+  packRevision: 0,
+  availableLanguages: getRegisteredLanguages(),
   setLang: () => {},
   t: (el: string) => el,
+  tPack: (key: string, _vars?: Record<string, string | number>, fallbackEl?: string) =>
+    fallbackEl ?? key,
 };
 
 const AppLanguageContext = createContext<AppLanguageContextValue>(DEFAULT_CONTEXT);
@@ -25,25 +52,66 @@ function readInitialLang(): AppLang {
   if (typeof window === "undefined") return "el";
   try {
     const stored = window.localStorage.getItem(APP_LANG_STORAGE_KEY);
-    if (stored === "en" || stored === "el") return stored;
+    if (stored) {
+      const code = normalizeLangCode(stored);
+      // Hydrate custom pack registry lazily by touching getLoadedLanguagePack before checking registry
+      getLoadedLanguagePack(code);
+      if (code && isRegisteredLanguage(code)) return code;
+    }
   } catch {
     // Ignore storage read errors
   }
   return "el";
 }
 
+function interpolateVars(raw: string, vars?: Record<string, string | number>): string {
+  if (!vars) return raw;
+  let out = raw;
+  for (const [k, v] of Object.entries(vars)) {
+    out = out.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
+  }
+  return out;
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [lang, setLangState] = useState<AppLang>(() => readInitialLang());
+  const [packRevision, setPackRevision] = useState<number>(() => getLanguageEngineRevision());
+  const [isLoadingPack, setIsLoadingPack] = useState<boolean>(
+    () => !isLanguagePackLoaded(readInitialLang()),
+  );
+
+  useEffect(() => {
+    return subscribeLanguageEngine(() => {
+      setPackRevision(getLanguageEngineRevision());
+    });
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    if (isLanguagePackLoaded(lang)) {
+      setIsLoadingPack(false);
+    } else {
+      setIsLoadingPack(true);
+      void ensureLanguagePackLoaded(lang).finally(() => {
+        if (active) setIsLoadingPack(false);
+      });
+    }
+    return () => {
+      active = false;
+    };
+  }, [lang, packRevision]);
 
   const setLang = useCallback((next: AppLang) => {
-    setLangState(next);
+    const code = normalizeLangCode(next) || "el";
+    setLangState(code);
     if (typeof window !== "undefined") {
       try {
-        window.localStorage.setItem(APP_LANG_STORAGE_KEY, next);
+        window.localStorage.setItem(APP_LANG_STORAGE_KEY, code);
       } catch {
         // Ignore storage write errors
       }
     }
+    void ensureLanguagePackLoaded(code);
   }, []);
 
   useEffect(() => {
@@ -52,15 +120,57 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, [lang]);
 
-  const value = useMemo<AppLanguageContextValue>(
-    () => ({
+  const availableLanguages = useMemo(() => {
+    // Recompute when packRevision bumps (e.g. a new custom pack was imported dynamically)
+    void packRevision;
+    return getRegisteredLanguages();
+  }, [packRevision]);
+
+  const value = useMemo<AppLanguageContextValue>(() => {
+    const tPack = (
+      key: string,
+      vars?: Record<string, string | number>,
+      fallbackEl?: string,
+      fallbackEn?: string,
+    ): string => {
+      const ovVal = getLanguageOverlay(lang)?.ui?.[key];
+      const pkVal = getLoadedLanguagePack(lang)?.ui?.[key];
+      if (ovVal !== undefined) return interpolateVars(ovVal, vars);
+      if (pkVal !== undefined) return interpolateVars(pkVal, vars);
+      const fb = lang === "el" ? (fallbackEl ?? fallbackEn ?? key) : (fallbackEn ?? fallbackEl ?? key);
+      return interpolateVars(fb, vars);
+    };
+
+    const t = (
+      el: string,
+      en: string,
+      varsOrKey?: Record<string, string | number> | string,
+    ): string => {
+      if (typeof varsOrKey === "string") {
+        return getUiString(varsOrKey, lang, undefined, lang === "en" ? en : el);
+      }
+      if (lang === "en") return interpolateVars(en, varsOrKey);
+      if (lang === "el") return interpolateVars(el, varsOrKey);
+      // Future custom language packs can supply UI strings by explicit `ui[en]` or `ui[el]`
+      const uiMap = {
+        ...(getLoadedLanguagePack(lang)?.ui || {}),
+        ...(getLanguageOverlay(lang)?.ui || {}),
+      };
+      const hit = uiMap[en] ?? uiMap[el];
+      return interpolateVars(hit ?? en, varsOrKey);
+    };
+
+    return {
       lang,
       isEn: lang === "en",
+      isLoadingPack,
+      packRevision,
+      availableLanguages,
       setLang,
-      t: (el: string, en: string) => (lang === "en" ? en : el),
-    }),
-    [lang, setLang],
-  );
+      t,
+      tPack,
+    };
+  }, [lang, isLoadingPack, packRevision, availableLanguages, setLang]);
 
   return <AppLanguageContext.Provider value={value}>{children}</AppLanguageContext.Provider>;
 }
@@ -69,423 +179,47 @@ export function useAppLang(): AppLanguageContextValue {
   return useContext(AppLanguageContext);
 }
 
-const GREEK_SCRIPT_RE = /[\u0370-\u03FF\u1F00-\u1FFF]/;
-
-export function hasGreekText(value: string | null | undefined): boolean {
-  return typeof value === "string" && GREEK_SCRIPT_RE.test(value);
-}
-
-function pickLocalizedField(elRaw: string | undefined, enRaw: string | undefined, lang: AppLang): string {
-  const el = elRaw?.trim() || "";
-  const en = enRaw?.trim() || "";
-  if (lang === "en") {
-    if (en && !hasGreekText(en)) return en;
-    // Allow non-Greek neutral/German grammatical notation in base field if *En is absent,
-    // but NEVER silently display Greek explanations in English mode.
-    if (!en && el && !hasGreekText(el)) return el;
-    return "";
-  }
-  // In Greek mode, never fall back to English-only fields — English translations belong strictly to EN mode.
-  return el;
-}
-
-export interface WordLike {
-  word?: string;
-  cefr?: string;
-  type?: string;
-  usage?: string;
-  usageEn?: string;
-  memoryHook?: string;
-  memoryHookEn?: string;
-  etymology?: string;
-  etymologyEn?: string;
-  funFact?: string;
-  funFactEn?: string;
-  synonyms?: string[];
-  antonyms?: string[];
-  examples?: ExampleLike[];
-  prefixFamily?: FamilyItemLike[];
-  family?: {
-    verbs?: FamilyItemLike[];
-    nouns?: FamilyItemLike[];
-    adjectives?: FamilyItemLike[];
-  } | null;
-  meaning?: {
-    greek?: string[];
-    english?: string[];
-  };
-}
-
-export interface ExampleLike {
-  de?: string | undefined;
-  el?: string | undefined;
-  en?: string | undefined;
-}
-
-export interface FamilyItemLike {
-  word?: string | undefined;
-  meaning?: string | undefined;
-  meaningEn?: string | undefined;
-}
-
-export function wordPrimaryMeanings(word: WordLike | null | undefined, lang: AppLang): string[] {
-  const greek = (word?.meaning?.greek || []).filter(Boolean);
-  const english = (word?.meaning?.english || []).filter((m) => Boolean(m) && !hasGreekText(m));
-  if (lang === "en") {
-    return english;
-  }
-  return greek;
-}
-
-export function wordSecondaryMeanings(
-  _word: WordLike | null | undefined,
-  _lang: AppLang,
-): string[] {
-  // Keep Greek and English modes strictly separated:
-  // English translations appear ONLY in EN mode, and Greek translations appear ONLY in EL mode.
-  return [];
-}
-
-export function wordUsage(word: WordLike | null | undefined, lang: AppLang): string {
-  return pickLocalizedField(word?.usage, word?.usageEn, lang);
-}
-
-export function wordMemoryHook(word: WordLike | null | undefined, lang: AppLang): string {
-  return pickLocalizedField(word?.memoryHook, word?.memoryHookEn, lang);
-}
-
-export function wordEtymology(word: WordLike | null | undefined, lang: AppLang): string {
-  return pickLocalizedField(word?.etymology, word?.etymologyEn, lang);
-}
-
-export function wordFunFact(word: WordLike | null | undefined, lang: AppLang): string {
-  return pickLocalizedField(word?.funFact, word?.funFactEn, lang);
-}
-
-export function exampleTranslation(ex: ExampleLike | null | undefined, lang: AppLang): string {
-  return pickLocalizedField(ex?.el, ex?.en, lang);
-}
-
-export function familyItemMeaning(item: FamilyItemLike | null | undefined, lang: AppLang): string {
-  return pickLocalizedField(item?.meaning, item?.meaningEn, lang);
-}
-
-export function wordTypeLabel(type: string | undefined, lang: AppLang): string {
-  if (lang === "en") {
-    const enMap: Record<string, string> = {
-      Nomen: "Noun",
-      Verb: "Verb",
-      Adjektiv: "Adj.",
-      Adverb: "Adverb",
-      Ausdruck: "Expression",
-      Präposition: "Preposition",
-      Konjunktion: "Conjunction",
-      Partikel: "Particle",
-      Nomenverbindung: "Noun collocation",
-      Verbverbindung: "Verb collocation",
-      "Adjektivische Verbindung": "Adjective phrase",
-      Sonstiges: "Other",
-    };
-    return (type && enMap[type]) || type || "Word";
-  }
-  const deMap: Record<string, string> = {
-    Nomen: "Nomen",
-    Verb: "Verb",
-    Adjektiv: "Adj.",
-  };
-  return (type && deMap[type]) || type || "Wort";
-}
-
-export const typeLabel = wordTypeLabel;
-
-export interface SentenceMeaningLike {
-  id?: string | undefined;
-  sentence?: string | undefined;
-  cefr?: string | undefined;
-  usage?: string | undefined;
-  usageEn?: string | undefined;
-  memoryHook?: string | undefined;
-  memoryHookEn?: string | undefined;
-  examples?: ExampleLike[] | undefined;
-  meaning?: {
-    el?: string | undefined;
-    en?: string | undefined;
-  } | undefined;
-}
-
-export function sentencePrimaryMeaning(
-  entry: SentenceMeaningLike | null | undefined,
-  lang: AppLang,
-): string {
-  return pickLocalizedField(entry?.meaning?.el, entry?.meaning?.en, lang);
-}
-
-export function sentenceSecondaryMeaning(
-  _entry: SentenceMeaningLike | null | undefined,
-  _lang: AppLang,
-): string {
-  // Keep Greek and English modes strictly separated:
-  // English sentence/expression translations appear ONLY in EN mode.
-  return "";
-}
-
-export function sentenceUsage(
-  entry: SentenceMeaningLike | null | undefined,
-  lang: AppLang,
-): string {
-  return pickLocalizedField(entry?.usage, entry?.usageEn, lang);
-}
-
-export function sentenceMemoryHook(
-  entry: SentenceMeaningLike | null | undefined,
-  lang: AppLang,
-): string {
-  return pickLocalizedField(entry?.memoryHook, entry?.memoryHookEn, lang);
-}
-
-export function localizeInlineNote(text: string, lang: AppLang): string {
-  if (lang !== "en" || !text) return text;
-  let out = text
-    .replace(/\(ανάλογα με τα συμφραζόμενα\)/g, "(depending on context)")
-    .replace(/\(σε αρνητικά συμφραζόμενα\)/g, "(in negative contexts)");
-  // Strip trailing " – <Greek gloss>" annotations in English mode while preserving German term
-  const dashMatch = out.match(/^(.+?)\s+[–—-]\s+(.+)$/);
-  if (dashMatch && dashMatch[1] && dashMatch[2] && hasGreekText(dashMatch[2]) && !hasGreekText(dashMatch[1])) {
-    out = dashMatch[1].trim();
-  }
-  return out;
-}
-
-export type WordEnglishMissingField =
-  | "meaning.english"
-  | "usageEn"
-  | "memoryHookEn"
-  | "etymologyEn"
-  | "funFactEn"
-  | "examples.en"
-  | "prefixFamily.meaningEn"
-  | "family.meaningEn"
-  | "synonyms"
-  | "antonyms";
-
-export interface WordLocalizationAudit {
-  word: string;
-  cefr: string;
-  missingFields: WordEnglishMissingField[];
-  hasMissingTranslations: boolean;
-}
-
-export interface VocabLocalizationAuditSummary {
-  totalWords: number;
-  affectedWords: number;
-  missingByField: Record<WordEnglishMissingField, number>;
-  affectedByCefr: Record<string, number>;
-  entries: WordLocalizationAudit[];
-}
-
-export function auditWordEnglishLocalization(
-  word: WordLike | null | undefined,
-): WordLocalizationAudit {
-  const missing: WordEnglishMissingField[] = [];
-  const label = String(word?.word || "");
-  const cefr = String(word?.cefr || "unknown");
-
-  const greekMeanings = (word?.meaning?.greek || []).filter(Boolean);
-  const enMeanings = (word?.meaning?.english || []).filter((m) => Boolean(m) && !hasGreekText(m));
-  if (greekMeanings.length > 0 && enMeanings.length === 0) {
-    missing.push("meaning.english");
-  }
-
-  const checkPair = (
-    elVal: string | undefined,
-    enVal: string | undefined,
-    field: WordEnglishMissingField,
-  ) => {
-    const el = elVal?.trim() || "";
-    const en = enVal?.trim() || "";
-    if (el && hasGreekText(el) && (!en || hasGreekText(en))) {
-      missing.push(field);
-    }
-  };
-
-  checkPair(word?.usage, word?.usageEn, "usageEn");
-  checkPair(word?.memoryHook, word?.memoryHookEn, "memoryHookEn");
-  checkPair(word?.etymology, word?.etymologyEn, "etymologyEn");
-  checkPair(word?.funFact, word?.funFactEn, "funFactEn");
-
-  if (
-    Array.isArray(word?.examples) &&
-    word.examples.some((ex) => {
-      const el = ex?.el?.trim() || "";
-      const en = ex?.en?.trim() || "";
-      return Boolean(el && hasGreekText(el) && (!en || hasGreekText(en)));
-    })
-  ) {
-    missing.push("examples.en");
-  }
-
-  if (
-    Array.isArray(word?.prefixFamily) &&
-    word.prefixFamily.some((pf) => {
-      const el = pf?.meaning?.trim() || "";
-      const en = pf?.meaningEn?.trim() || "";
-      return Boolean(el && hasGreekText(el) && (!en || hasGreekText(en)));
-    })
-  ) {
-    missing.push("prefixFamily.meaningEn");
-  }
-
-  if (word?.family && typeof word.family === "object") {
-    const groups = [
-      ...(Array.isArray(word.family.verbs) ? word.family.verbs : []),
-      ...(Array.isArray(word.family.nouns) ? word.family.nouns : []),
-      ...(Array.isArray(word.family.adjectives) ? word.family.adjectives : []),
-    ];
-    if (
-      groups.some((it) => {
-        const el = it?.meaning?.trim() || "";
-        const en = it?.meaningEn?.trim() || "";
-        return Boolean(el && hasGreekText(el) && (!en || hasGreekText(en)));
-      })
-    ) {
-      missing.push("family.meaningEn");
-    }
-  }
-
-  if (
-    Array.isArray(word?.synonyms) &&
-    word.synonyms.some((s) => hasGreekText(localizeInlineNote(String(s || ""), "en")))
-  ) {
-    missing.push("synonyms");
-  }
-
-  if (
-    Array.isArray(word?.antonyms) &&
-    word.antonyms.some((a) => hasGreekText(localizeInlineNote(String(a || ""), "en")))
-  ) {
-    missing.push("antonyms");
-  }
-
-  return {
-    word: label,
-    cefr,
-    missingFields: missing,
-    hasMissingTranslations: missing.length > 0,
-  };
-}
-
-export function auditVocabEnglishLocalization(
-  words: readonly WordLike[],
-): VocabLocalizationAuditSummary {
-  const missingByField: Record<WordEnglishMissingField, number> = {
-    "meaning.english": 0,
-    usageEn: 0,
-    memoryHookEn: 0,
-    etymologyEn: 0,
-    funFactEn: 0,
-    "examples.en": 0,
-    "prefixFamily.meaningEn": 0,
-    "family.meaningEn": 0,
-    synonyms: 0,
-    antonyms: 0,
-  };
-  const affectedByCefr: Record<string, number> = {};
-  const entries: WordLocalizationAudit[] = [];
-
-  for (const w of words) {
-    const audit = auditWordEnglishLocalization(w);
-    if (audit.hasMissingTranslations) {
-      entries.push(audit);
-      affectedByCefr[audit.cefr] = (affectedByCefr[audit.cefr] || 0) + 1;
-      for (const f of audit.missingFields) {
-        missingByField[f] += 1;
-      }
-    }
-  }
-
-  return {
-    totalWords: words.length,
-    affectedWords: entries.length,
-    missingByField,
-    affectedByCefr,
-    entries,
-  };
-}
-
-export type SentenceEnglishMissingField =
-  | "meaning.en"
-  | "usageEn"
-  | "memoryHookEn"
-  | "examples.en";
-
-export interface SentenceLocalizationAudit {
-  id: string;
-  sentence: string;
-  cefr: string;
-  missingFields: SentenceEnglishMissingField[];
-  hasMissingTranslations: boolean;
-}
-
-export function auditSentenceEnglishLocalization(
-  entries: readonly SentenceMeaningLike[],
-): {
-  total: number;
-  affected: number;
-  missingByField: Record<SentenceEnglishMissingField, number>;
-  items: SentenceLocalizationAudit[];
-} {
-  const missingByField: Record<SentenceEnglishMissingField, number> = {
-    "meaning.en": 0,
-    usageEn: 0,
-    memoryHookEn: 0,
-    "examples.en": 0,
-  };
-  const items: SentenceLocalizationAudit[] = [];
-
-  for (const entry of entries) {
-    const missing: SentenceEnglishMissingField[] = [];
-    const elMeaning = entry?.meaning?.el?.trim() || "";
-    const enMeaning = entry?.meaning?.en?.trim() || "";
-    if (elMeaning && hasGreekText(elMeaning) && (!enMeaning || hasGreekText(enMeaning))) {
-      missing.push("meaning.en");
-    }
-    const elUsage = entry?.usage?.trim() || "";
-    const enUsage = entry?.usageEn?.trim() || "";
-    if (elUsage && hasGreekText(elUsage) && (!enUsage || hasGreekText(enUsage))) {
-      missing.push("usageEn");
-    }
-    const elHook = entry?.memoryHook?.trim() || "";
-    const enHook = entry?.memoryHookEn?.trim() || "";
-    if (elHook && hasGreekText(elHook) && (!enHook || hasGreekText(enHook))) {
-      missing.push("memoryHookEn");
-    }
-    if (
-      Array.isArray(entry?.examples) &&
-      entry.examples.some((ex) => {
-        const el = ex?.el?.trim() || "";
-        const en = ex?.en?.trim() || "";
-        return Boolean(el && hasGreekText(el) && (!en || hasGreekText(en)));
-      })
-    ) {
-      missing.push("examples.en");
-    }
-
-    if (missing.length > 0) {
-      items.push({
-        id: String(entry?.id || ""),
-        sentence: String(entry?.sentence || ""),
-        cefr: String(entry?.cefr || "unknown"),
-        missingFields: missing,
-        hasMissingTranslations: true,
-      });
-      for (const f of missing) missingByField[f] += 1;
-    }
-  }
-
-  return {
-    total: entries.length,
-    affected: items.length,
-    missingByField,
-    items,
-  };
-}
+// Re-export all Central Language Engine resolvers & audit helpers for backward compatibility
+export {
+  hasGreekText,
+  wordPrimaryMeanings,
+  wordSecondaryMeanings,
+  wordUsage,
+  wordMemoryHook,
+  wordEtymology,
+  wordFunFact,
+  wordExampleTranslation,
+  exampleTranslation,
+  wordFamilyMemberMeaning,
+  familyItemMeaning,
+  wordSynonymOrAntonymText,
+  wordTypeLabel,
+  typeLabel,
+  phraseTypeLabel,
+  prefixMeaning,
+  prefixMeaningTable,
+  getUiString,
+  sentencePrimaryMeaning,
+  sentenceSecondaryMeaning,
+  sentenceUsage,
+  sentenceMemoryHook,
+  phraseExampleTranslation,
+  localizeInlineNote,
+  composeWordWithPacks,
+  composePhraseWithPacks,
+  extractWordTranslationsByLang,
+  extractPhraseTranslationsByLang,
+  auditWordEnglishLocalization,
+  auditVocabEnglishLocalization,
+  auditSentenceEnglishLocalization,
+  auditLanguagePackCompleteness,
+  type WordLike,
+  type ExampleLike,
+  type FamilyItemLike,
+  type SentenceMeaningLike,
+  type WordEnglishMissingField,
+  type WordLocalizationAudit,
+  type VocabLocalizationAuditSummary,
+  type SentenceEnglishMissingField,
+  type SentenceLocalizationAudit,
+} from "@/core/language-engine";

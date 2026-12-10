@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FileJson, PenLine } from "lucide-react";
-import { useAppLang } from "@/core/i18n";
+import { phraseTypeLabel, useAppLang } from "@/core/i18n";
+import { composePhraseWithPacks } from "@/core/language-engine";
 import {
   SENTENCE_CEFR_LEVELS,
   type SentenceCefr,
@@ -33,19 +34,21 @@ export function ExpressionAddView({
   const [jsonText, setJsonText] = useState("");
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const [sentence, setSentence] = useState(editingEntry?.sentence ?? "");
+  const composedEditing = editingEntry ? composePhraseWithPacks(editingEntry) : null;
+
+  const [sentence, setSentence] = useState(composedEditing?.sentence ?? "");
   const [type, setType] = useState<ExpressionType>(
-    editingEntry && (EXPRESSION_TYPES as readonly string[]).includes(editingEntry.type)
-      ? (editingEntry.type as ExpressionType)
+    composedEditing && (EXPRESSION_TYPES as readonly string[]).includes(composedEditing.type)
+      ? (composedEditing.type as ExpressionType)
       : "everyday_expression",
   );
-  const [cefr, setCefr] = useState<SentenceCefr>(editingEntry?.cefr ?? "B1");
-  const [meaningEl, setMeaningEl] = useState(editingEntry?.meaning.el ?? "");
-  const [meaningEn, setMeaningEn] = useState(editingEntry?.meaning.en ?? "");
-  const [context, setContext] = useState(editingEntry?.context ?? "");
-  const [usage, setUsage] = useState(editingEntry?.usage ?? "");
-  const [memoryHook, setMemoryHook] = useState(editingEntry?.memoryHook ?? "");
-  const [alternatives, setAlternatives] = useState((editingEntry?.alternatives ?? []).join(", "));
+  const [cefr, setCefr] = useState<SentenceCefr>(composedEditing?.cefr ?? "B1");
+  const [meaningEl, setMeaningEl] = useState(composedEditing?.meaning.el ?? "");
+  const [meaningEn, setMeaningEn] = useState(composedEditing?.meaning.en ?? "");
+  const [context, setContext] = useState(composedEditing?.context ?? "");
+  const [usage, setUsage] = useState(composedEditing?.usage ?? "");
+  const [memoryHook, setMemoryHook] = useState(composedEditing?.memoryHook ?? "");
+  const [alternatives, setAlternatives] = useState((composedEditing?.alternatives ?? []).join(", "));
 
   function parseCsv(val: string): string[] {
     return val
@@ -94,10 +97,18 @@ export function ExpressionAddView({
     if (editingEntry && onSaveEdited) {
       onSaveEdited({
         ...editingEntry,
+        ...(composedEditing?.usageEn ? { usageEn: composedEditing.usageEn } : {}),
+        ...(composedEditing?.memoryHookEn ? { memoryHookEn: composedEditing.memoryHookEn } : {}),
+        ...(composedEditing?.examples?.length ? { examples: composedEditing.examples } : {}),
+        ...(composedEditing?.translations ? { translations: composedEditing.translations } : {}),
         sentence: trimmed,
         type,
         cefr,
-        meaning: { el: meaningEl.trim(), en: meaningEn.trim() },
+        meaning: {
+          ...(composedEditing?.meaning || {}),
+          el: meaningEl.trim(),
+          en: meaningEn.trim(),
+        },
         context: context.trim(),
         usage: usage.trim(),
         memoryHook: memoryHook.trim(),
@@ -266,7 +277,12 @@ export function ExpressionAddView({
                 {EXPRESSION_TYPES.map((tp) => (
                   <option key={tp} value={tp}>
                     {EXPRESSION_TYPE_LABELS[tp].de} (
-                    {isEn ? EXPRESSION_TYPE_LABELS[tp].en : EXPRESSION_TYPE_LABELS[tp].el})
+                    {phraseTypeLabel(
+                      tp,
+                      lang,
+                      isEn ? EXPRESSION_TYPE_LABELS[tp].en : EXPRESSION_TYPE_LABELS[tp].el,
+                    )}
+                    )
                   </option>
                 ))}
               </select>

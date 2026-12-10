@@ -247,12 +247,6 @@ export function isRecognizedWord(word: Word): boolean {
   return !isKnownOrAcquired(word) && word?.familiarity === "recognized";
 }
 
-export function getWordFamiliarity(word: Word): WordFamiliarityLevel {
-  if (isPreviouslyKnown(word) || isAcquired(word)) return "perfect";
-  if (isRecognizedWord(word)) return "recognized";
-  return "unknown";
-}
-
 export function applyWordFamiliarity(
   vocab: Word[],
   wordId: string | number,

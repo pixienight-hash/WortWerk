@@ -18,7 +18,7 @@ import {
 import { VocabScreen } from "@/modules/vocabulary";
 import { FamiliesScreen } from "@/modules/word-families";
 import { LearnScreen } from "@/modules/games-practice";
-import type { PendingTestLaunch } from "@/modules/games-practice/components/LearnScreen";
+import type { PendingPracticeLaunch, PendingTestLaunch } from "@/modules/games-practice/components/LearnScreen";
 import {
   B2CategoriesPanel,
   B2ProgressPanel,
@@ -26,7 +26,7 @@ import {
   filterVocabByPracticeScope,
   useB2Categories,
 } from "@/modules/b2-practice";
-import { HomeScreen, StatsScreen } from "@/modules/statistics";
+import { HomeScreen, LevelWelcomeScreen, StatsScreen } from "@/modules/statistics";
 import type { HomeModuleOption } from "@/modules/statistics/components/HomeScreen";
 import { SentencesModule } from "@/modules/sentences";
 import { ExpressionsModule } from "@/modules/expressions";
@@ -35,15 +35,18 @@ import { AppProvider, useAppRuntime } from "./AppProvider";
 type TopModule = "woerter" | "saetze" | "ausdruecke";
 
 function AppShellContent() {
-  const { lang, setLang, t } = useAppLang();
+  const { lang, setLang, t, availableLanguages } = useAppLang();
   const { vocab, activeVocab, meta, loading, updateVocab, updateMeta } = useAppRuntime();
   const b2Cats = useB2Categories();
 
   const [activeModule, setActiveModule] = useState<TopModule>("woerter");
+  const [enteredLevel, setEnteredLevel] = useState<"b1" | "b2" | null>(null);
   const [tab, setTab] = useState<AppTab>("home");
   const [autoStartDaily, setAutoStartDaily] = useState(false);
   const [pendingTestLaunch, setPendingTestLaunch] = useState<PendingTestLaunch | null>(null);
   const [testOriginHome, setTestOriginHome] = useState(false);
+  const [pendingPracticeLaunch, setPendingPracticeLaunch] = useState<PendingPracticeLaunch | null>(null);
+  const [practiceOriginHome, setPracticeOriginHome] = useState(false);
   const [practiceScope, setPracticeScope] = useState<PracticeScope>("b2");
   const [, setSelectedWeekId] = useState<string | null>(null);
 
@@ -78,12 +81,18 @@ function AppShellContent() {
     return opts;
   }, [b2Cats.categories, b2Cats.store, activeVocab, allActiveB2Vocab, t]);
 
-  // Resolve active level (B1 | B2) & B2 module from saved focus or sensible default
-  const resolvedLevel: "b1" | "b2" = useMemo(() => {
-    const saved = meta?.activeFocus?.scope;
-    if (saved === "b1" || saved === "b2") return saved;
-    return allActiveB2Vocab.length > 0 ? "b2" : "b1";
-  }, [meta?.activeFocus?.scope, allActiveB2Vocab.length]);
+  // Resolve active level (B1 | B2) from the explicit Level Welcome choice
+  const resolvedLevel: "b1" | "b2" = enteredLevel ?? "b2";
+
+  const levelScopedVocab = useMemo(() => {
+    if (!vocab || !enteredLevel) return [];
+    return filterVocabByPracticeScope(vocab, enteredLevel);
+  }, [vocab, enteredLevel]);
+
+  const levelScopedActiveVocab = useMemo(() => {
+    if (!enteredLevel) return [];
+    return enteredLevel === "b1" ? allActiveB1Vocab : allActiveB2Vocab;
+  }, [enteredLevel, allActiveB1Vocab, allActiveB2Vocab]);
 
   const resolvedB2CategoryId: string | null = useMemo(() => {
     if (b2Cats.selectedCategoryId && b2ModuleOptions.some((m) => m.id === b2Cats.selectedCategoryId)) {
@@ -138,7 +147,7 @@ function AppShellContent() {
     );
   }
 
-  const dueCount = activeVocab.filter((w) => isDue(w)).length;
+  const dueCount = levelScopedActiveVocab.filter((w) => isDue(w)).length;
 
   function persistFocus(nextScope: PracticeScope, nextCategoryId: string | null, nextWeekId: string | null) {
     setPracticeScope(nextScope);
@@ -277,42 +286,31 @@ function AppShellContent() {
               gap: 2,
             }}
           >
-            <button
-              type="button"
-              aria-pressed={lang === "el"}
-              onClick={() => setLang("el")}
-              className={`ww-mono ${lang === "el" ? "ww-tray-tab-active" : ""}`}
-              style={{
-                padding: "5px 8px",
-                borderRadius: 8,
-                border: lang === "el" ? undefined : "1px solid transparent",
-                fontSize: 11,
-                fontWeight: 700,
-                background: lang === "el" ? undefined : "transparent",
-                color: lang === "el" ? "#6E242B" : "#6B5F57",
-                transition: "background 150ms ease, color 150ms ease",
-              }}
-            >
-              ΕΛ
-            </button>
-            <button
-              type="button"
-              aria-pressed={lang === "en"}
-              onClick={() => setLang("en")}
-              className={`ww-mono ${lang === "en" ? "ww-tray-tab-active" : ""}`}
-              style={{
-                padding: "5px 8px",
-                borderRadius: 8,
-                border: lang === "en" ? undefined : "1px solid transparent",
-                fontSize: 11,
-                fontWeight: 700,
-                background: lang === "en" ? undefined : "transparent",
-                color: lang === "en" ? "#6E242B" : "#6B5F57",
-                transition: "background 150ms ease, color 150ms ease",
-              }}
-            >
-              EN
-            </button>
+            {availableLanguages.map((desc) => {
+              const active = lang === desc.code;
+              return (
+                <button
+                  key={desc.code}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setLang(desc.code)}
+                  title={desc.nativeName}
+                  className={`ww-mono ${active ? "ww-tray-tab-active" : ""}`}
+                  style={{
+                    padding: "5px 8px",
+                    borderRadius: 8,
+                    border: active ? undefined : "1px solid transparent",
+                    fontSize: 11,
+                    fontWeight: 700,
+                    background: active ? undefined : "transparent",
+                    color: active ? "#6E242B" : "#6B5F57",
+                    transition: "background 150ms ease, color 150ms ease",
+                  }}
+                >
+                  {desc.shortLabel}
+                </button>
+              );
+            })}
           </div>
         </div>
       </header>
@@ -321,12 +319,56 @@ function AppShellContent() {
         <SentencesModule />
       ) : activeModule === "ausdruecke" ? (
         <ExpressionsModule />
+      ) : enteredLevel === null ? (
+        <LevelWelcomeScreen
+          b1Vocab={allActiveB1Vocab}
+          b2Vocab={allActiveB2Vocab}
+          b2ModuleCount={b2ModuleOptions.filter((m) => m.id !== null).length}
+          meta={meta}
+          onSelectLevel={(lvl) => {
+            setEnteredLevel(lvl);
+            setPracticeScope(lvl);
+            setSelectedWeekId(null);
+            setTab("home");
+            if (lvl === "b1") {
+              b2Cats.setSelectedCategoryId(null);
+              updateMeta({
+                ...meta!,
+                activeFocus: { scope: "b1", categoryId: null, weekId: null },
+              });
+            } else {
+              const hasRealModules = b2ModuleOptions.some((m) => m.id !== null);
+              const existingB2Cat =
+                b2Cats.selectedCategoryId &&
+                b2ModuleOptions.some((m) => m.id === b2Cats.selectedCategoryId)
+                  ? b2Cats.selectedCategoryId
+                  : meta?.activeFocus?.scope === "b2" &&
+                      meta.activeFocus.categoryId &&
+                      b2ModuleOptions.some((m) => m.id === meta.activeFocus?.categoryId)
+                    ? meta.activeFocus.categoryId
+                    : meta?.activeFocus?.scope === "b2" &&
+                        meta.activeFocus.categoryId === null &&
+                        hasRealModules
+                      ? null
+                      : undefined;
+              const defaultCat = b2ModuleOptions.find((m) => m.id !== null)?.id;
+              const targetCat = existingB2Cat !== undefined ? existingB2Cat : defaultCat;
+              if (targetCat !== undefined) {
+                b2Cats.setSelectedCategoryId(targetCat);
+                updateMeta({
+                  ...meta!,
+                  activeFocus: { scope: "b2", categoryId: targetCat, weekId: null },
+                });
+              }
+            }
+          }}
+        />
       ) : (
         <>
           <div style={{ flex: 1, overflowY: "auto", paddingBottom: 6 }}>
             {tab === "home" && (
               <HomeScreen
-                vocab={activeVocab}
+                vocab={levelScopedActiveVocab}
                 meta={meta}
                 goTo={setTab}
                 selectedLevel={resolvedLevel}
@@ -336,8 +378,16 @@ function AppShellContent() {
                 b1Vocab={allActiveB1Vocab}
                 b2Vocab={allActiveB2Vocab}
                 onSelectLevel={(lvl) => {
-                  const defaultCat = lvl === "b2" ? (b2ModuleOptions[0]?.id ?? null) : null;
+                  const defaultCat =
+                    lvl === "b2"
+                      ? (b2ModuleOptions.find((m) => m.id !== null)?.id ?? null)
+                      : null;
+                  setEnteredLevel(lvl);
                   persistFocus(lvl, defaultCat, null);
+                }}
+                onSwitchLevel={() => {
+                  setEnteredLevel(null);
+                  setTab("home");
                 }}
                 onSelectB2Module={(catId) => {
                   persistFocus("b2", catId, null);
@@ -348,6 +398,7 @@ function AppShellContent() {
                 onStartTest={(words, label, count) => {
                   setPracticeScope(resolvedLevel);
                   b2Cats.setSelectedCategoryId(resolvedLevel === "b2" ? resolvedB2CategoryId : null);
+                  setPracticeOriginHome(false);
                   setTestOriginHome(true);
                   setPendingTestLaunch({
                     words,
@@ -357,8 +408,23 @@ function AppShellContent() {
                   });
                   setTab("learn");
                 }}
+                onStartPractice={(words, label) => {
+                  if (!words.length) return;
+                  setPracticeScope(resolvedLevel);
+                  b2Cats.setSelectedCategoryId(resolvedLevel === "b2" ? resolvedB2CategoryId : null);
+                  setTestOriginHome(false);
+                  setPracticeOriginHome(true);
+                  setPendingPracticeLaunch({
+                    words,
+                    label,
+                    mode: "mix",
+                    nonce: Date.now(),
+                  });
+                  setTab("learn");
+                }}
                 onOpenLearn={() => {
                   setTestOriginHome(false);
+                  setPracticeOriginHome(false);
                   setPracticeScope(resolvedLevel);
                   b2Cats.setSelectedCategoryId(resolvedLevel === "b2" ? resolvedB2CategoryId : null);
                   setTab("learn");
@@ -370,20 +436,20 @@ function AppShellContent() {
             )}
             {tab === "vocab" && (
               <VocabScreen
-                vocab={vocab}
+                vocab={levelScopedVocab}
                 updateVocab={updateVocab}
                 onStartToday={(scope) => {
-                  setPracticeScope(scope || "all");
+                  setPracticeScope(scope || resolvedLevel);
                   setSelectedWeekId(null);
                   setAutoStartDaily(true);
                   setTab("learn");
                 }}
               />
             )}
-            {tab === "families" && <FamiliesScreen vocab={vocab} />}
+            {tab === "families" && <FamiliesScreen vocab={levelScopedVocab} />}
             {tab === "learn" && (
               <LearnScreen
-                vocab={activeVocab}
+                vocab={levelScopedActiveVocab}
                 updateVocab={updateVocab}
                 meta={meta}
                 updateMeta={updateMeta}
@@ -394,6 +460,14 @@ function AppShellContent() {
                 onTestSessionComplete={() => {
                   if (testOriginHome) {
                     setTestOriginHome(false);
+                    setTab("home");
+                  }
+                }}
+                pendingPracticeLaunch={pendingPracticeLaunch}
+                onPracticeLaunchConsumed={() => setPendingPracticeLaunch(null)}
+                onPracticeSessionComplete={() => {
+                  if (practiceOriginHome) {
+                    setPracticeOriginHome(false);
                     setTab("home");
                   }
                 }}
@@ -436,11 +510,11 @@ function AppShellContent() {
             )}
             {tab === "stats" && (
               <StatsScreen
-                vocab={activeVocab}
+                vocab={levelScopedActiveVocab}
                 meta={meta}
-                allVocab={vocab}
-                b2VocabOverride={scopedB2Vocab}
-                b2CategoryLabel={activeB2Category?.name || null}
+                allVocab={levelScopedVocab}
+                b2VocabOverride={enteredLevel === "b2" ? scopedB2Vocab : []}
+                b2CategoryLabel={enteredLevel === "b2" ? (activeB2Category?.name || null) : null}
                 onOpenB2Practice={() => {
                   setPracticeScope("b2");
                   setAutoStartDaily(false);

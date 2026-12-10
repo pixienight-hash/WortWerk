@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import WortwerkApp from "@/components/WortwerkApp";
-import { AppContext, DEFAULT_META, STORAGE_KEYS, storeGet, storeSet, type AppContextValue, type Word } from "@/core";
+import { AppContext, DEFAULT_META, STORAGE_KEYS, storeGet, storeSet, wordEtymology, wordMemoryHook, wordUsage, type AppContextValue, type Word } from "@/core";
 import { IntensiveSession, LearnScreen, VocabSession } from "@/modules/games-practice";
 import { makeEvidence, normalizeEntry, wordHistorySummary } from "@/lib/wortwerk-data";
 
@@ -164,10 +164,11 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
   it("3. persists B2 JSON imports, categories, multi-game right/wrong answers, repetition history and learning state across full app reload", async () => {
     const firstRender = render(<WortwerkApp />);
 
-    // Wait for initial load
+    // Wait for initial load and enter B2 on LevelWelcomeScreen
     await waitFor(() => {
-      expect(screen.getByRole("navigation", { name: "Ενότητες WortWerk" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Είσοδος στο B2/ })).toBeInTheDocument();
     });
+    fireEvent.click(screen.getByRole("button", { name: /Είσοδος στο B2/ }));
 
     // Navigate to Lernen -> B2 -> expand B2 Categories & JSON Import drawer
     const mainNav = screen.getByRole("navigation", { name: "Κύρια πλοήγηση" });
@@ -244,8 +245,8 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
     const importedW2 = storedAfterImport.find((w) => w.word === "die Auswirkung");
     expect(importedW1).toBeTruthy();
     expect(importedW2).toBeTruthy();
-    expect(importedW1?.usage).toContain("περιβάλλον");
-    expect(importedW1?.memoryHook).toContain("nach + halten");
+    expect(wordUsage(importedW1, "el")).toContain("περιβάλλον");
+    expect(wordMemoryHook(importedW1, "el")).toContain("nach + halten");
 
     const storedCatsAfterImport = JSON.parse(
       window.localStorage.getItem(STORAGE_KEYS.B2_CATEGORIES) || "{}",
@@ -330,8 +331,9 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
     render(<WortwerkApp />);
 
     await waitFor(() => {
-      expect(screen.getByRole("navigation", { name: "Ενότητες WortWerk" })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Είσοδος στο B2/ })).toBeInTheDocument();
     });
+    fireEvent.click(screen.getByRole("button", { name: /Είσοδος στο B2/ }));
 
     const reloadedMainNav = screen.getByRole("navigation", { name: "Κύρια πλοήγηση" });
     fireEvent.click(within(reloadedMainNav).getByRole("button", { name: /Lernen/ }));
@@ -357,9 +359,9 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
     const w2After = vocabAfterReload.find((w) => w.word === "die Auswirkung")!;
     expect(String(w1After.id)).toBe(String(w1Before.id));
     expect(String(w2After.id)).toBe(String(w2Before.id));
-    expect(w1After.usage).toBe(w1Before.usage);
-    expect(w1After.memoryHook).toBe(w1Before.memoryHook);
-    expect(w1After.etymology).toBe(w1Before.etymology);
+    expect(wordUsage(w1After, "el")).toBe(wordUsage(w1Before, "el"));
+    expect(wordMemoryHook(w1After, "el")).toBe(wordMemoryHook(w1Before, "el"));
+    expect(wordEtymology(w1After, "el")).toContain("δασοκομία");
     expect(w1After.examples).toEqual(w1Before.examples);
 
     const h1 = wordHistorySummary(w1After);

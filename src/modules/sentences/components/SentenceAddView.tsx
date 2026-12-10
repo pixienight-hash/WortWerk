@@ -12,7 +12,8 @@ import {
   type SentenceCefr,
   type SentenceImportReviewRow,
 } from "../services/sentence-engine";
-import { useAppLang, sentencePrimaryMeaning } from "@/core/i18n";
+import { useAppLang, phraseTypeLabel, sentencePrimaryMeaning } from "@/core/i18n";
+import { composePhraseWithPacks } from "@/core/language-engine";
 
 const SAMPLE_JSON = JSON.stringify(
   [
@@ -72,22 +73,29 @@ export default function SentenceAddView({
   const [reviewRows, setReviewRows] = useState<SentenceImportReviewRow[] | null>(null);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
+  const composedEditing = editingEntry ? composePhraseWithPacks(editingEntry) : null;
+
   // Manual form state (also used for editing an existing sentence)
-  const [sentence, setSentence] = useState(editingEntry?.sentence ?? "");
-  const [type, setType] = useState<SentenceType>(editingEntry?.type ?? "sentence");
-  const [cefr, setCefr] = useState<SentenceCefr>(editingEntry?.cefr ?? "B1");
-  const [meaningEl, setMeaningEl] = useState(editingEntry?.meaning.el ?? "");
-  const [meaningEn, setMeaningEn] = useState(editingEntry?.meaning.en ?? "");
-  const [context, setContext] = useState(editingEntry?.context ?? "");
-  const [usage, setUsage] = useState(editingEntry?.usage ?? "");
-  const [grammar, setGrammar] = useState(editingEntry?.grammar ?? "");
-  const [structure, setStructure] = useState(editingEntry?.structure ?? "");
-  const [alternatives, setAlternatives] = useState((editingEntry?.alternatives ?? []).join(", "));
-  const [synonyms, setSynonyms] = useState((editingEntry?.synonyms ?? []).join(", "));
-  const [memoryHook, setMemoryHook] = useState(editingEntry?.memoryHook ?? "");
-  const [tags, setTags] = useState((editingEntry?.tags ?? []).join(", "));
+  const [sentence, setSentence] = useState(composedEditing?.sentence ?? "");
+  const [type, setType] = useState<SentenceType>(composedEditing?.type ?? "sentence");
+  const [cefr, setCefr] = useState<SentenceCefr>(composedEditing?.cefr ?? "B1");
+  const [meaningEl, setMeaningEl] = useState(composedEditing?.meaning.el ?? "");
+  const [meaningEn, setMeaningEn] = useState(composedEditing?.meaning.en ?? "");
+  const [context, setContext] = useState(composedEditing?.context ?? "");
+  const [usage, setUsage] = useState(composedEditing?.usage ?? "");
+  const [grammar, setGrammar] = useState(composedEditing?.grammar ?? "");
+  const [structure, setStructure] = useState(composedEditing?.structure ?? "");
+  const [alternatives, setAlternatives] = useState((composedEditing?.alternatives ?? []).join(", "));
+  const [synonyms, setSynonyms] = useState((composedEditing?.synonyms ?? []).join(", "));
+  const [memoryHook, setMemoryHook] = useState(composedEditing?.memoryHook ?? "");
+  const [tags, setTags] = useState((composedEditing?.tags ?? []).join(", "));
   const [examplesText, setExamplesText] = useState(
-    (editingEntry?.examples ?? []).map((ex) => (ex.el ? `${ex.de} | ${ex.el}` : ex.de)).join("\n"),
+    (composedEditing?.examples ?? [])
+      .map((ex) => {
+        const tr = lang === "en" ? ex.en || ex.el : ex[lang] || ex.el || ex.en;
+        return tr ? `${ex.de} | ${tr}` : ex.de;
+      })
+      .join("\n"),
   );
   const [formDuplicateWarning, setFormDuplicateWarning] = useState<SentenceEntry | null>(null);
 
@@ -98,14 +106,24 @@ export default function SentenceAddView({
       .filter(Boolean);
   }
 
-  function parseExamplesLines(val: string): Array<{ de: string; el?: string }> {
+  function parseExamplesLines(val: string): SentenceEntry["examples"] {
     return val
       .split("\n")
       .map((line) => line.trim())
       .filter(Boolean)
-      .map((line) => {
-        const [de, el] = line.split("|").map((p) => p.trim());
-        return el ? { de: de || "", el } : { de: de || "" };
+      .map((line, idx) => {
+        const [de, trans] = line.split("|").map((p) => p.trim());
+        const prev = composedEditing?.examples?.[idx];
+        const base: SentenceEntry["examples"][number] = {
+          ...(prev || {}),
+          de: de || "",
+        };
+        if (trans) {
+          if (lang === "en") base.en = trans;
+          else if (lang === "el") base.el = trans;
+          else base[lang] = trans;
+        }
+        return base;
       })
       .filter((x) => x.de.length > 0);
   }
@@ -197,10 +215,17 @@ export default function SentenceAddView({
     if (editingEntry && onSaveEdited) {
       const updated: SentenceEntry = {
         ...editingEntry,
+        ...(composedEditing?.usageEn ? { usageEn: composedEditing.usageEn } : {}),
+        ...(composedEditing?.memoryHookEn ? { memoryHookEn: composedEditing.memoryHookEn } : {}),
+        ...(composedEditing?.translations ? { translations: composedEditing.translations } : {}),
         sentence: trimmed,
         type,
         cefr,
-        meaning: { el: meaningEl.trim(), en: meaningEn.trim() },
+        meaning: {
+          ...(composedEditing?.meaning || {}),
+          el: meaningEl.trim(),
+          en: meaningEn.trim(),
+        },
         context: context.trim(),
         usage: usage.trim(),
         grammar: grammar.trim(),
@@ -565,7 +590,12 @@ export default function SentenceAddView({
                 ).map((tp) => (
                   <option key={tp} value={tp}>
                     {SENTENCE_TYPE_LABELS[tp].de} (
-                    {isEn ? SENTENCE_TYPE_LABELS[tp].en : SENTENCE_TYPE_LABELS[tp].el})
+                    {phraseTypeLabel(
+                      tp,
+                      lang,
+                      isEn ? SENTENCE_TYPE_LABELS[tp].en : SENTENCE_TYPE_LABELS[tp].el,
+                    )}
+                    )
                   </option>
                 ))}
               </select>

@@ -1,7 +1,9 @@
 import { ALL_PRACTICE_GAMES, DAY, type PracticeGame, type PracticeScope, type Word } from "@/core/types";
-import { list, localDay } from "@/core/utils";
+import { localDay } from "@/core/utils";
+import { wordPrimaryMeanings } from "@/core/language-engine";
 import {
   computeOverallVocabProgress,
+  hasWorkedOnWord,
   isAcquired,
   isActiveRecallSuccess,
   isKnownOrAcquired,
@@ -12,6 +14,7 @@ import {
   MASTERY_MIN_DAYS,
   MASTERY_MIN_SUCCESSES,
   mastery,
+  masteryScheduleState,
   wordAcquisitionStatus,
   type WordAcquisitionState,
 } from "@/modules/mastery-engine";
@@ -45,6 +48,10 @@ export type B2PosMetric = {
   type: string;
   total: number;
   mastered: number;
+  known: number;
+  recognized: number;
+  covered: number;
+  unknown: number;
   assimilated: number;
   started: number;
   remaining: number;
@@ -88,6 +95,9 @@ export type B2ProgressSummary = {
   acquired: number;
   recognized: number;
   covered: number;
+  tierMaster: number;
+  tierRecognizable: number;
+  tierUnknown: number;
   overallProgressPct: number;
   due: number;
   started: number;
@@ -147,7 +157,15 @@ export function b2ProgressSummary(
 
   const posMap = new Map<
     string,
-    { total: number; mastered: number; assimilated: number; started: number; weightedCovered: number }
+    {
+      total: number;
+      mastered: number;
+      known: number;
+      recognized: number;
+      assimilated: number;
+      started: number;
+      weightedCovered: number;
+    }
   >();
 
   const daily7d: (B2DailyEvidencePoint & { _ids: Set<string> })[] = [];
@@ -213,7 +231,12 @@ export function b2ProgressSummary(
       stages[level] = (stages[level] || 0) + 1;
     }
 
-    const isWordDue = !excludedFromStudy && (!w?.learning?.nextReview || w.learning.nextReview <= nowTs);
+    const isWordDue =
+      !isKnownOrAcquired(w) &&
+      hasWorkedOnWord(w) &&
+      (masteryScheduleState(w, nowTs).inWindow ||
+        !w?.learning?.nextReview ||
+        w.learning.nextReview <= nowTs);
     const isWordStarted = !excludedFromStudy && !recognizedOnly && level !== "New";
     const isWordAssimilated = !excludedFromStudy && (m.mastered || level === "Consolidating");
     if (isWordDue) due++;
@@ -259,12 +282,16 @@ export function b2ProgressSummary(
     const posBucket = posMap.get(posKey) || {
       total: 0,
       mastered: 0,
+      known: 0,
+      recognized: 0,
       assimilated: 0,
       started: 0,
       weightedCovered: 0,
     };
     posBucket.total += 1;
     if (isWordMastered) posBucket.mastered += 1;
+    else if (prevKnown || acqOnly) posBucket.known += 1;
+    else if (recognizedOnly) posBucket.recognized += 1;
     if (isWordAssimilated) posBucket.assimilated += 1;
     if (isWordStarted) posBucket.started += 1;
     if (isWordMastered || excludedFromStudy) posBucket.weightedCovered += 1;
@@ -324,7 +351,7 @@ export function b2ProgressSummary(
       word: w,
       id: String(w.id || w.word),
       label: String(w.word || ""),
-      greek: list(w.meaning?.greek).filter(Boolean).slice(0, 2).join(", "),
+      greek: wordPrimaryMeanings(w, "el").filter(Boolean).slice(0, 2).join(", "),
       type: posKey,
       level,
       acquisitionState,
@@ -357,10 +384,16 @@ export function b2ProgressSummary(
     .filter((k) => posMap.has(k))
     .map((type) => {
       const b = posMap.get(type)!;
+      const covered = b.mastered + b.known;
+      const unknown = Math.max(0, b.total - covered - b.recognized);
       return {
         type,
         total: b.total,
         mastered: b.mastered,
+        known: b.known,
+        recognized: b.recognized,
+        covered,
+        unknown,
         assimilated: b.assimilated,
         started: b.started,
         remaining: Math.max(0, b.total - b.started),
@@ -386,6 +419,9 @@ export function b2ProgressSummary(
     acquired,
     recognized,
     covered: overall.covered,
+    tierMaster: overall.covered,
+    tierRecognizable: overall.recognized,
+    tierUnknown: Math.max(0, b2Words.length - overall.covered - overall.recognized),
     overallProgressPct: overall.pct,
     due,
     started,

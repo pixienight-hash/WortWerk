@@ -7,15 +7,22 @@ import React, {
   useRef,
   useState,
 } from "react";
-import VOCAB_SEED_RAW from "@/data/vocab-seed.json";
+import VOCAB_CORE_RAW from "@/data/core/vocab-core.json";
 import {
   AppContext,
   DEFAULT_META,
   STORAGE_KEYS,
   WordInspectorContext,
+  batchUpsertVocabTranslationsInOverlay,
+  composeWordWithPacks,
   dateStr,
+  ensureLanguagePackLoaded,
+  extractWordTranslationsByLang,
+  getLoadedLanguagePack,
   installWindowStorageFallback,
+  normalizeLangCode,
   now,
+  preloadAllBuiltinPacks,
   storeGet,
   storeSet,
   wordKey,
@@ -23,14 +30,18 @@ import {
   type ProgressMeta,
   type Word,
   type WordInspectorContextValue,
+  type WordTranslationPayload,
 } from "@/core";
 import {
   WordDetailSheet,
   activateQueued,
   hydrateVocabCollection,
   mergeIncoming,
+  migrateStoredVocabToMultilingual,
+  normalizeEntry,
   parseImport,
   reconcileImportMeta,
+  stripWordTranslations,
 } from "@/modules/vocabulary";
 import { applyFreshProgressReset, toggleWordAcquired } from "@/modules/mastery-engine";
 import { B2CategoriesProvider } from "@/modules/b2-practice";
@@ -40,7 +51,32 @@ import { fullBackup, restoreState } from "@/modules/statistics";
 // Ensure fallback window.storage is always installed in browser environments
 installWindowStorageFallback();
 
-const VOCAB_SEED = VOCAB_SEED_RAW as Word[];
+const VOCAB_CORE = VOCAB_CORE_RAW as Word[];
+const MULTILINGUAL_MIGRATED_KEY = "wortwerk-multilingual-migrated-v1";
+
+function wordHasInlineTranslations(w: Word): boolean {
+  if (!w || typeof w !== "object") return false;
+  if (
+    w.usage ||
+    w.usageEn ||
+    w.memoryHook ||
+    w.memoryHookEn ||
+    w.etymology ||
+    w.etymologyEn ||
+    w.funFact ||
+    w.funFactEn ||
+    w.translations
+  ) {
+    return true;
+  }
+  if (w.meaning && ((Array.isArray(w.meaning.greek) && w.meaning.greek.length > 0) || (Array.isArray(w.meaning.english) && w.meaning.english.length > 0))) {
+    return true;
+  }
+  if (Array.isArray(w.examples) && w.examples.some((ex: Record<string, unknown>) => Boolean(ex?.el || ex?.en))) {
+    return true;
+  }
+  return false;
+}
 
 export interface AppRuntimeState {
   vocab: Word[] | null;
@@ -79,6 +115,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     (async () => {
+      // Lazy-load active language pack first
+      let activeLang = "el";
+      if (typeof window !== "undefined") {
+        try {
+          activeLang = normalizeLangCode(window.localStorage.getItem(STORAGE_KEYS.APP_LANG)) || "el";
+        } catch {
+          activeLang = "el";
+        }
+      }
+      await ensureLanguagePackLoaded(activeLang);
+
       let loadedMeta: ProgressMeta | null = null;
       try {
         const m = await storeGet(STORAGE_KEYS.PROGRESS_META);
@@ -101,10 +148,36 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         rawStored = null;
       }
 
-      const hydrated = hydrateVocabCollection(rawStored, VOCAB_SEED, loadedMeta?.deletedKeys || []);
+      const hydrated = hydrateVocabCollection(rawStored, VOCAB_CORE, loadedMeta?.deletedKeys || []);
       let loadedVocab = hydrated.vocab;
       loadedMeta = loadedMeta || { ...DEFAULT_META };
-      if (hydrated.shouldPersist) {
+      let shouldWriteVocab = hydrated.shouldPersist;
+
+      const migratedFlag = await storeGet(MULTILINGUAL_MIGRATED_KEY);
+      if (rawStored === null) {
+        loadedVocab = loadedVocab.map(stripWordTranslations);
+        if (!migratedFlag) {
+          await storeSet(MULTILINGUAL_MIGRATED_KEY, "1");
+        }
+      } else if (!migratedFlag || loadedVocab.some(wordHasInlineTranslations)) {
+        // One-time safe, idempotent migration: move custom/legacy translations into Language Engine overlays
+        // without touching any user progress, mastery evidence, or B2 category IDs.
+        await preloadAllBuiltinPacks();
+        const mig = migrateStoredVocabToMultilingual(loadedVocab, VOCAB_CORE, {
+          el: getLoadedLanguagePack("el"),
+          en: getLoadedLanguagePack("en"),
+        });
+        if (Object.keys(mig.overlayUpdates).length > 0) {
+          batchUpsertVocabTranslationsInOverlay(mig.overlayUpdates);
+        }
+        if (mig.changed) {
+          loadedVocab = mig.vocab;
+          shouldWriteVocab = true;
+        }
+        await storeSet(MULTILINGUAL_MIGRATED_KEY, "1");
+      }
+
+      if (shouldWriteVocab) {
         await storeSet(STORAGE_KEYS.VOCAB_LIST, JSON.stringify(loadedVocab));
       }
 
@@ -176,12 +249,67 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [updateVocab, updateMeta],
   );
 
+  const extractAndStripImportedVocab = useCallback((words: Word[]): Word[] => {
+    const overlayUpdates: Record<string, Record<string, WordTranslationPayload>> = {};
+    const stripped = words.map((w) => {
+      const id = w?.id != null ? String(w.id) : "";
+      if (id) {
+        const extracted = extractWordTranslationsByLang(w);
+        for (const [langCode, payload] of Object.entries(extracted)) {
+          const packEntry = getLoadedLanguagePack(langCode)?.vocab?.[id];
+          // Store overlay when pack isn't loaded yet or entry isn't identically covered by built-in pack
+          if (!packEntry || JSON.stringify(payload) !== JSON.stringify(packEntry)) {
+            overlayUpdates[langCode] = overlayUpdates[langCode] || {};
+            overlayUpdates[langCode]![id] = payload;
+          }
+        }
+      }
+      return stripWordTranslations(w);
+    });
+    if (Object.keys(overlayUpdates).length > 0) {
+      batchUpsertVocabTranslationsInOverlay(overlayUpdates);
+    }
+    return stripped;
+  }, []);
+
   const importWords = useCallback(
     (incoming: Word[], decisions?: unknown[]) => {
       const res = mergeIncoming(vocabRef.current || [], incoming, decisions);
+      // Extract translations for newly added/merged records (e.g., B2 module JSON or manual word)
+      const normalizedIncoming = incoming.map((raw) => {
+        try {
+          return normalizeEntry(raw);
+        } catch {
+          return raw;
+        }
+      });
+      const overlayUpdates: Record<string, Record<string, WordTranslationPayload>> = {};
+      normalizedIncoming.forEach((inc) => {
+        const extracted = extractWordTranslationsByLang(inc);
+        if (!Object.keys(extracted).length) return;
+        const matched = res.next.find(
+          (w) =>
+            (inc.id && String(w.id) === String(inc.id)) ||
+            (Array.isArray(w.aliasIds) && inc.id && w.aliasIds.map(String).includes(String(inc.id))) ||
+            w.word === inc.word,
+        );
+        const targetId = matched?.id ? String(matched.id) : inc?.id ? String(inc.id) : "";
+        if (!targetId) return;
+        for (const [langCode, payload] of Object.entries(extracted)) {
+          const packEntry = getLoadedLanguagePack(langCode)?.vocab?.[targetId];
+          if (!packEntry || JSON.stringify(payload) !== JSON.stringify(packEntry)) {
+            overlayUpdates[langCode] = overlayUpdates[langCode] || {};
+            overlayUpdates[langCode]![targetId] = payload;
+          }
+        }
+      });
+      if (Object.keys(overlayUpdates).length > 0) {
+        batchUpsertVocabTranslationsInOverlay(overlayUpdates);
+      }
+
       const reconciled = reconcileImportMeta(
         metaRef.current || DEFAULT_META,
-        res.next,
+        res.next.map(stripWordTranslations),
         incoming,
         dateStr(now()),
       );
@@ -189,7 +317,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       vocabRef.current = reconciled.vocab;
       setVocab(reconciled.vocab);
       persistVocab(reconciled.vocab);
-      return res;
+      return { ...res, next: reconciled.vocab };
     },
     [persistVocab, updateMeta],
   );
@@ -218,7 +346,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         parsed,
         decisions,
       );
-      updateVocab(restored.vocab);
+      const cleanVocab = extractAndStripImportedVocab(restored.vocab);
+      updateVocab(cleanVocab);
       updateMeta(restored.meta);
       backupExtrasRef.current = restored.extras;
       stateExtrasRef.current = restored.stateExtras;
@@ -226,9 +355,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         STORAGE_KEYS.BACKUP_EXTRAS,
         JSON.stringify({ extras: restored.extras, stateExtras: restored.stateExtras }),
       );
-      return restored;
+      return { ...restored, vocab: cleanVocab };
     },
-    [updateVocab, updateMeta],
+    [extractAndStripImportedVocab, updateVocab, updateMeta],
   );
 
   // Daily activation of queued words
@@ -260,7 +389,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       queuedCount,
       getBackup: () =>
         fullBackup(
-          vocabRef.current || [],
+          (vocabRef.current || []).map((w) => composeWordWithPacks(w)),
           metaRef.current || DEFAULT_META,
           backupExtrasRef.current,
           stateExtrasRef.current,

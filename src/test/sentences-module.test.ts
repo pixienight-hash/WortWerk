@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import SENTENCES_SEED from "@/data/sentences.json";
+import { SENTENCES_SEED } from "@/test/helpers/composed-seed";
 import {
   SENTENCE_TYPES,
   SENTENCE_DAY_MS,

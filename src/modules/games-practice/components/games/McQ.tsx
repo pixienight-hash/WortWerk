@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  exampleTranslation,
   typeLabel,
   useAppLang,
+  wordExampleTranslation,
   wordMemoryHook,
   wordPrimaryMeanings,
 } from "@/core/i18n";
@@ -209,7 +209,9 @@ export function McQ({ item, allWords, onAnswer, onRecord, onNext }: McQProps) {
           {firstExample?.de && (
             <div style={{ fontSize: 12.5, color: "#5C5149", marginTop: 5 }}>
               „{firstExample.de}“{" "}
-              {exampleTranslation(firstExample, lang) ? `— ${exampleTranslation(firstExample, lang)}` : ""}
+              {wordExampleTranslation(w, 0, firstExample, lang)
+                ? `— ${wordExampleTranslation(w, 0, firstExample, lang)}`
+                : ""}
             </div>
           )}
           {!isCorrect && hook && (

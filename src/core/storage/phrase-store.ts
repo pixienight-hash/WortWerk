@@ -1,5 +1,10 @@
 // Shared phrase/sentence/expression data models, partition constants, and non-destructive localStorage adapter.
 // Preserves 100% compatibility with existing `wortwerk-sentences-list` and `wortwerk-sentences-meta` keys.
+import {
+  extractPhraseTranslationsByLang,
+  type LanguagePackV1,
+  type PhraseTranslationPayload,
+} from "@/core/language-engine";
 
 export type SentenceType =
   | "everyday_expression"
@@ -41,11 +46,13 @@ export interface SentenceExample {
   de: string;
   el?: string | undefined;
   en?: string | undefined;
+  [lang: string]: string | undefined;
 }
 
 export interface SentenceMeaning {
   el: string;
   en: string;
+  [lang: string]: string | undefined;
 }
 
 export interface SentenceEvidence {
@@ -85,6 +92,12 @@ export interface SentenceEntry {
   memoryHook: string;
   memoryHookEn?: string | undefined;
   tags: string[];
+  translations?: Record<string, {
+    meaning?: string | undefined;
+    usage?: string | undefined;
+    memoryHook?: string | undefined;
+    exampleTranslations?: Record<string, string> | undefined;
+  }> | undefined;
   learning: SentenceLearning;
   evidence: SentenceEvidence[];
   dateAdded: string;
@@ -188,7 +201,7 @@ export interface SentencePracticeQuestion {
   key: string;
   mode: Exclude<SentenceExerciseMode, "flashcard">;
   entry: SentenceEntry;
-  promptLanguage?: "el" | "en" | undefined;
+  promptLanguage?: string | undefined;
   options?: SentenceQuestionOption[] | undefined;
   clozeTokens?: Array<{ text: string; blankIndex: number | null }> | undefined;
   blanks?: SentenceClozeBlank[] | undefined;
@@ -201,6 +214,7 @@ export interface SentencePracticeQuestion {
 
 export const SENTENCES_STORAGE_KEY = "wortwerk-sentences-list";
 export const SENTENCES_META_KEY = "wortwerk-sentences-meta";
+export const PHRASES_MULTILINGUAL_MIGRATED_KEY = "wortwerk-phrases-migrated-v1";
 export const SENTENCE_DAY_MS = 24 * 60 * 60 * 1000;
 
 export const SENTENCE_TYPES: readonly SentenceType[] = [
@@ -406,3 +420,99 @@ export function speakGerman(text: string): void {
     // Ignore speech synthesis errors in unsupported environments
   }
 }
+
+export function phraseHasInlineTranslations(entry: SentenceEntry): boolean {
+  if (!entry || typeof entry !== "object") return false;
+  if (entry.meaning?.el || entry.meaning?.en) return true;
+  if (entry.usage || entry.usageEn || entry.memoryHook || entry.memoryHookEn) return true;
+  if (entry.translations && Object.keys(entry.translations).length > 0) return true;
+  if (
+    Array.isArray(entry.examples) &&
+    entry.examples.some((ex) => Boolean(ex && (ex.el || ex.en)))
+  ) {
+    return true;
+  }
+  return false;
+}
+
+export function stripPhraseTranslations(entry: SentenceEntry): SentenceEntry {
+  if (!entry || typeof entry !== "object") return entry;
+  const {
+    usageEn: _uEn,
+    memoryHookEn: _mEn,
+    translations: _tr,
+    ...rest
+  } = entry;
+  return {
+    ...rest,
+    meaning: { el: "", en: "" },
+    usage: "",
+    memoryHook: "",
+    examples: Array.isArray(entry.examples)
+      ? entry.examples.map((ex) => ({ de: ex.de }))
+      : [],
+  };
+}
+
+function diffPhrasePayloadAgainstPack(
+  incoming: PhraseTranslationPayload,
+  packEntry: PhraseTranslationPayload | undefined,
+): PhraseTranslationPayload | null {
+  if (!packEntry) return incoming;
+  const diff: PhraseTranslationPayload = {};
+  if (incoming.meaning && incoming.meaning !== (packEntry.meaning || "")) {
+    diff.meaning = incoming.meaning;
+  }
+  if (incoming.usage && incoming.usage !== (packEntry.usage || "")) {
+    diff.usage = incoming.usage;
+  }
+  if (incoming.memoryHook && incoming.memoryHook !== (packEntry.memoryHook || "")) {
+    diff.memoryHook = incoming.memoryHook;
+  }
+  if (incoming.exampleTranslations) {
+    const exDiff: Record<string, string> = {};
+    for (const [k, v] of Object.entries(incoming.exampleTranslations)) {
+      if (v && v !== (packEntry.exampleTranslations?.[k] || "")) exDiff[k] = v;
+    }
+    if (Object.keys(exDiff).length) diff.exampleTranslations = exDiff;
+  }
+  return Object.keys(diff).length ? diff : null;
+}
+
+export function migrateStoredPhrasesToMultilingual(
+  phrases: SentenceEntry[],
+  coreSeed: readonly { id?: string }[],
+  packsByLang: Record<string, Partial<LanguagePackV1> | null | undefined>,
+): {
+  phrases: SentenceEntry[];
+  overlayUpdates: Record<string, Record<string, PhraseTranslationPayload>>;
+  changed: boolean;
+} {
+  const coreIds = new Set(coreSeed.map((p) => String(p.id || "")).filter(Boolean));
+  const overlayUpdates: Record<string, Record<string, PhraseTranslationPayload>> = {};
+  let changed = false;
+
+  const nextPhrases = phrases.map((entry) => {
+    const extracted = extractPhraseTranslationsByLang(entry);
+    const id = String(entry.id || "");
+    const isCore = coreIds.has(id);
+
+    for (const [lang, payload] of Object.entries(extracted)) {
+      const packEntry = isCore ? packsByLang[lang]?.phrases?.[id] : undefined;
+      const delta = diffPhrasePayloadAgainstPack(payload, packEntry);
+      if (delta && id) {
+        overlayUpdates[lang] = overlayUpdates[lang] || {};
+        overlayUpdates[lang]![id] = delta;
+      }
+    }
+
+    const stripped = stripPhraseTranslations(entry);
+    if (JSON.stringify(stripped) !== JSON.stringify(entry)) {
+      changed = true;
+    }
+    return stripped;
+  });
+
+  return { phrases: nextPhrases, overlayUpdates, changed };
+}
+

@@ -1,20 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BarChart3, List, PlusCircle, Sparkles } from "lucide-react";
 import { useAppLang } from "@/core/i18n";
-import type {
-  SentenceAnswerVerdict,
-  SentenceEntry,
-  SentenceExerciseMode,
-  SentenceMeta,
+import { ensureLanguagePackLoaded } from "@/core/language-engine";
+import {
+  stripPhraseTranslations,
+  type SentenceAnswerVerdict,
+  type SentenceEntry,
+  type SentenceExerciseMode,
+  type SentenceMeta,
 } from "@/core/storage/phrase-store";
 import type { ExpressionSubTab } from "../model/types";
 import {
   addOrUpdateExpressionsNonDestructive,
   applyExpressionAnswer,
   expressionIdentityKey,
+  extractAndOverlayCustomPhraseTranslations,
   filterExpressions,
   isExpressionDue,
   loadExpressionStore,
+  migratePhraseStoreOnceIfNeeded,
   saveExpressionStore,
   updateExpressionMeta,
 } from "../services/expressions-service";
@@ -28,7 +32,7 @@ interface ExpressionsModuleProps {
 }
 
 export function ExpressionsModule({ onDueCountChange }: ExpressionsModuleProps) {
-  const { t } = useAppLang();
+  const { lang, t } = useAppLang();
   const [subTab, setSubTab] = useState<ExpressionSubTab>("list");
   const [store, setStore] = useState<{ allEntries: SentenceEntry[]; meta: SentenceMeta }>(() =>
     loadExpressionStore(),
@@ -46,6 +50,24 @@ export function ExpressionsModule({ onDueCountChange }: ExpressionsModuleProps) 
   useEffect(() => {
     onDueCountChange?.(dueCount);
   }, [dueCount, onDueCountChange]);
+
+  useEffect(() => {
+    void ensureLanguagePackLoaded(lang);
+  }, [lang]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void migratePhraseStoreOnceIfNeeded(storeRef.current.allEntries).then((res) => {
+      if (!cancelled && res.changed) {
+        const next = { allEntries: res.entries, meta: storeRef.current.meta };
+        storeRef.current = next;
+        setStore(next);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const commit = useCallback(
     (next: { allEntries: SentenceEntry[]; meta: SentenceMeta }, persistMeta = false) => {
@@ -69,7 +91,9 @@ export function ExpressionsModule({ onDueCountChange }: ExpressionsModuleProps) 
   const handleSaveEdited = useCallback(
     (updated: SentenceEntry) => {
       const prev = storeRef.current;
-      const nextAll = prev.allEntries.map((item) => (item.id === updated.id ? updated : item));
+      extractAndOverlayCustomPhraseTranslations([updated]);
+      const stripped = stripPhraseTranslations(updated);
+      const nextAll = prev.allEntries.map((item) => (item.id === stripped.id ? stripped : item));
       commit({ allEntries: nextAll, meta: prev.meta }, false);
       setEditingEntry(null);
       setSubTab("list");

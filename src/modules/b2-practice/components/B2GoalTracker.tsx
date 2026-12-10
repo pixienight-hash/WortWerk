@@ -5,7 +5,7 @@ import type { Word } from "@/core/types";
 import {
   MasteryEvidence,
   hasWorkedOnWord,
-  isPreviouslyKnown,
+  isKnownOrAcquired,
   mastery,
   masteryScheduleState,
 } from "@/modules/mastery-engine";
@@ -56,11 +56,11 @@ export function B2GoalTracker({
     const rest: Word[] = [];
 
     for (const w of scoped) {
-      if (!isPreviouslyKnown(w) && masteryScheduleState(w, nowTs).inWindow) {
+      if (!isKnownOrAcquired(w) && masteryScheduleState(w, nowTs).inWindow) {
         inWindow.push(w);
       } else if (closestIds.has(String(w.id))) {
         continue;
-      } else if (!isPreviouslyKnown(w) && !mastery(w).mastered) {
+      } else if (!isKnownOrAcquired(w) && !mastery(w).mastered) {
         if (hasWorkedOnWord(w)) inProgress.push(w);
         else unworked.push(w);
       } else {
@@ -88,24 +88,40 @@ export function B2GoalTracker({
   const [expandedWordId, setExpandedWordId] = useState<string | null>(null);
 
   const milestoneLabel = (pct: number, fallback: string) => {
-    if (lang !== "en") return fallback;
-    if (pct === 25) return "Foundation";
-    if (pct === 50) return "Halfway";
-    if (pct === 75) return "Readiness";
-    if (pct === 100) return "Full B2 Mastery";
+    if (pct === 25) return t(fallback, "Foundation");
+    if (pct === 50) return t(fallback, "Halfway");
+    if (pct === 75) return t(fallback, "Readiness");
+    if (pct === 100) return t(fallback, "Full B2 Mastery");
     return fallback;
   };
 
+  const hasSelfMarked = goal.previouslyKnown + goal.acquired + goal.recognized > 0;
+  const displayMasterCount = goal.covered;
+  const displayRemaining = Math.max(0, goal.total - displayMasterCount);
+  const displayPct = hasSelfMarked ? goal.overallProgressPct : goal.masteredPct;
+  const displayRatio = goal.total > 0 ? Math.min(1, displayMasterCount / goal.total) : 0;
+
+  const displayMilestones = useMemo(() => {
+    return goal.milestones.map((ms) => {
+      const reached = goal.total > 0 && displayMasterCount >= ms.targetCount;
+      return {
+        ...ms,
+        reached,
+        remaining: goal.total > 0 ? Math.max(0, ms.targetCount - displayMasterCount) : 0,
+      };
+    });
+  }, [goal.milestones, goal.total, displayMasterCount]);
+
   const activeMilestone = useMemo(() => {
     if (selectedMilestonePct != null) {
-      return goal.milestones.find((m) => m.pct === selectedMilestonePct) || goal.nextMilestone;
+      return displayMilestones.find((m) => m.pct === selectedMilestonePct) || displayMilestones[0] || null;
     }
-    return goal.nextMilestone || goal.milestones[goal.milestones.length - 1] || null;
-  }, [goal.milestones, goal.nextMilestone, selectedMilestonePct]);
+    return displayMilestones.find((m) => !m.reached) || displayMilestones[displayMilestones.length - 1] || null;
+  }, [displayMilestones, selectedMilestonePct]);
 
-  const masteredOffset = CIRCUMFERENCE * (1 - goal.masteredRatio);
+  const masteredOffset = CIRCUMFERENCE * (1 - displayRatio);
   const assimilatedOffset = CIRCUMFERENCE * (1 - goal.assimilatedRatio);
-  const isComplete = goal.total > 0 && goal.mastered >= goal.total;
+  const isComplete = goal.total > 0 && displayMasterCount >= goal.total;
 
   if (goal.total === 0) {
     return (
@@ -147,7 +163,7 @@ export function B2GoalTracker({
           </h2>
         </div>
         <div className="ww-mono text-xs font-semibold tabular-nums text-[#5C5149]">
-          {goal.mastered} / {goal.total} {t("λέξεις", "words")}
+          {displayMasterCount} / {goal.total} {t("λέξεις", "words")}
         </div>
       </div>
 
@@ -157,10 +173,10 @@ export function B2GoalTracker({
           aria-label={t("Πρόοδος κατάκτησης λέξεων B2", "B2 word mastery progress")}
           aria-valuemin={0}
           aria-valuemax={goal.total}
-          aria-valuenow={goal.mastered}
+          aria-valuenow={displayMasterCount}
           aria-valuetext={t(
-            `${goal.mastered} από ${goal.total} κατακτημένες λέξεις B2 (${goal.masteredPct}%)`,
-            `${goal.mastered} of ${goal.total} B2 words mastered (${goal.masteredPct}%)`,
+            `${displayMasterCount} από ${goal.total} κατακτημένες λέξεις B2 (${displayPct}%)`,
+            `${displayMasterCount} of ${goal.total} B2 words mastered (${displayPct}%)`,
           )}
           className="relative shrink-0"
           style={{ width: RING_SIZE, height: RING_SIZE }}
@@ -220,10 +236,10 @@ export function B2GoalTracker({
 
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
             <span className="ww-display text-[28px] font-bold leading-none tabular-nums text-[#211B18]">
-              {goal.masteredPct}%
+              {displayPct}%
             </span>
             <span className="ww-mono mt-1 text-[11px] font-medium tabular-nums text-[#5C5149]">
-              {goal.mastered}/{goal.total}
+              {displayMasterCount}/{goal.total}
             </span>
           </div>
         </div>
@@ -233,27 +249,27 @@ export function B2GoalTracker({
             {isComplete
               ? categoryName
                 ? t(
-                    `Όλες οι λέξεις της κατηγορίας «${categoryName}» έχουν κατακτηθεί με τεκμηρίωση.`,
-                    `All words in “${categoryName}” have been mastered with verified evidence.`,
+                    `Όλες οι λέξεις της κατηγορίας «${categoryName}» είναι στο επίπεδο Master.`,
+                    `All words in “${categoryName}” have reached Master.`,
                   )
                 : t(
-                    "Όλες οι B2 λέξεις έχουν κατακτηθεί με τεκμηρίωση.",
-                    "All B2 words have been mastered with verified evidence.",
+                    "Όλες οι B2 λέξεις είναι στο επίπεδο Master.",
+                    "All B2 words have reached Master.",
                   )
               : categoryName
                 ? t(
-                    `${goal.remainingToMaster} ${goal.remainingToMaster === 1 ? "λέξη απομένει" : "λέξεις απομένουν"} για πλήρη κατάκτηση (${categoryName}).`,
-                    `${goal.remainingToMaster} ${goal.remainingToMaster === 1 ? "word left" : "words left"} for full ${categoryName} mastery.`,
+                    `${displayRemaining} ${displayRemaining === 1 ? "λέξη απομένει" : "λέξεις απομένουν"} για πλήρες Master (${categoryName}).`,
+                    `${displayRemaining} ${displayRemaining === 1 ? "word left" : "words left"} for full ${categoryName} Master.`,
                   )
                 : t(
-                    `${goal.remainingToMaster} ${goal.remainingToMaster === 1 ? "λέξη απομένει" : "λέξεις απομένουν"} για πλήρη κατάκτηση B2.`,
-                    `${goal.remainingToMaster} ${goal.remainingToMaster === 1 ? "word left" : "words left"} for full B2 mastery.`,
+                    `${displayRemaining} ${displayRemaining === 1 ? "λέξη απομένει" : "λέξεις απομένουν"} για πλήρες Master B2.`,
+                    `${displayRemaining} ${displayRemaining === 1 ? "word left" : "words left"} for full B2 Master.`,
                   )}
           </p>
           <p className="mt-1 text-xs leading-relaxed text-[#5C5149]">
             {t(
-              "Η κατάκτηση βασίζεται αποκλειστικά σε επαληθευμένη τεκμηρίωση (όχι παλαιούς μετρητές).",
-              "Mastery is based strictly on verified evidence (not legacy counters).",
+              "Περιλαμβάνει λέξεις που κατέκτησες στις ασκήσεις και όσες σημείωσες ως Master.",
+              "Includes words mastered through exercises and words you marked as Master.",
             )}
           </p>
 
@@ -261,16 +277,16 @@ export function B2GoalTracker({
             <div>
               <dt className="flex items-center gap-1.5 text-[11px] text-[#5C5149]">
                 <span aria-hidden="true" className="inline-block h-2 w-2 shrink-0 rounded-sm bg-[#2F5E45]" />
-                <span className="truncate">{t("Κατακτημ.", "Mastered")}</span>
+                <span className="truncate">Master</span>
               </dt>
-              <dd className="ww-mono mt-0.5 text-sm font-bold tabular-nums text-[#211B18]">{goal.mastered}</dd>
+              <dd className="ww-mono mt-0.5 text-sm font-bold tabular-nums text-[#211B18]">{displayMasterCount}</dd>
             </div>
             <div>
               <dt className="flex items-center gap-1.5 text-[11px] text-[#5C5149]">
-                <span aria-hidden="true" className="inline-block h-2 w-2 shrink-0 rounded-sm bg-[#9A6B2F]/70" />
-                <span className="truncate">{t("Αφομοίωση", "Consolid.")}</span>
+                <span aria-hidden="true" className="inline-block h-2 w-2 shrink-0 rounded-sm bg-[#B89352]" />
+                <span className="truncate">{t("Αναγνωρίσ.", "Recog.")}</span>
               </dt>
-              <dd className="ww-mono mt-0.5 text-sm font-bold tabular-nums text-[#211B18]">{goal.inConsolidation}</dd>
+              <dd className="ww-mono mt-0.5 text-sm font-bold tabular-nums text-[#211B18]">{goal.recognized}</dd>
             </div>
             <div>
               <dt className="text-[11px] text-[#5C5149]">{t("Οφείλονται", "Due")}</dt>
@@ -282,7 +298,7 @@ export function B2GoalTracker({
 
       <div className="mt-4 border-t border-[#DDD3C1] pt-3.5">
         <div role="group" aria-label={t("Ορόσημα στόχου B2", "B2 goal milestones")} className="grid grid-cols-4 gap-1.5">
-          {goal.milestones.map((ms) => {
+          {displayMilestones.map((ms) => {
             const isSelected = activeMilestone?.pct === ms.pct;
             return (
               <button

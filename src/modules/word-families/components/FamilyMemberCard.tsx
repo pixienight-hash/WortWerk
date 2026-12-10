@@ -1,36 +1,45 @@
 import { ChevronRight } from "lucide-react";
 import {
+  GermanWordSplit,
+  MeaningHierarchy,
   Pill,
   familyItemMeaning,
+  getUiString,
   normalizedWord,
+  prefixMeaning,
   useAppLang,
   wordPrimaryMeanings,
   type Word,
 } from "@/core";
-import { PREFIX_MEANINGS, PREFIX_MEANINGS_EN } from "@/modules/word-families/data/prefixes";
+
+const UNIFORM_PREFIX_COLOR = "#6E242B";
+const UNIFORM_PREFIX_BG = "rgba(110, 36, 43, 0.10)";
 
 export function FamilyMemberCard({
   item,
-  accentColor,
   isBase,
+  familyStem,
   vocab,
   onNavigate,
 }: {
   item: Word;
-  accentColor: string;
+  accentColor?: string;
   isBase: boolean;
+  familyStem?: string | undefined;
   vocab?: Word[] | undefined;
   onNavigate: (word: Word) => void;
 }) {
-  const { lang, t } = useAppLang();
-  const prefixTable = lang === "en" ? PREFIX_MEANINGS_EN : PREFIX_MEANINGS;
-  const info = item.prefix ? prefixTable[item.prefix] || null : null;
+  const { lang } = useAppLang();
+  const info = item.prefix ? prefixMeaning(item.prefix, lang) : null;
   const linkedWord = vocab
     ? vocab.find((w) => normalizedWord(w.word) === normalizedWord(item.word))
     : null;
-  const displayMeaning = linkedWord
-    ? wordPrimaryMeanings(linkedWord, lang).join(", ")
-    : familyItemMeaning(item, lang);
+  const meaningsList = linkedWord
+    ? wordPrimaryMeanings(linkedWord, lang)
+    : familyItemMeaning(item, lang)
+        .split(/\s*[·,]\s*/)
+        .map((s) => s.trim())
+        .filter(Boolean);
   const Wrapper = linkedWord ? "button" : "div";
 
   return (
@@ -39,7 +48,7 @@ export function FamilyMemberCard({
       className="ww-tag-card"
       style={{
         padding: "14px 16px",
-        border: `1px solid ${isBase ? "rgba(110, 36, 43, 0.28)" : "#DDD3C1"}`,
+        border: `1px solid ${isBase ? "rgba(110, 36, 43, 0.30)" : "#DDD3C1"}`,
         textAlign: "left",
         width: "100%",
         cursor: linkedWord ? "pointer" : "default",
@@ -55,21 +64,31 @@ export function FamilyMemberCard({
       >
         <div style={{ minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
-            <span className="ww-display" style={{ fontSize: 17, fontWeight: 600, color: "#211B18" }}>
-              {item.word}
+            <span className="ww-display" style={{ fontSize: 17.5, fontWeight: 600, color: "#211B18" }}>
+              <GermanWordSplit
+                word={item.word}
+                prefix={item.prefix}
+                stem={familyStem}
+              />
             </span>
             {item.prefix && !isBase && (
-              <Pill color={accentColor} bg="rgba(110, 36, 43, 0.10)">
+              <Pill color={UNIFORM_PREFIX_COLOR} bg={UNIFORM_PREFIX_BG}>
                 {item.prefix}
               </Pill>
             )}
             {item.separable && (
               <Pill color="#2A4B6C" bg="rgba(42, 75, 108, 0.11)">
-                {t("trennbar", "separable")}
+                {getUiString("families.separable", lang, undefined, lang === "en" ? "separable" : "trennbar")}
               </Pill>
             )}
           </div>
-          <div style={{ fontSize: 13, color: "#3D3530", marginTop: 4 }}>{displayMeaning}</div>
+          <div style={{ fontSize: 13.5, color: "#211B18", marginTop: 5 }}>
+            <MeaningHierarchy
+              meanings={meaningsList}
+              primaryStyle={{ fontWeight: 600, fontSize: 13.5, color: "#211B18" }}
+              secondaryStyle={{ fontSize: 12.5, color: "#5C5149" }}
+            />
+          </div>
         </div>
         {linkedWord && (
           <ChevronRight size={16} color="#84776D" style={{ flexShrink: 0, marginTop: 4 }} />
@@ -86,7 +105,7 @@ export function FamilyMemberCard({
             paddingTop: 8,
           }}
         >
-          <span style={{ color: accentColor, fontWeight: 700 }}>{info.label}: </span>
+          <span style={{ color: UNIFORM_PREFIX_COLOR, fontWeight: 700 }}>{info.label}: </span>
           {info.meaning}
         </div>
       )}

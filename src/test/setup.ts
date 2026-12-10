@@ -1,4 +1,10 @@
 import "@testing-library/jest-dom/vitest";
+import { beforeAll } from "vitest";
+import { preloadAllBuiltinPacks } from "@/core/language-engine";
+
+beforeAll(async () => {
+  await preloadAllBuiltinPacks();
+});
 
 Object.defineProperty(window, "scrollTo", {
   writable: true,

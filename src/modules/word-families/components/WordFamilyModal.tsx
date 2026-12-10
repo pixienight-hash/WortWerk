@@ -109,7 +109,7 @@ export function WordFamilyModal({
                     <FamilyMemberCard
                       key={i}
                       item={item}
-                      accentColor="#6E242B"
+                      familyStem={word.stem || word.word}
                       isBase={item.prefix === "-"}
                       vocab={vocab}
                       onNavigate={navigate}
@@ -139,8 +139,8 @@ export function WordFamilyModal({
                     <FamilyMemberCard
                       key={i}
                       item={item}
-                      accentColor="#9A6B2F"
-                      isBase={false}
+                      familyStem={word.stem || word.word}
+                      isBase={item.prefix === "-"}
                       vocab={vocab}
                       onNavigate={navigate}
                     />
@@ -169,8 +169,8 @@ export function WordFamilyModal({
                     <FamilyMemberCard
                       key={i}
                       item={item}
-                      accentColor="#2F5E45"
-                      isBase={false}
+                      familyStem={word.stem || word.word}
+                      isBase={item.prefix === "-"}
                       vocab={vocab}
                       onNavigate={navigate}
                     />
@@ -185,7 +185,7 @@ export function WordFamilyModal({
               <FamilyMemberCard
                 key={i}
                 item={pf}
-                accentColor="#6E242B"
+                familyStem={word.stem || word.word}
                 isBase={pf.prefix === "-"}
                 vocab={vocab}
                 onNavigate={navigate}

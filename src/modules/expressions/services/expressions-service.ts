@@ -2,17 +2,28 @@
 // Non-destructively shares the underlying `wortwerk-sentences-list` and `wortwerk-sentences-meta` storage
 // so user data is 100% preserved across both Sätze and Ausdrücke modules without cross-module coupling.
 
-import SENTENCES_SEED from "@/data/sentences.json";
-import { sentencePrimaryMeaning } from "@/core/i18n";
+import SENTENCES_CORE from "@/data/core/sentences-core.json";
+import { getUiString, sentencePrimaryMeaning } from "@/core/i18n";
+import {
+  getLoadedLanguagePack,
+  preloadAllBuiltinPacks,
+  batchUpsertPhraseTranslationsInOverlay,
+  extractPhraseTranslationsByLang,
+} from "@/core/language-engine";
 import {
   DEFAULT_SENTENCE_META,
+  PHRASES_MULTILINGUAL_MIGRATED_KEY,
   SENTENCE_CEFR_LEVELS,
   SENTENCE_DAY_MS,
   SENTENCES_STORAGE_KEY,
   isExpressionEntry,
   isExpressionType,
+  migrateStoredPhrasesToMultilingual,
+  phraseHasInlineTranslations,
   readPhraseStorageItem,
   readStoredPhraseMeta,
+  stripPhraseTranslations,
+  writePhraseStorageItem,
   writeStoredPhraseList,
   writeStoredPhraseMeta,
   type ExpressionType,
@@ -97,9 +108,13 @@ export function normalizeExpressionEntry(
     .filter((ex): ex is Record<string, unknown> => Boolean(ex && typeof ex === "object"))
     .map((ex) => {
       const de = String(ex["de"] || "").trim();
-      const el = typeof ex["el"] === "string" ? ex["el"].trim() : undefined;
-      const en = typeof ex["en"] === "string" ? ex["en"].trim() : undefined;
-      return { de, ...(el ? { el } : {}), ...(en ? { en } : {}) };
+      const out: SentenceEntry["examples"][number] = { de };
+      for (const [k, v] of Object.entries(ex)) {
+        if (k === "de" || typeof v !== "string") continue;
+        const trimmed = v.trim();
+        if (trimmed) out[k] = trimmed;
+      }
+      return out;
     })
     .filter((ex) => ex.de.length > 0);
 
@@ -124,15 +139,26 @@ export function normalizeExpressionEntry(
   const memoryHookEn =
     typeof raw["memoryHookEn"] === "string" ? raw["memoryHookEn"].trim() : undefined;
 
+  const meaning: SentenceEntry["meaning"] = {
+    el: String(meaningObj["el"] || "").trim(),
+    en: String(meaningObj["en"] || "").trim(),
+  };
+  for (const [k, v] of Object.entries(meaningObj)) {
+    if (k === "el" || k === "en") continue;
+    if (typeof v === "string" && v.trim()) meaning[k] = v.trim();
+  }
+  const rawTranslations = raw["translations"];
+  const translations =
+    rawTranslations && typeof rawTranslations === "object" && !Array.isArray(rawTranslations)
+      ? (rawTranslations as SentenceEntry["translations"])
+      : undefined;
+
   return {
     id: typeof raw["id"] === "string" && raw["id"].trim() ? raw["id"].trim() : fallbackId,
     sentence: String(raw["sentence"] || "").trim(),
     type: preservedType,
     cefr: normalizeCefr(raw["cefr"]),
-    meaning: {
-      el: String(meaningObj["el"] || "").trim(),
-      en: String(meaningObj["en"] || "").trim(),
-    },
+    meaning,
     usage: String(raw["usage"] || "").trim(),
     ...(usageEn ? { usageEn } : {}),
     context: String(raw["context"] || "").trim(),
@@ -144,6 +170,7 @@ export function normalizeExpressionEntry(
     memoryHook: String(raw["memoryHook"] || "").trim(),
     ...(memoryHookEn ? { memoryHookEn } : {}),
     tags: toStringList(raw["tags"]),
+    ...(translations ? { translations } : {}),
     learning: {
       status:
         (learningObj["status"] as SentenceMasteryStatus) || "new",
@@ -165,7 +192,7 @@ export function normalizeExpressionEntry(
 
 export function loadExpressionStore(): { allEntries: SentenceEntry[]; meta: SentenceMeta } {
   const meta = readStoredPhraseMeta();
-  const seedRaw = SENTENCES_SEED as unknown as Record<string, unknown>[];
+  const seedRaw = SENTENCES_CORE as unknown as Record<string, unknown>[];
   const rawList = readPhraseStorageItem(SENTENCES_STORAGE_KEY);
   const deletedSet = new Set(meta.deletedKeys.map((k) => expressionIdentityKey(k)));
 
@@ -185,17 +212,22 @@ export function loadExpressionStore(): { allEntries: SentenceEntry[]; meta: Sent
 
   if (entries.length === 0) {
     entries = seedRaw
-      .map((item, idx) => normalizeExpressionEntry(item, `S${String(idx + 1).padStart(4, "0")}`))
+      .map((item, idx) =>
+        stripPhraseTranslations(normalizeExpressionEntry(item, `S${String(idx + 1).padStart(4, "0")}`)),
+      )
       .filter((e) => !deletedSet.has(expressionIdentityKey(e.sentence)));
     writeStoredPhraseList(entries);
+    writePhraseStorageItem(PHRASES_MULTILINGUAL_MIGRATED_KEY, "1");
     return { allEntries: entries, meta };
   }
 
-  // Ensure any missing seed entries (not deleted) are merged without touching existing progress
+  // Ensure any missing core entries (not deleted) are merged without touching existing progress
   const existingKeys = new Set(entries.map((e) => expressionIdentityKey(e.sentence)));
   let appended = false;
   for (let i = 0; i < seedRaw.length; i++) {
-    const norm = normalizeExpressionEntry(seedRaw[i]!, `S${String(i + 1).padStart(4, "0")}`);
+    const norm = stripPhraseTranslations(
+      normalizeExpressionEntry(seedRaw[i]!, `S${String(i + 1).padStart(4, "0")}`),
+    );
     const key = expressionIdentityKey(norm.sentence);
     if (!key || existingKeys.has(key) || deletedSet.has(key)) continue;
     const id = entries.some((e) => e.id === norm.id) ? generateNextExpressionId(entries) : norm.id;
@@ -207,6 +239,53 @@ export function loadExpressionStore(): { allEntries: SentenceEntry[]; meta: Sent
     writeStoredPhraseList(entries);
   }
   return { allEntries: entries, meta };
+}
+
+export async function migratePhraseStoreOnceIfNeeded(
+  currentEntries: readonly SentenceEntry[],
+): Promise<{ entries: SentenceEntry[]; changed: boolean }> {
+  const alreadyFlagged = readPhraseStorageItem(PHRASES_MULTILINGUAL_MIGRATED_KEY) === "1";
+  const hasInline = currentEntries.some((e) => phraseHasInlineTranslations(e));
+  if (alreadyFlagged && !hasInline) {
+    return { entries: [...currentEntries], changed: false };
+  }
+
+  await preloadAllBuiltinPacks();
+  const seedRaw = SENTENCES_CORE as unknown as Array<{ id?: string }>;
+  const packsByLang = {
+    el: getLoadedLanguagePack("el"),
+    en: getLoadedLanguagePack("en"),
+  };
+  const migrated = migrateStoredPhrasesToMultilingual([...currentEntries], seedRaw, packsByLang);
+  if (Object.keys(migrated.overlayUpdates).length > 0) {
+    batchUpsertPhraseTranslationsInOverlay(migrated.overlayUpdates);
+  }
+  if (migrated.changed) {
+    writeStoredPhraseList(migrated.phrases);
+  }
+  writePhraseStorageItem(PHRASES_MULTILINGUAL_MIGRATED_KEY, "1");
+  return { entries: migrated.phrases, changed: migrated.changed };
+}
+
+export function extractAndOverlayCustomPhraseTranslations(entries: readonly SentenceEntry[]): void {
+  const coreIds = new Set(
+    (SENTENCES_CORE as unknown as Array<{ id?: string }>).map((p) => String(p.id || "")).filter(Boolean),
+  );
+  const overlayUpdates: Record<string, Record<string, ReturnType<typeof extractPhraseTranslationsByLang>[string]>> = {};
+  for (const entry of entries) {
+    const id = String(entry.id || "");
+    if (!id) continue;
+    const extracted = extractPhraseTranslationsByLang(entry);
+    for (const [lang, payload] of Object.entries(extracted)) {
+      const packEntry = coreIds.has(id) ? getLoadedLanguagePack(lang)?.phrases?.[id] : undefined;
+      if (packEntry && JSON.stringify(packEntry) === JSON.stringify(payload)) continue;
+      overlayUpdates[lang] = overlayUpdates[lang] || {};
+      overlayUpdates[lang]![id] = payload;
+    }
+  }
+  if (Object.keys(overlayUpdates).length > 0) {
+    batchUpsertPhraseTranslationsInOverlay(overlayUpdates);
+  }
 }
 
 export function saveExpressionStore(
@@ -349,7 +428,7 @@ export function evaluateExpressionAnswer(
   userInput: string,
   expected: string,
   alternatives: readonly string[] = [],
-  lang: "el" | "en" = "el",
+  lang: string = "el",
 ): ExpressionEvalResult {
   const actualNorm = normalizeForCompare(userInput);
   if (!actualNorm) {
@@ -357,7 +436,12 @@ export function evaluateExpressionAnswer(
       verdict: "wrong",
       correct: false,
       exact: false,
-      feedback: lang === "en" ? "Empty answer." : "Κενή απάντηση.",
+      feedback: getUiString(
+        "exprEval.empty",
+        lang,
+        undefined,
+        lang === "el" ? "Κενή απάντηση." : "Empty answer.",
+      ),
     };
   }
   const candidates = [expected, ...alternatives].filter(Boolean);
@@ -368,7 +452,12 @@ export function evaluateExpressionAnswer(
         verdict: "exact",
         correct: true,
         exact: true,
-        feedback: lang === "en" ? "Exactly right!" : "Ακριβώς σωστό!",
+        feedback: getUiString(
+          "exprEval.exact",
+          lang,
+          undefined,
+          lang === "el" ? "Ακριβώς σωστό!" : "Exactly right!",
+        ),
       };
     }
   }
@@ -380,20 +469,28 @@ export function evaluateExpressionAnswer(
       verdict: "typo",
       correct: true,
       exact: false,
-      feedback:
-        lang === "en"
-          ? "Almost right — minor spelling typo."
-          : "Σχεδόν σωστό — μικρό ορθογραφικό λάθος.",
+      feedback: getUiString(
+        "exprEval.typo",
+        lang,
+        undefined,
+        lang === "el"
+          ? "Σχεδόν σωστό — μικρό ορθογραφικό λάθος."
+          : "Almost right — minor spelling typo.",
+      ),
     };
   }
   return {
     verdict: "wrong",
     correct: false,
     exact: false,
-    feedback:
-      lang === "en"
-        ? "Incorrect — compare with the German expression below."
-        : "Λανθασμένη απάντηση — δες τη σωστή γερμανική έκφραση παρακάτω.",
+    feedback: getUiString(
+      "exprEval.wrong",
+      lang,
+      undefined,
+      lang === "el"
+        ? "Λανθασμένη απάντηση — δες τη σωστή γερμανική έκφραση παρακάτω."
+        : "Incorrect — compare with the German expression below.",
+    ),
   };
 }
 
@@ -493,7 +590,7 @@ export function updateExpressionMeta(
 export function buildExpressionSession(
   expressions: readonly SentenceEntry[],
   mode: ExpressionPracticeMode | "guided",
-  lang: "el" | "en" = "el",
+  lang: string = "el",
   limit = 10,
 ): ExpressionPracticeQuestion[] {
   const ordered = sortExpressionsByPriority(expressions).slice(0, limit);
@@ -534,13 +631,14 @@ export function buildExpressionSession(
 
 export function parseExpressionJsonInput(
   rawText: string,
-  lang: "el" | "en" = "el",
+  lang: string = "el",
 ): { ok: true; items: Record<string, unknown>[] } | { ok: false; error: string } {
+  const isEn = lang !== "el";
   const trimmed = rawText.trim().replace(/^\uFEFF/, "");
   if (!trimmed) {
     return {
       ok: false,
-      error: lang === "en" ? "Paste valid JSON first." : "Επικόλλησε πρώτα έγκυρο JSON.",
+      error: isEn ? "Paste valid JSON first." : "Επικόλλησε πρώτα έγκυρο JSON.",
     };
   }
   try {
@@ -560,20 +658,18 @@ export function parseExpressionJsonInput(
     if (valid.length === 0) {
       return {
         ok: false,
-        error:
-          lang === "en"
-            ? 'No valid expressions found (each item needs a "sentence" field).'
-            : 'Δεν βρέθηκαν έγκυρες εκφράσεις (κάθε εγγραφή χρειάζεται πεδίο "sentence").',
+        error: isEn
+          ? 'No valid expressions found (each item needs a "sentence" field).'
+          : 'Δεν βρέθηκαν έγκυρες εκφράσεις (κάθε εγγραφή χρειάζεται πεδίο "sentence").',
       };
     }
     return { ok: true, items: valid };
   } catch {
     return {
       ok: false,
-      error:
-        lang === "en"
-          ? "Invalid JSON syntax. Check brackets and quotes."
-          : "Μη έγκυρη σύνταξη JSON. Έλεγξε αγκύλες και εισαγωγικά.",
+      error: isEn
+        ? "Invalid JSON syntax. Check brackets and quotes."
+        : "Μη έγκυρη σύνταξη JSON. Έλεγξε αγκύλες και εισαγωγικά.",
     };
   }
 }
@@ -597,7 +693,8 @@ export function addOrUpdateExpressionsNonDestructive(
       skipped++;
       continue;
     }
-    nextAll.push(candidate);
+    extractAndOverlayCustomPhraseTranslations([candidate]);
+    nextAll.push(stripPhraseTranslations(candidate));
     existingKeys.add(key);
     added++;
   }

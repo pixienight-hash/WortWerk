@@ -1,18 +1,18 @@
 import {
   auditWordEnglishLocalization,
-  exampleTranslation,
-  familyItemMeaning,
-  localizeInlineNote,
   typeLabel,
   useAppLang,
   wordEtymology,
+  wordExampleTranslation,
+  wordFamilyMemberMeaning,
   wordFunFact,
   wordMemoryHook,
   wordPrimaryMeanings,
   wordSecondaryMeanings,
+  wordSynonymOrAntonymText,
   wordUsage,
 } from "@/core/i18n";
-import { EtymologyText, Pill } from "@/core/ui";
+import { EtymologyText, GermanWordSplit, MeaningHierarchy, Pill } from "@/core/ui";
 import type { Word } from "@/core/types";
 
 export interface WordCardBackProps {
@@ -22,7 +22,7 @@ export interface WordCardBackProps {
 
 export function WordCardBack({ word, flipHint }: WordCardBackProps) {
   const { lang, t } = useAppLang();
-  const primaryMeaning = wordPrimaryMeanings(word, lang).join(" · ");
+  const primaryMeanings = wordPrimaryMeanings(word, lang);
   const secondaryMeaning = wordSecondaryMeanings(word, lang).join(", ");
   const articleText = typeof word.article === "string" ? word.article.trim() : "";
   const pluralText = typeof word.plural === "string" ? word.plural.trim() : "";
@@ -36,7 +36,7 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
   const synonyms = Array.isArray(word.synonyms) ? (word.synonyms as string[]).filter(Boolean) : [];
   const antonyms = Array.isArray(word.antonyms) ? (word.antonyms as string[]).filter(Boolean) : [];
 
-  const rawRelated: Array<{ word?: string; meaning?: string; meaningEn?: string }> = [];
+  const rawRelated: Array<{ word?: string; prefix?: string; meaning?: string; meaningEn?: string }> = [];
   if (word.family && typeof word.family === "object") {
     for (const grp of ["verbs", "nouns", "adjectives"] as const) {
       const items = word.family[grp];
@@ -75,7 +75,7 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
       </div>
 
       <div className="ww-display" style={{ fontSize: 22, fontWeight: 700, color: "#211B18" }}>
-        {word.word}
+        <GermanWordSplit word={word.word} stem={word.stem} />
       </div>
 
       {pluralText && (
@@ -85,9 +85,13 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
         </div>
       )}
 
-      {primaryMeaning && (
-        <div style={{ fontSize: 17, fontWeight: 700, color: "#6E242B", marginTop: 10 }}>
-          {primaryMeaning}
+      {primaryMeanings.length > 0 && (
+        <div style={{ fontSize: 18, fontWeight: 700, color: "#6E242B", marginTop: 10, lineHeight: 1.35 }}>
+          <MeaningHierarchy
+            meanings={primaryMeanings}
+            primaryStyle={{ fontWeight: 700, fontSize: 18, color: "#6E242B" }}
+            secondaryStyle={{ fontSize: 13, fontWeight: 400, color: "#5C5149" }}
+          />
         </div>
       )}
       {secondaryMeaning && (
@@ -126,7 +130,7 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
           }}
         >
           {examples.map((ex: { de?: string; el?: string; en?: string }, idx: number) => {
-            const tr = exampleTranslation(ex, lang);
+            const tr = wordExampleTranslation(word, idx, ex, lang);
             return (
               <div key={idx}>
                 <div style={{ fontWeight: 500 }}>„{ex.de}“</div>
@@ -154,13 +158,17 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
           {synonyms.length > 0 && (
             <div>
               <span style={{ fontWeight: 700, color: "#2F5E45" }}>≈</span>{" "}
-              {synonyms.map((s) => localizeInlineNote(s, lang)).join(", ")}
+              {synonyms
+                .map((s, idx) => wordSynonymOrAntonymText(word, s, idx, "synonyms", lang))
+                .join(", ")}
             </div>
           )}
           {antonyms.length > 0 && (
             <div>
               <span style={{ fontWeight: 700, color: "#A63428" }}>↔</span>{" "}
-              {antonyms.map((a) => localizeInlineNote(a, lang)).join(", ")}
+              {antonyms
+                .map((a, idx) => wordSynonymOrAntonymText(word, a, idx, "antonyms", lang))
+                .join(", ")}
             </div>
           )}
         </div>
@@ -184,11 +192,29 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
             {relatedWords.map((item, idx) => {
-              const relMeaning = familyItemMeaning(item, lang);
+              const relMeaning = wordFamilyMemberMeaning(word, item, lang);
+              const relParts = relMeaning
+                ? relMeaning
+                    .split(/\s*[·,]\s*/)
+                    .map((s) => s.trim())
+                    .filter(Boolean)
+                : [];
               return (
                 <div key={idx}>
-                  <span style={{ fontWeight: 600, color: "#211B18" }}>{item.word}</span>
-                  {relMeaning ? <span style={{ color: "#5C5149" }}> — {relMeaning}</span> : null}
+                  <span style={{ fontWeight: 600, color: "#211B18" }}>
+                    <GermanWordSplit word={item.word || ""} prefix={item.prefix} stem={word.stem} />
+                  </span>
+                  {relParts.length > 0 ? (
+                    <span style={{ color: "#5C5149" }}>
+                      {" — "}
+                      <MeaningHierarchy
+                        meanings={relParts}
+                        primaryStyle={{ fontWeight: 600, color: "#3D3530" }}
+                        secondaryStyle={{ fontSize: 11.5, fontWeight: 400, color: "#5C5149" }}
+                        maxSecondary={2}
+                      />
+                    </span>
+                  ) : null}
                 </div>
               );
             })}

@@ -4,19 +4,21 @@ import { Button } from "@/components/ui/button";
 import {
   EtymologyText,
   FavStar,
+  GermanWordSplit,
+  MeaningHierarchy,
   Pill,
   auditWordEnglishLocalization,
-  exampleTranslation,
   localDay,
-  localizeInlineNote,
   useAppContext,
   useAppLang,
   useWordInspector,
   wordEtymology,
+  wordExampleTranslation,
   wordFunFact,
   wordMemoryHook,
   wordPrimaryMeanings,
   wordSecondaryMeanings,
+  wordSynonymOrAntonymText,
   wordTypeLabel,
   wordUsage,
   type Word,
@@ -58,7 +60,7 @@ export function WordDetailSheet({
     letterSpacing: 0.5,
     marginBottom: 4,
   };
-  const primaryMeanings = wordPrimaryMeanings(word, lang).join(" · ");
+  const primaryMeaningsList = wordPrimaryMeanings(word, lang);
   const secondaryMeanings = wordSecondaryMeanings(word, lang).join(", ");
   const usageText = wordUsage(word, lang);
   const hookText = wordMemoryHook(word, lang);
@@ -127,27 +129,22 @@ export function WordDetailSheet({
               </Pill>
               {acqState === "retained" && (
                 <Pill color="#2F5E45" bg="rgba(47, 94, 69, 0.14)">
-                  {t("Mastered · Διατηρημένη", "Mastered · Retained")}
+                  {t("Master · Διατηρημένη", "Master · Retained")}
                 </Pill>
               )}
               {acqState === "mastered" && (
                 <Pill color="#2F5E45" bg="rgba(47, 94, 69, 0.14)">
-                  {t("Mastered", "Mastered")}
+                  Master
                 </Pill>
               )}
-              {acqState === "acquired" && (
-                <Pill color="#9A6B2F" bg="rgba(154, 107, 47, 0.14)">
-                  {t("Acquired (εκτός Mastered)", "Acquired (not Mastered)")}
-                </Pill>
-              )}
-              {acqState === "previously_known" && (
-                <Pill color="#2A4B6C" bg="rgba(42, 75, 108, 0.13)">
-                  {t("Known · Γνωρίζω ήδη", "Known · Already know")}
+              {(acqState === "acquired" || acqState === "previously_known") && (
+                <Pill color="#6E242B" bg="rgba(110, 36, 43, 0.12)">
+                  {t("Master · Γνωστή", "Master · Known")}
                 </Pill>
               )}
               {acqState === "recognized" && (
                 <Pill color="#784A10" bg="rgba(184, 147, 82, 0.18)">
-                  {t("Αναγνωρίζω · Παθητική γνώση", "Recognized · Passive knowledge")}
+                  {t("Αναγνωρίσιμη", "Recognizable")}
                 </Pill>
               )}
               {live.queued && <Pill>{t("σε αναμονή", "queued")}</Pill>}
@@ -156,7 +153,7 @@ export function WordDetailSheet({
               className="ww-display"
               style={{ fontSize: 26, fontWeight: 600, marginTop: 8, color: "#211B18" }}
             >
-              {word.word}
+              <GermanWordSplit word={word.word} stem={word.stem} />
             </div>
             {word.plural && (
               <div style={{ fontSize: 12.5, color: "#5C5149" }}>Plural: {word.plural}</div>
@@ -191,8 +188,12 @@ export function WordDetailSheet({
           </div>
         </div>
 
-        <div style={{ marginTop: 16, fontSize: 16, fontWeight: 600, color: "#211B18" }}>
-          {primaryMeanings}
+        <div style={{ marginTop: 16, fontSize: 17, fontWeight: 700, color: "#211B18", lineHeight: 1.4 }}>
+          <MeaningHierarchy
+            meanings={primaryMeaningsList}
+            primaryStyle={{ fontWeight: 700, fontSize: 17, color: "#211B18" }}
+            secondaryStyle={{ fontSize: 13.5, fontWeight: 400, color: "#5C5149" }}
+          />
         </div>
         {secondaryMeanings && (
           <div style={{ fontSize: 13, color: "#5C5149" }}>{secondaryMeanings}</div>
@@ -249,7 +250,7 @@ export function WordDetailSheet({
           >
             „{ex.de}“
             <div style={{ color: "#5C5149", fontSize: 12.5 }}>
-              {exampleTranslation(ex, lang)}
+              {wordExampleTranslation(word, i, ex, lang)}
             </div>
           </div>
         ))}
@@ -262,7 +263,11 @@ export function WordDetailSheet({
                   ≈ {t("Synonyme", "Synonyms")}
                 </div>
                 <div style={{ fontSize: 13, color: "#211B18" }}>
-                  {word.synonyms.map((s: string) => localizeInlineNote(s, lang)).join(", ")}
+                  {word.synonyms
+                    .map((s: string, idx: number) =>
+                      wordSynonymOrAntonymText(word, s, idx, "synonyms", lang),
+                    )
+                    .join(", ")}
                 </div>
               </div>
             )}
@@ -272,7 +277,11 @@ export function WordDetailSheet({
                   ↔ {t("Antonyme", "Antonyms")}
                 </div>
                 <div style={{ fontSize: 13, color: "#211B18" }}>
-                  {word.antonyms.map((a: string) => localizeInlineNote(a, lang)).join(", ")}
+                  {word.antonyms
+                    .map((a: string, idx: number) =>
+                      wordSynonymOrAntonymText(word, a, idx, "antonyms", lang),
+                    )
+                    .join(", ")}
                 </div>
               </div>
             )}

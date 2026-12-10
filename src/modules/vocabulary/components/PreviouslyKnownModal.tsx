@@ -29,15 +29,16 @@ export default function PreviouslyKnownModal({ vocab, onClose, onSave }: Props) 
       if (viewMode === "known" && !isSelected) return false;
       if (!q) return true;
       const hitWord = normalizedWord(w.word).includes(q);
-      const hitGreek = ((w.meaning && w.meaning.greek) || []).some((g: string) =>
-        normalizedWord(g).includes(q),
-      );
-      const hitEnglish = ((w.meaning && w.meaning.english) || []).some((e: string) =>
-        normalizedWord(e).includes(q),
-      );
-      return hitWord || hitGreek || hitEnglish;
+      const searchable = [
+        ...wordPrimaryMeanings(w, lang),
+        ...wordPrimaryMeanings(w, "el"),
+        ...wordPrimaryMeanings(w, "en"),
+        ...((w.meaning && w.meaning.greek) || []),
+        ...((w.meaning && w.meaning.english) || []),
+      ];
+      return hitWord || searchable.some((m: string) => normalizedWord(m).includes(q));
     });
-  }, [vocab, query, viewMode, selectedIds]);
+  }, [vocab, query, viewMode, selectedIds, lang]);
 
   const changesCount = useMemo(() => {
     let added = 0;

@@ -4,7 +4,9 @@ import {
   distance,
   foldGerman,
   foldGreek,
+  getUiString,
   leadingArticleDe,
+  wordPrimaryMeanings,
   type AppLang,
   type TypedDiagnosis,
   type Word,
@@ -218,16 +220,22 @@ export function checkTyped(input: any, w: Word, allWords?: Word[]) {
   const syns: string[] = w.synonyms || [];
   if (syns.some((s) => foldGerman(coreFormDe(s)) === key)) return { status: "synonym" as const };
   if (allWords) {
-    const mine = ((w.meaning && w.meaning.greek) || []).map(foldGreek);
+    const getFoldedMeanings = (entry: Word): string[] => {
+      const inline = [
+        ...((entry?.meaning && entry.meaning.greek) || []),
+        ...((entry?.meaning && entry.meaning.english) || []),
+      ];
+      const packed = [
+        ...wordPrimaryMeanings(entry, "el"),
+        ...wordPrimaryMeanings(entry, "en"),
+      ];
+      return Array.from(new Set([...inline, ...packed])).map(foldGreek).filter(Boolean);
+    };
+    const mine = getFoldedMeanings(w);
     const other = allWords.find(
       (o) => o.word !== w.word && foldGerman(coreFormDe(o.word)) === key,
     );
-    if (
-      other &&
-      ((other.meaning && other.meaning.greek) || [])
-        .map(foldGreek)
-        .some((g: string) => mine.indexOf(g) > -1)
-    ) {
+    if (other && getFoldedMeanings(other).some((g: string) => mine.indexOf(g) > -1)) {
       return { status: "synonym" as const };
     }
   }
@@ -439,11 +447,17 @@ export function makeHint(target: string, lang: AppLang = "el"): string {
   const t = coreForm(cleanLemmaAnnotations(primary));
   if (!t) return "";
   const parts = t.split(" ").map((p) => p.charAt(0) + new Array(p.length).join("_"));
+  const suffix = getUiString(
+    "grading.lettersSuffix",
+    lang,
+    undefined,
+    lang === "en" ? "letters" : "γράμματα",
+  );
   return (
     parts.join("  ") +
     "   (" +
     t.replace(/ /g, "").length +
-    (lang === "en" ? " letters)" : " γράμματα)")
+    ` ${suffix})`
   );
 }
 
@@ -452,41 +466,78 @@ export function nearReasonText(
   detail?: { article?: string; inputArticle?: string } | null,
   lang: AppLang = "el",
 ): string {
-  if (lang === "en") {
-    if (reason === "umlaut") return "Watch the umlauts (ä / ö / ü).";
-    if (reason === "eszett") return "Watch the ß letter (instead of ss).";
-    if (reason === "typo") return "Minor typo (1 character).";
-    if (reason === "article_missing") {
-      return `Remember the article${detail?.article ? ` (${detail.article})` : ""}.`;
-    }
-    if (reason === "article_wrong") {
-      return detail?.inputArticle && detail?.article
-        ? `You wrote “${detail.inputArticle}” instead of “${detail.article}”.`
-        : "Wrong article.";
-    }
-    if (reason === "lemma") {
-      return "You typed the base form — this sentence needs the inflected form.";
-    }
-    if (reason === "synonym") {
-      return "Valid synonym, though we are testing the target word here.";
-    }
-    return "";
+  const isEn = lang === "en";
+  if (reason === "umlaut") {
+    return getUiString(
+      "grading.near.umlaut",
+      lang,
+      undefined,
+      isEn ? "Watch the umlauts (ä / ö / ü)." : "Προσοχή στα διαλυτικά (ä / ö / ü).",
+    );
   }
-  if (reason === "umlaut") return "Προσοχή στα διαλυτικά (ä / ö / ü).";
-  if (reason === "eszett") return "Προσοχή στο γράμμα ß (αντί για ss).";
-  if (reason === "typo") return "Μικρό τυπογραφικό λάθος (1 γράμμα).";
+  if (reason === "eszett") {
+    return getUiString(
+      "grading.near.eszett",
+      lang,
+      undefined,
+      isEn ? "Watch the ß letter (instead of ss)." : "Προσοχή στο γράμμα ß (αντί για ss).",
+    );
+  }
+  if (reason === "typo") {
+    return getUiString(
+      "grading.near.typo",
+      lang,
+      undefined,
+      isEn ? "Minor typo (1 character)." : "Μικρό τυπογραφικό λάθος (1 γράμμα).",
+    );
+  }
   if (reason === "article_missing") {
-    return `Θυμήσου και το άρθρο${detail?.article ? ` (${detail.article})` : ""}.`;
+    const base = getUiString(
+      "grading.near.articleMissingBase",
+      lang,
+      undefined,
+      isEn ? "Remember the article" : "Θυμήσου και το άρθρο",
+    );
+    return `${base}${detail?.article ? ` (${detail.article})` : ""}.`;
   }
   if (reason === "article_wrong") {
-    return detail?.inputArticle && detail?.article
-      ? `Έγραψες «${detail.inputArticle}» αντί για «${detail.article}».`
-      : "Λάθος άρθρο.";
+    if (detail?.inputArticle && detail?.article) {
+      return getUiString(
+        "grading.near.articleWrongDetailed",
+        lang,
+        { input: detail.inputArticle, expected: detail.article },
+        isEn
+          ? `You wrote “${detail.inputArticle}” instead of “${detail.article}”.`
+          : `Έγραψες «${detail.inputArticle}» αντί για «${detail.article}».`,
+      );
+    }
+    return getUiString(
+      "grading.near.articleWrongGeneric",
+      lang,
+      undefined,
+      isEn ? "Wrong article." : "Λάθος άρθρο.",
+    );
   }
   if (reason === "lemma") {
-    return "Έγραψες τη βασική μορφή — εδώ χρειάζεται η μορφή της πρότασης.";
+    return getUiString(
+      "grading.near.lemma",
+      lang,
+      undefined,
+      isEn
+        ? "You typed the base form — this sentence needs the inflected form."
+        : "Έγραψες τη βασική μορφή — εδώ χρειάζεται η μορφή της πρότασης.",
+    );
   }
-  if (reason === "synonym") return "Δεκτό συνώνυμο, αλλά εδώ ζητάμε τη λέξη-στόχο.";
+  if (reason === "synonym") {
+    return getUiString(
+      "grading.near.synonym",
+      lang,
+      undefined,
+      isEn
+        ? "Valid synonym, though we are testing the target word here."
+        : "Δεκτό συνώνυμο, αλλά εδώ ζητάμε τη λέξη-στόχο.",
+    );
+  }
   return "";
 }
 

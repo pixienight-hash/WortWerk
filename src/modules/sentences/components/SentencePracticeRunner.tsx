@@ -23,6 +23,7 @@ import {
 } from "../services/sentence-engine";
 import {
   useAppLang,
+  phraseTypeLabel,
   sentencePrimaryMeaning,
   sentenceSecondaryMeaning,
   sentenceUsage,
@@ -691,7 +692,8 @@ export default function SentencePracticeRunner({
           <form onSubmit={handleCheckTyped} className="mt-4">
             <div className="rounded-2xl bg-[#F3ECE0] p-4">
               <div className="ww-mono text-[10px] uppercase tracking-wider text-[#84776D]">
-                {current.entry.context || (isEn ? typeMeta.en : typeMeta.el)}
+                {current.entry.context ||
+                  phraseTypeLabel(current.entry.type, lang, isEn ? typeMeta.en : typeMeta.el)}
               </div>
               <div className="ww-display mt-1 text-lg font-semibold leading-snug text-[#211B18]">
                 {primaryMeaning}

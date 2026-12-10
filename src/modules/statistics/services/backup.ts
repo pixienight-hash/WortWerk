@@ -1,5 +1,6 @@
 import type { Word } from "@/core/types";
 import { clone } from "@/core/utils";
+import { composeWordWithPacks } from "@/core/language-engine";
 import { applyImport, mergeFields, reviewEntries } from "@/modules/vocabulary";
 
 export function fullBackup(
@@ -14,7 +15,7 @@ export function fullBackup(
     format: "wortwerk-full-backup",
     schemaVersion: 2,
     exportedAt: timestamp,
-    state: { ...stateExtras, vocab, meta },
+    state: { ...stateExtras, vocab: vocab.map((w) => composeWordWithPacks(w)), meta },
   });
 }
 

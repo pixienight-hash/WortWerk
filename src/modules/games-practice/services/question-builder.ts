@@ -1,12 +1,13 @@
 import {
   ALL_PRACTICE_GAMES,
-  localizeInlineNote,
+  getUiString,
   normalizedWord,
   now,
   secureRandom,
   trueShuffle,
   wordPrimaryMeanings,
   wordSecondaryMeanings,
+  wordSynonymOrAntonymText,
   wordUsage,
   type AppLang,
   type PracticeGame,
@@ -418,7 +419,15 @@ export function selectRecallPrompt(
   if (primaryList.length > 1) {
     for (const single of primaryList.slice(1)) {
       if (single && !activeSucceededKeys.has(normalizedWord(single)) && !leaksAnswer(single)) {
-        return { prompt: single, cueLabel: lang === "en" ? "Alt meaning" : "Εναλλακτική σημασία" };
+        return {
+          prompt: single,
+          cueLabel: getUiString(
+            "recall.altMeaning",
+            lang,
+            undefined,
+            lang === "en" ? "Alt meaning" : "Εναλλακτική σημασία",
+          ),
+        };
       }
     }
   }
@@ -430,18 +439,31 @@ export function selectRecallPrompt(
     !activeSucceededKeys.has(normalizedWord(usageNote)) &&
     !leaksAnswer(usageNote)
   ) {
-    return { prompt: usageNote, cueLabel: lang === "en" ? "Usage cue" : "Χρήση" };
+    return {
+      prompt: usageNote,
+      cueLabel: getUiString("recall.usageCue", lang, undefined, lang === "en" ? "Usage cue" : "Χρήση"),
+    };
   }
 
   const syns = Array.isArray(word?.synonyms)
     ? word.synonyms
-        .map((s: string) => localizeInlineNote(String(s || "").trim(), lang))
+        .map((s: string, idx: number) =>
+          wordSynonymOrAntonymText(word, String(s || "").trim(), idx, "synonyms", lang),
+        )
         .filter((s: string) => s && !leaksAnswer(s))
     : [];
   if (syns.length) {
     const synPrompt = `≈ ${syns.slice(0, 3).join(" · ")}`;
     if (!activeSucceededKeys.has(normalizedWord(synPrompt))) {
-      return { prompt: synPrompt, cueLabel: lang === "en" ? "Synonym cue" : "Συνώνυμο" };
+      return {
+        prompt: synPrompt,
+        cueLabel: getUiString(
+          "recall.synonymCue",
+          lang,
+          undefined,
+          lang === "en" ? "Synonym cue" : "Συνώνυμο",
+        ),
+      };
     }
   }
 

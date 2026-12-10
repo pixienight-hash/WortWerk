@@ -99,7 +99,7 @@ export function TestSession({
 
   const gameLabel = (g: PracticeGame) => {
     const entry = TEST_GAME_LABELS[g];
-    return entry ? (lang === "en" ? entry.en : entry.el) : g;
+    return entry ? t(entry.el, entry.en) : g;
   };
 
   function recordAnswer(correct: boolean, boost: number, info?: AnswerInfo) {

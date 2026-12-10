@@ -125,7 +125,9 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     wrap(<FlashcardQ item={item} onRecord={onRecord} onNext={onNext} />);
 
     // Flip card to inspect back and reveal rating buttons
-    fireEvent.click(screen.getByText("die Entscheidung"));
+    fireEvent.click(
+      screen.getByText((_c, el) => el?.classList.contains("ww-display") === true && el.textContent === "die Entscheidung"),
+    );
 
     // Verify full word info on back: article, plural, meaning, etymology, example
     expect(screen.getByText(/Άρθρο: die/)).toBeInTheDocument();
@@ -140,7 +142,9 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     // Tapping the card itself flips back to front and back again freely before rating
     fireEvent.click(screen.getByText("η απόφαση"));
     expect(screen.getByText(/Πάτησε για αναστροφή κάρτας/)).toBeInTheDocument();
-    fireEvent.click(screen.getByText("die Entscheidung"));
+    fireEvent.click(
+      screen.getByText((_c, el) => el?.classList.contains("ww-display") === true && el.textContent === "die Entscheidung"),
+    );
     expect(screen.getByText(/Από το ρήμα entscheiden/)).toBeInTheDocument();
 
     // Rating ("Gut") immediately records ONCE and advances directly without an extra Next click
@@ -294,7 +298,9 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     );
 
     // Flip first flashcard and rate "Gut" -> records once and moves directly to card 2 / 2
-    fireEvent.click(screen.getByText("die Entscheidung"));
+    fireEvent.click(
+      screen.getByText((_c, el) => el?.classList.contains("ww-display") === true && el.textContent === "die Entscheidung"),
+    );
     fireEvent.click(screen.getByRole("button", { name: /Gut/ }));
 
     expect(onUpdateWords).toHaveBeenCalledTimes(1);
@@ -449,7 +455,9 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
 
     expect(screen.getByText(/Πάτησε για αναστροφή κάρτας/)).toBeInTheDocument();
     expect(screen.getByText(/1\/1/)).toBeInTheDocument();
-    fireEvent.click(screen.getByText("die Entscheidung"));
+    fireEvent.click(
+      screen.getByText((_c, el) => el?.classList.contains("ww-display") === true && el.textContent === "die Entscheidung"),
+    );
     fireEvent.click(screen.getByRole("button", { name: /Gut/ }));
     expect(onUpdateWords).toHaveBeenCalledTimes(1);
     expect(screen.getByText(/Αποτέλεσμα τεστ B2/)).toBeInTheDocument();

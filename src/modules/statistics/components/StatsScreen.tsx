@@ -23,7 +23,7 @@ import {
   TrendingUp,
   Trophy,
 } from "lucide-react";
-import { useAppLang, wordPrimaryMeanings, type AppLang } from "@/core/i18n";
+import { getUiString, useAppLang, wordPrimaryMeanings, type AppLang } from "@/core/i18n";
 import { TopBar } from "@/core/ui";
 import { dateStr, now } from "@/core/utils";
 import type { PracticeScope, ProgressMeta, Word } from "@/core/types";
@@ -43,18 +43,33 @@ function isB2Cefr(w: Word): boolean {
 
 function formatDuration(ms: number, lang: AppLang = "el"): string {
   const totalMin = Math.round(ms / 60000);
-  if (lang === "en") {
-    if (totalMin < 1) return "<1 min";
-    if (totalMin < 60) return `${totalMin} min`;
-    const h = Math.floor(totalMin / 60);
-    const m = totalMin % 60;
-    return m > 0 ? `${h}h ${m}m` : `${h}h`;
+  if (totalMin < 1) {
+    return getUiString("stats.duration.lt1", lang, undefined, lang === "en" ? "<1 min" : "<1 λεπτό");
   }
-  if (totalMin < 1) return "<1 λεπτό";
-  if (totalMin < 60) return `${totalMin} λεπτά`;
+  if (totalMin < 60) {
+    return getUiString(
+      "stats.duration.min",
+      lang,
+      { m: totalMin },
+      lang === "en" ? `${totalMin} min` : `${totalMin} λεπτά`,
+    );
+  }
   const h = Math.floor(totalMin / 60);
   const m = totalMin % 60;
-  return m > 0 ? `${h} ώρ. ${m} λεπ.` : `${h} ώρες`;
+  if (m > 0) {
+    return getUiString(
+      "stats.duration.hm",
+      lang,
+      { h, m },
+      lang === "en" ? `${h}h ${m}m` : `${h} ώρ. ${m} λεπ.`,
+    );
+  }
+  return getUiString(
+    "stats.duration.h",
+    lang,
+    { h },
+    lang === "en" ? `${h}h` : `${h} ώρες`,
+  );
 }
 
 export interface StatsScreenProps {
@@ -109,11 +124,13 @@ export function StatsScreen({
   const progressStats = useMemo(() => vocabProgressStats(vocab, now()), [vocab]);
   const mastered = progressStats.mastered;
   const retained = progressStats.retained;
-  const provisionallyMastered = progressStats.provisionallyMastered;
   const consolidating = progressStats.consolidating;
   const learning = progressStats.learning;
   const previouslyKnown = progressStats.previouslyKnown;
   const acquiredCount = progressStats.acquired;
+  const tierMaster = progressStats.tierMaster;
+  const tierRecognizable = progressStats.tierRecognizable;
+  const tierUnknown = progressStats.tierUnknown;
   const due = progressStats.due;
   const typedMastered = progressStats.typedVerified;
   const accuracy = progressStats.overallAccuracy;
@@ -319,10 +336,10 @@ export function StatsScreen({
                 <Trophy size={16} strokeWidth={1.85} aria-hidden="true" />
               </span>
               <div className="ww-display" style={{ fontSize: 24, fontWeight: 700, marginTop: 8 }}>
-                {mastered}
+                {tierMaster}
               </div>
               <div style={{ fontSize: 11.5, color: "#5C5149" }}>
-                Mastered{retained > 0 ? ` (${retained} Retained)` : ""} · {t("Συν.:", "All:")} {progressStats.overallProgressPct}%
+                Master · {t("Συν.:", "All:")} {progressStats.overallProgressPct}%
               </div>
             </div>
             <div className="ww-tag-card" style={{ padding: "16px" }}>
@@ -351,13 +368,195 @@ export function StatsScreen({
           </div>
 
           <HomeProgressOverview vocab={vocab} meta={meta} />
+
+          <div style={sectionTitle}>{t("Αξιολόγηση Λεξιλογίου", "Vocabulary Evaluation")}</div>
+          <div className="ww-tag-card" style={{ padding: "16px" }}>
+            <div className="ww-tag-hole" />
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "baseline",
+                gap: 8,
+                marginBottom: 10,
+                flexWrap: "wrap",
+              }}
+            >
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: "#211B18" }}>
+                {t("Συνολική πραγματική πρόοδος", "Real overall progress")}
+              </div>
+              <span className="ww-mono" style={{ fontSize: 12.5, fontWeight: 700, color: "#6E242B" }}>
+                {progressStats.overallProgressPct}% · {vocab.length} {t("λέξεις", "words")}
+              </span>
+            </div>
+
+            <div
+              style={{
+                height: 10,
+                background: "#EAE2D3",
+                borderRadius: 999,
+                overflow: "hidden",
+                display: "flex",
+                marginBottom: 14,
+              }}
+            >
+              <div
+                style={{
+                  height: "100%",
+                  width: `${vocab.length ? (tierMaster / vocab.length) * 100 : 0}%`,
+                  background: "#2F5E45",
+                  transition: "width 300ms ease",
+                }}
+              />
+              <div
+                style={{
+                  height: "100%",
+                  width: `${vocab.length ? (tierRecognizable / vocab.length) * 100 : 0}%`,
+                  background: "#B89352",
+                  transition: "width 300ms ease",
+                }}
+              />
+            </div>
+
+            {[
+              {
+                label: "Master",
+                hint: t(
+                  `${mastered} από ασκήσεις${retained > 0 ? ` (${retained} διατηρ.)` : ""} · ${previouslyKnown + acquiredCount} γνωστές από σένα`,
+                  `${mastered} via practice${retained > 0 ? ` (${retained} retained)` : ""} · ${previouslyKnown + acquiredCount} marked known`,
+                ),
+                value: tierMaster,
+                color: "#2F5E45",
+              },
+              {
+                label: t("Αναγνωρίσιμες", "Recognizable"),
+                hint: t("Παθητική αναγνώριση (50% στη συν. πρόοδο)", "Passive recognition (50% weight)"),
+                value: tierRecognizable,
+                color: "#B89352",
+              },
+              {
+                label: t("Άγνωστες", "Unknown"),
+                hint:
+                  consolidating + learning > 0
+                    ? t(`${consolidating + learning} σε εξέλιξη μελέτης`, `${consolidating + learning} in active study`)
+                    : t("Προς μελέτη", "To study"),
+                value: tierUnknown,
+                color: "#84776D",
+              },
+            ].map((row) => {
+              const pct = vocab.length ? Math.round((row.value / vocab.length) * 100) : 0;
+              return (
+                <div key={row.label} style={{ marginBottom: 12 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontSize: 12.5, marginBottom: 4 }}>
+                    <span style={{ fontWeight: 600, color: "#211B18" }}>{row.label}</span>
+                    <span className="ww-mono" style={{ color: row.color, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
+                      {row.value} ({pct}%)
+                    </span>
+                  </div>
+                  <div style={{ height: 6, background: "#EAE2D3", borderRadius: 999, overflow: "hidden" }}>
+                    <div
+                      style={{
+                        height: "100%",
+                        width: `${vocab.length ? (row.value / vocab.length) * 100 : 0}%`,
+                        background: row.color,
+                      }}
+                    />
+                  </div>
+                  <div style={{ fontSize: 11, color: "#84776D", marginTop: 3 }}>{row.hint}</div>
+                </div>
+              );
+            })}
+
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "space-between",
+                gap: 8,
+                paddingTop: 10,
+                borderTop: "1px solid #ECE4D5",
+                fontSize: 12,
+                color: "#5C5149",
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
+              <span>
+                {t("Οφειλόμενες (επανάληψη):", "Due for review:")}{" "}
+                <strong className="ww-mono" style={{ color: due > 0 ? "#A63428" : "#2F5E45" }}>
+                  {due}
+                </strong>
+              </span>
+              <span>
+                {t("Γραφή Recall:", "Typed recall:")}{" "}
+                <strong className="ww-mono" style={{ color: "#211B18" }}>
+                  {typedMastered}
+                </strong>
+              </span>
+            </div>
+          </div>
+
+          <div style={sectionTitle}>{t("Πρόοδος ανά επίπεδο", "Progress by CEFR level")}</div>
+          <div className="ww-tag-card" style={{ padding: "16px" }}>
+            <div className="ww-tag-hole" />
+            {cefrBreakdown.length === 0 && (
+              <div style={{ fontSize: 12.5, color: "#84776D" }}>
+                {t("Δεν υπάρχουν λέξεις με επίπεδο ακόμα.", "No words with CEFR levels yet.")}
+              </div>
+            )}
+            {cefrBreakdown.map((row) => {
+              const masterPct = row.total ? (row.covered / row.total) * 100 : 0;
+              const recPct = row.total ? (row.recognized / row.total) * 100 : 0;
+              const unknownCount = Math.max(0, row.total - row.covered - row.recognized);
+              return (
+                <div key={row.level} style={{ marginBottom: 14 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, marginBottom: 4, gap: 8 }}>
+                    <span style={{ color: "#3D3530", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 8 }}>
+                      <span>{row.level}</span>
+                      {row.level === "B2" && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setStatsScope("b2");
+                            setSelectedLearningDate(null);
+                          }}
+                          style={{
+                            padding: "2px 8px",
+                            borderRadius: 6,
+                            border: "1px solid rgba(110, 36, 43, 0.35)",
+                            background: "rgba(110, 36, 43, 0.09)",
+                            color: "#6E242B",
+                            fontSize: 11,
+                            fontWeight: 700,
+                          }}
+                        >
+                          {t("Αναλυτικά B2 →", "B2 details →")}
+                        </button>
+                      )}
+                    </span>
+                    <span className="ww-mono" style={{ color: "#2F5E45", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
+                      {row.pct}% ({row.covered}/{row.total} Master)
+                    </span>
+                  </div>
+                  <div style={{ height: 7, background: "#EAE2D3", borderRadius: 999, overflow: "hidden", display: "flex" }}>
+                    <div style={{ height: "100%", width: `${masterPct}%`, background: "#2F5E45" }} />
+                    <div style={{ height: "100%", width: `${Math.min(100 - masterPct, recPct)}%`, background: "#B89352" }} />
+                  </div>
+                  <div style={{ fontSize: 11, color: "#84776D", marginTop: 4, fontVariantNumeric: "tabular-nums" }}>
+                    {row.covered} Master · {row.recognized} {t("αναγνωρίσιμες", "recognizable")} · {unknownCount}{" "}
+                    {t("άγνωστες", "unknown")}
+                    {row.inWork > 0 ? t(` (${row.inWork} σε εξέλιξη)`, ` (${row.inWork} in study)`) : ""}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </>
       )}
 
       <div style={sectionTitle}>
         {isB2View
-          ? t("Learning Rate B2 · Τελευταίες 30 ημέρες", "Learning Rate B2 · Last 30 days")
-          : t("Learning Rate · Τελευταίες 30 ημέρες", "Learning Rate · Last 30 days")}
+          ? t("Ρυθμός εξάσκησης B2 · Τελευταίες 30 ημέρες", "B2 Practice Rate · Last 30 days")
+          : t("Ρυθμός εξάσκησης · Τελευταίες 30 ημέρες", "Practice Rate · Last 30 days")}
       </div>
       <div className="ww-tag-card" style={{ padding: "16px 14px 14px" }}>
         <div className="ww-tag-hole" />
@@ -942,40 +1141,6 @@ export function StatsScreen({
             )}
           </div>
 
-          <div style={sectionTitle}>{t("Wortschatz-Verteilung", "Vocabulary distribution")}</div>
-          <div className="ww-tag-card" style={{ padding: "16px" }}>
-            <div className="ww-tag-hole" />
-            {[
-              { label: t("Retained (Διατήρηση)", "Retained"), value: retained, color: "#2F5E45" },
-              { label: t("Mastered (Κατάκτηση)", "Mastered"), value: provisionallyMastered, color: "#587A4F" },
-              { label: t("Consolidating (Αφομοίωση)", "Consolidating"), value: consolidating, color: "#9A6B2F" },
-              { label: t("Learning (Εκμάθηση)", "Learning"), value: learning, color: "#2A4B6C" },
-              { label: t("Acquired (εκτός Mastered)", "Acquired (not Mastered)"), value: acquiredCount, color: "#6E242B" },
-              { label: t("Known (Γνωρίζω ήδη / Τέλεια)", "Known (Already know)"), value: previouslyKnown, color: "#5C5149" },
-              { label: t("Recognized (Αναγνωρίζω)", "Recognized"), value: progressStats.recognized, color: "#B89352" },
-              { label: t("Γραφή Recall χωρίς βοήθεια", "Typed recall without hint"), value: typedMastered, color: "#784A10" },
-              { label: t("Fällig (Οφειλόμενες)", "Due for review"), value: due, color: "#A63428" },
-            ].map((row) => (
-              <div key={row.label} style={{ marginBottom: 10 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 4 }}>
-                  <span style={{ color: "#3D3530" }}>{row.label}</span>
-                  <span className="ww-mono" style={{ color: row.color }}>
-                    {row.value}
-                  </span>
-                </div>
-                <div style={{ height: 6, background: "#EAE2D3", borderRadius: 999, overflow: "hidden" }}>
-                  <div
-                    style={{
-                      height: "100%",
-                      width: `${vocab.length ? (row.value / vocab.length) * 100 : 0}%`,
-                      background: row.color,
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-
           {testLogs.length > 0 && (
             <>
               <div style={sectionTitle}>{t("Εβδομαδιαία τεστ", "Weekly tests")}</div>
@@ -1026,69 +1191,6 @@ export function StatsScreen({
               </div>
             </>
           )}
-
-          <div style={sectionTitle}>{t("Πρόοδος ανά επίπεδο", "Progress by CEFR level")}</div>
-          <div className="ww-tag-card" style={{ padding: "16px" }}>
-            <div className="ww-tag-hole" />
-            {cefrBreakdown.length === 0 && (
-              <div style={{ fontSize: 12.5, color: "#84776D" }}>
-                {t("Δεν υπάρχουν λέξεις με επίπεδο ακόμα.", "No words with CEFR levels yet.")}
-              </div>
-            )}
-            {cefrBreakdown.map((row) => {
-              const mastPct = row.total ? Math.round((row.mastered / row.total) * 100) : 0;
-              const knownPct = row.total ? Math.round((row.known / row.total) * 100) : 0;
-              const recPct = row.total ? Math.round((row.recognized / row.total) * 100) : 0;
-              const workPct = row.total ? Math.round((row.inWork / row.total) * 100) : 0;
-              const remaining = Math.max(0, row.total - row.covered - row.recognized - row.inWork);
-              return (
-                <div key={row.level} style={{ marginBottom: 14 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, marginBottom: 4, gap: 8 }}>
-                    <span style={{ color: "#3D3530", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 8 }}>
-                      <span>{row.level}</span>
-                      {row.level === "B2" && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setStatsScope("b2");
-                            setSelectedLearningDate(null);
-                          }}
-                          style={{
-                            padding: "2px 8px",
-                            borderRadius: 6,
-                            border: "1px solid rgba(110, 36, 43, 0.35)",
-                            background: "rgba(110, 36, 43, 0.09)",
-                            color: "#6E242B",
-                            fontSize: 11,
-                            fontWeight: 700,
-                          }}
-                        >
-                          {t("Αναλυτικά B2 →", "B2 details →")}
-                        </button>
-                      )}
-                    </span>
-                    <span className="ww-mono" style={{ color: "#9A6B2F" }}>
-                      {row.pct}% ({row.covered}/{row.total})
-                    </span>
-                  </div>
-                  <div style={{ height: 6, background: "#EAE2D3", borderRadius: 999, overflow: "hidden", display: "flex" }}>
-                    <div style={{ height: "100%", width: `${mastPct}%`, background: "#2F5E45" }} />
-                    <div style={{ height: "100%", width: `${Math.min(100 - mastPct, knownPct)}%`, background: "#2A4B6C" }} />
-                    <div style={{ height: "100%", width: `${Math.min(100 - mastPct - knownPct, recPct)}%`, background: "#B89352" }} />
-                    <div style={{ height: "100%", width: `${Math.min(100 - mastPct - knownPct - recPct, workPct)}%`, background: "#9A6B2F", opacity: 0.65 }} />
-                  </div>
-                  <div style={{ fontSize: 11, color: "#84776D", marginTop: 4 }}>
-                    {row.mastered} Mastered
-                    {row.known > 0 ? t(` · ${row.known} γνωστές`, ` · ${row.known} known`) : ""}
-                    {row.recognized > 0 ? t(` · ${row.recognized} αναγνωρίζω`, ` · ${row.recognized} recognized`) : ""}
-                    {row.inWork > 0 ? t(` · ${row.inWork} σε εξέλιξη`, ` · ${row.inWork} in progress`) : ""} ·{" "}
-                    {remaining} {t("απομένουν", "remaining")} · {row.total}{" "}
-                    {t("σύνολο", "total")}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
 
           <div style={sectionTitle}>{t("Σύνολο χρόνου εξάσκησης", "Total practice time")}</div>
           <div

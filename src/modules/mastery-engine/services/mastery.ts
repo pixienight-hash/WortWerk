@@ -39,6 +39,7 @@ import {
   isRecognizedWord,
   makeEvidence,
   updatePreviouslyKnownOnAnswer,
+  type WordFamiliarityLevel,
 } from "@/modules/mastery-engine/services/evidence";
 
 interface TriadEvaluation {
@@ -328,6 +329,14 @@ export function wordAcquisitionStatus(word: Word): WordAcquisitionState {
   if (isRecognizedWord(word)) return "recognized";
   if (hasWorkedOnWord(word)) return "learning";
   return "new";
+}
+
+export function getWordFamiliarity(word: Word): WordFamiliarityLevel {
+  if (isPreviouslyKnown(word) || isAcquired(word) || mastery(word).mastered) {
+    return "perfect";
+  }
+  if (isRecognizedWord(word)) return "recognized";
+  return "unknown";
 }
 
 /**

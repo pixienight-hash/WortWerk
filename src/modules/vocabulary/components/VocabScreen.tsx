@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { ChevronRight, ListChecks, Plus, Search, Star } from "lucide-react";
 import {
   ConfidenceBar,
+  GermanWordSplit,
+  MeaningHierarchy,
   TopBar,
   useAppContext,
   useAppLang,
@@ -13,6 +15,9 @@ import {
 } from "@/core";
 import {
   applyPreviouslyKnownSelection,
+  isKnownOrAcquired,
+  isRecognizedWord,
+  mastery,
   wordAcquisitionStatus,
 } from "@/modules/mastery-engine";
 import { AddWordModal } from "@/modules/vocabulary/components/AddWordModal";
@@ -55,28 +60,39 @@ export function VocabScreen({
   const filtered = vocab
     .filter((w) => {
       if (!q && (queuedView ? !w.queued : w.queued)) return false;
+      const searchableMeanings = [
+        ...wordPrimaryMeanings(w, lang),
+        ...wordPrimaryMeanings(w, "el"),
+        ...wordPrimaryMeanings(w, "en"),
+        ...((w.meaning && w.meaning.greek) || []),
+        ...((w.meaning && w.meaning.english) || []),
+      ];
       const matchesQuery =
         !q ||
         String(w.word || "")
           .toLowerCase()
           .indexOf(q) > -1 ||
-        ((w.meaning && w.meaning.greek) || []).some(
-          (g: string) => g.toLowerCase().indexOf(q) > -1,
-        ) ||
-        ((w.meaning && w.meaning.english) || []).some(
-          (e: string) => e.toLowerCase().indexOf(q) > -1,
-        );
+        searchableMeanings.some((m: string) => m.toLowerCase().indexOf(q) > -1);
       const matchesType = filterType === "Alle" || w.type === filterType;
       const matchesLevel = filterLevel === "Alle" || w.cefr === filterLevel;
       const matchesFav = !favOnly || w.fav;
       return matchesQuery && matchesType && matchesLevel && matchesFav;
     })
-    .sort((a, b) =>
-      weakFirst
-        ? ((a.learning && a.learning.confidence) || 0) -
-          ((b.learning && b.learning.confidence) || 0)
-        : 0,
-    );
+    .sort((a, b) => {
+      if (!weakFirst) return 0;
+      const tierRank = (w: Word): number => {
+        if (isKnownOrAcquired(w)) return 3;
+        const m = mastery(w);
+        if (m.mastered) return 3;
+        if (isRecognizedWord(w)) return 2;
+        if (m.triad.weakened || m.failed) return 0;
+        return 1;
+      };
+      const ra = tierRank(a);
+      const rb = tierRank(b);
+      if (ra !== rb) return ra - rb;
+      return ((a.learning && a.learning.confidence) || 0) - ((b.learning && b.learning.confidence) || 0);
+    });
 
   const chip = (active: boolean, color: string, bg: string): React.CSSProperties => ({
     padding: "6px 12px",
@@ -150,7 +166,7 @@ export function VocabScreen({
             onClick={() => setFilterType(tp)}
             style={chip(filterType === tp, "#6E242B", "rgba(110, 36, 43, 0.11)")}
           >
-            {tp === "Alle" ? t("Alle", "All") : lang === "en" ? wordTypeLabel(tp, lang) : tp}
+            {tp === "Alle" ? t("Alle", "All") : wordTypeLabel(tp, lang)}
           </button>
         ))}
         <button
@@ -235,7 +251,7 @@ export function VocabScreen({
           >
             <div style={{ minWidth: 0 }}>
               <div style={{ fontWeight: 600, fontSize: 14.5, color: "#211B18" }}>
-                {w.word}
+                <GermanWordSplit word={w.word} stem={w.stem} />
                 {w.queued && (
                   <span
                     style={{ marginLeft: 6, fontSize: 10.5, color: "#2A4B6C", fontWeight: 600 }}
@@ -245,12 +261,12 @@ export function VocabScreen({
                 )}
                 {(() => {
                   const st = wordAcquisitionStatus(w);
-                  if (st === "previously_known") {
+                  if (st === "previously_known" || st === "acquired") {
                     return (
                       <span
-                        style={{ marginLeft: 6, fontSize: 10.5, color: "#2A4B6C", fontWeight: 600 }}
+                        style={{ marginLeft: 6, fontSize: 10.5, color: "#6E242B", fontWeight: 600 }}
                       >
-                        {t("γνωστή", "known")}
+                        Master
                       </span>
                     );
                   }
@@ -259,16 +275,7 @@ export function VocabScreen({
                       <span
                         style={{ marginLeft: 6, fontSize: 10.5, color: "#784A10", fontWeight: 600 }}
                       >
-                        {t("αναγνωρίζω", "recognized")}
-                      </span>
-                    );
-                  }
-                  if (st === "acquired") {
-                    return (
-                      <span
-                        style={{ marginLeft: 6, fontSize: 10.5, color: "#9A6B2F", fontWeight: 600 }}
-                      >
-                        Acquired
+                        {t("αναγνωρίσιμη", "recognizable")}
                       </span>
                     );
                   }
@@ -277,7 +284,7 @@ export function VocabScreen({
                       <span
                         style={{ marginLeft: 6, fontSize: 10.5, color: "#2F5E45", fontWeight: 600 }}
                       >
-                        Mastered
+                        Master
                       </span>
                     );
                   }
@@ -286,14 +293,20 @@ export function VocabScreen({
               </div>
               <div
                 style={{
-                  fontSize: 12.5,
-                  color: "#5C5149",
+                  fontSize: 13,
+                  color: "#211B18",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
                   whiteSpace: "nowrap",
+                  marginTop: 2,
                 }}
               >
-                {wordPrimaryMeanings(w, lang).join(", ")}
+                <MeaningHierarchy
+                  meanings={wordPrimaryMeanings(w, lang)}
+                  primaryStyle={{ fontWeight: 600, fontSize: 13, color: "#211B18" }}
+                  secondaryStyle={{ fontSize: 12, fontWeight: 400, color: "#5C5149" }}
+                  maxSecondary={3}
+                />
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>

@@ -1,7 +1,6 @@
 import { describe, expect, it, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import vocabSeed from "@/data/vocab-seed.json";
-import sentencesSeed from "@/data/sentences.json";
+import { VOCAB_SEED as vocabSeed, SENTENCES_SEED as sentencesSeed } from "@/test/helpers/composed-seed";
 import {
   APP_LANG_STORAGE_KEY,
   LanguageProvider,

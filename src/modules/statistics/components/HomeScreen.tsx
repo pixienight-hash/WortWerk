@@ -1,8 +1,15 @@
 import { useMemo, useRef, useState } from "react";
-import { BookMarked } from "lucide-react";
+import { ArrowLeftRight, BookMarked, ChevronDown, Info, X } from "lucide-react";
 import libraryHeroArtwork from "@/assets/images/library_hero_artwork_1796394507570.jpg";
+import todayWeakeningArt from "@/assets/images/today_weakening_study_1796630729435.jpg";
+import todayReviewArt from "@/assets/images/today_review_hourglass_1796630730358.jpg";
+import todayNewArt from "@/assets/images/today_new_discovery_1796630730663.jpg";
 import {
+  ArchivalDivider,
   BrassFleuronArrow,
+  CompletionWaxSeal,
+  GoalClaspMedallion,
+  GoalLockSealIcon,
   LitLanternIcon,
   OrnateCorners,
   ReturningHourglassIcon,
@@ -44,14 +51,16 @@ export interface HomeScreenProps {
   b1Vocab: Word[];
   b2Vocab: Word[];
   onSelectLevel: (level: "b1" | "b2") => void;
+  onSwitchLevel?: () => void;
   onSelectB2Module: (categoryId: string | null) => void;
   onSelectWeek?: (weekId: string | null) => void;
   onStartTest: (words: Word[], label: string, count: number) => void;
+  onStartPractice?: (words: Word[], label: string) => void;
   onOpenLearn: () => void;
   onChangeWordFamiliarity?: (wordId: string, level: WordFamiliarityLevel) => void;
 }
 
-type HomeLedgerView = "none" | "scope" | "weakening" | "returning" | "newToday";
+type HomeLedgerView = "none" | "scope";
 
 const FIXED_TEST_WORD_COUNT = 20;
 
@@ -59,34 +68,26 @@ function formatChapterIndex(n: number): string {
   return String(n).padStart(2, "0");
 }
 
-function previewWordsText(words: Word[], limit = 3): string {
-  if (!words.length) return "";
-  const head = words.slice(0, limit).map((w) => w.word);
-  return words.length > limit ? `${head.join(" · ")} +${words.length - limit}` : head.join(" · ");
-}
-
 export function HomeScreen({
-  vocab,
   meta,
   selectedLevel,
   selectedB2CategoryId,
   b2ModuleOptions,
   b1Vocab,
   b2Vocab,
-  onSelectLevel,
+  onSwitchLevel,
   onSelectB2Module,
   onStartTest,
+  onStartPractice,
   onOpenLearn,
   onChangeWordFamiliarity,
 }: HomeScreenProps) {
   const { t } = useAppLang();
   const [ledgerView, setLedgerView] = useState<HomeLedgerView>("none");
   const [heroImgError, setHeroImgError] = useState(false);
+  const [failedTodayArt, setFailedTodayArt] = useState<Record<string, boolean>>({});
+  const [showRepetitionInfo, setShowRepetitionInfo] = useState(false);
   const wordLedgerRef = useRef<HTMLDivElement>(null);
-
-  const totalProgress = useMemo(() => computeOverallVocabProgress(vocab), [vocab]);
-  const b1Progress = useMemo(() => computeOverallVocabProgress(b1Vocab), [b1Vocab]);
-  const b2Progress = useMemo(() => computeOverallVocabProgress(b2Vocab), [b2Vocab]);
 
   const activeB2Module = useMemo(() => {
     if (selectedLevel !== "b2") return null;
@@ -97,11 +98,17 @@ export function HomeScreen({
     );
   }, [selectedLevel, b2ModuleOptions, selectedB2CategoryId]);
 
+  const levelWords = useMemo(
+    () => (selectedLevel === "b1" ? b1Vocab : b2Vocab),
+    [selectedLevel, b1Vocab, b2Vocab],
+  );
+
   const activeTargetWords = useMemo(() => {
     if (selectedLevel === "b1") return b1Vocab;
     return activeB2Module ? activeB2Module.words : b2Vocab;
   }, [selectedLevel, b1Vocab, activeB2Module, b2Vocab]);
 
+  const levelProgress = useMemo(() => computeOverallVocabProgress(levelWords), [levelWords]);
   const activeProgress = useMemo(
     () => computeOverallVocabProgress(activeTargetWords),
     [activeTargetWords],
@@ -129,7 +136,7 @@ export function HomeScreen({
   }, [selectedLevel, activeB2Module]);
 
   const todayBriefing = useMemo(
-    () => getTodayStudyBriefing(activeTargetWords, now(), 15),
+    () => getTodayStudyBriefing(activeTargetWords, now()),
     [activeTargetWords],
   );
 
@@ -142,39 +149,13 @@ export function HomeScreen({
     }, 30);
   }
 
-  function toggleBriefingLedger(target: "weakening" | "returning" | "newToday", count: number) {
-    if (count === 0) return;
-    if (ledgerView === target) {
-      setLedgerView("none");
-      return;
-    }
-    revealLedger(target);
-  }
-
-  const ledgerConfig = useMemo(() => {
-    if (ledgerView === "weakening") {
-      return {
-        title: `${t("Αδύναμες λέξεις", "Weakening words")} · ${activeLabel}`,
-        words: todayBriefing.weakening,
-      };
-    }
-    if (ledgerView === "returning") {
-      return {
-        title: `${t("Επιστροφές σήμερα", "Returning today")} · ${activeLabel}`,
-        words: todayBriefing.returning,
-      };
-    }
-    if (ledgerView === "newToday") {
-      return {
-        title: `${t("Νέες για σήμερα", "New for today")} · ${activeLabel}`,
-        words: todayBriefing.newToLearnToday,
-      };
-    }
-    return {
+  const ledgerConfig = useMemo(
+    () => ({
       title: activeLabel,
       words: activeTargetWords,
-    };
-  }, [ledgerView, activeLabel, activeTargetWords, todayBriefing, t]);
+    }),
+    [activeLabel, activeTargetWords],
+  );
 
   const heroSubtitle = useMemo(() => {
     const w = todayBriefing.weakening.length;
@@ -183,76 +164,207 @@ export function HomeScreen({
       const partsEl: string[] = [];
       const partsEn: string[] = [];
       if (w > 0) {
-        partsEl.push(`${w} ${w === 1 ? "αδύναμη λέξη" : "αδύναμες λέξεις"}`);
-        partsEn.push(`${w} weakening ${w === 1 ? "word" : "words"}`);
+        partsEl.push(`${w} ${w === 1 ? "λέξη για υπενθύμιση" : "λέξεις για υπενθύμιση"}`);
+        partsEn.push(`${w} ${w === 1 ? "word" : "words"} to recall`);
       }
       if (r > 0) {
-        partsEl.push(`${r} ${r === 1 ? "επιστροφή επανάληψης" : "επιστροφές επανάληψης"}`);
-        partsEn.push(`${r} returning ${r === 1 ? "review" : "reviews"}`);
+        partsEl.push(`${r} ${r === 1 ? "λέξη για ενίσχυση" : "λέξεις για ενίσχυση"}`);
+        partsEn.push(`${r} ${r === 1 ? "word" : "words"} to reinforce`);
       }
       return t(
-        `Το σημερινό τεστ δίνει προτεραιότητα σε ${partsEl.join(" & ")} μαζί με το υλικό της ενότητας.`,
-        `Today's test prioritizes ${partsEn.join(" & ")} alongside the active module's words.`,
+        `Το τεστ γνώσεων δίνει προτεραιότητα σε ${partsEl.join(" & ")} μαζί με το λεξιλόγιο της ενότητας.`,
+        `The knowledge test prioritizes ${partsEn.join(" & ")} alongside the active module's vocabulary.`,
       );
     }
     return t(
-      "Ελεγχόμενο τεστ 20 λέξεων με προτεραιότητα στις λέξεις που επιστρέφουν, χάνουν ισχύ ή ξεκινούν σήμερα.",
-      "Controlled 20-word test prioritizing returning, weakening, and today's new study words.",
+      "Ελεγχόμενο τεστ 20 λέξεων για να διαπιστώσετε τι θυμάστε με σιγουριά στο επιλεγμένο επίπεδο.",
+      "Controlled 20-word knowledge check to evaluate your recall in the selected level.",
     );
   }, [todayBriefing.weakening.length, todayBriefing.returning.length, t]);
 
-  const briefingBuckets = [
-    {
-      id: "weakening" as const,
-      title: t("Γίνονται πιο αδύναμες", "Growing weaker"),
-      subtitle: t("Λάθη πρόσφατα, απώλεια ισχύος ή ληξιπρόθεσμες", "Recent misses, slipped mastery, or overdue"),
-      emptyText: t("Καμία αδύναμη λέξη τώρα — όλα σταθερά.", "No weakening words right now — all steady."),
-      words: todayBriefing.weakening,
-      icon: WeakeningEmberIcon,
-      accentText: "text-[#6E242B]",
-      medallionCls: "border-[#6E242B]/35 bg-gradient-to-b from-[#FCF5F4] to-[#F3E1DF] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]",
-      activeBorder: "border-[#6E242B] bg-gradient-to-b from-[#FAF0EF] to-[#F4E4E2] shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_3px_10px_rgba(110,36,43,0.10)]",
-    },
-    {
-      id: "returning" as const,
-      title: t("Λέξεις που ξαναγυρνάνε", "Returning words"),
-      subtitle: t("Επανεξέταση 3, 14 & 20 ημερών για διατήρηση", "3, 14 & 20-day scheduled retention checks"),
-      emptyText: t("Καμία προγραμματισμένη επιστροφή για σήμερα.", "No scheduled reviews returning today."),
-      words: todayBriefing.returning,
-      icon: ReturningHourglassIcon,
-      accentText: "text-[#8A6128]",
-      medallionCls: "border-[#B89352]/45 bg-gradient-to-b from-[#FCF8EE] to-[#EFE2C6] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]",
-      activeBorder: "border-[#9A6B2F] bg-gradient-to-b from-[#FBF6E9] to-[#F3E9D2] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_3px_10px_rgba(154,107,47,0.12)]",
-    },
-    {
-      id: "newToday" as const,
-      title: t("Νέες για σήμερα", "New for today"),
-      subtitle: t(
-        `Επόμενες λέξεις μελέτης (${todayBriefing.allRemainingToLearnCount} υπόλοιπες στην ενότητα)`,
-        `Next words to learn (${todayBriefing.allRemainingToLearnCount} left in scope)`,
-      ),
-      emptyText: t("Όλες οι λέξεις της ενότητας έχουν μελετηθεί.", "All words in this scope have been studied."),
-      words: todayBriefing.newToLearnToday,
-      icon: LitLanternIcon,
-      accentText: "text-[#2F5E45]",
-      medallionCls: "border-[#2F5E45]/35 bg-gradient-to-b from-[#F5FAF7] to-[#E2EDE6] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]",
-      activeBorder: "border-[#2F5E45] bg-gradient-to-b from-[#EFF6F1] to-[#E4EFE8] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_3px_10px_rgba(47,94,69,0.10)]",
-    },
-  ];
+  // Step order strictly 1 -> 2 -> 3:
+  // 1) Μάθετε 10 νέες λέξεις
+  // 2) Θυμηθείτε έως 10 λέξεις
+  // 3) Ενίσχυση γνωστών λέξεων
+  const goalSteps = useMemo(() => {
+    return [
+      {
+        id: "newToday" as const,
+        stepNumber: "01",
+        title: t("Μάθετε 10 νέες λέξεις", "Learn 10 new words"),
+        subtitle: t(
+          `Νέο υλικό της ενότητας (${todayBriefing.allRemainingToLearnCount} υπόλοιπες)`,
+          `Fresh study material (${todayBriefing.allRemainingToLearnCount} left)`,
+        ),
+        completedText: t(
+          "Ολοκληρώσατε τις 10 νέες λέξεις για σήμερα — κλειδώθηκε έως αύριο.",
+          "You completed today's 10 new words — locked until tomorrow.",
+        ),
+        clearText: t("Όλες οι νέες λέξεις της ενότητας έχουν μελετηθεί.", "All new words in this module are studied."),
+        words: todayBriefing.newToLearnToday,
+        completedToday: todayBriefing.completedNewToday,
+        targetToday: todayBriefing.newTargetToday,
+        allExhausted: todayBriefing.allRemainingToLearnCount === 0,
+        artwork: todayNewArt,
+        fallbackBg: "linear-gradient(145deg, #254131 0%, #375E47 100%)",
+        icon: LitLanternIcon,
+        accentText: "text-[#2F5E45]",
+      },
+      {
+        id: "weakening" as const,
+        stepNumber: "02",
+        title: t("Θυμηθείτε έως 10 λέξεις", "Recall up to 10 words"),
+        subtitle: t(
+          "Λέξεις που αρχίζετε να ξεχνάτε και χρειάζονται φρεσκάρισμα",
+          "Words starting to fade that need a quick refresher",
+        ),
+        completedText: t(
+          "Φρεσκάρατε τις λέξεις που σας δυσκόλεψαν σήμερα.",
+          "You refreshed today's fading words.",
+        ),
+        clearText: t("Καμία λέξη δεν χρειάζεται υπενθύμιση τώρα.", "No fading words need recalling right now."),
+        words: todayBriefing.weakening,
+        completedToday: todayBriefing.completedWeakeningToday,
+        targetToday: todayBriefing.weakeningTargetToday,
+        allExhausted: false,
+        artwork: todayWeakeningArt,
+        fallbackBg: "linear-gradient(145deg, #4B1D23 0%, #6A2830 100%)",
+        icon: WeakeningEmberIcon,
+        accentText: "text-[#6E242B]",
+      },
+      {
+        id: "returning" as const,
+        stepNumber: "03",
+        title: t("Ενίσχυση γνωστών λέξεων", "Reinforce known words"),
+        subtitle: t(
+          "Λέξεις που έχετε μάθει (επανάληψη 1, 3, 7+ ημερών)",
+          "Words you have learned (1, 3, 7+ day spacing)",
+        ),
+        completedText: t(
+          "Ολοκληρώσατε την ενίσχυση γνωστών λέξεων για σήμερα.",
+          "You reinforced today's known words.",
+        ),
+        clearText: t("Δεν υπάρχουν προγραμματισμένες ενισχύσεις για σήμερα.", "No scheduled reinforcements for today."),
+        words: todayBriefing.returning,
+        completedToday: todayBriefing.completedReviewToday,
+        targetToday: todayBriefing.reviewTargetToday,
+        allExhausted: false,
+        artwork: todayReviewArt,
+        fallbackBg: "linear-gradient(145deg, #5C3D19 0%, #7C5525 100%)",
+        icon: ReturningHourglassIcon,
+        accentText: "text-[#8A6128]",
+      },
+    ];
+  }, [todayBriefing, t]);
+
+  const primaryStepId = useMemo(() => {
+    const firstActive = goalSteps.find((s) => s.words.length > 0);
+    return firstActive ? firstActive.id : null;
+  }, [goalSteps]);
+
+  const goalStats = useMemo(() => {
+    const activeToday = goalSteps.filter((s) => s.words.length > 0 || s.completedToday > 0);
+    const doneToday = activeToday.filter((s) => s.words.length === 0 && s.completedToday > 0);
+    const allRemainingZero = goalSteps.every((s) => s.words.length === 0);
+    const isDayComplete =
+      allRemainingZero && (todayBriefing.completedTodayCount > 0 || activeTargetWords.length > 0);
+
+    return {
+      totalGoals: Math.max(activeToday.length, 1),
+      completedGoals: doneToday.length,
+      pct:
+        activeToday.length > 0
+          ? Math.round((doneToday.length / activeToday.length) * 100)
+          : allRemainingZero
+            ? 100
+            : 0,
+      isDayComplete,
+    };
+  }, [goalSteps, todayBriefing.completedTodayCount, activeTargetWords.length]);
+
+  const dailyPlanSentence = useMemo(() => {
+    const n = todayBriefing.newToLearnToday.length;
+    const w = todayBriefing.weakening.length;
+    const r = todayBriefing.returning.length;
+
+    if (n > 0 && w > 0 && r > 0) {
+      return t(
+        `Ξεκινήστε με τις ${n} νέες λέξεις, συνεχίστε με ${w} για υπενθύμιση και ολοκληρώστε ενισχύοντας ${r} γνωστές.`,
+        `Start with ${n} new words, continue by recalling ${w} words, and finish by reinforcing ${r} known words.`,
+      );
+    }
+    if (n > 0 && (w > 0 || r > 0)) {
+      const rest = w > 0 ? `${w} για υπενθύμιση` : `${r} για ενίσχυση`;
+      const restEn = w > 0 ? `${w} to recall` : `${r} to reinforce`;
+      return t(
+        `Ξεκινήστε από το Βήμα 1 (${n} νέες λέξεις) και στη συνέχεια προχωρήστε με ${rest}.`,
+        `Begin with Step 1 (${n} new words), then continue with ${restEn}.`,
+      );
+    }
+    if (n > 0) {
+      return t(
+        `Σημερινός στόχος: ξεκινήστε από το Βήμα 1 και μάθετε ${n} ${n === 1 ? "νέα λέξη" : "νέες λέξεις"}.`,
+        `Today's focus: begin with Step 1 and learn ${n} new ${n === 1 ? "word" : "words"}.`,
+      );
+    }
+    if (w > 0 && r > 0) {
+      return t(
+        `Συνεχίστε με ${w} ${w === 1 ? "λέξη" : "λέξεις"} που αρχίζετε να ξεχνάτε και έπειτα ενισχύστε ${r} γνωστές.`,
+        `Continue by recalling ${w} fading ${w === 1 ? "word" : "words"}, then reinforce ${r} known words.`,
+      );
+    }
+    if (w > 0) {
+      return t(
+        `Για να ολοκληρώσετε τη μέρα, θυμηθείτε ${w === 1 ? "την 1 λέξη" : `τις ${w} λέξεις`} στο Βήμα 2.`,
+        `To finish today's goals, recall the ${w} ${w === 1 ? "word" : "words"} in Step 2.`,
+      );
+    }
+    if (r > 0) {
+      return t(
+        `Απομένει το Βήμα 3: ενισχύστε ${r} ${r === 1 ? "γνωστή λέξη" : "γνωστές λέξεις"} για να κλείσετε τη μέρα.`,
+        `One step left: reinforce ${r} known ${r === 1 ? "word" : "words"} in Step 3 to complete today.`,
+      );
+    }
+    return t(
+      "Ολοκληρώσατε τους στόχους της ημέρας! Για περισσότερη εξάσκηση, επισκεφθείτε την Αίθουσα ελεύθερης εξάσκησης ή κάντε το Τεστ γνώσεων.",
+      "You have completed today's goals! For additional practice, visit the Free Practice Hall or take the Knowledge Test.",
+    );
+  }, [
+    todayBriefing.newToLearnToday.length,
+    todayBriefing.weakening.length,
+    todayBriefing.returning.length,
+    t,
+  ]);
 
   return (
-    <div className="mx-auto w-full max-w-[740px] px-4 pb-10 pt-4 sm:px-6">
-      {/* Whisper-quiet Archival Colophon Bar */}
-      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 px-0.5 text-[11px] tabular-nums text-[#6B5F57]">
-        <span className="ww-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#84776D]">
-          BIBLIOTHEK · DEUTSCH
-        </span>
+    <div className="mx-auto w-full max-w-[780px] px-4 pb-10 pt-3.5 sm:px-6">
+      {/* Whisper-quiet Archival Colophon Bar with Level Switch */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD4C0]/75 px-0.5 pb-2 text-[11px] tabular-nums text-[#6B5F57]">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="ww-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A5D3A]">
+            BIBLIOTHEK · {selectedLevel.toUpperCase()}
+          </span>
+          {onSwitchLevel && (
+            <>
+              <span aria-hidden="true" className="text-[#B89352]">·</span>
+              <button
+                type="button"
+                onClick={onSwitchLevel}
+                className="inline-flex items-center gap-1 rounded-md border border-[#D4C3A3] bg-[#FCF8EE] px-2 py-0.5 text-[10.5px] font-semibold text-[#6E242B] transition-colors hover:border-[#B89352] hover:bg-[#F3E9D6]"
+              >
+                <ArrowLeftRight size={10.5} aria-hidden="true" />
+                <span>{t("Αλλαγή επιπέδου", "Change level")}</span>
+              </button>
+            </>
+          )}
+        </div>
+
         <div className="flex items-center gap-2">
           <span>
-            <strong className="font-semibold text-[#211B18]">{totalProgress.covered}</strong> / {vocab.length}{" "}
-            {t("γνωστές", "known")} · {totalProgress.pct}%
+            <strong className="font-semibold text-[#211B18]">{levelProgress.covered}</strong> / {levelWords.length}{" "}
+            Master · {levelProgress.pct}%
           </span>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="text-[#B89352]">·</span>
           <span>
             <strong className="font-semibold text-[#6E242B]">{meta.streak || 0}</strong>{" "}
             {t("ημ. σερί", "day streak")}
@@ -260,10 +372,10 @@ export function HomeScreen({
         </div>
       </div>
 
-      {/* Hero Leather-Bound Library Cover Card — Home hosts the single primary Mastery Test */}
+      {/* Hero Leather-Bound Library Cover Card — Knowledge Test + Free Practice Hall */}
       <section
         aria-label={t("Εξώφυλλο μελέτης WortWerk", "WortWerk study cover")}
-        className="relative overflow-hidden rounded-2xl border border-[#72323A]/55 bg-[#4B1D23] text-[#FAF5EB] shadow-[0_14px_32px_rgba(75,29,35,0.22)]"
+        className="relative overflow-hidden rounded-[20px] border border-[#D8B780]/40 bg-[#4B1D23] text-[#FAF5EB] shadow-[0_18px_40px_rgba(58,18,23,0.28),0_4px_10px_rgba(33,27,24,0.14)]"
       >
         {!heroImgError ? (
           <img
@@ -289,68 +401,110 @@ export function HomeScreen({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(102deg, rgba(64, 24, 29, 0.94) 0%, rgba(78, 30, 35, 0.84) 48%, rgba(44, 24, 22, 0.48) 100%)",
+              "linear-gradient(102deg, rgba(56, 20, 25, 0.96) 0%, rgba(75, 29, 35, 0.87) 48%, rgba(40, 21, 20, 0.44) 100%)",
           }}
+        />
+        {/* Sculpted Leather Spine Hinge & Gilded Spine Bands */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-[#23090C]/80 via-[#3D1318]/35 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-2.5 rounded-xl border border-[#D8B780]/22"
+          className="pointer-events-none absolute inset-y-3.5 left-[8px] w-px bg-gradient-to-b from-transparent via-[#E8CB97]/40 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[22%] left-0 h-px w-3.5 bg-gradient-to-r from-[#E8CB97]/55 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-0 h-px w-3.5 bg-gradient-to-r from-[#E8CB97]/55 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[78%] left-0 h-px w-3.5 bg-gradient-to-r from-[#E8CB97]/55 to-transparent"
+        />
+        {/* Double Gold-Tooled Book Cover Rule */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-2.5 rounded-[13px] border border-[#D8B780]/30 shadow-[inset_0_0_0_1px_rgba(232,203,151,0.09)]"
         />
         <OrnateCorners tone="gold-light" />
 
-        <div className="relative z-10 px-6 py-6 sm:px-8 sm:py-7">
-          <div className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.15em] text-[#E8CB97]">
-            {activeLabel} · {t("ΤΕΣΤ ΗΜΕΡΑΣ", "DAILY TEST")}
+        <div className="relative z-10 px-6 py-6 sm:px-9 sm:py-7">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#E8CB97]">
+              {activeLabel} · {t("ΤΕΣΤ ΓΝΩΣΕΩΝ", "KNOWLEDGE TEST")}
+            </span>
+            <span className="ww-mono text-[11px] font-semibold tabular-nums text-[#E8CB97]/90">
+              {activeProgress.pct}% {t("πρόοδος", "progress")}
+            </span>
           </div>
 
           <h1
-            className="ww-display mt-2 text-[34px] font-semibold leading-[1.05] text-[#FAF5EB] sm:text-[40px]"
+            className="ww-display mt-2.5 text-[36px] font-semibold leading-[1.03] text-[#FAF5EB] sm:text-[42px]"
             style={{ textWrap: "balance" }}
           >
             WortWerk
           </h1>
 
-          <p className="mt-2 max-w-[44ch] text-[13.5px] leading-relaxed text-[#EFE5D5]">
+          <div
+            aria-hidden="true"
+            className="mt-3 h-px w-16 bg-gradient-to-r from-[#E8CB97]/80 via-[#D8B780]/35 to-transparent"
+          />
+
+          <p className="mt-3 max-w-[46ch] text-[13.5px] leading-relaxed text-[#F1E7D8]">
             {heroSubtitle}
           </p>
 
-          {/* Unboxed Literary Metrics */}
-          <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs tabular-nums text-[#E5D7C3]">
-            <span>
-              <strong className="font-semibold text-[#FAF5EB]">{activeProgress.pct}%</strong>{" "}
-              {t("συνολική πρόοδος", "overall progress")} ({activeProgress.covered}/{activeTargetWords.length})
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {familiarityStats.unknown} {t("προς μελέτη", "to study")}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {familiarityStats.recognized} {t("αναγνωρίζω", "recognize")}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {familiarityStats.perfect} {t("τέλεια", "perfect")}
-            </span>
+          {/* Hairline Brass Progress Rule + Unboxed Literary Metrics */}
+          <div className="mt-4 max-w-[460px]">
+            <div
+              aria-hidden="true"
+              className="h-1 w-full overflow-hidden rounded-full bg-[#FAF5EB]/14"
+            >
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#D8B780] to-[#F3DCAD] transition-[width] duration-300"
+                style={{ width: `${activeProgress.pct}%` }}
+              />
+            </div>
+
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs tabular-nums text-[#E5D7C3]">
+              <span>
+                <strong className="font-semibold text-[#FAF5EB]">
+                  {familiarityStats.perfect}/{activeTargetWords.length}
+                </strong>{" "}
+                Master
+              </span>
+              <span aria-hidden="true" className="text-[#D8B780]/60">·</span>
+              <span>
+                {familiarityStats.recognized} {t("αναγνωρίσιμες", "recognizable")}
+              </span>
+              <span aria-hidden="true" className="text-[#D8B780]/60">·</span>
+              <span>
+                {familiarityStats.unknown} {t("άγνωστες", "unknown")}
+              </span>
+            </div>
           </div>
 
-          {/* Primary Test Action Anchor */}
-          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-4">
+          {/* Primary Knowledge Test + Free Practice Hall */}
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3.5">
             <button
               type="button"
               disabled={activeTargetWords.length === 0}
               onClick={() => onStartTest(activeTargetWords, activeLabel, Math.max(1, effectiveTestCount))}
-              className="ww-btn-ivory inline-flex min-h-[50px] items-center justify-center gap-3 whitespace-nowrap px-5 text-[15px] font-semibold"
+              className="ww-btn-ivory group inline-flex min-h-[48px] items-center justify-center gap-3 whitespace-nowrap px-5 py-2.5 text-[14.5px] font-semibold"
             >
               <span>
                 {t(
-                  `Ξεκίνα Τεστ (${effectiveTestCount})`,
-                  `Start Test (${effectiveTestCount})`,
+                  `Τεστ γνώσεων (${effectiveTestCount})`,
+                  `Knowledge Test (${effectiveTestCount})`,
                 )}
               </span>
               <span
                 aria-hidden="true"
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-[#6E242B]/30 bg-gradient-to-b from-[#792A32] to-[#5B1C23] text-[#F5E4BE] shadow-sm"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-[#E8CB97]/50 bg-gradient-to-b from-[#7E2C35] to-[#561920] text-[#F7E7C4] shadow-[inset_0_1px_0_rgba(248,228,188,0.28)] transition-transform duration-150 group-hover:translate-x-0.5"
               >
                 <BrassFleuronArrow size={14} />
               </span>
@@ -359,7 +513,7 @@ export function HomeScreen({
             <button
               type="button"
               onClick={onOpenLearn}
-              className="inline-flex min-h-[40px] items-center justify-center rounded-xl border border-[#D8B780]/28 bg-[#FAF5EB]/10 px-3.5 text-xs font-medium text-[#EFE5D5] transition-colors hover:border-[#D8B780]/55 hover:bg-[#FAF5EB]/16 hover:text-[#FAF5EB]"
+              className="ww-btn-ghost-dark inline-flex min-h-[48px] items-center justify-center whitespace-nowrap px-4.5 py-2.5 text-[13px] font-medium tracking-[0.01em]"
             >
               {t(
                 "Αίθουσα ελεύθερης εξάσκησης →",
@@ -370,261 +524,149 @@ export function HomeScreen({
         </div>
       </section>
 
-      {/* Today's Adaptive Study Briefing Folio ("Τι να μάθεις σήμερα" — Weakening / Returning / New Today) */}
-      <section
-        aria-label={t("Τι να μάθεις σήμερα", "What to learn today")}
-        className="ww-folio-card relative mt-5 overflow-hidden p-5 sm:p-6"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-xl border border-[#C9A86A]/25"
-        />
-        <OrnateCorners tone="brass" />
+      <ArchivalDivider className="my-4 px-4" />
 
-        <div className="relative z-10">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7A5D3A]">
-                {t(`ΣΗΜΕΡΙΝΟ ΠΛΑΝΟ · ${activeLabel}`, `TODAY'S STUDY PLAN · ${activeLabel}`)}
-              </span>
-              <h2 className="ww-display mt-1 text-[21px] font-semibold leading-tight text-[#211B18]">
-                {t("Τι να μάθεις σήμερα", "What to learn today")}
-              </h2>
-            </div>
-            <span className="ww-mono text-xs font-semibold tabular-nums text-[#6E242B]">
-              {todayBriefing.todayQueue.length > 0
-                ? t(
-                    `${todayBriefing.todayQueue.length} λέξεις προτεραιότητας`,
-                    `${todayBriefing.todayQueue.length} priority words`,
-                  )
-                : t("Όλα ενημερωμένα", "All caught up")}
-            </span>
-          </div>
-
+      {/* Level-Specific Shelf: B2 Bound Volumes OR B1 Wordlist Toggle */}
+      {selectedLevel === "b2" && b2ModuleOptions.length > 0 ? (
+        <section
+          aria-label={t("Επιλογή ενότητας B2", "B2 module selection")}
+          className="ww-folio-card relative overflow-hidden p-5 sm:p-6"
+        >
           <div
-            role="group"
-            aria-label={t("Κατηγορίες σημερινής μελέτης", "Today's study categories")}
-            className="mt-4 flex flex-col gap-2.5"
-          >
-            {briefingBuckets.map((bucket) => {
-              const Icon = bucket.icon;
-              const count = bucket.words.length;
-              const isSelected = ledgerView === bucket.id;
-              const preview = previewWordsText(bucket.words, 3);
-              return (
-                <button
-                  key={bucket.id}
-                  type="button"
-                  disabled={count === 0}
-                  aria-pressed={isSelected}
-                  onClick={() => toggleBriefingLedger(bucket.id, count)}
-                  className={`flex w-full items-start justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-150 ${
-                    isSelected
-                      ? bucket.activeBorder
-                      : count > 0
-                        ? "border-[#D9CBB2] bg-gradient-to-b from-[#FCF9F2] to-[#F6EFE0] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_3px_rgba(33,27,24,0.04)] hover:border-[#B89352] hover:to-[#F1E6CE]"
-                        : "cursor-default border-[#E7DEC9] bg-[#F7F2E8]/75 opacity-80"
-                  }`}
-                >
-                  <div className="flex min-w-0 items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${bucket.medallionCls} ${bucket.accentText}`}
-                    >
-                      <Icon size={17} />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-[14px] font-semibold leading-snug text-[#211B18]">
-                        {bucket.title}
-                      </div>
-                      <div className="mt-0.5 text-[11.5px] text-[#5C5149]">{bucket.subtitle}</div>
-                      <div className="mt-1 truncate text-[12px] font-medium text-[#3D3530]">
-                        {count > 0 ? preview : bucket.emptyText}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2 pt-0.5">
-                    <span
-                      className={`ww-mono inline-flex min-w-[28px] items-center justify-center rounded-lg border px-2 py-0.5 text-xs font-bold tabular-nums ${bucket.medallionCls} ${bucket.accentText}`}
-                    >
-                      {count}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-2 rounded-[13px] border border-[#C9A86A]/28"
+          />
+          <OrnateCorners tone="brass" />
 
-      {/* Vertical Chapter & Level Folio (Bright Archival Parchment Volume with Embossed Filigree Corners) */}
-      <section
-        aria-label={t("Επιλογή επιπέδου και ενότητας", "Level and module selection")}
-        className="ww-folio-card relative mt-5 overflow-hidden p-5 sm:p-6"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2 rounded-xl border border-[#C9A86A]/25"
-        />
-        <OrnateCorners tone="brass" />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-75"
-          style={{
-            background:
-              "radial-gradient(ellipse 68% 44% at 92% 6%, rgba(196, 158, 98, 0.13), transparent 72%)",
-          }}
-        />
-
-        <div className="relative z-10">
-          {/* I. Level */}
-          <div>
-            <div className="mb-2.5 flex items-baseline justify-between">
+          <div className="relative z-10">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 px-0.5">
               <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7A5D3A]">
-                {t("I. Επίπεδο", "I. Level")}
+                {t("Τόμοι B2 · Ενότητες", "B2 Volumes · Modules")}
               </span>
-              {selectedLevel === "b1" && (
-                <span className="text-xs text-[#6B5F57]">
-                  {t("πάτησε για προβολή λέξεων", "tap to inspect words")}
-                </span>
-              )}
+              <span className="text-xs text-[#6B5F57]">
+                {t("επιλέξτε τόμο για εστίαση ή προβολή λέξεων", "select a volume to focus or inspect words")}
+              </span>
             </div>
+
             <div
               role="group"
-              aria-label={t("Επιλογή επιπέδου", "Select level")}
-              className="ww-tray grid grid-cols-2 gap-1.5 p-1.5"
+              aria-label={t("Επιλογή ενότητας B2", "Select B2 module")}
+              className="grid grid-cols-1 gap-2.5 sm:grid-cols-3"
             >
-              {[
-                { id: "b1" as const, title: "B1", subtitle: t("Θεμέλιο", "Foundation"), total: b1Vocab.length, covered: b1Progress.covered, pct: b1Progress.pct },
-                { id: "b2" as const, title: "B2", subtitle: t("Ανώτερο", "Upper"), total: b2Vocab.length, covered: b2Progress.covered, pct: b2Progress.pct },
-              ].map((lvl) => {
-                const active = selectedLevel === lvl.id;
+              {b2ModuleOptions.map((mod, modIdx) => {
+                const active = activeB2Module?.id === mod.id;
+                const modProgress = computeOverallVocabProgress(mod.words);
+                const modPct = modProgress.pct;
                 return (
                   <button
-                    key={lvl.id}
+                    key={mod.id ?? "all-b2"}
                     type="button"
                     aria-pressed={active}
                     onClick={() => {
-                      onSelectLevel(lvl.id);
-                      if (lvl.id === "b1") {
-                        revealLedger("scope");
-                      } else if (ledgerView !== "scope") {
-                        setLedgerView("none");
-                      }
+                      onSelectB2Module(mod.id);
+                      revealLedger("scope");
                     }}
-                    className={`flex min-h-[48px] items-center justify-between rounded-[10px] px-4 py-2 text-left transition-all duration-150 ${
+                    className={`group relative flex items-center justify-between gap-3 overflow-hidden rounded-[13px] border py-3 pl-4 pr-3.5 text-left transition-all duration-150 sm:flex-col sm:items-stretch sm:justify-between sm:gap-2.5 sm:py-3.5 ${
                       active
-                        ? "ww-tray-tab-active"
-                        : "border border-transparent bg-transparent text-[#5C5149] hover:text-[#211B18]"
+                        ? "border-[#E8CB97]/75 bg-gradient-to-br from-[#6F242B] via-[#591B22] to-[#43141A] text-[#FAF5EB] shadow-[inset_0_1px_0_rgba(248,228,188,0.24),inset_0_0_0_1px_rgba(232,203,151,0.16),0_8px_20px_rgba(91,28,35,0.24)]"
+                        : "border-[#D4C3A6] bg-gradient-to-b from-[#FFFDF7] to-[#F3E9D6] text-[#211B18] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_2px_6px_rgba(33,27,24,0.04)] hover:-translate-y-[1px] hover:border-[#B89352] hover:to-[#EDE0C8] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_6px_14px_rgba(91,28,35,0.09)] active:translate-y-0"
                     }`}
                   >
-                    <div className="flex items-baseline gap-2">
-                      <span className="ww-display text-[21px] font-semibold leading-none">{lvl.title}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-y-2.5 left-1.5 w-px ${
+                        active
+                          ? "bg-gradient-to-b from-transparent via-[#E8CB97]/45 to-transparent"
+                          : "bg-gradient-to-b from-transparent via-[#B89352]/35 to-transparent"
+                      }`}
+                    />
+                    <div className="flex min-w-0 items-center gap-2.5 sm:flex-col sm:items-start sm:gap-2">
                       <span
-                        className={`hidden text-[11px] sm:inline ${
-                          active ? "text-[#7A6B5D]" : "text-[#84776D]"
+                        aria-hidden="true"
+                        className={`ww-display inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[11.5px] font-semibold tabular-nums transition-colors ${
+                          active
+                            ? "border-[#E8CB97]/65 bg-[#3B1116]/80 text-[#E8CB97] shadow-[inset_0_1px_0_rgba(232,203,151,0.22)]"
+                            : "border-[#CBB690] bg-gradient-to-b from-[#FFFDF8] to-[#EDE1CA] text-[#8A6128] group-hover:border-[#B89352]"
                         }`}
                       >
-                        {lvl.subtitle}
+                        {formatChapterIndex(modIdx + 1)}
+                      </span>
+                      <span className="ww-display truncate text-[15.5px] font-semibold leading-snug">
+                        {mod.label}
                       </span>
                     </div>
-                    <span
-                      className={`ww-mono text-xs font-semibold tabular-nums ${
-                        active ? "text-[#6E242B]" : "text-[#6B5F57]"
-                      }`}
-                    >
-                      {lvl.covered}/{lvl.total} ({lvl.pct}%)
-                    </span>
+
+                    <div className="flex shrink-0 flex-col items-end gap-1.5 sm:w-full sm:items-stretch">
+                      <span
+                        className={`ww-mono text-xs font-medium tabular-nums ${
+                          active ? "text-[#F2E6D5]" : "text-[#5C5149]"
+                        }`}
+                      >
+                        {modProgress.covered}/{mod.words.length} · {modPct}%
+                      </span>
+                      <span
+                        className={`hidden h-1.5 w-full overflow-hidden rounded-full sm:block ${
+                          active ? "bg-[#FAF5EB]/18" : "bg-[#E2D6C0]"
+                        }`}
+                        aria-hidden="true"
+                      >
+                        <span
+                          className={`block h-full rounded-full transition-[width] duration-300 ${
+                            active ? "bg-[#E8CB97]" : "bg-[#9A6B2F]"
+                          }`}
+                          style={{ width: `${Math.max(modPct, 4)}%` }}
+                        />
+                      </span>
+                    </div>
                   </button>
                 );
               })}
             </div>
           </div>
-
-          {/* II. Direct Book-Chapter Module Stack (B2: Module 1, Module 2, Όλο το B2) */}
-          {selectedLevel === "b2" && b2ModuleOptions.length > 0 && (
-            <div className="mt-5 border-t border-[#E6DDD0] pt-4">
-              <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-2">
-                <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7A5D3A]">
-                  {t("II. Ενότητες B2", "II. B2 Modules")}
-                </span>
-                <span className="text-xs text-[#6B5F57]">
-                  {t("πάτησε για άμεση προβολή λέξεων", "tap to open words")}
-                </span>
-              </div>
-              <div
-                role="group"
-                aria-label={t("Επιλογή ενότητας B2", "Select B2 module")}
-                className="flex flex-col gap-2"
-              >
-                {b2ModuleOptions.map((mod, modIdx) => {
-                  const active = activeB2Module?.id === mod.id;
-                  const modProgress = computeOverallVocabProgress(mod.words);
-                  const modPct = modProgress.pct;
-                  return (
-                    <button
-                      key={mod.id ?? "all-b2"}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => {
-                        onSelectB2Module(mod.id);
-                        revealLedger("scope");
-                      }}
-                      className={`flex min-h-[54px] w-full items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-left transition-all duration-150 ${
-                        active
-                          ? "border-[#D8B780]/70 bg-gradient-to-b from-[#792A32] to-[#5B1C23] text-[#FAF5EB] shadow-[inset_0_1px_0_rgba(248,228,188,0.22),0_6px_14px_rgba(91,28,35,0.24)]"
-                          : "border-[#D5C5AA] bg-gradient-to-b from-[#FCF9F2] to-[#F5EDE0] text-[#211B18] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_3px_rgba(33,27,24,0.04)] hover:border-[#B89352] hover:to-[#EFE3CD]"
-                      }`}
-                    >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <span
-                          aria-hidden="true"
-                          className={`ww-display inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[12px] font-semibold tabular-nums ${
-                            active
-                              ? "border-[#E8CB97]/55 bg-[#4A161C]/70 text-[#E8CB97]"
-                              : "border-[#CBB690] bg-gradient-to-b from-[#FAF5EB] to-[#EDE1CA] text-[#8A6128]"
-                          }`}
-                        >
-                          {formatChapterIndex(modIdx + 1)}
-                        </span>
-                        <span className="truncate text-[14.5px] font-semibold">{mod.label}</span>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-3">
-                        <span
-                          className={`hidden h-1 w-14 overflow-hidden rounded-full sm:block ${
-                            active ? "bg-[#FAF5EB]/20" : "bg-[#EAE2D3]"
-                          }`}
-                          aria-hidden="true"
-                        >
-                          <span
-                            className={`block h-full rounded-full transition-[width] duration-300 ${
-                              active ? "bg-[#E8CB97]" : "bg-[#9A6B2F]"
-                            }`}
-                            style={{ width: `${modPct}%` }}
-                          />
-                        </span>
-                        <span
-                          className={`ww-mono text-xs font-medium tabular-nums ${
-                            active ? "text-[#F2E6D5]" : "text-[#5C5149]"
-                          }`}
-                        >
-                          {modProgress.covered}/{mod.words.length} · {modPct}%
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+        </section>
+      ) : (
+        <section
+          aria-label={t("Επιλογή λίστας λέξεων B1", "B1 word list")}
+          className="ww-folio-card relative overflow-hidden px-5 py-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span className="ww-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A5D3A]">
+                B1 · {t("ΕΠΙΠΕΔΟ ΜΕΛΕΤΗΣ", "STUDY LEVEL")}
+              </span>
+              <p className="mt-0.5 text-[13px] text-[#4E433B]">
+                {t(
+                  `Ενεργό λεξιλόγιο ${b1Vocab.length} λέξεων B1.`,
+                  `${b1Vocab.length} active B1 vocabulary words.`,
+                )}
+              </p>
             </div>
-          )}
-        </div>
-      </section>
+            <button
+              type="button"
+              aria-expanded={ledgerView === "scope"}
+              onClick={() => (ledgerView === "scope" ? setLedgerView("none") : revealLedger("scope"))}
+              className="ww-btn-secondary inline-flex min-h-[38px] items-center gap-1.5 px-3.5 text-xs font-semibold"
+            >
+              <span>
+                {ledgerView === "scope"
+                  ? t("Απόκρυψη λίστας B1", "Hide B1 word list")
+                  : t("Προβολή λίστας B1", "Inspect B1 word list")}
+              </span>
+              <ChevronDown
+                size={13}
+                aria-hidden="true"
+                className={`transition-transform duration-150 ${ledgerView === "scope" ? "rotate-180" : ""}`}
+              />
+            </button>
+          </div>
+        </section>
+      )}
 
-      {/* Inline Library Lexicon Ledger revealed directly underneath when tapping Module / B1 / Today bucket */}
-      {ledgerView !== "none" && (
+      {/* Inline Scope Lexicon Ledger */}
+      {ledgerView === "scope" && (
         <div ref={wordLedgerRef}>
           <HomeScopeWordList
-            key={`${selectedLevel}:${activeB2Module?.id ?? "all"}:${ledgerView}`}
+            key={`${selectedLevel}:${activeB2Module?.id ?? "all"}:scope`}
             title={ledgerConfig.title}
             words={ledgerConfig.words}
             onChangeFamiliarity={(wordId, level) => onChangeWordFamiliarity?.(wordId, level)}
@@ -632,6 +674,284 @@ export function HomeScreen({
           />
         </div>
       )}
+
+      <ArchivalDivider className="my-5 px-4" />
+
+      {/* Daily Goals Section ("Στόχοι ημέρας") */}
+      <section aria-label={t("Στόχοι ημέρας", "Daily goals")}>
+        <div className="mb-3.5 flex flex-wrap items-end justify-between gap-2 px-1">
+          <div>
+            <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.15em] text-[#7A5D3A]">
+              {activeLabel}
+            </span>
+            <div className="mt-0.5 flex items-center gap-2">
+              <h2 className="ww-display text-[24px] font-semibold leading-tight text-[#211B18]">
+                {t("Στόχοι ημέρας", "Daily goals")}
+              </h2>
+              <button
+                type="button"
+                aria-label={t("Επεξήγηση επαναλήψεων", "Why words repeat")}
+                aria-expanded={showRepetitionInfo}
+                onClick={() => setShowRepetitionInfo((v) => !v)}
+                className={`inline-flex h-7 w-7 items-center justify-center rounded-full border transition-colors ${
+                  showRepetitionInfo
+                    ? "border-[#6E242B] bg-[#6E242B] text-[#FAF5EB]"
+                    : "border-[#CBB690] bg-[#FCF8EE] text-[#7A5D3A] hover:border-[#6E242B] hover:text-[#6E242B]"
+                }`}
+              >
+                <Info size={14} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <span className="ww-mono text-xs font-semibold tabular-nums text-[#6E242B]">
+            {goalStats.isDayComplete
+              ? t("Ολοκληρώθηκαν για σήμερα", "Completed for today")
+              : t(
+                  `${goalStats.completedGoals} από ${goalStats.totalGoals} στόχους`,
+                  `${goalStats.completedGoals} of ${goalStats.totalGoals} goals`,
+                )}
+          </span>
+        </div>
+
+        {/* Collapsible Repetition Explanation (on clicking ⓘ) */}
+        {showRepetitionInfo && (
+          <div
+            role="note"
+            className="ww-pop mb-3.5 flex items-start justify-between gap-3 rounded-[14px] border border-[#CBB58D] bg-gradient-to-b from-[#FFFDF8] to-[#F6EDE0] px-4 py-3 text-[12.5px] leading-relaxed text-[#4E433B] shadow-sm"
+          >
+            <div>
+              <strong className="font-semibold text-[#6E242B]">
+                {t("Γιατί επιστρέφουν οι λέξεις;", "Why do words return?")}
+              </strong>{" "}
+              {t(
+                "Κάθε λέξη που μαθαίνετε προγραμματίζεται αυτόματα για επανάληψη μετά από 1, 3, 7, 14 και 30 ημέρες, ανάλογα με το πόσο σίγουρα τη θυμάστε — έτσι περνάει από τη βραχυπρόθεσμη στη μόνιμη μνήμη.",
+                "Every word you study returns automatically after 1, 3, 7, 14, and 30 days depending on how confidently you recall it, moving from short-term to lasting memory.",
+              )}
+            </div>
+            <button
+              type="button"
+              aria-label={t("Κλείσιμο επεξήγησης", "Close explanation")}
+              onClick={() => setShowRepetitionInfo(false)}
+              className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#7A6B5D] transition-colors hover:bg-[#EAE0CE] hover:text-[#211B18]"
+            >
+              <X size={13} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
+        {/* Gilded Daily Completion Wax Seal Banner OR Progress Guidance */}
+        {goalStats.isDayComplete ? (
+          <div
+            aria-label={t("Στόχος ολοκλήρωσης ημέρας", "Daily completion seal")}
+            className="relative mb-4 overflow-hidden rounded-[18px] border border-[#C9A052] bg-gradient-to-br from-[#FFFDF7] via-[#FBF1DA] to-[#F2E0B9] px-5 py-5 text-[#211B18] shadow-[inset_0_1px_0_rgba(255,255,255,0.96),inset_0_0_0_1px_rgba(201,160,82,0.22),0_12px_28px_rgba(122,82,22,0.12)] sm:px-6"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-2 rounded-[13px] border border-[#C59845]/45"
+            />
+            <OrnateCorners tone="brass" />
+
+            <div className="relative z-10 flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:text-left">
+              <CompletionWaxSeal size={86} className="ww-seal-enter shrink-0 drop-shadow-[0_6px_12px_rgba(91,48,15,0.22)]" />
+
+              <div className="min-w-0 flex-1">
+                <div className="ww-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#784A10]">
+                  {t(`ΣΦΡΑΓΙΔΑ ΗΜΕΡΑΣ · ${activeLabel}`, `DAILY SEAL · ${activeLabel}`)}
+                </div>
+                <h3 className="ww-display mt-1 text-[21px] font-semibold leading-snug text-[#211B18]">
+                  {t("Ολοκληρώσατε τους στόχους της ημέρας!", "You completed today's study goals!")}
+                </h3>
+                <p className="mt-1 text-[13px] leading-relaxed text-[#4E433B]">
+                  {dailyPlanSentence}
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div
+            aria-label={t("Πρόταση ημέρας", "Today's plan")}
+            className="mb-3.5 rounded-[14px] border border-[#D4C2A0] bg-gradient-to-r from-[#FCF8EE] via-[#FAF3E5] to-[#F5EBD7] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.94),0_2px_8px_rgba(33,27,24,0.035)]"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="ww-mono inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#6E242B]">
+                <span aria-hidden="true" className="text-[#9A6B2F]">◆</span>
+                <span>{t("Καθοδήγηση ημέρας", "Today's guidance")}</span>
+              </span>
+              <span className="ww-mono text-[10.5px] font-semibold tabular-nums text-[#7A5D3A]">
+                {goalStats.pct}%
+              </span>
+            </div>
+            <p className="mt-1 text-[13px] font-medium leading-relaxed text-[#211B18]">
+              {dailyPlanSentence}
+            </p>
+            <div
+              aria-hidden="true"
+              className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E5DAC4]"
+            >
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#6E242B] to-[#9A6B2F] transition-[width] duration-300"
+                style={{ width: `${Math.max(goalStats.pct, 4)}%` }}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* 3 Ordered Daily Goal Cards (Step 1 -> Step 2 -> Step 3) */}
+        <div
+          role="group"
+          aria-label={t("Κατηγορίες σημερινής μελέτης", "Today's study goals")}
+          className="grid grid-cols-1 gap-3.5 sm:grid-cols-3"
+        >
+          {goalSteps.map((step) => {
+            const Icon = step.icon;
+            const count = step.words.length;
+            const isLockedDone = count === 0 && (step.completedToday > 0 || step.allExhausted);
+            const isClear = count === 0 && !isLockedDone;
+            const isRecommended = step.id === primaryStepId && count > 0;
+            const playLabel = `${step.title} · ${activeLabel}`;
+            const countUnit = count === 1 ? t("λέξη", "word") : t("λέξεις", "words");
+            const imgBroken = Boolean(failedTodayArt[step.id]);
+
+            return (
+              <button
+                key={step.id}
+                type="button"
+                disabled={count === 0}
+                onClick={() => {
+                  if (count === 0) return;
+                  onStartPractice?.(step.words, playLabel);
+                }}
+                className={`group ww-folio-card relative flex flex-row overflow-hidden p-0 text-left transition-all duration-150 sm:flex-col ${
+                  count > 0
+                    ? "hover:-translate-y-[2px] hover:border-[#B89352] hover:shadow-[0_14px_28px_rgba(75,29,35,0.14)] active:translate-y-0 active:scale-[0.99]"
+                    : isLockedDone
+                      ? "cursor-default border-[#CBB47C] bg-gradient-to-b from-[#FCF9F0] to-[#F1F5EE]"
+                      : "cursor-default border-[#DFD5C2] bg-[#F6F0E3]/90 opacity-85"
+                }`}
+              >
+                {/* Framed Illustrated Bookplate Artwork */}
+                <div
+                  aria-hidden="true"
+                  className="relative w-28 shrink-0 overflow-hidden border-r border-[#D8CBB4] bg-[#2D1D1A] sm:h-28 sm:w-full sm:border-r-0 sm:border-b"
+                >
+                  {!imgBroken ? (
+                    <img
+                      src={step.artwork}
+                      alt=""
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setFailedTodayArt((prev) => ({ ...prev, [step.id]: true }))
+                      }
+                      className={`h-full w-full scale-[1.06] object-cover transition-transform duration-300 ${
+                        count > 0 ? "group-hover:scale-[1.11]" : "opacity-75"
+                      }`}
+                    />
+                  ) : (
+                    <div
+                      className="flex h-full w-full items-center justify-center"
+                      style={{ background: step.fallbackBg }}
+                    >
+                      <Icon size={28} className="text-[#E8CB97]/90" />
+                    </div>
+                  )}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#190E0C]/88 via-[#190E0C]/22 to-[#190E0C]/15" />
+                  <div className="pointer-events-none absolute inset-1.5 rounded-[8px] border border-[#FAF5EB]/28" />
+
+                  <span className="ww-mono absolute top-2 left-2.5 text-[10.5px] font-bold tracking-[0.1em] text-[#F5E4BE]/92 drop-shadow">
+                    {step.stepNumber}
+                  </span>
+
+                  {isRecommended && (
+                    <span className="ww-mono absolute top-2 right-2 rounded-md border border-[#E8CB97]/65 bg-[#46161C]/92 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#F7E5BF] shadow-sm">
+                      {t("Πρώτο", "Next")}
+                    </span>
+                  )}
+
+                  {isLockedDone && (
+                    <span className="ww-mono absolute top-2 right-2 inline-flex items-center gap-1 rounded-md border border-[#E8CB97]/75 bg-gradient-to-b from-[#4C221F]/95 to-[#2D1412]/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#F9E8BE] shadow-sm">
+                      <GoalLockSealIcon size={10} className="text-[#E8C06E]" />
+                      <span>{t("Κλειστό", "Locked")}</span>
+                    </span>
+                  )}
+
+                  <span className="ww-mono absolute bottom-2 left-2.5 text-[11px] font-bold tabular-nums text-[#FAF5EB] drop-shadow">
+                    {count > 0
+                      ? `${count} ${countUnit}`
+                      : isLockedDone && step.targetToday > 0
+                        ? `${step.targetToday}/${step.targetToday}`
+                        : `0 ${t("λέξεις", "words")}`}
+                  </span>
+                </div>
+
+                {/* Vellum Plate Title & Locked/Active Action */}
+                <div className="relative flex flex-1 flex-col justify-between gap-3 p-3.5 sm:p-4">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <Icon
+                        size={14}
+                        className={`shrink-0 ${
+                          count > 0
+                            ? step.accentText
+                            : isLockedDone
+                              ? "text-[#2F5E45]"
+                              : "text-[#84776D]"
+                        }`}
+                      />
+                      <h3 className="ww-display truncate text-[15px] font-semibold leading-snug text-[#211B18]">
+                        {step.title}
+                      </h3>
+                    </div>
+                    <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-[#5C5149]">
+                      {count > 0
+                        ? step.subtitle
+                        : isLockedDone
+                          ? step.completedText
+                          : step.clearText}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-end border-t border-[#EAE0CE]/80 pt-2.5 sm:justify-stretch">
+                    {count > 0 ? (
+                      <span className="inline-flex w-full items-center justify-between gap-2 rounded-[10px] border border-[#CBB58D]/80 bg-gradient-to-b from-[#FFFDF7] to-[#EFE2CA] px-3 py-1.5 text-[11.5px] font-semibold tracking-[0.03em] text-[#5B1C23] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(33,27,24,0.07)] transition-all duration-150 group-hover:border-[#6E242B] group-hover:from-[#792A32] group-hover:to-[#5B1C23] group-hover:text-[#FAF5EB] group-hover:shadow-[inset_0_1px_0_rgba(248,228,188,0.24),0_4px_10px_rgba(91,28,35,0.20)]">
+                        <span>{t("Παίξτε τώρα", "Play now")}</span>
+                        <span
+                          aria-hidden="true"
+                          className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-[#6E242B]/25 bg-[#6E242B] text-[#F5E4BE] transition-all duration-150 group-hover:translate-x-0.5 group-hover:border-[#E8CB97]/60 group-hover:bg-[#46161C]"
+                        >
+                          <BrassFleuronArrow size={11} />
+                        </span>
+                      </span>
+                    ) : isLockedDone ? (
+                      <span className="inline-flex w-full items-center justify-between gap-2 rounded-[10px] border border-[#C9A65B]/75 bg-gradient-to-r from-[#F9F2DF] via-[#F2E6C7] to-[#EAEFE7] px-3 py-1.5 text-[11px] font-semibold text-[#2A4B38] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+                        <span className="flex flex-col leading-tight text-left">
+                          <span>{t("Ολοκληρώθηκε", "Completed")}</span>
+                          <span className="ww-mono text-[9px] font-medium uppercase tracking-[0.06em] text-[#785322]">
+                            {t("Κλειδωμένο έως αύριο", "Sealed for today")}
+                          </span>
+                        </span>
+                        <GoalClaspMedallion size={24} className="shrink-0" />
+                      </span>
+                    ) : isClear ? (
+                      <span className="flex w-full items-center justify-between gap-2 text-[11px] font-medium text-[#7A6E63]">
+                        <span className="ww-mono uppercase tracking-[0.06em]">
+                          {t("Τακτοποιημένο", "Clear")}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="ww-seal-medallion flex h-6 w-6 shrink-0 items-center justify-center text-[#84776D] opacity-75"
+                        >
+                          <Icon size={12} />
+                        </span>
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }

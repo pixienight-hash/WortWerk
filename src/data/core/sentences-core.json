@@ -1,0 +1,617 @@
+[
+  {
+    "id": "S0001",
+    "sentence": "Könnten Sie mir bitte das Salz reichen?",
+    "type": "polite_request",
+    "cefr": "A2",
+    "context": "Am Esstisch",
+    "grammar": "Konjunktiv II – höfliche Bitte (könnten + Dativ + Akkusativ)",
+    "structure": "Könnten Sie mir bitte + [Akkusativ] + reichen?",
+    "examples": [
+      {
+        "de": "Entschuldigung, könnten Sie mir bitte das Salz reichen?"
+      },
+      {
+        "de": "Könnten Sie mir bitte die Speisekarte reichen?"
+      }
+    ],
+    "alternatives": [
+      "Würden Sie mir bitte das Salz reichen?",
+      "Könntest du mir bitte das Salz geben?"
+    ],
+    "synonyms": [
+      "das Salz herüberreichen"
+    ],
+    "tags": [
+      "Alltag",
+      "Essen",
+      "Höflichkeit"
+    ]
+  },
+  {
+    "id": "S0002",
+    "sentence": "Die Quadratur des Kreises.",
+    "type": "idiom",
+    "cefr": "C1",
+    "context": "Diskussion / Arbeitsalltag",
+    "grammar": "Genitivattribut (die Quadratur + des Kreises)",
+    "structure": "die Quadratur + [Genitiv]",
+    "examples": [
+      {
+        "de": "Alle Wünsche gleichzeitig zu erfüllen, ist die Quadratur des Kreises."
+      }
+    ],
+    "alternatives": [
+      "Das ist ein unlösbares Problem."
+    ],
+    "synonyms": [
+      "ein Ding der Unmöglichkeit"
+    ],
+    "tags": [
+      "Redewendung",
+      "Bildungssprache",
+      "C1"
+    ]
+  },
+  {
+    "id": "S0003",
+    "sentence": "Gerade noch geschafft!",
+    "type": "everyday_expression",
+    "cefr": "A2",
+    "context": "Am Bahnhof / Bei einer Frist",
+    "grammar": "Ellipse im Perfekt (Ich habe es gerade noch geschafft.)",
+    "structure": "Gerade noch + [Partizip II]!",
+    "examples": [
+      {
+        "de": "Der Zug fährt gleich ab – gerade noch geschafft!"
+      }
+    ],
+    "alternatives": [
+      "Knapp geschafft!",
+      "Das war knapp!"
+    ],
+    "synonyms": [
+      "auf den letzten Drücker"
+    ],
+    "tags": [
+      "Alltag",
+      "Zeit",
+      "Spontan"
+    ]
+  },
+  {
+    "id": "S0004",
+    "sentence": "Darf ich Sie kurz stören?",
+    "type": "polite_question",
+    "cefr": "A2",
+    "context": "Im Büro / In der Öffentlichkeit",
+    "grammar": "Modalverb dürfen im Präsens + Akkusativ (Sie) + Infinitiv",
+    "structure": "Darf ich + [Person im Akkusativ] + kurz + [Infinitiv]?",
+    "examples": [
+      {
+        "de": "Entschuldigung, darf ich Sie kurz stören? Ich habe eine kurze Frage."
+      }
+    ],
+    "alternatives": [
+      "Hätten Sie einen kurzen Moment Zeit?",
+      "Störe ich gerade?"
+    ],
+    "synonyms": [
+      "kurz unterbrechen"
+    ],
+    "tags": [
+      "Höflichkeit",
+      "Büro",
+      "Alltag"
+    ]
+  },
+  {
+    "id": "S0005",
+    "sentence": "Könnten Sie mich bitte kurz herauslassen?",
+    "type": "polite_request",
+    "cefr": "A2",
+    "context": "In der Bahn / Im Kino",
+    "grammar": "Konjunktiv II + trennbares Verb (herauslassen) am Satzende",
+    "structure": "Könnten Sie mich bitte kurz + [Infinitiv]?",
+    "examples": [
+      {
+        "de": "Ich muss an der nächsten Station aussteigen. Könnten Sie mich bitte kurz herauslassen?"
+      }
+    ],
+    "alternatives": [
+      "Darf ich mal kurz vorbei?",
+      "Würden Sie mich bitte kurz durchlassen?"
+    ],
+    "synonyms": [
+      "durchlassen",
+      "vorbeilassen"
+    ],
+    "tags": [
+      "Unterwegs",
+      "Verkehr",
+      "Höflichkeit"
+    ]
+  },
+  {
+    "id": "S0006",
+    "sentence": "Pflichten und Rechte.",
+    "type": "fixed_expression",
+    "cefr": "B1",
+    "context": "Vertrag / Gesellschaft / Arbeit",
+    "grammar": "Zwillingsformel (Pluralformen ohne Artikel)",
+    "structure": "[Nomen Plural] und [Nomen Plural]",
+    "examples": [
+      {
+        "de": "Im Arbeitsvertrag stehen alle Pflichten und Rechte klar beschrieben."
+      }
+    ],
+    "alternatives": [
+      "Rechte und Pflichten."
+    ],
+    "synonyms": [
+      "Aufgaben und Ansprüche"
+    ],
+    "tags": [
+      "Recht",
+      "Beruf",
+      "B1"
+    ]
+  },
+  {
+    "id": "S0007",
+    "sentence": "Das kommt ganz darauf an.",
+    "type": "everyday_expression",
+    "cefr": "B1",
+    "context": "Im Gespräch / Bei einer Entscheidung",
+    "grammar": "Verb mit Präposition: ankommen auf + Akkusativ (Pronominaladverb darauf)",
+    "structure": "Das kommt (ganz) darauf an (+ Nebensatz).",
+    "examples": [
+      {
+        "de": "Kommst du morgen mit? – Das kommt ganz darauf an, wie das Wetter wird."
+      }
+    ],
+    "alternatives": [
+      "Es kommt darauf an.",
+      "Das hängt davon ab."
+    ],
+    "synonyms": [
+      "abhängen von"
+    ],
+    "tags": [
+      "Gespräch",
+      "Alltag",
+      "B1"
+    ]
+  },
+  {
+    "id": "S0008",
+    "sentence": "Keine Ursache!",
+    "type": "everyday_expression",
+    "cefr": "A2",
+    "context": "Nach einem Dankeschön",
+    "grammar": "Negation mit kein + Nomen (die Ursache)",
+    "structure": "Keine Ursache!",
+    "examples": [
+      {
+        "de": "Vielen Dank für deine Hilfe! – Keine Ursache!"
+      }
+    ],
+    "alternatives": [
+      "Gern geschehen!",
+      "Nichts zu danken!"
+    ],
+    "synonyms": [
+      "Kein Problem"
+    ],
+    "tags": [
+      "Höflichkeit",
+      "Alltag"
+    ]
+  },
+  {
+    "id": "S0009",
+    "sentence": "Hätten Sie einen Moment Zeit für mich?",
+    "type": "polite_question",
+    "cefr": "B1",
+    "context": "Am Arbeitsplatz / Beratung",
+    "grammar": "Konjunktiv II von haben (hätten) + Akkusativ (einen Moment)",
+    "structure": "Hätten Sie + [Zeitangabe] + Zeit für + [Akkusativ]?",
+    "examples": [
+      {
+        "de": "Guten Tag Frau Weber, hätten Sie einen Moment Zeit für mich?"
+      }
+    ],
+    "alternatives": [
+      "Haben Sie kurz Zeit?",
+      "Könnten wir kurz sprechen?"
+    ],
+    "synonyms": [
+      "einen Augenblick Zeit haben"
+    ],
+    "tags": [
+      "Beruf",
+      "Höflichkeit",
+      "B1"
+    ]
+  },
+  {
+    "id": "S0010",
+    "sentence": "Ich melde mich bei Ihnen, sobald ich mehr weiß.",
+    "type": "professional_expression",
+    "cefr": "B1",
+    "context": "E-Mail / Telefonat im Beruf",
+    "grammar": "Reflexives Verb (sich melden bei + Dativ) + temporaler Nebensatz mit sobald",
+    "structure": "Ich melde mich bei [Dativ], sobald + [Nebensatz].",
+    "examples": [
+      {
+        "de": "Vielen Dank für Ihre Anfrage. Ich melde mich bei Ihnen, sobald ich mehr weiß."
+      }
+    ],
+    "alternatives": [
+      "Ich gebe Ihnen Bescheid, sobald ich Neuigkeiten habe."
+    ],
+    "synonyms": [
+      "Bescheid geben",
+      "Rückmeldung geben"
+    ],
+    "tags": [
+      "Beruf",
+      "E-Mail",
+      "Kommunikation"
+    ]
+  },
+  {
+    "id": "S0011",
+    "sentence": "Vielen Dank im Voraus für Ihre Unterstützung.",
+    "type": "professional_expression",
+    "cefr": "B2",
+    "context": "Geschäftliche E-Mail",
+    "grammar": "Präpositionalphrase (im Voraus) + für + Akkusativ",
+    "structure": "Vielen Dank im Voraus für + [Akkusativ].",
+    "examples": [
+      {
+        "de": "Bitte senden Sie mir die Unterlagen bis Freitag. Vielen Dank im Voraus für Ihre Unterstützung."
+      }
+    ],
+    "alternatives": [
+      "Herzlichen Dank im Voraus für Ihre Hilfe."
+    ],
+    "synonyms": [
+      "besten Dank im Voraus"
+    ],
+    "tags": [
+      "Beruf",
+      "E-Mail",
+      "B2"
+    ]
+  },
+  {
+    "id": "S0012",
+    "sentence": "Es lohnt sich, frühzeitig zu planen.",
+    "type": "sentence_pattern",
+    "cefr": "B2",
+    "context": "Ratgeber / Planung / Beruf",
+    "grammar": "Unpersönliches Verb (es lohnt sich) + Infinitivsatz mit zu",
+    "structure": "Es lohnt sich, + [Angabe] + zu + [Infinitiv].",
+    "examples": [
+      {
+        "de": "Gerade vor großen Projekten lohnt es sich, frühzeitig zu planen."
+      }
+    ],
+    "alternatives": [
+      "Frühzeitige Planung zahlt sich aus."
+    ],
+    "synonyms": [
+      "sich auszahlen"
+    ],
+    "tags": [
+      "Satzmuster",
+      "B2",
+      "Planung"
+    ]
+  },
+  {
+    "id": "S0013",
+    "sentence": "Je eher wir anfangen, desto schneller sind wir fertig.",
+    "type": "sentence_pattern",
+    "cefr": "B1",
+    "context": "Teamarbeit / Zeitmanagement",
+    "grammar": "Zweiteilige Konjunktion je ... desto (Nebensatz + Komparativ + Verb)",
+    "structure": "Je + [Komparativ] + [Nebensatz], desto + [Komparativ] + [Verb] + [Subjekt].",
+    "examples": [
+      {
+        "de": "Lass uns loslegen – je eher wir anfangen, desto schneller sind wir fertig."
+      }
+    ],
+    "alternatives": [
+      "Je früher wir beginnen, umso schneller sind wir fertig."
+    ],
+    "synonyms": [
+      "je ... umso ..."
+    ],
+    "tags": [
+      "Satzmuster",
+      "Grammatik",
+      "B1"
+    ]
+  },
+  {
+    "id": "S0014",
+    "sentence": "Etwas auf den Punkt bringen.",
+    "type": "idiom",
+    "cefr": "B2",
+    "context": "Präsentation / Diskussion",
+    "grammar": "Feste Verb-Nomen-Verbindung (auf + Akkusativ + bringen)",
+    "structure": "[Akkusativ] auf den Punkt bringen",
+    "examples": [
+      {
+        "de": "Du hast das Problem wirklich auf den Punkt gebracht."
+      }
+    ],
+    "alternatives": [
+      "Das Wesentliche kurz zusammenfassen."
+    ],
+    "synonyms": [
+      "treffend formulieren"
+    ],
+    "tags": [
+      "Redewendung",
+      "Kommunikation",
+      "B2"
+    ]
+  },
+  {
+    "id": "S0015",
+    "sentence": "Im Großen und Ganzen bin ich zufrieden.",
+    "type": "fixed_expression",
+    "cefr": "B2",
+    "context": "Feedback / Bewertung",
+    "grammar": "Substantivierte Adjektive im Dativ (im Großen und Ganzen)",
+    "structure": "Im Großen und Ganzen + [Verb] + [Subjekt] + ...",
+    "examples": [
+      {
+        "de": "Es gab kleine Verzögerungen, aber im Großen und Ganzen bin ich zufrieden."
+      }
+    ],
+    "alternatives": [
+      "Alles in allem bin ich zufrieden."
+    ],
+    "synonyms": [
+      "alles in allem",
+      "insgesamt"
+    ],
+    "tags": [
+      "Ausdruck",
+      "Feedback",
+      "B2"
+    ]
+  },
+  {
+    "id": "S0016",
+    "sentence": "Das steht außer Frage.",
+    "type": "fixed_expression",
+    "cefr": "B2",
+    "context": "Argumentation / Meeting",
+    "grammar": "Feste Verbindung mit Präposition außer + Dativ (ohne Artikel)",
+    "structure": "[Subjekt] steht außer Frage.",
+    "examples": [
+      {
+        "de": "Dass wir Qualität liefern müssen, steht außer Frage."
+      }
+    ],
+    "alternatives": [
+      "Daran besteht kein Zweifel."
+    ],
+    "synonyms": [
+      "zweifellos",
+      "unbestritten"
+    ],
+    "tags": [
+      "Argumentation",
+      "B2",
+      "Beruf"
+    ]
+  },
+  {
+    "id": "S0017",
+    "sentence": "Ich habe den Überblick verloren.",
+    "type": "sentence",
+    "cefr": "B1",
+    "context": "Im Büro / Beim Lernen",
+    "grammar": "Perfekt mit haben + verlieren → verloren",
+    "structure": "Ich habe den Überblick (über + Akk.) verloren.",
+    "examples": [
+      {
+        "de": "Bei so vielen E-Mails habe ich langsam den Überblick verloren."
+      }
+    ],
+    "alternatives": [
+      "Ich blicke nicht mehr durch."
+    ],
+    "synonyms": [
+      "den Faden verlieren"
+    ],
+    "tags": [
+      "Alltag",
+      "Arbeit",
+      "B1"
+    ]
+  },
+  {
+    "id": "S0018",
+    "sentence": "Wir müssen eine gemeinsame Lösung finden.",
+    "type": "sentence",
+    "cefr": "B1",
+    "context": "Konfliktlösung / Teamgespräch",
+    "grammar": "Modalverb müssen + Akkusativ (eine gemeinsame Lösung) + Infinitiv",
+    "structure": "Wir müssen + [Akkusativ] + finden.",
+    "examples": [
+      {
+        "de": "Streiten hilft nicht weiter – wir müssen eine gemeinsame Lösung finden."
+      }
+    ],
+    "alternatives": [
+      "Lassen Sie uns zusammen eine Lösung erarbeiten."
+    ],
+    "synonyms": [
+      "einen Kompromiss schließen"
+    ],
+    "tags": [
+      "Beruf",
+      "Gespräch",
+      "B1"
+    ]
+  },
+  {
+    "id": "S0019",
+    "sentence": "Könnten Sie das bitte noch einmal wiederholen?",
+    "type": "polite_request",
+    "cefr": "A2",
+    "context": "Am Telefon / Im Unterricht / Im Gespräch",
+    "grammar": "Konjunktiv II (könnten) + untrennbares Verb wiederholen",
+    "structure": "Könnten Sie [Objekt] bitte noch einmal + [Infinitiv]?",
+    "examples": [
+      {
+        "de": "Die Verbindung war schlecht. Könnten Sie das bitte noch einmal wiederholen?"
+      }
+    ],
+    "alternatives": [
+      "Wie bitte? Ich habe Sie akustisch nicht verstanden."
+    ],
+    "synonyms": [
+      "nochmals sagen"
+    ],
+    "tags": [
+      "Höflichkeit",
+      "Telefon",
+      "Alltag"
+    ]
+  },
+  {
+    "id": "S0020",
+    "sentence": "Aus meiner Sicht spricht vieles dafür.",
+    "type": "professional_expression",
+    "cefr": "C1",
+    "context": "Meeting / Debatte / Aufsatz",
+    "grammar": "Präpositionalphrase (aus + Dativ) + sprechen für (Pronominaladverb dafür)",
+    "structure": "Aus meiner Sicht spricht vieles + [dafür / dagegen].",
+    "examples": [
+      {
+        "de": "Aus meiner Sicht spricht vieles dafür, das Projekt schrittweise einzuführen."
+      }
+    ],
+    "alternatives": [
+      "Meiner Ansicht nach überwiegen die Vorteile."
+    ],
+    "synonyms": [
+      "meines Erachtens",
+      "aus meiner Perspektive"
+    ],
+    "tags": [
+      "Argumentation",
+      "C1",
+      "Beruf"
+    ]
+  },
+  {
+    "id": "S0021",
+    "sentence": "Darf ich Ihnen etwas zu trinken anbieten?",
+    "type": "polite_question",
+    "cefr": "A2",
+    "context": "Besuch empfangen / Im Büro",
+    "grammar": "Modalverb dürfen + Dativ (Ihnen) + trennbares Verb anbieten",
+    "structure": "Darf ich Ihnen + [etwas zu + Infinitiv] + anbieten?",
+    "examples": [
+      {
+        "de": "Nehmen Sie gerne Platz! Darf ich Ihnen etwas zu trinken anbieten?"
+      }
+    ],
+    "alternatives": [
+      "Möchten Sie vielleicht einen Kaffee oder ein Wasser?"
+    ],
+    "synonyms": [
+      "etwas reichen"
+    ],
+    "tags": [
+      "Gastfreundschaft",
+      "Höflichkeit",
+      "Büro"
+    ]
+  },
+  {
+    "id": "S0022",
+    "sentence": "Das lässt sich leider nicht vermeiden.",
+    "type": "sentence_pattern",
+    "cefr": "B2",
+    "context": "Erklärung / Beruf / Alltag",
+    "grammar": "Passiversatzform: sich lassen + Infinitiv (= kann nicht vermieden werden)",
+    "structure": "Das lässt sich (leider) nicht + [Infinitiv].",
+    "examples": [
+      {
+        "de": "Wartezeiten während der Hauptreisezeit lassen sich leider nicht vermeiden."
+      }
+    ],
+    "alternatives": [
+      "Das kann leider nicht verhindert werden."
+    ],
+    "synonyms": [
+      "unvermeidlich sein"
+    ],
+    "tags": [
+      "Satzmuster",
+      "Passiversatz",
+      "B2"
+    ]
+  },
+  {
+    "id": "S0023",
+    "sentence": "Das liegt auf der Hand.",
+    "type": "idiom",
+    "cefr": "B2",
+    "context": "Diskussion / Analyse",
+    "grammar": "Idiomatische Wendung: liegen + auf + Dativ (der Hand)",
+    "structure": "[Subjekt] liegt auf der Hand.",
+    "examples": [
+      {
+        "de": "Die Vorteile dieser Methode liegen auf der Hand."
+      }
+    ],
+    "alternatives": [
+      "Das ist offensichtlich."
+    ],
+    "synonyms": [
+      "offensichtlich sein",
+      "klar sein"
+    ],
+    "tags": [
+      "Redewendung",
+      "B2",
+      "Argumentation"
+    ]
+  },
+  {
+    "id": "S0024",
+    "sentence": "Soweit ich weiß, findet der Termin morgen statt.",
+    "type": "sentence",
+    "cefr": "B1",
+    "context": "Terminabsprache / Büro",
+    "grammar": "Nebensatz mit soweit + Hauptsatz mit Verb an Position 2 (stattfinden)",
+    "structure": "Soweit ich weiß, + [Verb] + [Subjekt] + ...",
+    "examples": [
+      {
+        "de": "Soweit ich weiß, ist das Büro heute bis 17 Uhr geöffnet."
+      }
+    ],
+    "alternatives": [
+      "Meines Wissens findet der Termin morgen statt."
+    ],
+    "synonyms": [
+      "meines Wissens"
+    ],
+    "tags": [
+      "Alltag",
+      "Termine",
+      "B1"
+    ]
+  }
+]

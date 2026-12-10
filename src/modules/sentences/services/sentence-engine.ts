@@ -1,4 +1,5 @@
 import {
+  getUiString,
   sentencePrimaryMeaning,
   sentenceSecondaryMeaning,
   sentenceUsage,
@@ -216,8 +217,11 @@ function asExamples(val: unknown): SentenceExample[] {
       const de = typeof rec["de"] === "string" ? rec["de"].trim() : "";
       if (!de) continue;
       const ex: SentenceExample = { de };
-      if (typeof rec["el"] === "string" && rec["el"].trim()) ex.el = rec["el"].trim();
-      if (typeof rec["en"] === "string" && rec["en"].trim()) ex.en = rec["en"].trim();
+      for (const [k, v] of Object.entries(rec)) {
+        if (k === "de" || typeof v !== "string") continue;
+        const trimmed = v.trim();
+        if (trimmed) ex[k] = trimmed;
+      }
       out.push(ex);
     }
   }
@@ -314,12 +318,24 @@ export function normalizeSentenceEntry(
   const rawConfidence = rawLearning["confidence"];
   const rawLastReviewed = rawLearning["lastReviewed"];
 
+  const meaning: SentenceEntry["meaning"] = { el: meaningEl, en: meaningEn };
+  for (const [k, v] of Object.entries(meaningObj)) {
+    if (k === "el" || k === "greek" || k === "en" || k === "english") continue;
+    if (typeof v === "string" && v.trim()) meaning[k] = v.trim();
+  }
+
+  const rawTranslations = raw["translations"];
+  const translations =
+    rawTranslations && typeof rawTranslations === "object" && !Array.isArray(rawTranslations)
+      ? (rawTranslations as SentenceEntry["translations"])
+      : undefined;
+
   const entry: SentenceEntry = {
     id,
     sentence,
     type,
     cefr,
-    meaning: { el: meaningEl, en: meaningEn },
+    meaning,
     usage: typeof rawUsage === "string" ? rawUsage.trim() : "",
     ...(typeof rawUsageEn === "string" && rawUsageEn.trim() ? { usageEn: rawUsageEn.trim() } : {}),
     context: typeof rawContext === "string" ? rawContext.trim() : "",
@@ -333,6 +349,7 @@ export function normalizeSentenceEntry(
       ? { memoryHookEn: rawMemoryHookEn.trim() }
       : {}),
     tags: asStringList(raw["tags"]),
+    ...(translations ? { translations } : {}),
     evidence,
     dateAdded:
       typeof rawDateAdded === "string" && rawDateAdded.trim()
@@ -864,7 +881,7 @@ function levenshtein(a: string, b: string): number {
 function evaluateAgainstTarget(
   userRaw: string,
   targetRaw: string,
-  lang: "el" | "en" = "el",
+  lang: string = "el",
 ): SentenceEvalResult {
   const isEn = lang === "en";
   const userTokens = tokenizeSentence(userRaw);
@@ -876,7 +893,12 @@ function evaluateAgainstTarget(
       correct: false,
       exact: false,
       matchedAlternative: null,
-      feedback: isEn ? "No answer entered." : "Δεν πληκτρολογήθηκε απάντηση.",
+      feedback: getUiString(
+        "sentenceEval.empty",
+        lang,
+        undefined,
+        isEn ? "No answer entered." : "Δεν πληκτρολογήθηκε απάντηση.",
+      ),
       wordDiff: targetTokens.map((t) => ({ expected: t, actual: "", status: "missing" })),
     };
   }
@@ -891,7 +913,12 @@ function evaluateAgainstTarget(
       correct: true,
       exact: true,
       matchedAlternative: null,
-      feedback: isEn ? "Exactly right!" : "Ακριβώς σωστό!",
+      feedback: getUiString(
+        "sentenceEval.exact",
+        lang,
+        undefined,
+        isEn ? "Exactly right!" : "Ακριβώς σωστό!",
+      ),
       wordDiff: targetTokens.map((t, i) => ({
         expected: t,
         actual: userTokens[i]!,
@@ -919,12 +946,22 @@ function evaluateAgainstTarget(
       matchedAlternative: null,
       feedback:
         userTokens.length < targetTokens.length
-          ? isEn
-            ? "Words are missing from the sentence — check the full structure."
-            : "Λείπουν λέξεις από την πρόταση — έλεγξε ολόκληρη τη δομή."
-          : isEn
-            ? "There are extra or different words in the sentence structure."
-            : "Υπάρχουν επιπλέον ή διαφορετικές λέξεις στη δομή της πρότασης.",
+          ? getUiString(
+              "sentenceEval.missingWords",
+              lang,
+              undefined,
+              isEn
+                ? "Words are missing from the sentence — check the full structure."
+                : "Λείπουν λέξεις από την πρόταση — έλεγξε ολόκληρη τη δομή.",
+            )
+          : getUiString(
+              "sentenceEval.extraWords",
+              lang,
+              undefined,
+              isEn
+                ? "There are extra or different words in the sentence structure."
+                : "Υπάρχουν επιπλέον ή διαφορετικές λέξεις στη δομή της πρότασης.",
+            ),
       wordDiff: diff,
     };
   }
@@ -990,12 +1027,22 @@ function evaluateAgainstTarget(
       exact: false,
       matchedAlternative: null,
       feedback: onlyCaseOrUmlaut
-        ? isEn
-          ? "Almost right — minor capitalization or umlaut/ß difference (ä/ö/ü/ß)."
-          : "Σχεδόν σωστό — μικρή διαφορά σε κεφαλαία ή διαλυτικά (ä/ö/ü/ß)."
-        : isEn
-          ? "Almost right — minor spelling typo. Check the exact spelling below."
-          : "Σχεδόν σωστό — μικρό ορθογραφικό λάθος. Δες τη σωστή γραφή παρακάτω.",
+        ? getUiString(
+            "sentenceEval.typoCaseOrUmlaut",
+            lang,
+            undefined,
+            isEn
+              ? "Almost right — minor capitalization or umlaut/ß difference (ä/ö/ü/ß)."
+              : "Σχεδόν σωστό — μικρή διαφορά σε κεφαλαία ή διαλυτικά (ä/ö/ü/ß).",
+          )
+        : getUiString(
+            "sentenceEval.typoSpelling",
+            lang,
+            undefined,
+            isEn
+              ? "Almost right — minor spelling typo. Check the exact spelling below."
+              : "Σχεδόν σωστό — μικρό ορθογραφικό λάθος. Δες τη σωστή γραφή παρακάτω.",
+          ),
       wordDiff,
     };
   }
@@ -1005,9 +1052,14 @@ function evaluateAgainstTarget(
     correct: false,
     exact: false,
     matchedAlternative: null,
-    feedback: isEn
-      ? "Incorrect answer — check the words and their order."
-      : "Λανθασμένη απάντηση — έλεγξε τις λέξεις και τη σειρά τους.",
+    feedback: getUiString(
+      "sentenceEval.wrong",
+      lang,
+      undefined,
+      isEn
+        ? "Incorrect answer — check the words and their order."
+        : "Λανθασμένη απάντηση — έλεγξε τις λέξεις και τη σειρά τους.",
+    ),
     wordDiff,
   };
 }
@@ -1016,7 +1068,7 @@ export function evaluateSentenceAnswer(
   userInput: string,
   expectedSentence: string,
   alternatives: readonly string[] = [],
-  lang: "el" | "en" = "el",
+  lang: string = "el",
 ): SentenceEvalResult {
   const isEn = lang === "en";
   const primary = evaluateAgainstTarget(userInput, expectedSentence, lang);
@@ -1030,9 +1082,14 @@ export function evaluateSentenceAnswer(
       return {
         ...res,
         matchedAlternative: alt,
-        feedback: isEn
-          ? "Exactly right (accepted alternative)!"
-          : "Ακριβώς σωστό (εναλλακτική διατύπωση)!",
+        feedback: getUiString(
+          "sentenceEval.exactAlt",
+          lang,
+          undefined,
+          isEn
+            ? "Exactly right (accepted alternative)!"
+            : "Ακριβώς σωστό (εναλλακτική διατύπωση)!",
+        ),
       };
     }
     if (res.verdict === "typo" && best.verdict === "wrong") {
@@ -1047,18 +1104,23 @@ export function evaluateSentenceAnswer(
 
 export function parseSentenceJsonInput(
   rawJson: string,
-  lang: "el" | "en" = "el",
+  lang: string = "el",
 ): { ok: true; items: Record<string, unknown>[] } | { ok: false; error: string } {
-  const isEn = lang === "en";
+  const isEn = lang !== "el";
   const cleaned = String(rawJson || "")
     .replace(/^\uFEFF/, "")
     .trim();
   if (!cleaned) {
     return {
       ok: false,
-      error: isEn
-        ? "Paste a valid JSON object or JSON array of sentences."
-        : "Επικόλλησε ένα έγκυρο JSON αντικείμενο ή JSON array προτάσεων.",
+      error: getUiString(
+        "sentenceImport.empty",
+        lang,
+        undefined,
+        isEn
+          ? "Paste a valid JSON object or JSON array of sentences."
+          : "Επικόλλησε ένα έγκυρο JSON αντικείμενο ή JSON array προτάσεων.",
+      ),
     };
   }
 
@@ -1122,11 +1184,15 @@ export function parseSentenceJsonInput(
     const rawMeaning = rec["meaning"];
     const meaning =
       rawMeaning && typeof rawMeaning === "object" ? (rawMeaning as Record<string, unknown>) : {};
-    const mEl = meaning["el"];
-    const mEn = meaning["en"];
     const hasMeaning =
-      (typeof mEl === "string" && mEl.trim().length > 0) ||
-      (typeof mEn === "string" && mEn.trim().length > 0);
+      Object.values(meaning).some((v) => typeof v === "string" && v.trim().length > 0) ||
+      Boolean(
+        rec["translations"] &&
+          typeof rec["translations"] === "object" &&
+          Object.values(rec["translations"] as Record<string, unknown>).some(
+            (tr) => tr && typeof tr === "object" && typeof (tr as Record<string, unknown>)["meaning"] === "string",
+          ),
+      );
     if (!hasMeaning) {
       return {
         ok: false,
@@ -1328,10 +1394,10 @@ export function buildSentenceQuestion(
   entry: SentenceEntry,
   mode: Exclude<SentenceExerciseMode, "flashcard">,
   pool: readonly SentenceEntry[],
-  opts: { promptLanguage?: "el" | "en"; rng?: () => number } = {},
+  opts: { promptLanguage?: string; rng?: () => number } = {},
 ): SentencePracticeQuestion {
   const rng = opts.rng ?? Math.random;
-  const lang = opts.promptLanguage ?? (entry.meaning.el ? "el" : "en");
+  const lang = opts.promptLanguage ?? (sentencePrimaryMeaning(entry, "el") ? "el" : "en");
   const others = shuffleArray(
     pool.filter(
       (other) =>
@@ -1388,9 +1454,12 @@ export function buildSentenceQuestion(
     const cue = sentencePrimaryMeaning(entry, lang);
     const usageVal = sentenceUsage(entry, lang);
     const localizedUsage =
-      lang === "en"
-        ? usageVal || (cue ? `Choose the right German expression for: "${cue}".` : "Choose the right German expression.")
-        : usageVal || `Επίλεξε την κατάλληλη γερμανική έκφραση για: «${cue}».`;
+      usageVal ||
+      (lang === "el"
+        ? `Επίλεξε την κατάλληλη γερμανική έκφραση για: «${cue}».`
+        : cue
+          ? `Choose the right German expression for: "${cue}".`
+          : "Choose the right German expression.");
     return {
       key: `${entry.id}::situation`,
       mode: "situation",
@@ -1436,7 +1505,7 @@ export function buildSentenceSession(
   entries: readonly SentenceEntry[],
   mode: Exclude<SentenceExerciseMode, "flashcard"> | "mix" | "guided",
   pool: readonly SentenceEntry[],
-  opts: { limit?: number; promptLanguage?: "el" | "en"; rng?: () => number; nowTs?: number } = {},
+  opts: { limit?: number; promptLanguage?: string; rng?: () => number; nowTs?: number } = {},
 ): SentencePracticeQuestion[] {
   const rng = opts.rng ?? Math.random;
   const limit = opts.limit ?? 10;
@@ -1462,7 +1531,7 @@ export function buildSentenceSession(
         : mode === "mix"
           ? mixModes[idx % mixModes.length]!
           : mode;
-    const qOpts: { promptLanguage?: "el" | "en"; rng?: () => number } = { rng };
+    const qOpts: { promptLanguage?: string; rng?: () => number } = { rng };
     if (opts.promptLanguage) qOpts.promptLanguage = opts.promptLanguage;
     return buildSentenceQuestion(entry, chosenMode, pool.length >= 4 ? pool : entries, qOpts);
   });
@@ -1563,7 +1632,7 @@ export function sentenceWeeklyTimeline(
   meta: SentenceMeta,
   days = 7,
   nowTs: number = Date.now(),
-  lang: "el" | "en" = "el",
+  lang: string = "el",
 ): Array<{ date: string; label: string; attempts: number; correct: number; unique: number }> {
   const out: Array<{
     date: string;
@@ -1572,10 +1641,16 @@ export function sentenceWeeklyTimeline(
     correct: number;
     unique: number;
   }> = [];
-  const weekdayNames =
-    lang === "en"
-      ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-      : ["Κυρ", "Δευ", "Τρί", "Τετ", "Πέμ", "Παρ", "Σάβ"];
+  const enDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const elDays = ["Κυρ", "Δευ", "Τρί", "Τετ", "Πέμ", "Παρ", "Σάβ"];
+  const weekdayNames = [0, 1, 2, 3, 4, 5, 6].map((idx) =>
+    getUiString(
+      `stats.weekday.${idx}`,
+      lang,
+      undefined,
+      lang === "el" ? elDays[idx]! : enDays[idx]!,
+    ),
+  );
   for (let i = days - 1; i >= 0; i--) {
     const ts = nowTs - i * SENTENCE_DAY_MS;
     const date = sentenceDateStr(ts);

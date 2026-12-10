@@ -1,11 +1,13 @@
-import { DAY, type Word } from "@/core/types";
-import { list, localDay } from "@/core/utils";
+import { DAY, type SessionLog, type Word } from "@/core/types";
+import { localDay } from "@/core/utils";
+import { wordPrimaryMeanings } from "@/core/language-engine";
 import {
   MASTERY_MIN_ACTIVITIES,
   MASTERY_MIN_CONTEXTS,
   MASTERY_MIN_SUCCESSES,
   canonicalContextKey,
   computeOverallVocabProgress,
+  hasWorkedOnWord,
   isAcquired,
   isActiveRecallSuccess,
   isKnownOrAcquired,
@@ -13,6 +15,7 @@ import {
   isRecognitionSuccess,
   isRecognizedWord,
   mastery,
+  masteryScheduleState,
 } from "@/modules/mastery-engine";
 
 export type XpTimelinePoint = {
@@ -23,7 +26,10 @@ export type XpTimelinePoint = {
   isToday: boolean;
 };
 
-export function weeklyXpTimeline(sessionLogs: any[] = [], nowTs = Date.now()): XpTimelinePoint[] {
+export function weeklyXpTimeline(
+  sessionLogs: SessionLog[] = [],
+  nowTs = Date.now(),
+): XpTimelinePoint[] {
   const days: XpTimelinePoint[] = [];
   const byDate = new Map<string, XpTimelinePoint>();
   for (let offset = 6; offset >= 0; offset--) {
@@ -90,22 +96,37 @@ export type LearningRateSummary = {
   days: LearningRateDayPoint[];
 };
 
+type AnalyticsEvidenceEntry = {
+  timestamp: number;
+  contextId?: string;
+  prompt?: string;
+  answer?: string;
+  sessionId?: string;
+  category?: string;
+  neutral?: boolean;
+  status?: string;
+  correct?: boolean | null;
+  exact?: boolean;
+  mode?: string;
+  context?: string;
+};
+
 export function wordAssimilationTimestamp(
   word: Word,
   criterion: LearningRateCriterion = "assimilated",
 ): number | null {
-  const sorted = [...(word?.evidence || [])]
-    .filter((e: any) => e && typeof e.timestamp === "number" && Number.isFinite(e.timestamp))
-    .sort((a: any, b: any) => a.timestamp - b.timestamp);
+  const sorted = [...((word?.evidence || []) as AnalyticsEvidenceEntry[])]
+    .filter((e): e is AnalyticsEvidenceEntry => !!e && typeof e.timestamp === "number" && Number.isFinite(e.timestamp))
+    .sort((a, b) => a.timestamp - b.timestamp);
   if (!sorted.length) return null;
 
-  const isMeaningful = (e: any) =>
+  const isMeaningful = (e: AnalyticsEvidenceEntry) =>
     !!(e.contextId && e.prompt && e.answer !== "" && e.sessionId && e.category !== "unscored");
   const meaningful = sorted.filter(isMeaningful);
   if (!meaningful.length) return null;
 
   if (criterion === "started") {
-    return meaningful[0].timestamp;
+    return meaningful[0]!.timestamp;
   }
 
   if (criterion === "assimilated") {
@@ -196,7 +217,7 @@ export function learningRate30d(
       bucket.entries.push({
         id: String(w.id || w.word),
         word: w.word,
-        greek: list(w.meaning?.greek).filter(Boolean).slice(0, 2).join(", "),
+        greek: wordPrimaryMeanings(w, "el").filter(Boolean).slice(0, 2).join(", "),
         cefr: String(w.cefr || ""),
         type: String(w.type || ""),
         level: mastery(w).level,
@@ -249,6 +270,9 @@ export type VocabProgressStats = {
   retained: number;
   mastered: number;
   covered: number;
+  tierMaster: number;
+  tierRecognizable: number;
+  tierUnknown: number;
   overallProgressPct: number;
   typedVerified: number;
   due: number;
@@ -291,7 +315,13 @@ export function vocabProgressStats(vocab: Word[] = [], nowTs = Date.now()): Voca
       else if (m.level === "Learning") learning++;
       else newCount++;
       if (m.typed) typedVerified++;
-      if ((!isKnownOrAcquired(w) || m.mastered) && (!w?.learning?.nextReview || w.learning.nextReview <= nowTs)) {
+      if (
+        !isKnownOrAcquired(w) &&
+        hasWorkedOnWord(w) &&
+        (masteryScheduleState(w, nowTs).inWindow ||
+          !w?.learning?.nextReview ||
+          w.learning.nextReview <= nowTs)
+      ) {
         due++;
       }
     }
@@ -310,8 +340,9 @@ export function vocabProgressStats(vocab: Word[] = [], nowTs = Date.now()): Voca
   }
 
   const overall = computeOverallVocabProgress(vocab);
+  const totalCount = Array.isArray(vocab) ? vocab.length : 0;
   return {
-    total: Array.isArray(vocab) ? vocab.length : 0,
+    total: totalCount,
     previouslyKnown,
     acquired,
     recognized,
@@ -322,6 +353,9 @@ export function vocabProgressStats(vocab: Word[] = [], nowTs = Date.now()): Voca
     retained,
     mastered: provisionallyMastered + retained,
     covered: overall.covered,
+    tierMaster: overall.covered,
+    tierRecognizable: overall.recognized,
+    tierUnknown: Math.max(0, totalCount - overall.covered - overall.recognized),
     overallProgressPct: overall.pct,
     typedVerified,
     due,

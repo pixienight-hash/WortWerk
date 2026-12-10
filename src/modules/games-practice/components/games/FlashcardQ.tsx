@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { typeLabel, useAppLang } from "@/core/i18n";
-import { Pill } from "@/core/ui";
+import { GermanWordSplit, Pill } from "@/core/ui";
 import { now } from "@/core/utils";
 import type { OnAnswerFn, PracticeQuestionItem } from "../../model/types";
 import { InfoButton } from "./InfoButton";
@@ -82,7 +82,7 @@ export function FlashcardQ({ item, onAnswer, onRecord, onNext }: FlashcardQProps
               {typeLabel(w.type, lang)}
             </Pill>
             <div className="ww-display" style={{ fontSize: 32, fontWeight: 600, marginTop: 14, color: "#211B18" }}>
-              {w.word}
+              <GermanWordSplit word={w.word} stem={w.stem} />
             </div>
             <div style={{ fontSize: 12.5, color: "#5C5149", marginTop: 10 }}>
               {t("Πάτησε για αναστροφή κάρτας", "Tap to flip card")}

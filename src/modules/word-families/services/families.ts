@@ -1,4 +1,4 @@
-import { normalizedWord, type AppLang, type Word } from "@/core";
+import { getUiString, normalizedWord, type AppLang, type Word } from "@/core";
 
 // Display-only family resolution: use explicit membership, never guess from spelling.
 export function familyGroups(word: Word): Record<string, Word[]> {
@@ -68,8 +68,11 @@ export function linkHint(vocab: Word[] | undefined, word: Word, lang: AppLang = 
     vocab.some((w) => normalizedWord(w.word) === normalizedWord(item.word)),
   ).length;
   return linked > 0
-    ? lang === "en"
-      ? ` · ${linked} with own card`
-      : ` · ${linked} με δική τους καρτέλα`
+    ? getUiString(
+        "families.linkedCards",
+        lang,
+        { count: linked },
+        lang === "en" ? ` · ${linked} with own card` : ` · ${linked} με δική τους καρτέλα`,
+      )
     : "";
 }

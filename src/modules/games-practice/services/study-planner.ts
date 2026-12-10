@@ -906,8 +906,11 @@ export function groupVocabIntoStudyWeeks(words: Word[], nowTs = Date.now()): Stu
     let dueCount = 0;
     for (const w of b.words) {
       const m = mastery(w);
-      if (m.mastered) masteredCount++;
-      if (m.triad.weakened || masteryScheduleState(w, nowTs).inWindow || isScheduledReviewDue(w, nowTs)) {
+      if (m.mastered || isKnownOrAcquired(w)) masteredCount++;
+      if (
+        !isKnownOrAcquired(w) &&
+        (m.triad.weakened || masteryScheduleState(w, nowTs).inWindow || isScheduledReviewDue(w, nowTs))
+      ) {
         dueCount++;
       }
     }
@@ -927,11 +930,24 @@ export function groupVocabIntoStudyWeeks(words: Word[], nowTs = Date.now()): Stu
   });
 }
 
+export const DAILY_BRIEFING_WEAKENING_CAP = 10;
+export const DAILY_BRIEFING_REVIEW_CAP = 20;
+export const DAILY_BRIEFING_NEW_CAP = 10;
+
 export interface TodayStudyBriefing {
   weakening: Word[];
   returning: Word[];
   newToLearnToday: Word[];
+  weakeningTotal: number;
+  returningTotal: number;
   allRemainingToLearnCount: number;
+  completedTodayCount: number;
+  completedNewToday: number;
+  completedWeakeningToday: number;
+  completedReviewToday: number;
+  newTargetToday: number;
+  weakeningTargetToday: number;
+  reviewTargetToday: number;
   todayQueue: Word[];
 }
 
@@ -949,16 +965,72 @@ function wordLatestScoredOutcome(word: Word): { correct: boolean; timestamp: num
   return latest;
 }
 
+function hasActivityBeforeToday(word: Word, todayKey: string): boolean {
+  const evs = Array.isArray(word?.evidence) ? word.evidence : [];
+  for (const e of evs) {
+    if (!e || e.neutral || e.status === "synonym") continue;
+    if (typeof e.timestamp === "number" && Number.isFinite(e.timestamp)) {
+      if (localDay(e.timestamp) !== todayKey) return true;
+    }
+  }
+  const lr = Number(word?.learning?.lastReviewed) || 0;
+  if (lr > 0 && localDay(lr) !== todayKey) return true;
+  if (Array.isArray(word?.learning?.typedDays)) {
+    const todayIso = new Date().toISOString().slice(0, 10);
+    if (word.learning.typedDays.some((d) => d && d !== todayKey && d !== todayIso)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function didPassWordCleanlyToday(word: Word, todayKey: string, nowTs: number): boolean {
+  if (isMasteredToday(word, nowTs)) return true;
+  const evs = (Array.isArray(word?.evidence) ? word.evidence : [])
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .filter((e: any) => e && typeof e.timestamp === "number" && localDay(e.timestamp) === todayKey)
+    .filter((e) => !e.neutral && e.status !== "synonym" && e.category !== "unscored")
+    .slice()
+    .sort((a, b) => (Number(a?.timestamp) || 0) - (Number(b?.timestamp) || 0));
+  if (evs.length === 0) return false;
+  const latest = evs[evs.length - 1]!;
+  if (latest.category === "exposure") {
+    return latest.selfRating === "Gut" || latest.selfRating === "Super";
+  }
+  if (latest.category === "recognition" || latest.category === "recall/production") {
+    return latest.correct === true && !latest.hintUsed && (latest.exact || latest.status === "near");
+  }
+  return false;
+}
+
+function hadFailureBeforeToday(word: Word, todayKey: string): boolean {
+  const evs = (Array.isArray(word?.evidence) ? word.evidence : [])
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    .filter((e: any) => e && typeof e.timestamp === "number" && localDay(e.timestamp) < todayKey)
+    .filter(
+      (e) =>
+        !e.neutral &&
+        e.status !== "synonym" &&
+        (e.category === "recognition" || e.category === "recall/production"),
+    )
+    .sort((a, b) => (Number(a?.timestamp) || 0) - (Number(b?.timestamp) || 0));
+  if (evs.length === 0) return false;
+  return evs[evs.length - 1]!.correct === false;
+}
+
 /**
  * Computes today's actionable study briefing for Home without mutating stored data:
- * 1) `weakening`: words losing mastery, recently answered wrongly, or overdue in a window
- * 2) `returning`: words returning today for 3/14/20-day retention checks or scheduled reviews
- * 3) `newToLearnToday`: active unmastered & unworked words queued up as today's learning batch
+ * 1) `weakening`: up to `dailyWeakeningCap` (default 10) words losing mastery or with prior misses/overdue windows
+ * 2) `returning`: up to `dailyReviewCap` (default 20) words due for scheduled reviews
+ * 3) `newToLearnToday`: up to `dailyNewCap` (default 10) active words to learn today (including day-0 unlearned words);
+ *    words completed cleanly today leave today's queues and move into upcoming days' reviews.
  */
 export function getTodayStudyBriefing(
   vocab: Word[],
   nowTs = Date.now(),
-  dailyNewCap = HEUTE_LERNEN_DEFAULT_WORDS,
+  dailyNewCap = DAILY_BRIEFING_NEW_CAP,
+  dailyReviewCap = DAILY_BRIEFING_REVIEW_CAP,
+  dailyWeakeningCap = DAILY_BRIEFING_WEAKENING_CAP,
 ): TodayStudyBriefing {
   const active = (Array.isArray(vocab) ? vocab : []).filter(
     (w) => w && !w.queued && !isKnownOrAcquired(w),
@@ -971,9 +1043,36 @@ export function getTodayStudyBriefing(
   const continuingRaw: Word[] = [];
   const unworkedRaw: Word[] = [];
 
+  let completedWeakeningToday = 0;
+  let completedReviewToday = 0;
+  let completedNewToday = 0;
+  let completedTodayCount = 0;
+
   for (const w of active) {
     const m = mastery(w);
     const sched = masteryScheduleState(w, nowTs);
+    const passedToday = didPassWordCleanlyToday(w, todayKey, nowTs);
+    const priorHistory = hasActivityBeforeToday(w, todayKey);
+
+    if (passedToday) {
+      completedTodayCount++;
+      if (!priorHistory) {
+        completedNewToday++;
+      } else if (hadFailureBeforeToday(w, todayKey) || m.triad.weakened) {
+        completedWeakeningToday++;
+      } else {
+        completedReviewToday++;
+      }
+      continue;
+    }
+
+    if (m.mastered) {
+      if (sched.inWindow) {
+        returningRaw.push(w);
+      }
+      continue;
+    }
+
     const latestScored = wordLatestScoredOutcome(w);
     const recentMistake =
       latestScored !== null &&
@@ -984,17 +1083,15 @@ export function getTodayStudyBriefing(
       ((sched.daysLeftInWindow !== null && sched.daysLeftInWindow <= 0) ||
         (sched.elapsedInWindow ?? 0) >= 2);
 
-    if (m.triad.weakened || m.failed || recentMistake || overdueWindow) {
+    // Day-0 words the learner got wrong stay in today's learning batch ("όσες δεν έμαθε στην μάθε σήμερα"),
+    // whereas previously worked/mastered words that miss or slip enter "Γίνονται πιο αδύναμες".
+    if (m.triad.weakened || overdueWindow || (priorHistory && (m.failed || recentMistake))) {
       weakeningRaw.push(w);
       continue;
     }
 
     if (sched.inWindow || isScheduledReviewDue(w, nowTs)) {
       returningRaw.push(w);
-      continue;
-    }
-
-    if (m.mastered) {
       continue;
     }
 
@@ -1005,14 +1102,18 @@ export function getTodayStudyBriefing(
     }
   }
 
-  const weakening = weakeningRaw.sort((a, b) => {
+  const weakeningSorted = weakeningRaw.sort((a, b) => {
     const aw = mastery(a).triad.weakened ? 0 : 1;
     const bw = mastery(b).triad.weakened ? 0 : 1;
     if (aw !== bw) return aw - bw;
     return stableOrder(a).localeCompare(stableOrder(b));
   });
+  const weakCap = Math.max(0, Math.floor(dailyWeakeningCap) - completedWeakeningToday);
+  const weakening = weakeningSorted.slice(0, weakCap);
 
-  const returning = sortWordsByReviewPriority(returningRaw, nowTs, () => 0.5);
+  const returningSorted = sortWordsByReviewPriority(returningRaw, nowTs, () => 0.5);
+  const reviewCap = Math.max(0, Math.floor(dailyReviewCap) - completedReviewToday);
+  const returning = returningSorted.slice(0, reviewCap);
 
   const sortedContinuing = [...continuingRaw].sort(
     (a, b) =>
@@ -1026,8 +1127,8 @@ export function getTodayStudyBriefing(
   );
 
   const allToLearn = [...sortedContinuing, ...sortedUnworked];
-  const cap = Math.max(0, Math.floor(dailyNewCap));
-  const newToLearnToday = allToLearn.slice(0, cap);
+  const newCap = Math.max(0, Math.floor(dailyNewCap) - completedNewToday);
+  const newToLearnToday = allToLearn.slice(0, newCap);
 
   const todayQueue: Word[] = [];
   const seen = new Set<string>();
@@ -1038,11 +1139,30 @@ export function getTodayStudyBriefing(
     todayQueue.push(w);
   }
 
+  const newTargetToday = Math.min(Math.floor(dailyNewCap), completedNewToday + newToLearnToday.length);
+  const weakeningTargetToday = Math.min(
+    Math.floor(dailyWeakeningCap),
+    completedWeakeningToday + weakening.length,
+  );
+  const reviewTargetToday = Math.min(
+    Math.floor(dailyReviewCap),
+    completedReviewToday + returning.length,
+  );
+
   return {
     weakening,
     returning,
     newToLearnToday,
+    weakeningTotal: weakeningSorted.length,
+    returningTotal: returningSorted.length,
     allRemainingToLearnCount: allToLearn.length,
+    completedTodayCount,
+    completedNewToday,
+    completedWeakeningToday,
+    completedReviewToday,
+    newTargetToday,
+    weakeningTargetToday,
+    reviewTargetToday,
     todayQueue,
   };
 }

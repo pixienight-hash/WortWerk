@@ -19,7 +19,7 @@ import {
   vocabProgressStats,
   wordAssimilationTimestamp,
 } from "@/lib/wortwerk-data";
-import VOCAB_SEED from "@/data/vocab-seed.json";
+import { VOCAB_SEED } from "@/test/helpers/composed-seed";
 
 const DAY = 86_400_000;
 const BASE_TS = new Date(2026, 0, 1, 12, 0, 0).getTime();

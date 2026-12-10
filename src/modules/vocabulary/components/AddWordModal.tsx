@@ -52,7 +52,7 @@ export function AddWordModal({
   onStartToday?: ((scope: PracticeScope) => void) | undefined;
 }) {
   const ctx = useAppContext();
-  const { t } = useAppLang();
+  const { lang, t } = useAppLang();
   const b2Cats = useB2Categories();
   const jsonFileRef = useRef<HTMLInputElement | null>(null);
   const today = localDay(now());
@@ -170,7 +170,16 @@ export function AddWordModal({
       plural: draft.plural,
       meaning: { greek: csv(form.greek), english: csv(form.english) },
       usage: "",
-      examples: form.exampleDe ? [{ de: form.exampleDe, el: form.exampleEl }] : [],
+      examples: form.exampleDe
+        ? [
+            {
+              de: form.exampleDe,
+              el: lang === "el" ? form.exampleEl : "",
+              ...(lang === "en" && form.exampleEl ? { en: form.exampleEl } : {}),
+              ...(lang !== "el" && lang !== "en" && form.exampleEl ? { [lang]: form.exampleEl } : {}),
+            },
+          ]
+        : [],
       memoryHook: form.memoryHook,
       etymology: form.etymology,
       funFact: form.funFact,

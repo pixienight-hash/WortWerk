@@ -5,6 +5,7 @@ import { LearnScreen, TestSession } from "@/modules/games-practice";
 import { B2GoalTracker } from "@/modules/b2-practice";
 import {
   applyAnswer,
+  applyWordFamiliarity,
   buildMasteryTestQuestions,
   buildSchreibenQuestions,
   getMasteryTestPool,
@@ -140,7 +141,9 @@ describe("B2 Category Play, LearnScreen Cleanup & Mastery-Targeted Tests", () =>
 
     expect(screen.getByText(/B2 · Module 1/)).toBeInTheDocument();
     expect(screen.getByText(/1\/1/)).toBeInTheDocument();
-    fireEvent.click(screen.getByText("die Voraussetzung"));
+    fireEvent.click(
+      screen.getByText((_c, el) => el?.classList.contains("ww-display") === true && el.textContent === "die Voraussetzung"),
+    );
     fireEvent.click(screen.getByRole("button", { name: /Gut/ }));
     expect(screen.getByText(/Αποτέλεσμα τεστ · B2 · Module 1/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Τέλος" }));
@@ -539,6 +542,139 @@ describe("B2 Category Play, LearnScreen Cleanup & Mastery-Targeted Tests", () =>
     expect(briefing.returning.map((w) => w.id)).toEqual(["ret-1"]);
     expect(briefing.newToLearnToday.map((w) => w.id)).toEqual(["fresh-1"]);
     expect(briefing.todayQueue.map((w) => w.id)).toEqual(["weak-1", "ret-1", "fresh-1"]);
+
+    // Marking a weak word as Master immediately removes it from weakening & todayQueue
+    const afterManualMaster = applyWordFamiliarity([weakWord, returningWord, freshWord], "weak-1", "perfect");
+    const briefingAfterManual = getTodayStudyBriefing(afterManualMaster, baseTs, 15);
+    expect(briefingAfterManual.weakening).toEqual([]);
+    expect(briefingAfterManual.todayQueue.map((w) => w.id)).toEqual(["ret-1", "fresh-1"]);
+
+    // A word that completed WortWerk Triad Mastery is never classified as weakening even with a recent MC miss
+    let masteredWithMcMiss = makeB2Word("master-mc", "erfüllen", "εκπληρώνω", "fulfill", "Er will die Pflicht ______.", "erfüllen");
+    masteredWithMcMiss = applyAnswer(masteredWithMcMiss, true, 1, {
+      id: "m-fc",
+      timestamp: baseTs - 2 * DAY,
+      mode: "flashcard",
+      selfRating: "Gut",
+      answer: "Gut",
+      prompt: "erfüllen",
+      context: "erfüllen",
+      contextId: "fc:erfüllen",
+      sessionId: "s-m1",
+    });
+    masteredWithMcMiss = applyAnswer(masteredWithMcMiss, true, 1, {
+      id: "m-mc",
+      timestamp: baseTs - 2 * DAY + 1000,
+      mode: "mc",
+      prompt: "erfüllen",
+      context: "erfüllen",
+      contextId: "mc:erfüllen",
+      answer: "εκπληρώνω",
+      sessionId: "s-m1",
+    });
+    masteredWithMcMiss = applyAnswer(masteredWithMcMiss, true, 1, {
+      id: "m-rec",
+      timestamp: baseTs - 2 * DAY + 2000,
+      mode: "recall",
+      prompt: "εκπληρώνω",
+      context: "εκπληρώνω",
+      contextId: "recall:εκπληρώνω",
+      answer: "erfüllen",
+      exact: true,
+      sessionId: "s-m1",
+    });
+    masteredWithMcMiss = applyAnswer(masteredWithMcMiss, false, 1, {
+      id: "m-mc-miss",
+      timestamp: baseTs - DAY,
+      mode: "mc",
+      prompt: "erfüllen",
+      context: "erfüllen",
+      contextId: "mc:erfüllen",
+      answer: "wrong",
+      sessionId: "s-m2",
+    });
+    expect(mastery(masteredWithMcMiss).mastered).toBe(true);
+    expect(getTodayStudyBriefing([masteredWithMcMiss], baseTs, 15).weakening).toEqual([]);
+
+    // 5. Fixed daily caps (10 new, 20 review, 10 weakening) & dynamic today -> tomorrow transitions
+    const freshPool = Array.from({ length: 14 }, (_, i) =>
+      makeB2Word(`cap-new-${i}`, `das Wort${i}`, `λέξη ${i}`, `word ${i}`, `Ein ______.`, `Wort${i}`),
+    );
+    const reviewPool = Array.from({ length: 24 }, (_, i) =>
+      applyAnswer(
+        makeB2Word(`cap-ret-${i}`, `der Fall${i}`, `περίπτωση ${i}`, `case ${i}`, `Ein ______.`, `Fall${i}`),
+        true,
+        1,
+        {
+          id: `r-old-${i}`,
+          timestamp: baseTs - 3 * DAY,
+          mode: "recall",
+          prompt: `περίπτωση ${i}`,
+          context: `περίπτωση ${i}`,
+          contextId: `recall:περίπτωση ${i}`,
+          answer: `der Fall${i}`,
+          exact: true,
+          articleCorrect: true,
+          sessionId: "s-old",
+        },
+      ),
+    );
+    const capped = getTodayStudyBriefing([...freshPool, ...reviewPool], baseTs);
+    expect(capped.newToLearnToday).toHaveLength(10);
+    expect(capped.returning).toHaveLength(20);
+
+    // Learning 6 new words cleanly today reduces today's remaining new quota to 4 and schedules those 6 for tomorrow's review,
+    // while 2 day-0 misses stay inside today's newToLearnToday batch (NOT kicked out of learn-today).
+    const learnedSubset = capped.newToLearnToday.slice(0, 6).map((w, i) =>
+      applyAnswer(w, true, 1, {
+        id: `learned-${i}`,
+        timestamp: baseTs + 1000 + i,
+        mode: "mc",
+        prompt: w.word,
+        context: w.word,
+        contextId: `mc:${w.word}`,
+        answer: `λέξη ${i}`,
+        exact: true,
+        sessionId: "s-today",
+      }),
+    );
+    const unlearnedToday = capped.newToLearnToday.slice(6, 8).map((w, i) =>
+      applyAnswer(w, false, 0, {
+        id: `missed-${i}`,
+        timestamp: baseTs + 2000 + i,
+        mode: "mc",
+        prompt: w.word,
+        context: w.word,
+        contextId: `mc:${w.word}`,
+        answer: "wrong",
+        exact: false,
+        sessionId: "s-today",
+      }),
+    );
+    const learnedIds = new Set(learnedSubset.map((w) => w.id));
+    const unlearnedIds = new Set(unlearnedToday.map((w) => w.id));
+    const updatedFreshPool = freshPool.map(
+      (w) => learnedSubset.find((x) => x.id === w.id) || unlearnedToday.find((x) => x.id === w.id) || w,
+    );
+
+    const midDayBriefing = getTodayStudyBriefing(updatedFreshPool, baseTs + 5000);
+    expect(midDayBriefing.completedTodayCount).toBe(6);
+    expect(midDayBriefing.completedNewToday).toBe(6);
+    expect(midDayBriefing.newTargetToday).toBe(10);
+    expect(midDayBriefing.newToLearnToday).toHaveLength(4);
+    expect(midDayBriefing.weakening).toEqual([]);
+    for (const id of unlearnedIds) {
+      expect(midDayBriefing.newToLearnToday.some((w) => w.id === id)).toBe(true);
+    }
+    for (const id of learnedIds) {
+      expect(midDayBriefing.newToLearnToday.some((w) => w.id === id)).toBe(false);
+    }
+
+    // Next day (tomorrow): all 6 words learned yesterday appear in "Ενίσχυση γνωστών λέξεων" (returning)!
+    const tomorrowBriefing = getTodayStudyBriefing(updatedFreshPool, baseTs + 2 * DAY);
+    for (const id of learnedIds) {
+      expect(tomorrowBriefing.returning.some((w) => w.id === id)).toBe(true);
+    }
   });
 });
 

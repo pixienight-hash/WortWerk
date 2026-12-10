@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ChevronRight } from "lucide-react";
-import { useAppLang, type AppLang } from "@/core/i18n";
+import { getUiString, useAppLang, type AppLang } from "@/core/i18n";
 import type { ProgressMeta, Word } from "@/core/types";
 import { homeProgressSummary } from "../services/analytics";
 
@@ -17,18 +17,32 @@ const RADIUS = (RING_SIZE - STROKE_WIDTH) / 2 - 1;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 function formatCompactDuration(ms: number, lang: AppLang): string {
-  if (!ms || ms <= 0) return lang === "en" ? "0m" : "0 λ.";
+  if (!ms || ms <= 0) return getUiString("stats.compactDuration.zero", lang, undefined, lang === "en" ? "0m" : "0 λ.");
   const totalMin = Math.round(ms / 60000);
-  if (totalMin < 1) return lang === "en" ? "<1m" : "<1 λ.";
-  if (totalMin < 60) return lang === "en" ? `${totalMin}m` : `${totalMin} λ.`;
+  if (totalMin < 1) return getUiString("stats.compactDuration.lt1", lang, undefined, lang === "en" ? "<1m" : "<1 λ.");
+  if (totalMin < 60) {
+    return getUiString(
+      "stats.compactDuration.min",
+      lang,
+      { m: totalMin },
+      lang === "en" ? `${totalMin}m` : `${totalMin} λ.`,
+    );
+  }
   const h = Math.floor(totalMin / 60);
   const m = totalMin % 60;
-  if (lang === "en") return m > 0 ? `${h}h ${m}m` : `${h}h`;
-  return m > 0 ? `${h}ώ ${m}λ` : `${h}ώ`;
+  if (m > 0) {
+    return getUiString(
+      "stats.compactDuration.hm",
+      lang,
+      { h, m },
+      lang === "en" ? `${h}h ${m}m` : `${h}ώ ${m}λ`,
+    );
+  }
+  return getUiString("stats.compactDuration.h", lang, { h }, lang === "en" ? `${h}h` : `${h}ώ`);
 }
 
 function formatDayLabel(dateStr: string, fallback: string, lang: AppLang): string {
-  if (lang !== "en") return fallback;
+  if (lang === "el") return fallback;
   const parts = dateStr.split("-").map(Number);
   const year = parts[0];
   const month = parts[1];
@@ -37,7 +51,11 @@ function formatDayLabel(dateStr: string, fallback: string, lang: AppLang): strin
     return fallback;
   }
   const d = new Date(year, month - 1, day);
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  try {
+    return d.toLocaleDateString(lang === "en" ? "en-GB" : lang, { day: "numeric", month: "short" });
+  } catch {
+    return fallback;
+  }
 }
 
 export function HomeProgressOverview({ vocab, meta, onOpenStats }: HomeProgressOverviewProps) {

@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Check, Pencil, Plus, Search, Sparkles, Trash2, Volume2, X } from "lucide-react";
 import {
-  exampleTranslation,
+  phraseExampleTranslation,
+  phraseTypeLabel,
   sentenceMemoryHook,
   sentencePrimaryMeaning,
   sentenceSecondaryMeaning,
@@ -68,14 +69,18 @@ export function ExpressionListView({
       if (!q) return true;
       return (
         e.sentence.toLowerCase().includes(q) ||
+        sentencePrimaryMeaning(e, lang).toLowerCase().includes(q) ||
+        sentencePrimaryMeaning(e, "el").toLowerCase().includes(q) ||
+        sentencePrimaryMeaning(e, "en").toLowerCase().includes(q) ||
         e.meaning.el.toLowerCase().includes(q) ||
         e.meaning.en.toLowerCase().includes(q) ||
         e.context.toLowerCase().includes(q) ||
+        sentenceUsage(e, lang).toLowerCase().includes(q) ||
         e.usage.toLowerCase().includes(q) ||
         e.tags.some((tg) => tg.toLowerCase().includes(q))
       );
     });
-  }, [expressions, query, typeFilter, cefrFilter, statusFilter]);
+  }, [expressions, query, typeFilter, cefrFilter, statusFilter, lang]);
 
   const availableCefrs = SENTENCE_CEFR_LEVELS.filter((lvl) =>
     expressions.some((e) => e.cefr === lvl),
@@ -279,7 +284,8 @@ export function ExpressionListView({
                         className="ww-mono rounded-full px-2.5 py-0.5 text-[10px] font-semibold"
                         style={{ color: typeMeta.color, background: typeMeta.bg }}
                       >
-                        {typeMeta.de} · {isEn ? typeMeta.en : typeMeta.el}
+                        {typeMeta.de} ·{" "}
+                        {phraseTypeLabel(selected.type, lang, isEn ? typeMeta.en : typeMeta.el)}
                       </span>
                       <span className="ww-mono rounded-full bg-[#EAE2D3] px-2 py-0.5 text-[10px] font-semibold text-[#5C5149]">
                         {selected.cefr}
@@ -355,7 +361,7 @@ export function ExpressionListView({
                       </div>
                       <div className="mt-1.5 space-y-2">
                         {selected.examples.map((ex, idx) => {
-                          const trans = exampleTranslation(ex, lang);
+                          const trans = phraseExampleTranslation(selected, idx, ex, lang);
                           return (
                             <div
                               key={idx}

@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
-import vocabSeed from "@/data/vocab-seed.json";
-import sentencesSeed from "@/data/sentences.json";
+import { VOCAB_SEED as vocabSeed, SENTENCES_SEED as sentencesSeed } from "@/test/helpers/composed-seed";
 import {
   sanitizeArticleWord,
   normalizeEntry,

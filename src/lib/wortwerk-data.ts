@@ -211,3 +211,46 @@ export {
   type HomeMonthlyProgress,
   type HomeProgressSummary,
 } from "@/modules/statistics";
+
+export {
+  stripWordTranslations,
+  migrateStoredVocabToMultilingual,
+} from "@/modules/vocabulary";
+
+export {
+  PHRASES_MULTILINGUAL_MIGRATED_KEY,
+  phraseHasInlineTranslations,
+  stripPhraseTranslations,
+  migrateStoredPhrasesToMultilingual,
+} from "@/core/storage/phrase-store";
+
+export {
+  LANGUAGE_PACK_FORMAT,
+  LANGUAGE_PACK_SCHEMA_VERSION,
+  exportLanguagePack,
+  importLanguagePack,
+  validateLanguagePack,
+  parseLanguagePackJson,
+  auditLanguagePackCompleteness,
+  ensureLanguagePackLoaded,
+  preloadAllBuiltinPacks,
+  isLanguagePackLoaded,
+  getLoadedLanguagePack,
+  getLanguageOverlay,
+  composeWordWithPacks,
+  composePhraseWithPacks,
+  composeLegacyVocab,
+  composeLegacyPhrases,
+  getRegisteredLanguages,
+  registerLanguageDescriptor,
+  normalizeLangCode,
+  clearLanguageEngineCacheForTest,
+  resetRegistryToDefaultsForTest,
+  type LanguagePackV1,
+  type LanguageDescriptor,
+  type LanguageCompletenessReport,
+  type PackValidationResult,
+  type WordTranslationPayload,
+  type PhraseTranslationPayload,
+  type PrefixTranslationPayload,
+} from "@/core/language-engine";

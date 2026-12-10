@@ -4,6 +4,7 @@ import {
   SINGLE_ARTICLE_RE,
   clone,
   distance,
+  extractWordTranslationsByLang,
   hash,
   list,
   normalizedWord,
@@ -11,8 +12,11 @@ import {
   senses,
   unique,
   wordKey,
+  wordPrimaryMeanings,
+  type LanguagePackV1,
   type ProgressMeta,
   type Word,
+  type WordTranslationPayload,
 } from "@/core";
 
 const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
@@ -131,10 +135,12 @@ export function normalizeEntry(raw: Word): Word {
       : (w.meaning_el ?? w.meaningEl ?? w.greek ?? w.translation);
   const fallbackEnglish =
     w.meaning_en ?? w.meaningEn ?? w.english ?? w.translation_en ?? w.translationEn;
+  const greekList = list(rawMeaning.greek ?? rawMeaning.el ?? fallbackGreek);
+  const englishList = list(rawMeaning.english ?? rawMeaning.en ?? fallbackEnglish);
   w.meaning = {
     ...rawMeaning,
-    greek: list(rawMeaning.greek ?? rawMeaning.el ?? fallbackGreek),
-    english: list(rawMeaning.english ?? rawMeaning.en ?? fallbackEnglish),
+    greek: greekList,
+    english: englishList,
   };
   const aliases: Array<[string, string]> = [
     ["usage", "grammar_usage"],
@@ -211,19 +217,49 @@ export function normalizeEntry(raw: Word): Word {
   return w;
 }
 
+function getWordSensesForLang(w: Word, lang: "el" | "en"): string[] {
+  const inline = lang === "el" ? list(w?.meaning?.greek) : list(w?.meaning?.english);
+  const resolved = inline.length ? inline : wordPrimaryMeanings(w, lang);
+  return resolved.map(normalizedWord).filter(Boolean);
+}
+
 export function classify(incoming: Word, existing: Word[]) {
   const key = normalizedWord(incoming.word);
-  const exact = existing.find((w) => identity(w) === identity(incoming));
+  const inId = incoming?.id != null ? String(incoming.id).trim() : "";
+  const exact = existing.find((w) => {
+    if (identity(w) === identity(incoming)) return true;
+    if (!inId) return false;
+    const sameId =
+      String(w.id) === inId ||
+      (Array.isArray(w.aliasIds) && w.aliasIds.map(String).includes(inId));
+    if (!sameId || normalizedWord(w.word) !== key || pos(w.type) !== pos(incoming.type)) {
+      return false;
+    }
+    if (w.senseId && incoming.senseId && w.senseId !== incoming.senseId) {
+      return false;
+    }
+    const ws = senses(w);
+    const is = senses(incoming);
+    return ws.length === 0 || is.length === 0 || ws.some((s) => is.includes(s));
+  });
   if (exact) return { kind: "exact" as const, match: exact };
-  const same = existing.find(
-    (w) =>
-      normalizedWord(w.word) === key &&
-      pos(w.type) === pos(incoming.type) &&
-      (!w.senseId || !incoming.senseId || w.senseId === incoming.senseId) &&
-      (senses(w).length === 0 ||
-        senses(incoming).length === 0 ||
-        senses(w).some((s) => senses(incoming).includes(s))),
-  );
+  const same = existing.find((w) => {
+    if (normalizedWord(w.word) !== key || pos(w.type) !== pos(incoming.type)) return false;
+    if (w.senseId && incoming.senseId && w.senseId !== incoming.senseId) return false;
+    const wEl = getWordSensesForLang(w, "el");
+    const iEl = getWordSensesForLang(incoming, "el");
+    if (wEl.length && iEl.length) {
+      if (wEl.some((s) => iEl.includes(s))) return true;
+    }
+    const wEn = getWordSensesForLang(w, "en");
+    const iEn = getWordSensesForLang(incoming, "en");
+    if (wEn.length && iEn.length) {
+      if (wEn.some((s) => iEn.includes(s))) return true;
+    }
+    const ws = senses(w);
+    const is = senses(incoming);
+    return ws.length === 0 || is.length === 0;
+  });
   if (same) return { kind: "mergeable" as const, match: same };
   const near = existing.find(
     (w) =>
@@ -491,6 +527,14 @@ export function mergeSeedEnrichments(stored: Word, seed: Word): Word {
   if (!storedHasValidFill && seed.exercise && seed.exercise.sentence && seed.exercise.answer) {
     out.exercise = { ...seed.exercise };
   }
+  if (seed.id) {
+    const seedId = String(seed.id);
+    if (!out.id) {
+      out.id = seedId;
+    } else if (String(out.id) !== seedId) {
+      out.aliasIds = unique(out.aliasIds || [], [seedId]);
+    }
+  }
   return out;
 }
 
@@ -522,9 +566,12 @@ export function hydrateVocabCollection(
   }
   const deletedSet = deletedKeys instanceof Set ? deletedKeys : new Set(deletedKeys);
   const stored = rawStored.map(sanitizeArticleWord);
+  const seedById = new Map(
+    seed.filter((w) => w.id != null).map((w) => [String(w.id), w]),
+  );
   const seedByKey = new Map(seed.map((w) => [identity(normalizeEntry(w)), w]));
   // Safe unambiguous (word, pos) fallback index so legacy stored entries whose meaning text
-  // slightly shifted still receive verified English seed enrichments without risking homonym collisions.
+  // slightly shifted still link to core seed without risking homonym collisions.
   const seedByWordPosCount = new Map<string, number>();
   const seedByWordPos = new Map<string, Word>();
   for (const s of seed) {
@@ -537,20 +584,204 @@ export function hydrateVocabCollection(
     const nw = normalizeEntry(w);
     const wpKey = `${normalizedWord(nw.word)}|${pos(nw.type)}`;
     const s =
+      (nw.id ? seedById.get(String(nw.id)) : undefined) ||
       seedByKey.get(identity(nw)) ||
       (seedByWordPosCount.get(wpKey) === 1 ? seedByWordPos.get(wpKey) : undefined);
     return s ? mergeSeedEnrichments(w, s) : w;
   });
   const healedOrEnriched = JSON.stringify(enriched) !== JSON.stringify(rawStored);
   const known = new Set(enriched.map((w) => identity(normalizeEntry(w))));
+  const knownIds = new Set(
+    enriched.flatMap((w) =>
+      [w.id, ...(Array.isArray(w.aliasIds) ? w.aliasIds : [])].filter(Boolean).map(String),
+    ),
+  );
   const missing = seed.filter(
-    (w) => !known.has(identity(normalizeEntry(w))) && !deletedSet.has(wordKey(w.word)),
+    (w) =>
+      !known.has(identity(normalizeEntry(w))) &&
+      (!w.id || !knownIds.has(String(w.id))) &&
+      !deletedSet.has(wordKey(w.word)),
   );
   const combined = missing.length ? [...enriched, ...missing] : enriched;
   return {
     vocab: combined.map(normalizeEntry),
     shouldPersist: missing.length > 0 || healedOrEnriched,
   };
+}
+
+/**
+ * Removes duplicated language-pack translation fields from a Word record,
+ * leaving pure German Core fields, canonical IDs, and User Progress intact.
+ */
+export function stripWordTranslations(raw: Word): Word {
+  if (!raw || typeof raw !== "object") return raw;
+  const out: Word = { ...raw };
+  delete out.meaning;
+  delete out.usage;
+  delete out.usageEn;
+  delete out.memoryHook;
+  delete out.memoryHookEn;
+  delete out.etymology;
+  delete out.etymologyEn;
+  delete out.funFact;
+  delete out.funFactEn;
+  delete out.translations;
+
+  if (Array.isArray(out.examples)) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    out.examples = out.examples.map((ex: any) => {
+      if (!ex || typeof ex !== "object") return ex;
+      const cleanEx: Record<string, unknown> = {};
+      if (ex.de !== undefined) cleanEx.de = ex.de;
+      if (ex.target !== undefined) cleanEx.target = ex.target;
+      return cleanEx;
+    });
+  }
+
+  if (Array.isArray(out.prefixFamily)) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    out.prefixFamily = out.prefixFamily.map((pf: any) => {
+      if (!pf || typeof pf !== "object") return pf;
+      const cleanPf: Record<string, unknown> = { ...pf };
+      delete cleanPf.meaning;
+      delete cleanPf.meaningEn;
+      delete cleanPf.translations;
+      return cleanPf;
+    });
+  }
+
+  if (out.family && typeof out.family === "object") {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const nextFam: Record<string, any> = { ...out.family };
+    for (const grp of ["verbs", "nouns", "adjectives"] as const) {
+      if (!Array.isArray(nextFam[grp])) continue;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      nextFam[grp] = nextFam[grp].map((it: any) => {
+        if (!it || typeof it !== "object") return it;
+        const cleanIt: Record<string, unknown> = { ...it };
+        delete cleanIt.meaning;
+        delete cleanIt.meaningEn;
+        delete cleanIt.translations;
+        return cleanIt;
+      });
+    }
+    out.family = nextFam;
+  }
+
+  return out;
+}
+
+function diffWordPayloadAgainstPack(
+  incoming: WordTranslationPayload,
+  packEntry: WordTranslationPayload | undefined,
+): WordTranslationPayload | null {
+  if (!packEntry) return incoming;
+  const diff: WordTranslationPayload = {};
+
+  if (
+    incoming.meanings?.length &&
+    JSON.stringify(incoming.meanings) !== JSON.stringify(packEntry.meanings || [])
+  ) {
+    diff.meanings = incoming.meanings;
+  }
+  if (incoming.usage && incoming.usage !== (packEntry.usage || "")) diff.usage = incoming.usage;
+  if (incoming.memoryHook && incoming.memoryHook !== (packEntry.memoryHook || "")) {
+    diff.memoryHook = incoming.memoryHook;
+  }
+  if (incoming.etymology && incoming.etymology !== (packEntry.etymology || "")) {
+    diff.etymology = incoming.etymology;
+  }
+  if (incoming.funFact && incoming.funFact !== (packEntry.funFact || "")) {
+    diff.funFact = incoming.funFact;
+  }
+  if (incoming.exampleTranslations) {
+    const exDiff: Record<string, string> = {};
+    for (const [k, v] of Object.entries(incoming.exampleTranslations)) {
+      if (v && v !== (packEntry.exampleTranslations?.[k] || "")) exDiff[k] = v;
+    }
+    if (Object.keys(exDiff).length) diff.exampleTranslations = exDiff;
+  }
+  if (incoming.prefixFamilyMeanings) {
+    const pfDiff: Record<string, string> = {};
+    for (const [k, v] of Object.entries(incoming.prefixFamilyMeanings)) {
+      if (v && v !== (packEntry.prefixFamilyMeanings?.[k] || "")) pfDiff[k] = v;
+    }
+    if (Object.keys(pfDiff).length) diff.prefixFamilyMeanings = pfDiff;
+  }
+  if (incoming.familyMeanings) {
+    const famDiff: NonNullable<WordTranslationPayload["familyMeanings"]> = {};
+    for (const grp of ["verbs", "nouns", "adjectives"] as const) {
+      const m = incoming.familyMeanings[grp];
+      if (!m) continue;
+      const gDiff: Record<string, string> = {};
+      for (const [k, v] of Object.entries(m)) {
+        if (v && v !== (packEntry.familyMeanings?.[grp]?.[k] || "")) gDiff[k] = v;
+      }
+      if (Object.keys(gDiff).length) famDiff[grp] = gDiff;
+    }
+    if (Object.keys(famDiff).length) diff.familyMeanings = famDiff;
+  }
+
+  return Object.keys(diff).length ? diff : null;
+}
+
+/**
+ * Safely migrates a stored/imported vocab array so User Progress holds no redundant
+ * translation blobs while custom/edited translations are preserved in language overlays.
+ * Idempotent: running repeatedly yields the exact same output without touching progress.
+ */
+export function migrateStoredVocabToMultilingual(
+  vocab: Word[],
+  coreSeed: readonly Word[],
+  packsByLang: Record<string, Partial<LanguagePackV1> | null | undefined>,
+): {
+  vocab: Word[];
+  overlayUpdates: Record<string, Record<string, WordTranslationPayload>>;
+  changed: boolean;
+} {
+  const coreById = new Map(coreSeed.filter((w) => w.id).map((w) => [String(w.id), w]));
+  const overlayUpdates: Record<string, Record<string, WordTranslationPayload>> = {};
+  let changed = false;
+
+  const nextVocab = vocab.map((w) => {
+    const extracted = extractWordTranslationsByLang(w);
+    const id = w.id != null ? String(w.id) : "";
+    const aliasCoreId = Array.isArray(w.aliasIds)
+      ? w.aliasIds.map(String).find((aid) => coreById.has(aid))
+      : undefined;
+    const coreMatch = (id && coreById.get(id)) || (aliasCoreId ? coreById.get(aliasCoreId) : undefined);
+    const lookupPackId = coreMatch?.id ? String(coreMatch.id) : id;
+
+    for (const [lang, payload] of Object.entries(extracted)) {
+      const packEntry = packsByLang[lang]?.vocab?.[lookupPackId];
+      const delta = diffWordPayloadAgainstPack(payload, packEntry);
+      if (delta && id) {
+        overlayUpdates[lang] = overlayUpdates[lang] || {};
+        overlayUpdates[lang]![id] = delta;
+      }
+    }
+
+    const stripped = stripWordTranslations(w);
+    if (coreMatch) {
+      if (Array.isArray(coreMatch.synonyms) && Array.isArray(stripped.synonyms)) {
+        if (stripped.synonyms.length === coreMatch.synonyms.length) {
+          stripped.synonyms = [...coreMatch.synonyms];
+        }
+      }
+      if (Array.isArray(coreMatch.antonyms) && Array.isArray(stripped.antonyms)) {
+        if (stripped.antonyms.length === coreMatch.antonyms.length) {
+          stripped.antonyms = [...coreMatch.antonyms];
+        }
+      }
+    }
+
+    if (JSON.stringify(stripped) !== JSON.stringify(w)) {
+      changed = true;
+    }
+    return stripped;
+  });
+
+  return { vocab: nextVocab, overlayUpdates, changed };
 }
 
 /**

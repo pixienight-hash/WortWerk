@@ -1,6 +1,19 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { List, PlusCircle, Sparkles, Dumbbell, BarChart3 } from "lucide-react";
-import SENTENCES_SEED from "@/data/sentences.json";
+import SENTENCES_CORE from "@/data/core/sentences-core.json";
+import {
+  PHRASES_MULTILINGUAL_MIGRATED_KEY,
+  migrateStoredPhrasesToMultilingual,
+  phraseHasInlineTranslations,
+  stripPhraseTranslations,
+} from "@/core/storage/phrase-store";
+import {
+  batchUpsertPhraseTranslationsInOverlay,
+  ensureLanguagePackLoaded,
+  extractPhraseTranslationsByLang,
+  getLoadedLanguagePack,
+  preloadAllBuiltinPacks,
+} from "@/core/language-engine";
 import {
   SENTENCES_STORAGE_KEY,
   SENTENCES_META_KEY,
@@ -63,7 +76,7 @@ function loadInitialSentencesState(): { sentences: SentenceEntry[]; meta: Senten
     }
   }
 
-  const seedRaw = SENTENCES_SEED as unknown as Record<string, unknown>[];
+  const seedRaw = SENTENCES_CORE as unknown as Record<string, unknown>[];
   const rawList = readStorageItem(SENTENCES_STORAGE_KEY);
   if (rawList) {
     try {
@@ -72,7 +85,10 @@ function loadInitialSentencesState(): { sentences: SentenceEntry[]; meta: Senten
         const storedNorm = parsed.map((item, idx) =>
           normalizeSentenceEntry(item, `S${String(idx + 1).padStart(4, "0")}`),
         );
-        const merged = mergeSentenceSeed(storedNorm, seedRaw, meta.deletedKeys);
+        const existingIds = new Set(storedNorm.map((s) => s.id));
+        const merged = mergeSentenceSeed(storedNorm, seedRaw, meta.deletedKeys).map((entry) =>
+          existingIds.has(entry.id) ? entry : stripPhraseTranslations(entry),
+        );
         if (merged.length !== storedNorm.length) {
           writeStorageItem(SENTENCES_STORAGE_KEY, JSON.stringify(merged));
         }
@@ -84,9 +100,10 @@ function loadInitialSentencesState(): { sentences: SentenceEntry[]; meta: Senten
   }
 
   const seeded = seedRaw.map((item, idx) =>
-    normalizeSentenceEntry(item, `S${String(idx + 1).padStart(4, "0")}`),
+    stripPhraseTranslations(normalizeSentenceEntry(item, `S${String(idx + 1).padStart(4, "0")}`)),
   );
   writeStorageItem(SENTENCES_STORAGE_KEY, JSON.stringify(seeded));
+  writeStorageItem(PHRASES_MULTILINGUAL_MIGRATED_KEY, "1");
   return { sentences: seeded, meta };
 }
 
@@ -95,7 +112,7 @@ interface Props {
 }
 
 export default function SentencesModule({ onDueCountChange }: Props) {
-  const { t } = useAppLang();
+  const { lang, t } = useAppLang();
   const [subTab, setSubTab] = useState<SentencesSubTab>("list");
   const [state, setState] = useState<{ sentences: SentenceEntry[]; meta: SentenceMeta }>(() =>
     loadInitialSentencesState(),
@@ -120,6 +137,10 @@ export default function SentencesModule({ onDueCountChange }: Props) {
     onDueCountChange?.(dueCount);
   }, [dueCount, onDueCountChange]);
 
+  useEffect(() => {
+    void ensureLanguagePackLoaded(lang);
+  }, [lang]);
+
   const commitState = useCallback(
     (next: { sentences: SentenceEntry[]; meta: SentenceMeta }, persistMetaFlag = false) => {
       stateRef.current = next;
@@ -132,12 +153,63 @@ export default function SentencesModule({ onDueCountChange }: Props) {
     [],
   );
 
+  useEffect(() => {
+    let cancelled = false;
+    const cur = stateRef.current.sentences;
+    const alreadyMigrated = readStorageItem(PHRASES_MULTILINGUAL_MIGRATED_KEY) === "1";
+    const hasInline = cur.some(phraseHasInlineTranslations);
+    if (alreadyMigrated && !hasInline) return;
+    void (async () => {
+      await preloadAllBuiltinPacks();
+      const latest = stateRef.current;
+      const migrated = migrateStoredPhrasesToMultilingual(
+        latest.sentences,
+        SENTENCES_CORE as unknown as Array<{ id?: string }>,
+        {
+          el: getLoadedLanguagePack("el"),
+          en: getLoadedLanguagePack("en"),
+        },
+      );
+      if (Object.keys(migrated.overlayUpdates).length > 0) {
+        batchUpsertPhraseTranslationsInOverlay(migrated.overlayUpdates);
+      }
+      writeStorageItem(PHRASES_MULTILINGUAL_MIGRATED_KEY, "1");
+      if (!cancelled && migrated.changed) {
+        commitState({ sentences: migrated.phrases, meta: latest.meta }, false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [commitState]);
+
   const handleImportRows = useCallback(
     (rows: SentenceImportReviewRow[]) => {
       const prev = stateRef.current;
-      const res = applySentenceImport(prev.sentences, rows);
+      const overlayUpdates: Record<
+        string,
+        Record<string, ReturnType<typeof extractPhraseTranslationsByLang>[string]>
+      > = {};
+      const strippedRows = rows.map((row) => {
+        if (row.action === "skip") return row;
+        const targetId =
+          row.action === "replace" && row.duplicateMatch ? row.duplicateMatch.id : row.entry.id;
+        const extracted = extractPhraseTranslationsByLang(row.entry);
+        for (const [l, payload] of Object.entries(extracted)) {
+          overlayUpdates[l] = overlayUpdates[l] || {};
+          overlayUpdates[l]![targetId] = payload;
+        }
+        return { ...row, entry: stripPhraseTranslations(row.entry) };
+      });
+      if (Object.keys(overlayUpdates).length > 0) {
+        batchUpsertPhraseTranslationsInOverlay(overlayUpdates);
+      }
+
+      const res = applySentenceImport(prev.sentences, strippedRows);
       const importedKeys = new Set(
-        rows.filter((r) => r.action !== "skip").map((r) => sentenceIdentityKey(r.entry.sentence)),
+        strippedRows
+          .filter((r) => r.action !== "skip")
+          .map((r) => sentenceIdentityKey(r.entry.sentence)),
       );
       const nextDeleted = prev.meta.deletedKeys.filter((k) => !importedKeys.has(k));
       const metaChanged = nextDeleted.length !== prev.meta.deletedKeys.length;
@@ -151,7 +223,21 @@ export default function SentencesModule({ onDueCountChange }: Props) {
   const handleSaveEdited = useCallback(
     (updated: SentenceEntry) => {
       const prev = stateRef.current;
-      const nextSentences = prev.sentences.map((s) => (s.id === updated.id ? updated : s));
+      const extracted = extractPhraseTranslationsByLang(updated);
+      const overlayUpdates: Record<
+        string,
+        Record<string, ReturnType<typeof extractPhraseTranslationsByLang>[string]>
+      > = {};
+      for (const [l, payload] of Object.entries(extracted)) {
+        overlayUpdates[l] = { [updated.id]: payload };
+      }
+      if (Object.keys(overlayUpdates).length > 0) {
+        batchUpsertPhraseTranslationsInOverlay(overlayUpdates);
+      }
+      const strippedUpdated = stripPhraseTranslations(updated);
+      const nextSentences = prev.sentences.map((s) =>
+        s.id === strippedUpdated.id ? strippedUpdated : s,
+      );
       commitState({ ...prev, sentences: nextSentences }, false);
       setEditingEntry(null);
       setSubTab("list");
