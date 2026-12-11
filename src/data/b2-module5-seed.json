@@ -1,0 +1,544 @@
+{
+  "id": "b2cat-module-5",
+  "name": "Modul 3 · Gesundheit & Sport",
+  "description": "B2 Modul 3 — Gesundheit, Sport, Ernährung & Bewegung",
+  "createdAt": 1796934303438,
+  "words": [
+    {
+      "word": "umgestalten",
+      "type": "Verb"
+    },
+    {
+      "word": "der Sensor",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Ton",
+      "type": "Nomen"
+    },
+    {
+      "word": "hinaufgehen",
+      "type": "Verb"
+    },
+    {
+      "word": "hinuntergehen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Rolltreppe",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Schweinehund",
+      "type": "Nomen"
+    },
+    {
+      "word": "kämpfen gegen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Ausrede",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Laufschuh",
+      "type": "Nomen"
+    },
+    {
+      "word": "loslegen",
+      "type": "Verb"
+    },
+    {
+      "word": "sich entspannen",
+      "type": "Verb"
+    },
+    {
+      "word": "besiegen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Kondition",
+      "type": "Nomen"
+    },
+    {
+      "word": "dazu",
+      "type": "Adverb"
+    },
+    {
+      "word": "dafür",
+      "type": "Adverb"
+    },
+    {
+      "word": "der Papierkorb",
+      "type": "Nomen"
+    },
+    {
+      "word": "stärken",
+      "type": "Verb"
+    },
+    {
+      "word": "der Fettabbau",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Kreislauf",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Ausdauer",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Marathon",
+      "type": "Nomen"
+    },
+    {
+      "word": "binnen",
+      "type": "Präposition"
+    },
+    {
+      "word": "hinauflaufen",
+      "type": "Verb"
+    },
+    {
+      "word": "hinunterlaufen",
+      "type": "Verb"
+    },
+    {
+      "word": "zusammenrechnen",
+      "type": "Verb"
+    },
+    {
+      "word": "riskieren",
+      "type": "Verb"
+    },
+    {
+      "word": "die Grenze",
+      "type": "Nomen"
+    },
+    {
+      "word": "durchhalten",
+      "type": "Verb"
+    },
+    {
+      "word": "der Versuch",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Risiko",
+      "type": "Nomen"
+    },
+    {
+      "word": "eingehen",
+      "type": "Verb"
+    },
+    {
+      "word": "stoßen an",
+      "type": "Verb"
+    },
+    {
+      "word": "die Anstrengung",
+      "type": "Nomen"
+    },
+    {
+      "word": "überwinden",
+      "type": "Verb"
+    },
+    {
+      "word": "balancieren",
+      "type": "Verb"
+    },
+    {
+      "word": "die Achterbahn",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Achterbahnfahren",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Freiklettern",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Tiefseetauchen",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Eisbaden",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Fallschirmspringen",
+      "type": "Nomen"
+    },
+    {
+      "word": "reizen",
+      "type": "Verb"
+    },
+    {
+      "word": "ausprobieren",
+      "type": "Verb"
+    },
+    {
+      "word": "riskant",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "prinzipiell",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "in der Tat",
+      "type": "Adverb"
+    },
+    {
+      "word": "sich vornehmen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Hauptsache",
+      "type": "Nomen"
+    },
+    {
+      "word": "körperlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Sprichwort",
+      "type": "Nomen"
+    },
+    {
+      "word": "widmen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Aufmerksamkeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "neugierig auf",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "trösten mit",
+      "type": "Verb"
+    },
+    {
+      "word": "die Nahrung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Nahrungsaufnahme",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Kalorie",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Nährstoff",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Kontrolle",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Kolumne",
+      "type": "Nomen"
+    },
+    {
+      "word": "durch und durch",
+      "type": "Adverb"
+    },
+    {
+      "word": "sorgenfrei",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Umgang mit",
+      "type": "Nomen"
+    },
+    {
+      "word": "wortreich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "senken",
+      "type": "Verb"
+    },
+    {
+      "word": "der Blutzucker",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich auskennen mit",
+      "type": "Verb"
+    },
+    {
+      "word": "fettarm",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Calcium",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Lachs",
+      "type": "Nomen"
+    },
+    {
+      "word": "fettreich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "naiv",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Selbstoptimierung",
+      "type": "Nomen"
+    },
+    {
+      "word": "optimal",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Leistung",
+      "type": "Nomen"
+    },
+    {
+      "word": "verständnislos",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "sachlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "hin und wieder",
+      "type": "Adverb"
+    },
+    {
+      "word": "die Auskunft über",
+      "type": "Nomen"
+    },
+    {
+      "word": "kalorienarm",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "vitaminreich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "schlicht und einfach",
+      "type": "Adverb"
+    },
+    {
+      "word": "koffeinfrei",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "kurz und gut",
+      "type": "Adverb"
+    },
+    {
+      "word": "der Griff",
+      "type": "Nomen"
+    },
+    {
+      "word": "fix und fertig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "grinsen",
+      "type": "Verb"
+    },
+    {
+      "word": "gewiss",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Nährwert",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Essverhalten",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Bauchgefühl",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Timing",
+      "type": "Nomen"
+    },
+    {
+      "word": "geistig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "anspruchsvoll",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Sachbuch",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Referat",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Vortrag",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Ausdauersport",
+      "type": "Nomen"
+    },
+    {
+      "word": "erholsam",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "gesellig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "ausgleichend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Sauna",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Hörbuch",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich anhören",
+      "type": "Verb"
+    },
+    {
+      "word": "das Hoch",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Tief",
+      "type": "Nomen"
+    },
+    {
+      "word": "leistungsfähig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Nobelpreis",
+      "type": "Nomen"
+    },
+    {
+      "word": "genetisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Rhythmus",
+      "type": "Nomen"
+    },
+    {
+      "word": "bestimmen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Frühaufsteher / die Frühaufsteherin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Langschläfer / die Langschläferin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Normaltyp",
+      "type": "Nomen"
+    },
+    {
+      "word": "reinhören",
+      "type": "Verb"
+    },
+    {
+      "word": "langfristig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Tageslicht",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Gehirn",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Zeitverschiebung",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Gen",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Flugpersonal",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Tagesrhythmus",
+      "type": "Nomen"
+    },
+    {
+      "word": "versetzt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "aufnehmen",
+      "type": "Verb"
+    },
+    {
+      "word": "signalisieren",
+      "type": "Verb"
+    },
+    {
+      "word": "rötlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "erstaunlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "abweichen von",
+      "type": "Verb"
+    },
+    {
+      "word": "angeblich",
+      "type": "Adverb"
+    },
+    {
+      "word": "unbestritten",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "weiterschlafen",
+      "type": "Verb"
+    },
+    {
+      "word": "verschlafen",
+      "type": "Verb"
+    },
+    {
+      "word": "ausschlafen",
+      "type": "Verb"
+    }
+  ]
+}

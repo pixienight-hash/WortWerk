@@ -89,8 +89,12 @@ describe("B2 Category Play, LearnScreen Cleanup & Mastery-Targeted Tests", () =>
       liveVocab = updater(liveVocab);
     });
 
-    let metaState = { ...DEFAULT_META };
-    const { rerender } = render(
+    const baseTestNow = Date.now();
+    let mockNow = baseTestNow;
+    const nowSpy = vi.spyOn(Date, "now").mockImplementation(() => mockNow);
+    try {
+      let metaState = { ...DEFAULT_META };
+      const { rerender } = render(
       <LanguageProvider>
         <AppContext.Provider value={makeCtx(liveVocab)}>
           <LearnScreen
@@ -144,7 +148,7 @@ describe("B2 Category Play, LearnScreen Cleanup & Mastery-Targeted Tests", () =>
     fireEvent.click(
       screen.getByText((_c, el) => el?.classList.contains("ww-display") === true && el.textContent === "die Voraussetzung"),
     );
-    fireEvent.click(screen.getByRole("button", { name: /Gut/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Τη γνωρίζω καλά/ }));
     expect(screen.getByText(/Αποτέλεσμα τεστ · B2 · Module 1/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Τέλος" }));
 
@@ -172,7 +176,8 @@ describe("B2 Category Play, LearnScreen Cleanup & Mastery-Targeted Tests", () =>
     fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
     fireEvent.click(screen.getByRole("button", { name: "Τέλος" }));
 
-    // Launch Test 3 (from Home) -> advances to Schreiben (1/1) -> Mastered!
+    // Launch Test 3 (next day, from Home) -> advances to Schreiben (1/1) -> Mastered!
+    mockNow = baseTestNow + DAY;
     rerender(
       <LanguageProvider>
         <AppContext.Provider value={makeCtx(liveVocab)}>
@@ -198,10 +203,13 @@ describe("B2 Category Play, LearnScreen Cleanup & Mastery-Targeted Tests", () =>
     fireEvent.click(screen.getByRole("button", { name: "OK" }));
     fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
 
-    expect(screen.getByText(/1 νέα κατάκτηση \(Mastered\)!/)).toBeInTheDocument();
-    const updatedMod1 = liveVocab.find((w) => w.id === "m1-1")!;
-    expect(mastery(updatedMod1).mastered).toBe(true);
-    expect(updatedMod1.evidence?.length).toBe(3);
+      expect(screen.getByText(/1 νέα κατάκτηση \(Mastered\)!/)).toBeInTheDocument();
+      const updatedMod1 = liveVocab.find((w) => w.id === "m1-1")!;
+      expect(mastery(updatedMod1).mastered).toBe(true);
+      expect(updatedMod1.evidence?.length).toBe(3);
+    } finally {
+      nowSpy.mockRestore();
+    }
   });
 
   it("buildMasteryTestQuestions only emits active-recall modes (recall/fill/context) and never flashcard or mc", () => {
@@ -498,7 +506,7 @@ describe("B2 Category Play, LearnScreen Cleanup & Mastery-Targeted Tests", () =>
     // Play Karteikarten on 1 word and mark Gut -> awards 10 XP and records non-zero sessionLog
     fireEvent.click(screen.getByRole("button", { name: /Karteikarten/ }));
     fireEvent.click(screen.getByText("die Aufgabe1"));
-    fireEvent.click(screen.getByRole("button", { name: /Gut/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Τη γνωρίζω καλά/ }));
 
     expect(updateMeta).toHaveBeenCalled();
     expect(metaState.xp).toBe(10);
@@ -574,14 +582,14 @@ describe("B2 Category Play, LearnScreen Cleanup & Mastery-Targeted Tests", () =>
     });
     masteredWithMcMiss = applyAnswer(masteredWithMcMiss, true, 1, {
       id: "m-rec",
-      timestamp: baseTs - 2 * DAY + 2000,
+      timestamp: baseTs - DAY - 3600_000,
       mode: "recall",
       prompt: "εκπληρώνω",
       context: "εκπληρώνω",
       contextId: "recall:εκπληρώνω",
       answer: "erfüllen",
       exact: true,
-      sessionId: "s-m1",
+      sessionId: "s-m1b",
     });
     masteredWithMcMiss = applyAnswer(masteredWithMcMiss, false, 1, {
       id: "m-mc-miss",

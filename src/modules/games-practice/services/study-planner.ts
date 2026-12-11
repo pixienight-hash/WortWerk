@@ -18,6 +18,7 @@ import {
   PREVIOUSLY_KNOWN_TEST_RATIO,
   hasWorkedOnWord,
   isDue,
+  isFlashcardSuccess,
   isKnownOrAcquired,
   isMasteredToday,
   isPreviouslyKnown,
@@ -33,10 +34,10 @@ import {
 import { findContextExample, hasFillExercise } from "@/modules/games-practice/services/question-builder";
 
 export const HEUTE_LERNEN_GOAL_OPTIONS = [10, 15, 20] as const;
-export const HEUTE_LERNEN_DEFAULT_WORDS = 15;
+export const HEUTE_LERNEN_DEFAULT_WORDS = 10;
 export const HEUTE_LERNEN_BONUS_STEP = 10;
 export const HEUTE_LERNEN_MAX_WORDS = HEUTE_LERNEN_DEFAULT_WORDS;
-export const HEUTE_LERNEN_WAVE_SIZE = 15;
+export const HEUTE_LERNEN_WAVE_SIZE = 10;
 export const DAILY_REVIEW_CAP = 12;
 export const DAILY_MASTERY_BOOST_CAP = 6;
 
@@ -744,7 +745,7 @@ export function buildDailyStudyPlan(input: BuildDailyStudyPlanInput): DailyStudy
     (w) => !isKnownOrAcquired(w) && !mastery(w).mastered,
   ).length;
   const wordsPerDay = dailyGoal.baseGoal;
-  const baselineMin = wordsPerDay === 10 ? 12 : wordsPerDay === 20 ? 25 : 20;
+  const baselineMin = wordsPerDay === 10 ? 20 : wordsPerDay === 15 ? 25 : 30;
   const focusDaysEst =
     focusRemainingWords > 0 ? Math.max(1, Math.ceil(focusRemainingWords / wordsPerDay)) : 0;
   const b2DaysEst =
@@ -995,7 +996,7 @@ function didPassWordCleanlyToday(word: Word, todayKey: string, nowTs: number): b
   if (evs.length === 0) return false;
   const latest = evs[evs.length - 1]!;
   if (latest.category === "exposure") {
-    return latest.selfRating === "Gut" || latest.selfRating === "Super";
+    return isFlashcardSuccess(latest);
   }
   if (latest.category === "recognition" || latest.category === "recall/production") {
     return latest.correct === true && !latest.hintUsed && (latest.exact || latest.status === "near");

@@ -13,19 +13,29 @@ export function hasGreekText(value: string | null | undefined): boolean {
   return typeof value === "string" && GREEK_SCRIPT_RE.test(value);
 }
 
+export type BilingualTextField =
+  | string
+  | {
+      greek?: string | undefined;
+      english?: string | undefined;
+      el?: string | undefined;
+      en?: string | undefined;
+      [lang: string]: string | undefined;
+    };
+
 export interface WordLike {
   id?: string | number | undefined;
   aliasIds?: Array<string | number> | undefined;
   word?: string | undefined;
   cefr?: string | undefined;
   type?: string | undefined;
-  usage?: string | undefined;
+  usage?: BilingualTextField | undefined;
   usageEn?: string | undefined;
-  memoryHook?: string | undefined;
+  memoryHook?: BilingualTextField | undefined;
   memoryHookEn?: string | undefined;
-  etymology?: string | undefined;
+  etymology?: BilingualTextField | undefined;
   etymologyEn?: string | undefined;
-  funFact?: string | undefined;
+  funFact?: BilingualTextField | undefined;
   funFactEn?: string | undefined;
   synonyms?: string[] | undefined;
   antonyms?: string[] | undefined;
@@ -56,7 +66,7 @@ export interface FamilyItemLike {
   prefix?: string | undefined;
   separable?: boolean | undefined;
   article?: string | undefined;
-  meaning?: string | undefined;
+  meaning?: BilingualTextField | undefined;
   meaningEn?: string | undefined;
   translations?: Record<string, string> | undefined;
 }
@@ -65,9 +75,9 @@ export interface SentenceMeaningLike {
   id?: string | undefined;
   sentence?: string | undefined;
   cefr?: string | undefined;
-  usage?: string | undefined;
+  usage?: BilingualTextField | undefined;
   usageEn?: string | undefined;
-  memoryHook?: string | undefined;
+  memoryHook?: BilingualTextField | undefined;
   memoryHookEn?: string | undefined;
   examples?: ExampleLike[] | undefined;
   meaning?: {
@@ -76,6 +86,24 @@ export interface SentenceMeaningLike {
     [lang: string]: string | undefined;
   } | undefined;
   translations?: Record<string, PhraseTranslationPayload> | undefined;
+}
+
+function readInlineBilingualValue(raw: unknown, code: string): string {
+  if (typeof raw === "string") return raw.trim();
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    const obj = raw as Record<string, unknown>;
+    if (code === "el") {
+      const val = obj["greek"] ?? obj["el"];
+      return typeof val === "string" ? val.trim() : "";
+    }
+    if (code === "en") {
+      const val = obj["english"] ?? obj["en"];
+      return typeof val === "string" ? val.trim() : "";
+    }
+    const val = obj[code];
+    return typeof val === "string" ? val.trim() : "";
+  }
+  return "";
 }
 
 function getWordPackEntry(
@@ -121,26 +149,32 @@ function getPhrasePackEntry(
 }
 
 function pickExplicitInlineField(
-  elRaw: string | undefined,
-  enRaw: string | undefined,
+  elRaw: unknown,
+  enRaw: unknown,
   lang: string,
 ): string {
   const code = normalizeLangCode(lang);
-  const el = elRaw?.trim() || "";
-  const en = enRaw?.trim() || "";
+  const el = readInlineBilingualValue(elRaw, "el");
+  const objEn = readInlineBilingualValue(elRaw, "en");
+  const en = readInlineBilingualValue(enRaw, "en") || objEn;
   if (code === "en") {
     return en && !hasGreekText(en) ? en : "";
   }
   if (code === "el") {
     return el;
   }
-  return "";
+  const other = readInlineBilingualValue(elRaw, code);
+  return other;
 }
 
-function pickFallbackEnInlineField(elRaw: string | undefined, lang: string): string {
+function pickFallbackEnInlineField(elRaw: unknown, lang: string): string {
   const code = normalizeLangCode(lang);
   if (code !== "en") return "";
-  const el = elRaw?.trim() || "";
+  if (typeof elRaw !== "string") {
+    const en = readInlineBilingualValue(elRaw, "en");
+    return en && !hasGreekText(en) ? en : "";
+  }
+  const el = elRaw.trim();
   return el && !hasGreekText(el) ? el : "";
 }
 
@@ -771,29 +805,17 @@ export function extractWordTranslationsByLang(
     }
   }
 
-  if (typeof rawWord.usage === "string" && rawWord.usage.trim()) {
-    ensureLang("el").usage = rawWord.usage.trim();
-  }
-  if (typeof rawWord.usageEn === "string" && rawWord.usageEn.trim()) {
-    ensureLang("en").usage = rawWord.usageEn.trim();
-  }
-  if (typeof rawWord.memoryHook === "string" && rawWord.memoryHook.trim()) {
-    ensureLang("el").memoryHook = rawWord.memoryHook.trim();
-  }
-  if (typeof rawWord.memoryHookEn === "string" && rawWord.memoryHookEn.trim()) {
-    ensureLang("en").memoryHook = rawWord.memoryHookEn.trim();
-  }
-  if (typeof rawWord.etymology === "string" && rawWord.etymology.trim()) {
-    ensureLang("el").etymology = rawWord.etymology.trim();
-  }
-  if (typeof rawWord.etymologyEn === "string" && rawWord.etymologyEn.trim()) {
-    ensureLang("en").etymology = rawWord.etymologyEn.trim();
-  }
-  if (typeof rawWord.funFact === "string" && rawWord.funFact.trim()) {
-    ensureLang("el").funFact = rawWord.funFact.trim();
-  }
-  if (typeof rawWord.funFactEn === "string" && rawWord.funFactEn.trim()) {
-    ensureLang("en").funFact = rawWord.funFactEn.trim();
+  for (const [elKey, enKey, targetField] of [
+    ["usage", "usageEn", "usage"],
+    ["memoryHook", "memoryHookEn", "memoryHook"],
+    ["etymology", "etymologyEn", "etymology"],
+    ["funFact", "funFactEn", "funFact"],
+  ] as const) {
+    const rawVal = rawWord[elKey];
+    const elVal = readInlineBilingualValue(rawVal, "el");
+    const enVal = readInlineBilingualValue(rawWord[enKey], "en") || readInlineBilingualValue(rawVal, "en");
+    if (elVal) ensureLang("el")[targetField] = elVal;
+    if (enVal) ensureLang("en")[targetField] = enVal;
   }
 
   if (Array.isArray(rawWord.examples)) {
@@ -813,15 +835,18 @@ export function extractWordTranslationsByLang(
   if (Array.isArray(rawWord.prefixFamily)) {
     rawWord.prefixFamily.forEach((pf: Record<string, unknown>, idx: number) => {
       if (!pf || typeof pf !== "object") return;
-      if (typeof pf["meaning"] === "string" && pf["meaning"].trim()) {
+      const elMean = readInlineBilingualValue(pf["meaning"], "el");
+      const enMean =
+        readInlineBilingualValue(pf["meaningEn"], "en") || readInlineBilingualValue(pf["meaning"], "en");
+      if (elMean) {
         const t = ensureLang("el");
         t.prefixFamilyMeanings = t.prefixFamilyMeanings || {};
-        t.prefixFamilyMeanings[String(idx)] = pf["meaning"].trim();
+        t.prefixFamilyMeanings[String(idx)] = elMean;
       }
-      if (typeof pf["meaningEn"] === "string" && pf["meaningEn"].trim()) {
+      if (enMean) {
         const t = ensureLang("en");
         t.prefixFamilyMeanings = t.prefixFamilyMeanings || {};
-        t.prefixFamilyMeanings[String(idx)] = pf["meaningEn"].trim();
+        t.prefixFamilyMeanings[String(idx)] = enMean;
       }
     });
   }
@@ -832,17 +857,20 @@ export function extractWordTranslationsByLang(
       if (!Array.isArray(items)) continue;
       items.forEach((it: Record<string, unknown>, idx: number) => {
         if (!it || typeof it !== "object") return;
-        if (typeof it["meaning"] === "string" && it["meaning"].trim()) {
+        const elMean = readInlineBilingualValue(it["meaning"], "el");
+        const enMean =
+          readInlineBilingualValue(it["meaningEn"], "en") || readInlineBilingualValue(it["meaning"], "en");
+        if (elMean) {
           const t = ensureLang("el");
           t.familyMeanings = t.familyMeanings || {};
           t.familyMeanings[grp] = t.familyMeanings[grp] || {};
-          t.familyMeanings[grp]![String(idx)] = it["meaning"].trim();
+          t.familyMeanings[grp]![String(idx)] = elMean;
         }
-        if (typeof it["meaningEn"] === "string" && it["meaningEn"].trim()) {
+        if (enMean) {
           const t = ensureLang("en");
           t.familyMeanings = t.familyMeanings || {};
           t.familyMeanings[grp] = t.familyMeanings[grp] || {};
-          t.familyMeanings[grp]![String(idx)] = it["meaningEn"].trim();
+          t.familyMeanings[grp]![String(idx)] = enMean;
         }
       });
     }
@@ -880,18 +908,16 @@ export function extractPhraseTranslationsByLang(
     }
   }
 
-  if (typeof rawPhrase.usage === "string" && rawPhrase.usage.trim()) {
-    ensureLang("el").usage = rawPhrase.usage.trim();
-  }
-  if (typeof rawPhrase.usageEn === "string" && rawPhrase.usageEn.trim()) {
-    ensureLang("en").usage = rawPhrase.usageEn.trim();
-  }
-  if (typeof rawPhrase.memoryHook === "string" && rawPhrase.memoryHook.trim()) {
-    ensureLang("el").memoryHook = rawPhrase.memoryHook.trim();
-  }
-  if (typeof rawPhrase.memoryHookEn === "string" && rawPhrase.memoryHookEn.trim()) {
-    ensureLang("en").memoryHook = rawPhrase.memoryHookEn.trim();
-  }
+  const uEl = readInlineBilingualValue(rawPhrase.usage, "el");
+  const uEn = readInlineBilingualValue(rawPhrase.usageEn, "en") || readInlineBilingualValue(rawPhrase.usage, "en");
+  if (uEl) ensureLang("el").usage = uEl;
+  if (uEn) ensureLang("en").usage = uEn;
+  const hEl = readInlineBilingualValue(rawPhrase.memoryHook, "el");
+  const hEn =
+    readInlineBilingualValue(rawPhrase.memoryHookEn, "en") ||
+    readInlineBilingualValue(rawPhrase.memoryHook, "en");
+  if (hEl) ensureLang("el").memoryHook = hEl;
+  if (hEn) ensureLang("en").memoryHook = hEn;
 
   if (Array.isArray(rawPhrase.examples)) {
     rawPhrase.examples.forEach((ex: Record<string, unknown>, idx: number) => {

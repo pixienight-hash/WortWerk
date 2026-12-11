@@ -185,7 +185,11 @@ export async function ensureLanguagePackLoaded(lang: string): Promise<LanguagePa
 }
 
 export async function preloadAllBuiltinPacks(): Promise<void> {
-  await Promise.all([ensureLanguagePackLoaded("el"), ensureLanguagePackLoaded("en")]);
+  await Promise.all([
+    ensureLanguagePackLoaded("el"),
+    ensureLanguagePackLoaded("en"),
+    ensureLanguagePackLoaded("ru"),
+  ]);
 }
 
 export function installPackInMemory(pack: LanguagePackV1, options?: { persistAsCustom?: boolean }): void {

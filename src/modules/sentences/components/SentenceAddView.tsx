@@ -67,7 +67,8 @@ export default function SentenceAddView({
   onCancelEdit,
   onGoToList,
 }: Props) {
-  const { lang, isEn, t } = useAppLang();
+  const { lang, t } = useAppLang();
+  const nonGreek = lang !== "el";
   const [mode, setMode] = useState<"json" | "form">(editingEntry ? "form" : "json");
   const [jsonText, setJsonText] = useState("");
   const [reviewRows, setReviewRows] = useState<SentenceImportReviewRow[] | null>(null);
@@ -364,7 +365,7 @@ export default function SentenceAddView({
         <div className="ww-tag-card mt-4 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs leading-relaxed text-[#5C5149]">
-              {isEn ? (
+              {nonGreek ? (
                 <>
                   Paste a <strong>single entry</strong> or a <strong>JSON array</strong> of
                   sentences. JSON validity and duplicates are checked automatically.
@@ -444,7 +445,7 @@ export default function SentenceAddView({
                 >
                   <AlertTriangle size={16} className="mt-0.5 shrink-0" />
                   <span>
-                    {isEn ? (
+                    {nonGreek ? (
                       <>
                         Found <strong>{dupCount}</strong> duplicate sentence(s) (case- and
                         whitespace-insensitive). Skipped by default — you can change the action per
@@ -593,7 +594,7 @@ export default function SentenceAddView({
                     {phraseTypeLabel(
                       tp,
                       lang,
-                      isEn ? SENTENCE_TYPE_LABELS[tp].en : SENTENCE_TYPE_LABELS[tp].el,
+                      t(SENTENCE_TYPE_LABELS[tp].el, SENTENCE_TYPE_LABELS[tp].en),
                     )}
                     )
                   </option>

@@ -2,10 +2,13 @@ import { ALL_PRACTICE_GAMES, DAY, type PracticeGame, type PracticeScope, type Wo
 import { localDay } from "@/core/utils";
 import { wordPrimaryMeanings } from "@/core/language-engine";
 import {
+  computeDiagnosticDimensions,
   computeOverallVocabProgress,
+  computeSixStageBreakdown,
   hasWorkedOnWord,
   isAcquired,
   isActiveRecallSuccess,
+  isFlashcardDontKnow,
   isKnownOrAcquired,
   isPreviouslyKnown,
   MASTERY_DELAYED_WINDOWS,
@@ -16,7 +19,10 @@ import {
   mastery,
   masteryScheduleState,
   wordAcquisitionStatus,
+  type DiagnosticDimensionKey,
+  type DiagnosticDimensionMetric,
   type WordAcquisitionState,
+  type WordSixStageBreakdown,
 } from "@/modules/mastery-engine";
 
 export function isB1Word(word: Word): boolean {
@@ -121,6 +127,8 @@ export type B2ProgressSummary = {
   byPos: B2PosMetric[];
   daily7d: B2DailyEvidencePoint[];
   words: B2WordSnapshot[];
+  sixStage: WordSixStageBreakdown;
+  diagnostics: Record<DiagnosticDimensionKey, DiagnosticDimensionMetric>;
 };
 
 const B2_GAME_LABELS: Record<PracticeGame, string> = {
@@ -311,7 +319,7 @@ export function b2ProgressSummary(
       if (mode in gameBuckets) {
         gameBuckets[mode].attempts += 1;
         if (mode === "flashcard") {
-          if (e.selfRating !== "Nochmal") gameBuckets[mode].correct += 1;
+          if (!isFlashcardDontKnow(e)) gameBuckets[mode].correct += 1;
         } else if (mode === "mc") {
           if (e.correct && !e.hintUsed) gameBuckets[mode].correct += 1;
         } else if (isActiveRecallSuccess(w, e)) {
@@ -446,6 +454,8 @@ export function b2ProgressSummary(
     byPos,
     daily7d: cleanDaily7d,
     words,
+    sixStage: computeSixStageBreakdown(b2Words),
+    diagnostics: computeDiagnosticDimensions(b2Words),
   };
 }
 

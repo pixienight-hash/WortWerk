@@ -1,0 +1,556 @@
+{
+  "id": "b2cat-module-4",
+  "name": "Modul 2 · Beruf & Medien",
+  "description": "B2 Modul 2 — Beruf, Kommunikation, Familie & Medien",
+  "createdAt": 1796934302091,
+  "words": [
+    {
+      "word": "es besser haben",
+      "type": "Verb"
+    },
+    {
+      "word": "entscheiden über",
+      "type": "Verb"
+    },
+    {
+      "word": "schulden",
+      "type": "Verb"
+    },
+    {
+      "word": "übertreiben",
+      "type": "Verb"
+    },
+    {
+      "word": "der Irrtum",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Verständnis für",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Gespräch mit",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Fußstapfe",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Erwartung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Druck",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Entscheidung",
+      "type": "Nomen"
+    },
+    {
+      "word": "jdn. unter Druck setzen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Abstand",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Abhängigkeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "hingehören",
+      "type": "Verb"
+    },
+    {
+      "word": "erfüllen",
+      "type": "Verb"
+    },
+    {
+      "word": "ausüben",
+      "type": "Verb"
+    },
+    {
+      "word": "aufwachsen",
+      "type": "Verb"
+    },
+    {
+      "word": "sich auswirken auf",
+      "type": "Verb"
+    },
+    {
+      "word": "reagieren auf",
+      "type": "Verb"
+    },
+    {
+      "word": "das Wiedersehen mit",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Sicht",
+      "type": "Nomen"
+    },
+    {
+      "word": "nachvollziehbar",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "ehrlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "problematisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Konkurrenz",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Zusammenhalt",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Stolz",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Respekt",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Fürsorge",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Macht",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Vorschrift",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Vorbild",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Geborgenheit",
+      "type": "Nomen"
+    },
+    {
+      "word": "sofern",
+      "type": "Konjunktion"
+    },
+    {
+      "word": "bei",
+      "type": "Präposition"
+    },
+    {
+      "word": "die Erwartung an",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Idee",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Beitrag",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich bedanken bei",
+      "type": "Verb"
+    },
+    {
+      "word": "die Ansicht",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Überzeugung",
+      "type": "Nomen"
+    },
+    {
+      "word": "einhaken",
+      "type": "Verb"
+    },
+    {
+      "word": "eingehen auf",
+      "type": "Verb"
+    },
+    {
+      "word": "dynamisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "seriös",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "natürlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "bieder",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "unkonventionell",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "äußerst",
+      "type": "Adverb"
+    },
+    {
+      "word": "ewig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "spärlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "beleuchtet",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "rüberkommen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Kabarettist / die Kabarettistin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Steuerberater / die Steuerberaterin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Präsenz",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Abonnent / die Abonnentin",
+      "type": "Nomen"
+    },
+    {
+      "word": "hellauf",
+      "type": "Adverb"
+    },
+    {
+      "word": "das Event",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Design",
+      "type": "Nomen"
+    },
+    {
+      "word": "professionell",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Berater",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Absatz",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Zwischenüberschrift",
+      "type": "Nomen"
+    },
+    {
+      "word": "erfassen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Lesedauer",
+      "type": "Nomen"
+    },
+    {
+      "word": "verspielt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Schriftart",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Hintergrund",
+      "type": "Nomen"
+    },
+    {
+      "word": "beauftragen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Neukunde / die Neukundin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Videokanal",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Kontakt",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Einstieg",
+      "type": "Nomen"
+    },
+    {
+      "word": "wegklicken",
+      "type": "Verb"
+    },
+    {
+      "word": "das Intro",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Miniaturansicht",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich vernetzen mit",
+      "type": "Verb"
+    },
+    {
+      "word": "profitieren von",
+      "type": "Verb"
+    },
+    {
+      "word": "gegenseitig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "verlinken",
+      "type": "Verb"
+    },
+    {
+      "word": "beständig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "rasend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "posten",
+      "type": "Verb"
+    },
+    {
+      "word": "kommentieren",
+      "type": "Verb"
+    },
+    {
+      "word": "der Berufseinstieg",
+      "type": "Nomen"
+    },
+    {
+      "word": "empfehlenswert",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Image",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Gesicht",
+      "type": "Nomen"
+    },
+    {
+      "word": "ausführlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "gezielt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "überraschend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "abgeben",
+      "type": "Verb"
+    },
+    {
+      "word": "die Kompetenz",
+      "type": "Nomen"
+    },
+    {
+      "word": "einbringen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Wertschätzung",
+      "type": "Nomen"
+    },
+    {
+      "word": "entgegenbringen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Auftrag",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Verantwortung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Eigeninitiative",
+      "type": "Nomen"
+    },
+    {
+      "word": "bedeutsam",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "wesentlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Aspekt",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Einzelkämpfer / die Einzelkämpferin",
+      "type": "Nomen"
+    },
+    {
+      "word": "programmieren",
+      "type": "Verb"
+    },
+    {
+      "word": "flach",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "zwanglos",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Arbeitnehmer / die Arbeitnehmerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Stichwort",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Selbstverwirklichung",
+      "type": "Nomen"
+    },
+    {
+      "word": "offen für",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Teamarbeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Stand",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Zufriedenheit",
+      "type": "Nomen"
+    },
+    {
+      "word": "der/die Vorgesetzte",
+      "type": "Nomen"
+    },
+    {
+      "word": "autoritär",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Führungsstil",
+      "type": "Nomen"
+    },
+    {
+      "word": "motivieren",
+      "type": "Verb"
+    },
+    {
+      "word": "verantwortungsvoll",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "starr",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Hierarchie",
+      "type": "Nomen"
+    },
+    {
+      "word": "agil",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "anpassen an",
+      "type": "Verb"
+    },
+    {
+      "word": "die Anforderung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Psychologe / die Psychologin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Flexibilität",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Argument",
+      "type": "Nomen"
+    },
+    {
+      "word": "ausreden",
+      "type": "Verb"
+    },
+    {
+      "word": "hinzufügen",
+      "type": "Verb"
+    },
+    {
+      "word": "plädieren für",
+      "type": "Verb"
+    },
+    {
+      "word": "bestehen in",
+      "type": "Verb"
+    },
+    {
+      "word": "durchaus",
+      "type": "Adverb"
+    },
+    {
+      "word": "das Erachten",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Fazit",
+      "type": "Nomen"
+    },
+    {
+      "word": "lauten",
+      "type": "Verb"
+    },
+    {
+      "word": "zusammenfassend",
+      "type": "Adjektiv"
+    }
+  ]
+}

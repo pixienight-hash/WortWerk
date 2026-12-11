@@ -109,13 +109,21 @@ export function LearnScreen({
     return filterByPracticeScope(vocab, practiceScope);
   }, [vocab, practiceScope, scopedWordsOverride]);
 
+  const practiceVocab = useMemo(() => {
+    if (lang === "el" || lang === "en") return scopedVocab;
+    const translated = scopedVocab.filter((w) => wordPrimaryMeanings(w, lang).length > 0);
+    return translated.length > 0 ? translated : scopedVocab;
+  }, [scopedVocab, lang]);
+
   const distractorPool = useMemo(() => {
-    const withMeaning = scopedVocab.filter((w) => wordPrimaryMeanings(w, lang).length > 0);
-    return withMeaning.length >= 4 ? scopedVocab : vocab;
+    const scopedTranslated = scopedVocab.filter((w) => wordPrimaryMeanings(w, lang).length > 0);
+    if (scopedTranslated.length >= 4) return scopedTranslated;
+    const allTranslated = vocab.filter((w) => wordPrimaryMeanings(w, lang).length > 0);
+    return allTranslated.length >= 4 ? allTranslated : vocab;
   }, [scopedVocab, vocab, lang]);
 
-  const favs = useMemo(() => scopedVocab.filter((w) => w.fav), [scopedVocab]);
-  const masteryTestPool = useMemo(() => getMasteryTestPool(scopedVocab, now()), [scopedVocab]);
+  const favs = useMemo(() => practiceVocab.filter((w) => w.fav), [practiceVocab]);
+  const masteryTestPool = useMemo(() => getMasteryTestPool(practiceVocab, now()), [practiceVocab]);
   const queuedCount = ctx.queuedCount || 0;
   const effectiveTestSize = Math.min(FIXED_TEST_WORD_COUNT, masteryTestPool.eligible.length);
 
@@ -130,7 +138,14 @@ export function LearnScreen({
   useEffect(() => {
     if (pendingTestLaunch && !mode && !result && !activeTest) {
       setNote("");
-      const pool = pendingTestLaunch.words.length > 0 ? pendingTestLaunch.words : scopedVocab;
+      const basePool = pendingTestLaunch.words.length > 0 ? pendingTestLaunch.words : practiceVocab;
+      const pool =
+        lang === "el" || lang === "en"
+          ? basePool
+          : (() => {
+              const tPool = basePool.filter((w) => wordPrimaryMeanings(w, lang).length > 0);
+              return tPool.length > 0 ? tPool : basePool;
+            })();
       const desired = Math.min(pendingTestLaunch.count || FIXED_TEST_WORD_COUNT, pool.length);
       if (desired > 0) {
         setActiveTest({
@@ -147,7 +162,15 @@ export function LearnScreen({
     if (pendingPracticeLaunch && !mode && !result && !activeTest) {
       setNote("");
       if (pendingPracticeLaunch.words.length > 0) {
-        setCustomWords(pendingPracticeLaunch.words);
+        const basePool = pendingPracticeLaunch.words;
+        const pool =
+          lang === "el" || lang === "en"
+            ? basePool
+            : (() => {
+                const tPool = basePool.filter((w) => wordPrimaryMeanings(w, lang).length > 0);
+                return tPool.length > 0 ? tPool : basePool;
+              })();
+        setCustomWords(pool);
         setCustomLabel(pendingPracticeLaunch.label ?? scopeLabel);
         setMode(pendingPracticeLaunch.mode ?? "mix");
       }
@@ -161,7 +184,7 @@ export function LearnScreen({
       setNote("");
       if (masteryTestPool.eligible.length > 0) {
         setActiveTest({
-          words: pickMasteryTestWords(scopedVocab, Math.max(1, effectiveTestSize), now()),
+          words: pickMasteryTestWords(practiceVocab, Math.max(1, effectiveTestSize), now()),
           label: scopeLabel,
         });
       }
@@ -266,11 +289,11 @@ export function LearnScreen({
   if (mode && !result) {
     return (
       <VocabSession
-        vocab={scopedVocab}
+        vocab={practiceVocab}
         distractorPool={distractorPool}
         scopeLabel={customLabel || scopeLabel}
         mode={mode}
-        size={customWords ? customWords.length : Math.min(12, Math.max(1, scopedVocab.length))}
+        size={customWords ? customWords.length : Math.min(12, Math.max(1, practiceVocab.length))}
         customWords={customWords}
         onFinish={registerVocabSession}
         onUpdateWords={applyUpdates}

@@ -883,7 +883,7 @@ function evaluateAgainstTarget(
   targetRaw: string,
   lang: string = "el",
 ): SentenceEvalResult {
-  const isEn = lang === "en";
+  const isEn = lang !== "el";
   const userTokens = tokenizeSentence(userRaw);
   const targetTokens = tokenizeSentence(targetRaw);
 
@@ -1070,7 +1070,7 @@ export function evaluateSentenceAnswer(
   alternatives: readonly string[] = [],
   lang: string = "el",
 ): SentenceEvalResult {
-  const isEn = lang === "en";
+  const isEn = lang !== "el";
   const primary = evaluateAgainstTarget(userInput, expectedSentence, lang);
   if (primary.verdict === "exact") return primary;
 

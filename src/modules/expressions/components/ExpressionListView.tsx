@@ -45,7 +45,7 @@ export function ExpressionListView({
   onEdit,
   onDelete,
 }: ExpressionListViewProps) {
-  const { lang, isEn, t } = useAppLang();
+  const { lang, t } = useAppLang();
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<ExpressionType | "all">("all");
   const [cefrFilter, setCefrFilter] = useState<SentenceCefr | "all">("all");
@@ -285,7 +285,7 @@ export function ExpressionListView({
                         style={{ color: typeMeta.color, background: typeMeta.bg }}
                       >
                         {typeMeta.de} ·{" "}
-                        {phraseTypeLabel(selected.type, lang, isEn ? typeMeta.en : typeMeta.el)}
+                        {phraseTypeLabel(selected.type, lang, t(typeMeta.el, typeMeta.en))}
                       </span>
                       <span className="ww-mono rounded-full bg-[#EAE2D3] px-2 py-0.5 text-[10px] font-semibold text-[#5C5149]">
                         {selected.cefr}

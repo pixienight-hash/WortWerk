@@ -147,7 +147,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       varsOrKey?: Record<string, string | number> | string,
     ): string => {
       if (typeof varsOrKey === "string") {
-        return getUiString(varsOrKey, lang, undefined, lang === "en" ? en : el);
+        return getUiString(varsOrKey, lang, undefined, lang === "el" ? el : en);
       }
       if (lang === "en") return interpolateVars(en, varsOrKey);
       if (lang === "el") return interpolateVars(el, varsOrKey);

@@ -34,7 +34,11 @@ export function RecallQ({ item, onAnswer, onRecord, onNext, allWords, testMode =
   const [flipped, setFlipped] = useState(false);
   const continueRef = useRef<HTMLButtonElement | null>(null);
   const recallCue = useMemo(() => selectRecallPrompt(w, lang), [w, lang]);
-  const promptText = recallCue.prompt || wordPrimaryMeanings(w, lang).join(" · ") || w.word;
+  const promptText =
+    recallCue.prompt ||
+    wordPrimaryMeanings(w, lang).join(" · ") ||
+    (lang !== "el" && lang !== "en" ? wordPrimaryMeanings(w, "en").join(" · ") : "") ||
+    w.word;
 
   useEffect(() => {
     if (result) continueRef.current?.focus();

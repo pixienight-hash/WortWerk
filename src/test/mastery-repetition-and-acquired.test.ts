@@ -210,8 +210,8 @@ describe("Mastery Engine — Repetition Recording, B2 Batches & Known / Acquired
     });
     expect(wordAcquisitionStatus(earnedWord)).toBe("retained");
 
-    // Failed delayed active recall demotes back to acquired (never stuck at mastered)
-    const demoted = applyAnswer(earnedWord, false, 0, {
+    // Single mistake preserves Mastered; repeated delayed active-recall failure demotes back to acquired
+    const softMiss = applyAnswer(earnedWord, false, 0, {
       mode: "recall",
       typed: true,
       exact: false,
@@ -222,6 +222,20 @@ describe("Mastery Engine — Repetition Recording, B2 Batches & Known / Acquired
       answer: "der Tisch",
       sessionId: "sess-35",
       timestamp: t0 + 35 * DAY,
+    });
+    expect(mastery(softMiss).mastered).toBe(true);
+
+    const demoted = applyAnswer(softMiss, false, 0, {
+      mode: "recall",
+      typed: true,
+      exact: false,
+      articleCorrect: false,
+      prompt: "η ευθύνη",
+      context: "η ευθύνη",
+      contextId: "recall:η ευθύνη",
+      answer: "der Stuhl",
+      sessionId: "sess-36",
+      timestamp: t0 + 36 * DAY,
     });
     expect(mastery(demoted).mastered).toBe(false);
     expect(wordAcquisitionStatus(demoted)).toBe("acquired");
@@ -366,7 +380,7 @@ describe("Mastery Engine — Repetition Recording, B2 Batches & Known / Acquired
     expect(hist.activeContexts).toBe(1); // only 1 unique active context
     expect(hist.successfulUses).toBe(1); // 1 unique mode:context active success
     expect(hist.totalSuccessfulUses).toBe(2); // 2 total exact active recall successes
-    expect(hist.knowledgeState).toBe("mastered"); // Flashcard Gut + MC + exact Recall satisfies 3-step Mastery
+    expect(hist.knowledgeState).toBe("learning"); // Same-session triad does NOT grant long-term Mastery without cross-day verification
     expect(hist.lastReviewed).toBe(t0 + 6000);
 
     // Lossless mergeWordProgress never drops previously recorded attempts even if nextWord is stale
@@ -619,5 +633,163 @@ describe("Mastery Engine — Repetition Recording, B2 Batches & Known / Acquired
       createdAt: ts,
     };
     expect(collection.sourceId).toBe("github-b2-main");
+  });
+
+  it("computes the 6 explicit per-word mastery stages and 6 diagnostic dimensions accurately from evidence", async () => {
+    const {
+      getWordMasteryStage,
+      computeSixStageBreakdown,
+      computeDiagnosticDimensions,
+    } = await import("@/modules/mastery-engine");
+
+    const baseTs = Date.UTC(2026, 5, 1, 10, 0, 0);
+    const makeSample = (id: string, word = "die Entscheidung", article = "die") =>
+      normalizeEntry({
+        id,
+        word,
+        type: "Nomen",
+        cefr: "B2",
+        article,
+        meaning: { greek: ["η απόφαση"], english: ["decision"] },
+        exercise: { sentence: "Das war eine schwere ______.", answer: "Entscheidung" },
+      });
+
+    const wNew = makeSample("st-1", "die Aufgabe");
+    expect(getWordMasteryStage(wNew)).toBe("new");
+
+    let wIntro = makeSample("st-2", "die Bedingung");
+    wIntro = applyAnswer(wIntro, true, 1, {
+      mode: "flashcard",
+      selfRating: "moderate",
+      prompt: wIntro.word,
+      answer: "moderate",
+      sessionId: "s1",
+      timestamp: baseTs,
+    });
+    expect(getWordMasteryStage(wIntro)).toBe("introduced");
+
+    let wRecog = makeSample("st-3", "die Chance");
+    wRecog = applyAnswer(wRecog, true, 1, {
+      mode: "mc",
+      exact: true,
+      prompt: wRecog.word,
+      answer: "η ευκαιρία",
+      sessionId: "s1",
+      timestamp: baseTs,
+    });
+    expect(getWordMasteryStage(wRecog)).toBe("recognition");
+
+    let wRecall = makeSample("st-4", "die Dauer");
+    wRecall = applyAnswer(wRecall, true, 1, {
+      mode: "recall",
+      typed: true,
+      exact: true,
+      articleCorrect: true,
+      prompt: "η διάρκεια",
+      answer: "die Dauer",
+      sessionId: "s1",
+      timestamp: baseTs,
+    });
+    expect(getWordMasteryStage(wRecall)).toBe("recall");
+
+    let wProd = makeSample("st-5", "der Erfolg", "der");
+    wProd = applyAnswer(wProd, true, 1, {
+      mode: "fill",
+      typed: true,
+      exact: true,
+      articleCorrect: true,
+      prompt: "Der ______ war groß.",
+      answer: "Erfolg",
+      sessionId: "s1",
+      timestamp: baseTs,
+    });
+    expect(getWordMasteryStage(wProd)).toBe("production");
+
+    let wMastered = makeSample("st-6", "die Freiheit");
+    wMastered = applyAnswer(wMastered, true, 1, {
+      mode: "flashcard",
+      selfRating: "well",
+      prompt: wMastered.word,
+      answer: "well",
+      sessionId: "s1",
+      timestamp: baseTs,
+    });
+    wMastered = applyAnswer(wMastered, true, 1, {
+      mode: "mc",
+      exact: true,
+      prompt: wMastered.word,
+      answer: "η ελευθερία",
+      sessionId: "s1",
+      timestamp: baseTs + 1000,
+    });
+    wMastered = applyAnswer(wMastered, false, 0, {
+      mode: "recall",
+      typed: true,
+      exact: false,
+      status: "article",
+      articleCorrect: false,
+      prompt: "η ελευθερία",
+      answer: "der Freiheit",
+      sessionId: "s1",
+      timestamp: baseTs + 2000,
+    });
+    wMastered = applyAnswer(wMastered, true, 1, {
+      mode: "context",
+      typed: true,
+      exact: true,
+      articleCorrect: true,
+      newContext: true,
+      prompt: "Sie genießen ihre ______.",
+      answer: "Freiheit",
+      sessionId: "s1",
+      timestamp: baseTs + 3000,
+    });
+    // Same-day triad stays at "production", NOT mastered
+    expect(getWordMasteryStage(wMastered)).toBe("production");
+    expect(mastery(wMastered).mastered).toBe(false);
+
+    // Cross-day clean recall upgrades to "mastered"
+    wMastered = applyAnswer(wMastered, true, 1, {
+      mode: "recall",
+      typed: true,
+      exact: true,
+      articleCorrect: true,
+      prompt: "η ελευθερία",
+      answer: "die Freiheit",
+      sessionId: "s2",
+      timestamp: baseTs + 2 * DAY,
+    });
+    expect(getWordMasteryStage(wMastered)).toBe("mastered");
+
+    const wKnown = applyPreviouslyKnownSelection([makeSample("st-7", "das Haus", "das")], ["st-7"])[0]!;
+    const breakdown = computeSixStageBreakdown([
+      wNew,
+      wIntro,
+      wRecog,
+      wRecall,
+      wProd,
+      wMastered,
+      wKnown,
+    ]);
+    expect(breakdown).toEqual({
+      new: 1,
+      introduced: 1,
+      recognition: 1,
+      recall: 1,
+      production: 1,
+      mastered: 1,
+      knownExternal: 1,
+      total: 7,
+    });
+
+    const diag = computeDiagnosticDimensions([wRecog, wRecall, wProd, wMastered]);
+    expect(diag.meaningRecognition).toEqual({ key: "meaningRecognition", attempts: 2, correct: 2, accuracyPct: 100 });
+    expect(diag.meaningRecall).toEqual({ key: "meaningRecall", attempts: 3, correct: 2, accuracyPct: 67 });
+    // wMastered had 1 wrong article ("der Freiheit") + 3 exact articles (wRecall, wProd, wMastered x2) -> 4/5 = 80%
+    expect(diag.article).toEqual({ key: "article", attempts: 5, correct: 4, accuracyPct: 80 });
+    // spelling treats status="article" as right base noun spelling -> 5/5 = 100%
+    expect(diag.spelling).toEqual({ key: "spelling", attempts: 5, correct: 5, accuracyPct: 100 });
+    expect(diag.grammarSyntax).toEqual({ key: "grammarSyntax", attempts: 2, correct: 2, accuracyPct: 100 });
+    expect(diag.semanticUse).toEqual({ key: "semanticUse", attempts: 1, correct: 1, accuracyPct: 100 });
   });
 });

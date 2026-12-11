@@ -112,7 +112,7 @@ export default function SentencePracticeRunner({
   onFinish,
   onRestart,
 }: Props) {
-  const { lang, isEn, t } = useAppLang();
+  const { lang, t } = useAppLang();
   const [index, setIndex] = useState(0);
   const [selectedOptId, setSelectedOptId] = useState<string | null>(null);
   const [typed, setTyped] = useState("");
@@ -439,7 +439,7 @@ export default function SentencePracticeRunner({
         </div>
 
         <p className="mt-2 text-xs text-[#5C5149]">
-          {isEn ? meta.subtitleEn : meta.subtitleEl}
+          {t(meta.subtitleEl, meta.subtitleEn)}
         </p>
 
         {checked && flipped ? (
@@ -566,14 +566,12 @@ export default function SentencePracticeRunner({
               </div>
               <div className="mt-1.5 text-sm font-medium leading-relaxed text-[#211B18]">
                 {sentenceUsage(current.entry, lang) ||
-                  (isEn
-                    ? `Choose the right German expression for: "${primaryMeaning}".`
-                    : current.situationPrompt.usage)}
+                  (lang === "el"
+                    ? current.situationPrompt.usage
+                    : `Choose the right German expression for: "${primaryMeaning}".`)}
               </div>
               <div className="mt-2 text-xs text-[#5C5149]">
-                {isEn
-                  ? `You want to express: “${primaryMeaning}”`
-                  : `Θέλεις να εκφράσεις: «${primaryMeaning}»`}
+                {t(`Θέλεις να εκφράσεις: «${primaryMeaning}»`, `You want to express: “${primaryMeaning}”`)}
               </div>
             </div>
 
@@ -693,7 +691,7 @@ export default function SentencePracticeRunner({
             <div className="rounded-2xl bg-[#F3ECE0] p-4">
               <div className="ww-mono text-[10px] uppercase tracking-wider text-[#84776D]">
                 {current.entry.context ||
-                  phraseTypeLabel(current.entry.type, lang, isEn ? typeMeta.en : typeMeta.el)}
+                  phraseTypeLabel(current.entry.type, lang, t(typeMeta.el, typeMeta.en))}
               </div>
               <div className="ww-display mt-1 text-lg font-semibold leading-snug text-[#211B18]">
                 {primaryMeaning}

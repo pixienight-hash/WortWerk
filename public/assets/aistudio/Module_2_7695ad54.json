@@ -1,0 +1,6381 @@
+[
+  {
+    "word": "es besser haben",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "να περνάει καλύτερα, να έχει καλύτερη ζωή"
+      ],
+      "english": [
+        "to have it better"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bei ihren Großeltern hatte sie es besser als zu Hause.",
+        "el": "Στο σπίτι των παππούδων της περνούσε καλύτερα απ’ ό,τι στο δικό της.",
+        "en": "She had it better at her grandparents’ than at home."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση έκφρασης: τα στοιχεία „es + besser + haben“ σχηματίζουν μαζί τη σημασία «να περνάει καλύτερα, να έχει καλύτερη ζωή». Η καθιερωμένη σημασία της έκφρασης μπορεί να είναι ιδιωματική και δεν συνάγεται μόνο από τα μεμονωμένα μέρη· ιστορική προέλευση δεν προστίθεται χωρίς πηγή.",
+      "english": "Present-day expression analysis: the elements “es + besser + haben” together mean “to have it better”. The established sense may be idiomatic and cannot be inferred from the individual parts alone; no historical origin is asserted without a source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "es besser haben"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "es besser haben",
+    "prefixFamily": []
+  },
+  {
+    "word": "entscheiden über",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αποφασίζω για"
+      ],
+      "english": [
+        "to decide on/about"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Wir entscheiden morgen über den Vorschlag.",
+        "el": "Αύριο θα αποφασίσουμε για την πρόταση.",
+        "en": "We will decide on the proposal tomorrow."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden δίνει για το entscheiden τη μεσαιωνική υψηλογερμανική σημασία «χωρίζω/διαχωρίζω» και «αποφασίζω δικαστικά». Η σημερινή σημασία της επιλογής προκύπτει από την ιδέα ότι ξεχωρίζεται μία δυνατότητα ανάμεσα σε άλλες.",
+      "english": "Duden gives Middle High German entscheiden the senses “to separate” and “to determine judicially.” The modern sense of deciding developed from distinguishing one possibility from others."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "entscheiden über"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "scheid",
+    "prefixFamily": []
+  },
+  {
+    "word": "schulden",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "οφείλω, χρωστάω"
+      ],
+      "english": [
+        "to owe"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ich schulde dir noch eine Antwort.",
+        "el": "Σου οφείλω ακόμη μια απάντηση.",
+        "en": "I still owe you an answer."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «οφείλω, χρωστάω». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “to owe”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "schulden"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "schulden",
+    "prefixFamily": []
+  },
+  {
+    "word": "übertreiben",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "υπερβάλλω"
+      ],
+      "english": [
+        "to exaggerate"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Du übertreibst; so schlimm war es nicht.",
+        "el": "Υπερβάλλεις· δεν ήταν τόσο άσχημα.",
+        "en": "You are exaggerating; it was not that bad."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „über-“ + βάση „treiben“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «υπερβάλλω» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “über-” + base “treiben”. German prefixes have more than one function; here the prefixed verb means “to exaggerate” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "übertreiben"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "treib",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Irrtum",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Irrtümer",
+    "meaning": {
+      "greek": [
+        "λάθος, πλάνη"
+      ],
+      "english": [
+        "mistake, error"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Irrtum wurde erst später bemerkt.",
+        "el": "Το λάθος έγινε αντιληπτό μόνο αργότερα.",
+        "en": "The mistake was noticed only later."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden καταγράφει το μεσαιωνικό υψηλογερμανικό irretuom «εσφαλμένη πίστη» και το παλαιό υψηλογερμανικό irrituom «πλάνη». Η παλαιότερη λέξη δήλωνε επίσης διχόνοια ή εμπόδιο.",
+      "english": "Duden records Middle High German irretuom, “false belief,” and Old High German irrituom, “error.” The earlier word also denoted discord or an obstacle."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "der Denkfehler",
+      "die Fehleinschätzung",
+      "der Fehler"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Irrtum"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "der Irrtum",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Verständnis für",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κατανόηση για"
+      ],
+      "english": [
+        "understanding of"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie hat viel Verständnis für die Sorgen ihrer Tochter.",
+        "el": "Δείχνει μεγάλη κατανόηση για τις ανησυχίες της κόρης της.",
+        "en": "She is very understanding of her daughter’s worries."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden καταγράφει το μεσαιωνικό υψηλογερμανικό verstentnisse και το παλαιό υψηλογερμανικό firstantnissi, από firstantan «καταλαβαίνω». Η λέξη συνδέεται έτσι ιστορικά με το ρήμα verstehen.",
+      "english": "Duden records Middle High German verstentnisse and Old High German firstantnissi, from firstantan, “to understand.” The noun is therefore historically related to verstehen."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Verständnis für"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "das Verständnis für",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Gespräch mit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Gespräche",
+    "meaning": {
+      "greek": [
+        "συζήτηση, συνομιλία με"
+      ],
+      "english": [
+        "conversation with"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Gespräch mit meinem Vater hat mir geholfen.",
+        "el": "Η συζήτηση με τον πατέρα μου με βοήθησε.",
+        "en": "The conversation with my father helped me."
+      }
+    ],
+    "etymology": {
+      "greek": "Το μεσαιωνικό υψηλογερμανικό gespræche και το παλαιό υψηλογερμανικό gisprāchi σήμαιναν «ομιλία, συνομιλία» και συνδέονται με το sprechen «μιλώ».",
+      "english": "Middle High German gespræche and Old High German gisprāchi meant “speech, conversation” and are related to sprechen, “to speak.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Gespräch mit"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "das Gespräch mit",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Fußstapfe",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Fußstapfen",
+    "meaning": {
+      "greek": [
+        "πατημασιά"
+      ],
+      "english": [
+        "footprint"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Nach dem Studium trat sie in die Fußstapfen ihrer Mutter.",
+        "el": "Μετά τις σπουδές της ακολούθησε τα βήματα της μητέρας της.",
+        "en": "After graduating, she followed in her mother’s footsteps."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύνθετο από Fuß «πόδι» και Stapfe «βαρύ βήμα/ίχνος από βαρύ βήμα». Η φράση in jemandes Fußstapfen treten μεταφορικά σημαίνει «ακολουθώ το παράδειγμα κάποιου».",
+      "english": "A compound of Fuß, “foot,” and Stapfe, “heavy step/track left by a heavy step.” The phrase in jemandes Fußstapfen treten figuratively means “to follow someone’s example.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "der Fußabdruck",
+      "die Spur"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Fußstapfe"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Fußstapfe",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Erwartung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Erwartungen",
+    "meaning": {
+      "greek": [
+        "προσδοκία, προσμονή"
+      ],
+      "english": [
+        "expectation"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Erwartungen der Eltern waren hoch.",
+        "el": "Οι προσδοκίες των γονιών ήταν υψηλές.",
+        "en": "The parents’ expectations were high."
+      }
+    ],
+    "etymology": {
+      "greek": "Ουσιαστικό σε -ung από erwarten «προσδοκώ/περιμένω». Η ιστορική προέλευση του σύνθετου ρήματος δεν τεκμηριώθηκε εδώ πέρα από τη σύγχρονη ανάλυση er- + warten.",
+      "english": "A noun in -ung from erwarten, “to expect.” The historical origin of the prefixed verb is not established here beyond its modern er- + warten analysis."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Erwartung"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Erwartung",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Druck",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "πίεση"
+      ],
+      "english": [
+        "pressure"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Druck in der Schule wurde ihr zu groß.",
+        "el": "Η πίεση στο σχολείο έγινε υπερβολική για εκείνη.",
+        "en": "The pressure at school became too much for her."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden καταγράφει το μεσαιωνικό και το παλαιό υψηλογερμανικό druc, από το drücken «πιέζω». Από την κυριολεκτική άσκηση πίεσης αναπτύχθηκε η μεταφορική σημασία της ψυχολογικής ή κοινωνικής πίεσης.",
+      "english": "Duden records Middle and Old High German druc, from drücken, “to press.” The figurative sense of psychological or social pressure developed from the literal exertion of pressure."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Belastung",
+      "der Zwang"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Druck"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "der Druck",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Entscheidung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Entscheidungen",
+    "meaning": {
+      "greek": [
+        "απόφαση"
+      ],
+      "english": [
+        "decision"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Diese Entscheidung fiel ihm nicht leicht.",
+        "el": "Αυτή η απόφαση δεν του ήταν εύκολη.",
+        "en": "This decision was not easy for him."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden καταγράφει το μεσαιωνικό υψηλογερμανικό entscheidunge, ουσιαστικό από το entscheiden. Το ρήμα σήμαινε τότε «διαχωρίζω» και «αποφαίνομαι δικαστικά»· η σημερινή απόφαση επιλέγει/ξεχωρίζει μία δυνατότητα.",
+      "english": "Duden records Middle High German entscheidunge, a noun from entscheiden. The verb then meant “to separate” and “to determine judicially”; a modern decision selects one option from others."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "der Entscheid",
+      "die Auswahl",
+      "der Beschluss"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Entscheidung"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Entscheidung",
+    "prefixFamily": []
+  },
+  {
+    "word": "jdn. unter Druck setzen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ασκώ πίεση σε κάποιον"
+      ],
+      "english": [
+        "to put pressure on someone"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Seine Familie setzte ihn unter Druck, das Geschäft zu übernehmen.",
+        "el": "Η οικογένειά του τον πίεσε να αναλάβει την επιχείρηση.",
+        "en": "His family pressured him to take over the business."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση έκφρασης: τα στοιχεία „unter + Druck + setzen“ σχηματίζουν μαζί τη σημασία «ασκώ πίεση σε κάποιον». Η καθιερωμένη σημασία της έκφρασης μπορεί να είναι ιδιωματική και δεν συνάγεται μόνο από τα μεμονωμένα μέρη· ιστορική προέλευση δεν προστίθεται χωρίς πηγή.",
+      "english": "Present-day expression analysis: the elements “unter + Druck + setzen” together mean “to put pressure on someone”. The established sense may be idiomatic and cannot be inferred from the individual parts alone; no historical origin is asserted without a source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "jdn. unter Druck setzen"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "jdn. unter Druck setzen",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Abstand",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Abstände",
+    "meaning": {
+      "greek": [
+        "απόσταση, διαφορά"
+      ],
+      "english": [
+        "distance, gap"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Zwischen den beiden Häusern liegt nur ein kleiner Abstand.",
+        "el": "Ανάμεσα στα δύο σπίτια υπάρχει μόνο μικρή απόσταση.",
+        "en": "There is only a short distance between the two houses."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός από ab- «μακριά/προς τα πίσω» και Stand, ουσιαστικοποιημένο από stehen «στέκομαι»: η απόσταση ανάμεσα σε δύο θέσεις.",
+      "english": "Modern formation from ab-, “away/back,” and Stand, nominalized from stehen, “to stand”: the distance between two positions."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Distanz",
+      "der Zwischenraum"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Abstand"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "der Abstand",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Abhängigkeit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Abhängigkeiten",
+    "meaning": {
+      "greek": [
+        "εξάρτηση"
+      ],
+      "english": [
+        "dependence"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie möchte ihre finanzielle Abhängigkeit von den Eltern beenden.",
+        "el": "Θέλει να τερματίσει την οικονομική εξάρτησή της από τους γονείς της.",
+        "en": "She wants to end her financial dependence on her parents."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη μορφολογική ανάλυση: το επίθημα „-igkeit“ σχηματίζει αφηρημένα ουσιαστικά που δηλώνουν ιδιότητα ή κατάσταση. Η σημερινή σημασία του συγκεκριμένου λήμματος είναι «εξάρτηση». Το ακριβές ιστορικό βάθος της βάσης δεν δηλώνεται χωρίς τεκμηριωμένη πηγή.",
+      "english": "Present-day morphological analysis: the suffix “-igkeit” forms an abstract noun for a quality or state. The current meaning of this entry is “dependence”. The historical development of its base is not stated without a supporting source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Abhängigkeit"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "häng",
+    "prefixFamily": []
+  },
+  {
+    "word": "hingehören",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ανήκω κάπου, βρίσκομαι στη σωστή θέση"
+      ],
+      "english": [
+        "to belong there"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Diese Bücher gehören ins Regal.",
+        "el": "Αυτά τα βιβλία πρέπει να μπουν στο ράφι.",
+        "en": "These books belong on the shelf."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „hin-“ + βάση „gehören“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «ανήκω κάπου, βρίσκομαι στη σωστή θέση» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “hin-” + base “gehören”. German prefixes have more than one function; here the prefixed verb means “to belong there” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "hingehören"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "gehör",
+    "prefixFamily": []
+  },
+  {
+    "word": "erfüllen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "εκπληρώνω, ικανοποιώ"
+      ],
+      "english": [
+        "to fulfil, satisfy"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie konnte sich ihren Kindheitstraum erfüllen.",
+        "el": "Μπόρεσε να πραγματοποιήσει το παιδικό της όνειρο.",
+        "en": "She was able to fulfil her childhood dream."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „er-“ + βάση „füllen“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «εκπληρώνω, ικανοποιώ» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “er-” + base “füllen”. German prefixes have more than one function; here the prefixed verb means “to fulfil, satisfy” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "erfüllen"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "erfüllen",
+    "prefixFamily": []
+  },
+  {
+    "word": "ausüben",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ασκώ"
+      ],
+      "english": [
+        "to exercise, exert"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Chef übt großen Einfluss auf das Team aus.",
+        "el": "Ο διευθυντής ασκεί μεγάλη επιρροή στην ομάδα.",
+        "en": "The manager exerts a great deal of influence on the team."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „aus-“ + βάση „üben“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «ασκώ» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “aus-” + base “üben”. German prefixes have more than one function; here the prefixed verb means “to exercise, exert” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "ausüben"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "üb",
+    "prefixFamily": []
+  },
+  {
+    "word": "aufwachsen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "μεγαλώνω, ανατρέφομαι"
+      ],
+      "english": [
+        "to grow up"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er ist in einem kleinen Dorf aufgewachsen.",
+        "el": "Μεγάλωσε σε ένα μικρό χωριό.",
+        "en": "He grew up in a small village."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „auf-“ + βάση „wachsen“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «μεγαλώνω, ανατρέφομαι» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “auf-” + base “wachsen”. German prefixes have more than one function; here the prefixed verb means “to grow up” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "aufwachsen"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "wachs",
+    "prefixFamily": [
+      {
+        "word": "anwachsen",
+        "meaning": {
+          "greek": [
+            "μεγαλώνω· αυξάνομαι"
+          ],
+          "english": [
+            "to grow; increase"
+          ]
+        }
+      },
+      {
+        "word": "heranwachsen",
+        "meaning": {
+          "greek": [
+            "μεγαλώνω"
+          ],
+          "english": [
+            "to grow up"
+          ]
+        }
+      },
+      {
+        "word": "nachwachsen",
+        "meaning": {
+          "greek": [
+            "ξαναφυτρώνω· μεγαλώνω μετά"
+          ],
+          "english": [
+            "to grow back; grow later"
+          ]
+        }
+      },
+      {
+        "word": "wachsen",
+        "meaning": {
+          "greek": [
+            "μεγαλώνω"
+          ],
+          "english": [
+            "to grow"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "sich auswirken auf",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "έχω επίδραση σε, επηρεάζω"
+      ],
+      "english": [
+        "to affect, have an effect on"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die lange Arbeitszeit wirkt sich auf ihre Gesundheit aus.",
+        "el": "Το παρατεταμένο ωράριο επηρεάζει την υγεία της.",
+        "en": "The long working hours affect her health."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση: πρόκειται για την κατασκευή „sich auswirken auf“, όπου το „auf“ εισάγει συμπλήρωμα και η συνολική σημασία είναι «έχω επίδραση σε, επηρεάζω». Η σημασία της φράσης δεν προκύπτει απαραίτητα από κυριολεκτική άθροιση των λέξεων· ιστορική προέλευση δεν προστίθεται χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day analysis: this is the construction “sich auswirken auf”, in which “auf” introduces a complement; the expression as a whole means “to affect, have an effect on”. Its sense is not necessarily a literal sum of the words. No historical origin is asserted without specific evidence."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "sich auswirken auf"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "wirk",
+    "prefixFamily": [
+      {
+        "word": "wirken",
+        "meaning": {
+          "greek": [
+            "επιδρώ· λειτουργώ"
+          ],
+          "english": [
+            "to have an effect; work"
+          ]
+        }
+      },
+      {
+        "word": "bewirken",
+        "meaning": {
+          "greek": [
+            "προκαλώ"
+          ],
+          "english": [
+            "to cause"
+          ]
+        }
+      },
+      {
+        "word": "einwirken",
+        "meaning": {
+          "greek": [
+            "επιδρώ"
+          ],
+          "english": [
+            "to influence"
+          ]
+        }
+      },
+      {
+        "word": "mitwirken",
+        "meaning": {
+          "greek": [
+            "συμμετέχω"
+          ],
+          "english": [
+            "to collaborate"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "reagieren auf",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αντιδρώ σε"
+      ],
+      "english": [
+        "to react to"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Wie reagierst du auf Kritik?",
+        "el": "Πώς αντιδράς στην κριτική;",
+        "en": "How do you react to criticism?"
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση: πρόκειται για την κατασκευή „reagieren auf“, όπου το „auf“ εισάγει συμπλήρωμα και η συνολική σημασία είναι «αντιδρώ σε». Η σημασία της φράσης δεν προκύπτει απαραίτητα από κυριολεκτική άθροιση των λέξεων· ιστορική προέλευση δεν προστίθεται χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day analysis: this is the construction “reagieren auf”, in which “auf” introduces a complement; the expression as a whole means “to react to”. Its sense is not necessarily a literal sum of the words. No historical origin is asserted without specific evidence."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "reagieren auf"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "reagieren auf",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Wiedersehen mit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "επανένωση, ξανασυνάντηση με"
+      ],
+      "english": [
+        "reunion with, seeing again"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Wiedersehen mit ihrer Schwester war sehr emotional.",
+        "el": "Η επανένωση με την αδελφή της ήταν πολύ συγκινητική.",
+        "en": "Seeing her sister again was very emotional."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση: πρόκειται για την κατασκευή „Wiedersehen mit“, όπου το „mit“ εισάγει συμπλήρωμα και η συνολική σημασία είναι «επανένωση, ξανασυνάντηση με». Η σημασία της φράσης δεν προκύπτει απαραίτητα από κυριολεκτική άθροιση των λέξεων· ιστορική προέλευση δεν προστίθεται χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day analysis: this is the construction “Wiedersehen mit”, in which “mit” introduces a complement; the expression as a whole means “reunion with, seeing again”. Its sense is not necessarily a literal sum of the words. No historical origin is asserted without specific evidence."
+    },
+    "funFact": {
+      "greek": "Το Duden καταγράφει τη χιουμοριστική φράση Wiedersehen macht Freude («η επανασυνάντηση φέρνει χαρά»), που λέγεται όταν κάποιος δανείζει κάτι και θέλει να υπενθυμίσει διακριτικά την επιστροφή του.",
+      "english": "Duden records the humorous phrase Wiedersehen macht Freude (“seeing you again is a pleasure”), said when lending something as a tactful reminder that it should be returned."
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Wiedersehen mit"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "das Wiedersehen mit",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Sicht",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "οπτική, θεώρηση"
+      ],
+      "english": [
+        "view, perspective"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Aus meiner Sicht brauchen wir mehr Zeit.",
+        "el": "Από τη δική μου οπτική, χρειαζόμαστε περισσότερο χρόνο.",
+        "en": "From my point of view, we need more time."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «οπτική, θεώρηση». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “view, perspective”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Sicht"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Sicht",
+    "prefixFamily": []
+  },
+  {
+    "word": "nachvollziehbar",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κατανοητός, εύλογος"
+      ],
+      "english": [
+        "comprehensible, understandable"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Seine Sorge ist angesichts der Situation nachvollziehbar.",
+        "el": "Η ανησυχία του είναι κατανοητή με βάση την κατάσταση.",
+        "en": "His concern is understandable given the situation."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη μορφολογική ανάλυση: το επίθημα „-bar“ σχηματίζει επίθετα που μπορούν να δηλώνουν δυνατότητα ή καταλληλότητα· η ακριβής σχέση εξαρτάται από τη βάση. Η σημερινή σημασία του συγκεκριμένου λήμματος είναι «κατανοητός, εύλογος». Το ακριβές ιστορικό βάθος της βάσης δεν δηλώνεται χωρίς τεκμηριωμένη πηγή.",
+      "english": "Present-day morphological analysis: the suffix “-bar” forms adjectives that can express possibility or suitability; the exact relation depends on the base. The current meaning of this entry is “comprehensible, understandable”. The historical development of its base is not stated without a supporting source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "verständlich",
+      "begreiflich"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "nachvollziehbar"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "nachvollziehbar",
+    "prefixFamily": []
+  },
+  {
+    "word": "ehrlich",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ειλικρινής, τίμιος"
+      ],
+      "english": [
+        "honest, sincere"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bitte sei ehrlich zu mir.",
+        "el": "Σε παρακαλώ, να είσαι ειλικρινής μαζί μου.",
+        "en": "Please be honest with me."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη μορφολογική ανάλυση: το επίθημα „-lich“ σχηματίζει επίθετα που δηλώνουν σχέση με τη βάση ή χαρακτηριστικό που συνδέεται με αυτήν. Η σημερινή σημασία του συγκεκριμένου λήμματος είναι «ειλικρινής, τίμιος». Το ακριβές ιστορικό βάθος της βάσης δεν δηλώνεται χωρίς τεκμηριωμένη πηγή.",
+      "english": "Present-day morphological analysis: the suffix “-lich” forms adjectives expressing a relation to or quality associated with the base. The current meaning of this entry is “honest, sincere”. The historical development of its base is not stated without a supporting source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "aufrichtig",
+      "wahrheitsgemäß"
+    ],
+    "antonyms": [
+      "unehrlich"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "ehrlich"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "ehrlich",
+    "prefixFamily": []
+  },
+  {
+    "word": "problematisch",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "προβληματικός"
+      ],
+      "english": [
+        "problematic"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die fehlende Kommunikation ist problematisch.",
+        "el": "Η έλλειψη επικοινωνίας είναι προβληματική.",
+        "en": "The lack of communication is problematic."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη μορφολογική ανάλυση: το επίθημα „-isch“ σχηματίζει επίθετα που δηλώνουν σχέση με τη βάση ή χαρακτηριστικό που συνδέεται με αυτήν. Η σημερινή σημασία του συγκεκριμένου λήμματος είναι «προβληματικός». Το ακριβές ιστορικό βάθος της βάσης δεν δηλώνεται χωρίς τεκμηριωμένη πηγή.",
+      "english": "Present-day morphological analysis: the suffix “-isch” forms adjectives expressing a relation to or quality associated with the base. The current meaning of this entry is “problematic”. The historical development of its base is not stated without a supporting source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "schwierig",
+      "bedenklich"
+    ],
+    "antonyms": [
+      "unproblematisch"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "problematisch"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "problematisch",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Konkurrenz",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ανταγωνισμός"
+      ],
+      "english": [
+        "competition, rivalry"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Konkurrenz auf dem Arbeitsmarkt ist groß.",
+        "el": "Ο ανταγωνισμός στην αγορά εργασίας είναι έντονος.",
+        "en": "Competition in the job market is fierce."
+      }
+    ],
+    "etymology": {
+      "greek": "Από το μεσαιωνικό λατινικό concurrentia «ανταγωνισμός», από το λατινικό concurrere «τρέχω μαζί, συναντιέμαι, συγκρούομαι». Το Duden χρονολογεί την τρέχουσα σημασία του ρήματος konkurrieren από τον 18ο αιώνα.",
+      "english": "From Medieval Latin concurrentia, “competition,” from Latin concurrere, “to run together, meet, clash.” Duden dates the current sense of konkurrieren to the 18th century."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "der Wettbewerb",
+      "die Rivalität",
+      "der Wettstreit"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Konkurrenz"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Konkurrenz",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Zusammenhalt",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συνοχή, αλληλεγγύη"
+      ],
+      "english": [
+        "cohesion, solidarity"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Zusammenhalt in der Familie ist ihr wichtig.",
+        "el": "Η συνοχή στην οικογένεια είναι σημαντική για εκείνη.",
+        "en": "Family solidarity is important to her."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονο σύνθετο από zusammen «μαζί» και Halt από halten «κρατώ»: ό,τι κρατά μια ομάδα ή μέρη ενωμένα.",
+      "english": "A modern compound of zusammen, “together,” and Halt from halten, “to hold”: what keeps a group or parts together."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Zusammenhalt"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "der Zusammenhalt",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Stolz",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "περηφάνια, υπερηφάνεια"
+      ],
+      "english": [
+        "pride"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sein Stolz ließ ihn nicht um Hilfe bitten.",
+        "el": "Η περηφάνια του δεν τον άφηνε να ζητήσει βοήθεια.",
+        "en": "His pride kept him from asking for help."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden ανάγει το επίθετο stolz στη μέση υψηλή γερμανική σημασία «λαμπρός, υπερήφανος» και στην όψιμη παλαιά υψηλή γερμανική «αλαζονικός», αρχικά πιθανότατα «στητός/ορθωμένος». Το ουσιαστικό der Stolz είναι ουσιαστικοποιημένη χρήση του επιθέτου.",
+      "english": "Duden traces the adjective stolz to Middle High German “splendid, high-spirited” and Late Old High German “arrogant,” probably originally “stiffly upright.” The noun der Stolz is a substantivized use of the adjective."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Stolz"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "stolz",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Respekt",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σεβασμός"
+      ],
+      "english": [
+        "respect"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie begegnet ihren Eltern mit Respekt.",
+        "el": "Αντιμετωπίζει τους γονείς της με σεβασμό.",
+        "en": "She treats her parents with respect."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το γαλλικό respect και το λατινικό respectus «κοίταγμα προς τα πίσω· προσοχή/σεβασμός», από respicere «κοιτάζω πίσω, λαμβάνω υπόψη»: re- «πίσω» + specere «κοιτάζω».",
+      "english": "Borrowed from French respect and Latin respectus, “a looking back; regard/respect,” from respicere, “to look back, take into account”: re-, “back,” + specere, “to look.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Achtung",
+      "die Anerkennung",
+      "die Hochachtung"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Respekt"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "der Respekt",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Fürsorge",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "φροντίδα, μέριμνα"
+      ],
+      "english": [
+        "care, concern"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Fürsorge ihrer Großmutter gab ihr Sicherheit.",
+        "el": "Η φροντίδα της γιαγιάς της τής έδινε ασφάλεια.",
+        "en": "Her grandmother’s care made her feel secure."
+      }
+    ],
+    "etymology": {
+      "greek": "Το μεσαιωνικό υψηλογερμανικό vürsorge σήμαινε «ανησυχία για το μέλλον»· κατά το Duden, η σημερινή σημασία της ενεργού φροντίδας χρησιμοποιείται από τον 16ο αιώνα.",
+      "english": "Middle High German vürsorge meant “concern about the future”; according to Duden, the modern sense of active care has been used since the 16th century."
+    },
+    "funFact": {
+      "greek": "Η σημασία μετατοπίστηκε από την παλαιότερη «ανησυχία για το μέλλον» στη σημερινή ενεργό φροντίδα· το Duden χρονολογεί τη νεότερη σημασία από τον 16ο αιώνα.",
+      "english": "Its sense shifted from the older “concern about the future” to active care; Duden dates the newer meaning to the 16th century."
+    },
+    "synonyms": [
+      "die Betreuung",
+      "die Fürsorglichkeit"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Fürsorge"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Fürsorge",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Macht",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Mächte",
+    "meaning": {
+      "greek": [
+        "δύναμη, εξουσία"
+      ],
+      "english": [
+        "power, authority"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Macht bringt auch Verantwortung mit sich.",
+        "el": "Η εξουσία συνεπάγεται και ευθύνη.",
+        "en": "Power also brings responsibility."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden καταγράφει maht τόσο στη μέση όσο και στην παλαιά υψηλή γερμανική και τη συνδέει με το mögen. Η ιστορική σχέση διατηρεί την παλαιότερη ιδέα της δυνατότητας/ικανότητας που επιτρέπει σε κάποιον να ενεργεί ή να επιβάλλεται.",
+      "english": "Duden records maht in both Middle and Old High German and relates it to mögen. The historical connection preserves the older idea of ability or capacity that enables someone to act or exert power."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Macht"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Macht",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Vorschrift",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Vorschriften",
+    "meaning": {
+      "greek": [
+        "κανονισμός, διάταξη"
+      ],
+      "english": [
+        "regulation, rule"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Alle müssen diese Vorschrift beachten.",
+        "el": "Όλοι πρέπει να τηρούν αυτόν τον κανονισμό.",
+        "en": "Everyone must follow this regulation."
+      }
+    ],
+    "etymology": {
+      "greek": "Διαφανής σχηματισμός από vor- «πριν/εκ των προτέρων» και Schrift «γραφή, γραπτό κείμενο», συνδεδεμένος με το vorschreiben «ορίζω ως υποχρεωτικό». Η ανάλυση περιγράφει τη σύγχρονη μορφολογία, όχι βέβαιη παλαιότερη διαδρομή.",
+      "english": "A transparent formation from vor- “before/in advance” and Schrift “writing, written text,” related to vorschreiben, “to prescribe.” This describes modern morphology, not a fully established older semantic pathway."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Regel",
+      "die Bestimmung",
+      "die Anordnung"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Vorschrift"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "schreib",
+    "prefixFamily": [
+      {
+        "word": "aufschreiben",
+        "meaning": {
+          "greek": [
+            "σημειώνω"
+          ],
+          "english": [
+            "to write down"
+          ]
+        }
+      },
+      {
+        "word": "beschreiben",
+        "meaning": {
+          "greek": [
+            "περιγράφω"
+          ],
+          "english": [
+            "to describe"
+          ]
+        }
+      },
+      {
+        "word": "unterschreiben",
+        "meaning": {
+          "greek": [
+            "υπογράφω"
+          ],
+          "english": [
+            "to sign"
+          ]
+        }
+      },
+      {
+        "word": "vorschreiben",
+        "meaning": {
+          "greek": [
+            "ορίζω ως υποχρεωτικό"
+          ],
+          "english": [
+            "to prescribe"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "das Vorbild",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Vorbilder",
+    "meaning": {
+      "greek": [
+        "πρότυπο, παράδειγμα προς μίμηση"
+      ],
+      "english": [
+        "role model, example"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Für viele junge Menschen ist sie ein Vorbild.",
+        "el": "Για πολλούς νέους ανθρώπους αποτελεί πρότυπο.",
+        "en": "She is a role model for many young people."
+      }
+    ],
+    "etymology": {
+      "greek": "Καταγράφεται ως μεσαιωνικό υψηλογερμανικό vorbilde και παλαιό υψηλογερμανικό forebilde· vor- δηλώνει «μπροστά/πριν» και Bild «εικόνα, μορφή».",
+      "english": "It is attested as Middle High German vorbilde and Old High German forebilde; vor- means “before/in front” and Bild means “image, form.”"
+    },
+    "funFact": {
+      "greek": "Οι μορφές vorbilde και forebilde μαρτυρούνται ήδη στη μέση και παλαιά υψηλή γερμανική αντίστοιχα.",
+      "english": "The forms vorbilde and forebilde are attested in Middle and Old High German, respectively."
+    },
+    "synonyms": [
+      "das Muster",
+      "das Beispiel",
+      "das Modell"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Vorbild"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "das Vorbild",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Geborgenheit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αίσθημα ασφάλειας και προστασίας"
+      ],
+      "english": [
+        "sense of security and belonging"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bei ihrer Familie fühlte sie Geborgenheit.",
+        "el": "Κοντά στην οικογένειά της ένιωθε προστατευμένη και ασφαλής.",
+        "en": "She felt safe and secure with her family."
+      }
+    ],
+    "etymology": {
+      "greek": "Παράγωγο του geborgen «προστατευμένος/ασφαλής» με το επίθημα -heit, που σχηματίζει ουσιαστικά ιδιότητας ή κατάστασης. Δεν τεκμηριώνεται εδώ παλαιότερη ειδικότερη ετυμολογική εξέλιξη.",
+      "english": "Derived from geborgen, “protected/safe,” with -heit, a suffix forming nouns for qualities or states. No more specific historical development is established here."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Geborgenheit"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Geborgenheit",
+    "prefixFamily": []
+  },
+  {
+    "word": "sofern",
+    "type": "Konjunktion",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "εφόσον, υπό την προϋπόθεση ότι"
+      ],
+      "english": [
+        "provided that, insofar as"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sofern du heute Zeit hast, können wir telefonieren.",
+        "el": "Εφόσον έχεις χρόνο σήμερα, μπορούμε να μιλήσουμε στο τηλέφωνο.",
+        "en": "If you have time today, we can talk on the phone."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «εφόσον, υπό την προϋπόθεση ότι». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “provided that, insofar as”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "sofern"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "sofern",
+    "prefixFamily": []
+  },
+  {
+    "word": "bei",
+    "type": "Präposition",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σε περίπτωση που, αν"
+      ],
+      "english": [
+        "if, in the event of"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bei starkem Regen bleibt das Fest im Haus.",
+        "el": "Σε περίπτωση δυνατής βροχής, η γιορτή θα γίνει μέσα στο σπίτι.",
+        "en": "In the event of heavy rain, the celebration will be held indoors."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «σε περίπτωση που, αν». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “if, in the event of”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "bei"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "bei",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Erwartung an",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Erwartungen",
+    "meaning": {
+      "greek": [
+        "προσδοκία από"
+      ],
+      "english": [
+        "expectation of"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Erwartungen an den neuen Chef sind hoch.",
+        "el": "Οι προσδοκίες από τον νέο διευθυντή είναι υψηλές.",
+        "en": "Expectations of the new manager are high."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση: πρόκειται για την κατασκευή „Erwartung an“, όπου το „an“ εισάγει συμπλήρωμα και η συνολική σημασία είναι «προσδοκία από». Η σημασία της φράσης δεν προκύπτει απαραίτητα από κυριολεκτική άθροιση των λέξεων· ιστορική προέλευση δεν προστίθεται χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day analysis: this is the construction “Erwartung an”, in which “an” introduces a complement; the expression as a whole means “expectation of”. Its sense is not necessarily a literal sum of the words. No historical origin is asserted without specific evidence."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Erwartung an"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Erwartung an",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Idee",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Ideen",
+    "meaning": {
+      "greek": [
+        "ιδέα"
+      ],
+      "english": [
+        "idea"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Idee kam ihr während des Gesprächs.",
+        "el": "Η ιδέα τής ήρθε κατά τη διάρκεια της συζήτησης.",
+        "en": "The idea came to her during the conversation."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden ανάγει το Idee, εν μέρει υπό την επίδραση του γαλλικού idée, στο λατινικό idea και στο ελληνικό ἰδέα, αρχικά «όψη, μορφή»· στον Πλάτωνα δηλώνει επίσης το «πρότυπο». Συνδέεται με το ἰδεῖν «βλέπω, αναγνωρίζω».",
+      "english": "Duden traces Idee, partly under the influence of French idée, to Latin idea and Greek idéa, originally “appearance, form”; in Plato it also means “archetype.” It is related to ideĩn, “to see, recognize.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "der Gedanke",
+      "der Einfall",
+      "der Vorschlag"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Idee"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Idee",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Beitrag",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Beiträge",
+    "meaning": {
+      "greek": [
+        "συνεισφορά, συμβολή"
+      ],
+      "english": [
+        "contribution"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ihr Beitrag zur Diskussion war sehr hilfreich.",
+        "el": "Η συμβολή της στη συζήτηση ήταν πολύ χρήσιμη.",
+        "en": "Her contribution to the discussion was very helpful."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «συνεισφορά, συμβολή». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “contribution”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Beitrag"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "der Beitrag",
+    "prefixFamily": []
+  },
+  {
+    "word": "sich bedanken bei",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ευχαριστώ κάποιον"
+      ],
+      "english": [
+        "to thank someone"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ich bedanke mich bei Ihnen für Ihre Unterstützung.",
+        "el": "Σας ευχαριστώ για την υποστήριξή σας.",
+        "en": "I would like to thank you for your support."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση: πρόκειται για την κατασκευή „sich bedanken bei“, όπου το „bei“ εισάγει συμπλήρωμα και η συνολική σημασία είναι «ευχαριστώ κάποιον». Η σημασία της φράσης δεν προκύπτει απαραίτητα από κυριολεκτική άθροιση των λέξεων· ιστορική προέλευση δεν προστίθεται χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day analysis: this is the construction “sich bedanken bei”, in which “bei” introduces a complement; the expression as a whole means “to thank someone”. Its sense is not necessarily a literal sum of the words. No historical origin is asserted without specific evidence."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "sich bedanken bei"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "sich bedanken bei",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Ansicht",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Ansichten",
+    "meaning": {
+      "greek": [
+        "άποψη"
+      ],
+      "english": [
+        "view, opinion"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Meiner Ansicht nach sollten Eltern ihre Kinder unterstützen.",
+        "el": "Κατά τη γνώμη μου, οι γονείς πρέπει να στηρίζουν τα παιδιά τους.",
+        "en": "In my opinion, parents should support their children."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «άποψη». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “view, opinion”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Auffassung",
+      "die Meinung",
+      "der Standpunkt"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Ansicht"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Ansicht",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Überzeugung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Überzeugungen",
+    "meaning": {
+      "greek": [
+        "πεποίθηση",
+        "βεβαιότητα"
+      ],
+      "english": [
+        "conviction, belief"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie vertritt ihre Überzeugung mit großer Ruhe.",
+        "el": "Υποστηρίζει την πεποίθησή της με μεγάλη ψυχραιμία.",
+        "en": "She stands by her conviction very calmly."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη μορφολογική ανάλυση: το επίθημα „-ung“ σχηματίζει ουσιαστικά ενέργειας, διαδικασίας ή αποτελέσματος. Η σημερινή σημασία του συγκεκριμένου λήμματος είναι «πεποίθηση». Το ακριβές ιστορικό βάθος της βάσης δεν δηλώνεται χωρίς τεκμηριωμένη πηγή.",
+      "english": "Present-day morphological analysis: the suffix “-ung” forms a noun denoting an action, process, or result. The current meaning of this entry is “conviction, belief”. The historical development of its base is not stated without a supporting source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Überzeugung"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Überzeugung",
+    "prefixFamily": []
+  },
+  {
+    "word": "einhaken",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "παρεμβαίνω, επανέρχομαι σε κάτι"
+      ],
+      "english": [
+        "to interject, follow up"
+      ]
+    },
+    "examples": [
+      {
+        "de": "An dieser Stelle möchte ich kurz einhaken.",
+        "el": "Σε αυτό το σημείο θα ήθελα να παρέμβω για λίγο.",
+        "en": "I would like to interject briefly at this point."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „ein-“ + βάση „haken“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «παρεμβαίνω, επανέρχομαι σε κάτι» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “ein-” + base “haken”. German prefixes have more than one function; here the prefixed verb means “to interject, follow up” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "einhaken"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "einhaken",
+    "prefixFamily": []
+  },
+  {
+    "word": "eingehen auf",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αναφέρομαι σε, λαμβάνω υπόψη"
+      ],
+      "english": [
+        "to address, respond to"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Artikel geht auf die wichtigsten Fragen ein.",
+        "el": "Το άρθρο αναφέρεται στα σημαντικότερα ερωτήματα.",
+        "en": "The article addresses the most important questions."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση: πρόκειται για την κατασκευή „eingehen auf“, όπου το „auf“ εισάγει συμπλήρωμα και η συνολική σημασία είναι «αναφέρομαι σε, λαμβάνω υπόψη». Η σημασία της φράσης δεν προκύπτει απαραίτητα από κυριολεκτική άθροιση των λέξεων· ιστορική προέλευση δεν προστίθεται χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day analysis: this is the construction “eingehen auf”, in which “auf” introduces a complement; the expression as a whole means “to address, respond to”. Its sense is not necessarily a literal sum of the words. No historical origin is asserted without specific evidence."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "eingehen auf"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "geh",
+    "prefixFamily": [
+      {
+        "word": "angehen",
+        "meaning": {
+          "greek": [
+            "αφορά· αντιμετωπίζω"
+          ],
+          "english": [
+            "to concern; tackle"
+          ]
+        }
+      },
+      {
+        "word": "aufgehen",
+        "meaning": {
+          "greek": [
+            "ανατέλλω· ανοίγω"
+          ],
+          "english": [
+            "to rise; open"
+          ]
+        }
+      },
+      {
+        "word": "zurückgehen",
+        "meaning": {
+          "greek": [
+            "επιστρέφω· μειώνομαι"
+          ],
+          "english": [
+            "to go back; decline"
+          ]
+        }
+      },
+      {
+        "word": "vergehen",
+        "meaning": {
+          "greek": [
+            "περνώ· παρέρχομαι"
+          ],
+          "english": [
+            "to pass; elapse"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "dynamisch",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "δυναμικός"
+      ],
+      "english": [
+        "dynamic"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie leitet ein dynamisches und erfolgreiches Team.",
+        "el": "Διευθύνει μια δυναμική και επιτυχημένη ομάδα.",
+        "en": "She leads a dynamic and successful team."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden ανάγει το dynamisch στο ελληνικό dynamikós «ισχυρός, δραστικός». Η σημερινή σημασία «γεμάτος ενέργεια ή μεταβολή» επεκτείνει την ιδέα της ενεργού δύναμης.",
+      "english": "Duden traces dynamisch to Greek dynamikós, “powerful, effective.” The modern sense “energetic or involving change” extends the idea of active force."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "agil",
+      "aktiv",
+      "energiegeladen"
+    ],
+    "antonyms": [
+      "statisch"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "dynamisch"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "dynamisch",
+    "prefixFamily": []
+  },
+  {
+    "word": "seriös",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σοβαρός, αξιόπιστος"
+      ],
+      "english": [
+        "serious, reputable"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Firma wirkt seriös und zuverlässig.",
+        "el": "Η εταιρεία φαίνεται σοβαρή και αξιόπιστη.",
+        "en": "The company seems reputable and reliable."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το γαλλικό sérieux, από το μεσαιωνικό λατινικό seriosus και τελικά το λατινικό serius «σοβαρός».",
+      "english": "Borrowed from French sérieux, from Medieval Latin seriosus and ultimately Latin serius, “serious.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "ernsthaft",
+      "vertrauenswürdig"
+    ],
+    "antonyms": [
+      "unseriös"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "seriös"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "seriös",
+    "prefixFamily": []
+  },
+  {
+    "word": "natürlich",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "φυσικός, βέβαια"
+      ],
+      "english": [
+        "natural, of course"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Natürlich helfe ich dir bei der Bewerbung.",
+        "el": "Φυσικά και θα σε βοηθήσω με την αίτηση.",
+        "en": "Of course I will help you with the application."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden καταγράφει τις μορφές μέση υψηλή γερμανική natiurlich και παλαιά υψηλή γερμανική natūrlīh. Η λέξη παράγεται από Natur με το επίθημα -lich· το Natur ανάγεται στο λατινικό natura «γέννηση, φυσική σύσταση».",
+      "english": "Duden records Middle High German natiurlich and Old High German natūrlīh. The word is formed from Natur with the suffix -lich; Natur goes back to Latin natura, “birth, natural character.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "natürlich"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "natürlich",
+    "prefixFamily": []
+  },
+  {
+    "word": "bieder",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συντηρητικός, παλιομοδίτικος"
+      ],
+      "english": [
+        "conventional, old-fashioned"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sein biederer Kleidungsstil passt nicht zu seinem Beruf.",
+        "el": "Το συντηρητικό ντύσιμό του δεν ταιριάζει στο επάγγελμά του.",
+        "en": "His old-fashioned style of dress does not suit his job."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden ανάγει το bieder στο μέση υψηλή γερμανική bider(be) και την παλαιά υψηλή γερμανική bitherbe, αρχικά «χρήσιμος, κατάλληλος για τις ανάγκες». Η σημερινή σημασία «συμβατικός/παλιομοδίτικος» είναι μεταγενέστερη σημασιολογική εξέλιξη.",
+      "english": "Duden traces bieder to Middle High German bider(be) and Old High German bitherbe, originally “useful, meeting a need.” The modern sense “conventional/old-fashioned” is a later semantic development."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "konventionell",
+      "altmodisch"
+    ],
+    "antonyms": [
+      "unkonventionell",
+      "modern"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "bieder"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "bieder",
+    "prefixFamily": []
+  },
+  {
+    "word": "unkonventionell",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ασυνήθιστος, αντισυμβατικός"
+      ],
+      "english": [
+        "unconventional"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie fand eine unkonventionelle Lösung für das Problem.",
+        "el": "Βρήκε μια αντισυμβατική λύση για το πρόβλημα.",
+        "en": "She found an unconventional solution to the problem."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «ασυνήθιστος, αντισυμβατικός». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “unconventional”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "unorthodox",
+      "ungewöhnlich"
+    ],
+    "antonyms": [
+      "konventionell"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "unkonventionell"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "unkonventionell",
+    "prefixFamily": []
+  },
+  {
+    "word": "äußerst",
+    "type": "Adverb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "εξαιρετικά, πάρα πολύ"
+      ],
+      "english": [
+        "extremely"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Rückmeldung war äußerst positiv.",
+        "el": "Η απάντηση ήταν εξαιρετικά θετική.",
+        "en": "The feedback was extremely positive."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «εξαιρετικά, πάρα πολύ». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “extremely”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "äußerst"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "äußerst",
+    "prefixFamily": []
+  },
+  {
+    "word": "ewig",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αιώνιος, για πάρα πολύ καιρό"
+      ],
+      "english": [
+        "eternal, ages"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Wir mussten ewig auf den Bus warten.",
+        "el": "Περιμέναμε το λεωφορείο πάρα πολλή ώρα.",
+        "en": "We had to wait ages for the bus."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden καταγράφει τις μορφές μέση υψηλή γερμανική ēwic και παλαιά υψηλή γερμανική ēwig, από ēwa «αιωνιότητα».",
+      "english": "Duden records Middle High German ēwic and Old High German ēwig, from ēwa, “eternity.”"
+    },
+    "funFact": {
+      "greek": "Η φράση ewig und drei Tage («αιώνια και τρεις μέρες») παραπέμπει, κατά το Duden, σε παλαιότερη νομική πρακτική: πρόσθεταν ένα σύντομο διάστημα σε μια προθεσμία για μεγαλύτερη ασφάλεια.",
+      "english": "According to Duden, the phrase ewig und drei Tage (“forever and three days”) alludes to an older legal practice of adding a short extra period to a deadline for safety."
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "ewig"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "ewig",
+    "prefixFamily": []
+  },
+  {
+    "word": "spärlich",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αραιός, λιγοστός"
+      ],
+      "english": [
+        "sparse, scant"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Informationen auf der Webseite sind spärlich.",
+        "el": "Οι πληροφορίες στον ιστότοπο είναι λιγοστές.",
+        "en": "The information on the website is sparse."
+      }
+    ],
+    "etymology": {
+      "greek": "Η μεσαιωνική/παλαιά γερμανική μορφή sparalihho ήταν επίρρημα από το spar «λιτός, φειδωλός, περιορισμένος»· η σημερινή σημασία «σε μικρή ποσότητα» διατηρεί αυτή την έννοια της σπανιότητας.",
+      "english": "The Old High German form sparalihho was an adverb formed from spar, “sparing, scant”; the modern sense “in small quantity” preserves this idea of scarcity."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "knapp",
+      "kärglich"
+    ],
+    "antonyms": [
+      "reichlich"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "spärlich"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "spärlich",
+    "prefixFamily": []
+  },
+  {
+    "word": "beleuchtet",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "φωτισμένος"
+      ],
+      "english": [
+        "lit, illuminated"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Eingang ist auch nachts gut beleuchtet.",
+        "el": "Η είσοδος είναι καλά φωτισμένη ακόμη και τη νύχτα.",
+        "en": "The entrance is well lit even at night."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «φωτισμένος». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “lit, illuminated”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "beleuchtet"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "beleuchtet",
+    "prefixFamily": []
+  },
+  {
+    "word": "rüberkommen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "δίνω την εντύπωση, περνάω ως"
+      ],
+      "english": [
+        "to come across"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Mit dieser Antwort kommt er ziemlich arrogant rüber.",
+        "el": "Με αυτή την απάντηση δίνει την εντύπωση ότι είναι αρκετά αλαζόνας.",
+        "en": "He comes across as rather arrogant with that answer."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη μορφολογική σχέση: η βάση „komm“ εμφανίζεται στο λήμμα „rüberkommen“ και συνδέεται με τον βασικό πυρήνα της σημασίας. Η λέξη στη συγκεκριμένη χρήση σημαίνει «δίνω την εντύπωση, περνάω ως». Δεν προστίθεται ιστορική προέλευση χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day morphological relation: the base “komm” occurs in the headword “rüberkommen” and is associated with its semantic core. In this use the word means “to come across”. No historical origin is added without specific evidence."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "rüberkommen"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "komm",
+    "prefixFamily": [
+      {
+        "word": "ankommen",
+        "meaning": {
+          "greek": [
+            "φτάνω"
+          ],
+          "english": [
+            "to arrive"
+          ]
+        }
+      },
+      {
+        "word": "mitkommen",
+        "meaning": {
+          "greek": [
+            "έρχομαι μαζί"
+          ],
+          "english": [
+            "to come along"
+          ]
+        }
+      },
+      {
+        "word": "vorkommen",
+        "meaning": {
+          "greek": [
+            "συμβαίνω· εμφανίζομαι"
+          ],
+          "english": [
+            "to occur; appear"
+          ]
+        }
+      },
+      {
+        "word": "weiterkommen",
+        "meaning": {
+          "greek": [
+            "προοδεύω"
+          ],
+          "english": [
+            "to make progress"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "der Kabarettist / die Kabarettistin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Kabarettisten / Kabarettistinnen",
+    "meaning": {
+      "greek": [
+        "καλλιτέχνης καμπαρέ, σατιρικός καλλιτέχνης"
+      ],
+      "english": [
+        "cabaret performer, satirist"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Kabarettistin kommentierte die Politik mit Humor.",
+        "el": "Η καλλιτέχνιδα του καμπαρέ σχολίασε την πολιτική με χιούμορ.",
+        "en": "The cabaret performer commented on politics with humour."
+      }
+    ],
+    "etymology": {
+      "greek": "Παράγωγο του Kabarett με το επίθημα προσώπου -ist. Το Kabarett ανάγεται στο γαλλικό cabaret, λέξη για χώρο εστίασης/διασκέδασης.",
+      "english": "Derived from Kabarett with the agent suffix -ist. Kabarett goes back to French cabaret, a word for a place serving food and entertainment."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Kabarettist/Kabarettistin"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Kabarettist / die Kabarettistin",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Steuerberater / die Steuerberaterin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Steuerberater / Steuerberaterinnen",
+    "meaning": {
+      "greek": [
+        "φοροτεχνικός σύμβουλος"
+      ],
+      "english": [
+        "tax adviser"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Unsere Steuerberaterin prüft die Unterlagen.",
+        "el": "Η φοροτεχνική μας σύμβουλος ελέγχει τα έγγραφα.",
+        "en": "Our tax adviser is checking the documents."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: η θηλυκή ονομασία „Steuerberaterin“ σχηματίζεται από την αντίστοιχη ονομασία προσώπου „Steuerberater“ με το επίθημα „-in“. Το λήμμα σημαίνει «φοροτεχνικός σύμβουλος». Το „-in“ σχηματίζει θηλυκούς τύπους ονομασιών προσώπων· η ιστορική προέλευση της βάσης δεν προστίθεται χωρίς ειδική πηγή.",
+      "english": "Present-day formation: the feminine designation “Steuerberaterin” is formed from the corresponding person noun “Steuerberater” with the suffix “-in”. The entry means “tax adviser”. “-in” forms feminine person nouns; no historical origin for the base is asserted without a specific source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Steuerberater/Steuerberaterin"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Steuerberater / die Steuerberaterin",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Präsenz",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Präsenzen",
+    "meaning": {
+      "greek": [
+        "παρουσία"
+      ],
+      "english": [
+        "presence"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ihre Präsenz auf der Bühne beeindruckte das Publikum.",
+        "el": "Η παρουσία της στη σκηνή εντυπωσίασε το κοινό.",
+        "en": "Her presence on stage impressed the audience."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το λατινικό praesentia «παρουσία», από praesens «παρών, διαθέσιμος».",
+      "english": "Borrowed from Latin praesentia, “presence,” from praesens, “present, at hand.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Präsenz"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "die Präsenz",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Abonnent / die Abonnentin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Abonnenten / Abonnentinnen",
+    "meaning": {
+      "greek": [
+        "συνδρομητής / συνδρομήτρια"
+      ],
+      "english": [
+        "subscriber"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Kanal hat inzwischen tausend Abonnenten.",
+        "el": "Το κανάλι έχει πλέον χίλιους συνδρομητές.",
+        "en": "The channel now has a thousand subscribers."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το γαλλικό abonné, μετοχή του s’abonner «κάνω συνδρομή». Το Duden συνδέει το συγγενικό Abonnement με το γαλλικό abonner και καταγράφει παλαιότερη εξέλιξη μέσω bonne, παραλλαγής του borne «όριο/προθεσμία».",
+      "english": "Borrowed from French abonné, the participle of s’abonner, “to subscribe.” Duden links the related Abonnement to French abonner and records an older development through bonne, a variant of borne, “boundary/term.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Abonnent/Abonnentin"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Abonnent / die Abonnentin",
+    "prefixFamily": []
+  },
+  {
+    "word": "hellauf",
+    "type": "Adverb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "εξαιρετικά, πάρα πολύ (σε έντονη, συχνά θετική συναισθηματική αντίδραση)"
+      ],
+      "english": [
+        "very, extremely (in an intense, often positive emotional reaction)"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Kinder waren hellauf begeistert.",
+        "el": "Τα παιδιά ενθουσιάστηκαν πάρα πολύ.",
+        "en": "The children were absolutely delighted."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «εξαιρετικά, πάρα πολύ (σε έντονη, συχνά θετική συναισθηματική αντίδραση)». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “very, extremely (in an intense, often positive emotional reaction)”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "hellauf"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "hellauf",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Event",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Events",
+    "meaning": {
+      "greek": [
+        "εκδήλωση, event"
+      ],
+      "english": [
+        "event"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Event findet am Samstag im Stadtzentrum statt.",
+        "el": "Η εκδήλωση θα γίνει το Σάββατο στο κέντρο της πόλης.",
+        "en": "The event will take place downtown on Saturday."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το αγγλικό event «συμβάν», τελικά από το λατινικό ēventus «έκβαση, συμβάν», από ēvenīre «συμβαίνω».",
+      "english": "Borrowed from English event, ultimately from Latin ēventus, “outcome, occurrence,” from ēvenīre, “to happen.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Event"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "das Event",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Design",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Designs",
+    "meaning": {
+      "greek": [
+        "σχεδιασμός, ντιζάιν"
+      ],
+      "english": [
+        "design"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das klare Design macht die Webseite übersichtlich.",
+        "el": "Ο λιτός σχεδιασμός κάνει τον ιστότοπο ευανάγνωστο.",
+        "en": "The clean design makes the website easy to navigate."
+      }
+    ],
+    "etymology": {
+      "greek": "Το γερμανικό Design είναι δάνειο από το αγγλικό design. Η λέξη συνδέεται με το γαλλικό dessein «σχέδιο» και το ιταλικό disegno «σχέδιο/σχεδίαση»· δεν αποδίδεται εδώ ατεκμηρίωτη ακριβής διαδρομή μεταξύ τους.",
+      "english": "German Design is borrowed from English design. The word is related to French dessein, “plan,” and Italian disegno, “drawing/design”; no unsupported exact route between them is asserted here."
+    },
+    "funFact": {
+      "greek": "Το Duden σημειώνει ότι η λέξη Design μπήκε για πρώτη φορά στο Rechtschreibduden το 1973.",
+      "english": "Duden notes that Design first appeared in its spelling dictionary in 1973."
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Design"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "das Design",
+    "prefixFamily": []
+  },
+  {
+    "word": "professionell",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "επαγγελματικός, επαγγελματικά"
+      ],
+      "english": [
+        "professional, professionally"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie beantwortete die Beschwerde professionell.",
+        "el": "Απάντησε στο παράπονο με επαγγελματισμό.",
+        "en": "She handled the complaint professionally."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «επαγγελματικός, επαγγελματικά». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “professional, professionally”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "professionell"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "professionell",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Berater",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Berater",
+    "meaning": {
+      "greek": [
+        "σύμβουλος"
+      ],
+      "english": [
+        "consultant, adviser"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Berater erklärte uns die nächsten Schritte.",
+        "el": "Ο σύμβουλος μάς εξήγησε τα επόμενα βήματα.",
+        "en": "The adviser explained the next steps to us."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «σύμβουλος». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “consultant, adviser”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Berater"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Berater",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Absatz",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Absätze",
+    "meaning": {
+      "greek": [
+        "παράγραφος, τμήμα κειμένου"
+      ],
+      "english": [
+        "paragraph, section"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der erste Absatz fasst das Thema zusammen.",
+        "el": "Η πρώτη παράγραφος συνοψίζει το θέμα.",
+        "en": "The first paragraph summarizes the topic."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «παράγραφος, τμήμα κειμένου». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “paragraph, section”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Absatz"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Absatz",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Zwischenüberschrift",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Zwischenüberschriften",
+    "meaning": {
+      "greek": [
+        "μεσότιτλος, ενδιάμεση επικεφαλίδα"
+      ],
+      "english": [
+        "subheading"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Eine Zwischenüberschrift erleichtert das Lesen.",
+        "el": "Ένας μεσότιτλος διευκολύνει την ανάγνωση.",
+        "en": "A subheading makes the text easier to read."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «μεσότιτλος, ενδιάμεση επικεφαλίδα». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “subheading”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Zwischenüberschrift"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "die Zwischenüberschrift",
+    "prefixFamily": []
+  },
+  {
+    "word": "erfassen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "καταγράφω, αντιλαμβάνομαι"
+      ],
+      "english": [
+        "to record, grasp"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Formular erfasst die wichtigsten Angaben.",
+        "el": "Το έντυπο καταγράφει τα σημαντικότερα στοιχεία.",
+        "en": "The form records the most important details."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „er-“ + βάση „fassen“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «καταγράφω, αντιλαμβάνομαι» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “er-” + base “fassen”. German prefixes have more than one function; here the prefixed verb means “to record, grasp” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "erfassen"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "erfassen",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Lesedauer",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "χρόνος ανάγνωσης"
+      ],
+      "english": [
+        "reading time"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Lesedauer beträgt ungefähr fünf Minuten.",
+        "el": "Ο χρόνος ανάγνωσης είναι περίπου πέντε λεπτά.",
+        "en": "The reading time is about five minutes."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «χρόνος ανάγνωσης». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “reading time”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Lesedauer"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "die Lesedauer",
+    "prefixFamily": []
+  },
+  {
+    "word": "verspielt",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "παιχνιδιάρικος, παιχνιδιάρης"
+      ],
+      "english": [
+        "playful"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Webseite hat ein verspieltes Design.",
+        "el": "Ο ιστότοπος έχει παιχνιδιάρικο σχεδιασμό.",
+        "en": "The website has a playful design."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «παιχνιδιάρικος, παιχνιδιάρης». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “playful”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "verspielt"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "verspielt",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Schriftart",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Schriftarten",
+    "meaning": {
+      "greek": [
+        "γραμματοσειρά"
+      ],
+      "english": [
+        "typeface, font"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Für die Überschrift wurde eine gut lesbare Schriftart gewählt.",
+        "el": "Για τον τίτλο επιλέχθηκε μια ευανάγνωστη γραμματοσειρά.",
+        "en": "A legible typeface was chosen for the heading."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «γραμματοσειρά». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “typeface, font”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Schriftart"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "die Schriftart",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Hintergrund",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Hintergründe",
+    "meaning": {
+      "greek": [
+        "φόντο, υπόβαθρο"
+      ],
+      "english": [
+        "background"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der helle Hintergrund verbessert die Lesbarkeit.",
+        "el": "Το ανοιχτόχρωμο φόντο βελτιώνει την αναγνωσιμότητα.",
+        "en": "The light background improves readability."
+      }
+    ],
+    "etymology": {
+      "greek": "Διαφανές σύνθετο από hinter «πίσω» και Grund «έδαφος, βάση»: αρχικά ο χώρος πίσω από κάτι, έπειτα και το μεταφορικό υπόβαθρο.",
+      "english": "A transparent compound of hinter, “behind,” and Grund, “ground, basis”: first the space behind something, then also a figurative background."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Hintergrund"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Hintergrund",
+    "prefixFamily": []
+  },
+  {
+    "word": "beauftragen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αναθέτω εργασία σε"
+      ],
+      "english": [
+        "to commission, assign"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Firma beauftragte eine Designerin mit der Webseite.",
+        "el": "Η εταιρεία ανέθεσε τον ιστότοπο σε μια σχεδιάστρια.",
+        "en": "The company commissioned a designer to create the website."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „be-“ + βάση „auftragen“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «αναθέτω εργασία σε» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “be-” + base “auftragen”. German prefixes have more than one function; here the prefixed verb means “to commission, assign” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "beauftragen"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "beauftragen",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Neukunde / die Neukundin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Neukunden / Neukundinnen",
+    "meaning": {
+      "greek": [
+        "νέος πελάτης"
+      ],
+      "english": [
+        "new customer"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Team begrüßte einen neuen Kunden.",
+        "el": "Η ομάδα καλωσόρισε έναν νέο πελάτη.",
+        "en": "The team welcomed a new customer."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: η θηλυκή ονομασία „Neukundin“ σχηματίζεται από την αντίστοιχη ονομασία προσώπου „Neukunde“ με το επίθημα „-in“. Το λήμμα σημαίνει «νέος πελάτης». Το „-in“ σχηματίζει θηλυκούς τύπους ονομασιών προσώπων· η ιστορική προέλευση της βάσης δεν προστίθεται χωρίς ειδική πηγή.",
+      "english": "Present-day formation: the feminine designation “Neukundin” is formed from the corresponding person noun “Neukunde” with the suffix “-in”. The entry means “new customer”. “-in” forms feminine person nouns; no historical origin for the base is asserted without a specific source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Neukunde/Neukundin"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Neukunde / die Neukundin",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Videokanal",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Videokanäle",
+    "meaning": {
+      "greek": [
+        "κανάλι βίντεο"
+      ],
+      "english": [
+        "video channel"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Auf ihrem Videokanal veröffentlicht sie jede Woche ein Interview.",
+        "el": "Στο κανάλι βίντεο που διατηρεί δημοσιεύει κάθε εβδομάδα μια συνέντευξη.",
+        "en": "She publishes an interview on her video channel every week."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «κανάλι βίντεο». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “video channel”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Videokanal"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Videokanal",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Kontakt",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Kontakte",
+    "meaning": {
+      "greek": [
+        "επαφή, επικοινωνία"
+      ],
+      "english": [
+        "contact"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der erste Kontakt mit dem Kunden war freundlich.",
+        "el": "Η πρώτη επαφή με τον πελάτη ήταν φιλική.",
+        "en": "The first contact with the customer was friendly."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «επαφή, επικοινωνία». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “contact”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Kontakt"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Kontakt",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Einstieg",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Einstiege",
+    "meaning": {
+      "greek": [
+        "εισαγωγή, ξεκίνημα"
+      ],
+      "english": [
+        "introduction, entry"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Einstieg in den Text macht neugierig.",
+        "el": "Η εισαγωγή του κειμένου κινεί την περιέργεια.",
+        "en": "The opening of the text makes you curious."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «εισαγωγή, ξεκίνημα». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “introduction, entry”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Einstieg"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Einstieg",
+    "prefixFamily": []
+  },
+  {
+    "word": "wegklicken",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κλείνω/παρακάμπτω με κλικ"
+      ],
+      "english": [
+        "to click away"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Besucher klicken die Werbung sofort weg.",
+        "el": "Πολλοί επισκέπτες κλείνουν αμέσως τη διαφήμιση με κλικ.",
+        "en": "Many visitors immediately click away from the advertisement."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „weg-“ + βάση „klicken“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «κλείνω/παρακάμπτω με κλικ» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “weg-” + base “klicken”. German prefixes have more than one function; here the prefixed verb means “to click away” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "wegklicken"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "klick",
+    "prefixFamily": [
+      {
+        "word": "anklicken",
+        "meaning": {
+          "greek": [
+            "κάνω κλικ σε"
+          ],
+          "english": [
+            "to click on"
+          ]
+        }
+      },
+      {
+        "word": "durchklicken",
+        "meaning": {
+          "greek": [
+            "περιηγούμαι με κλικ"
+          ],
+          "english": [
+            "to click through"
+          ]
+        }
+      },
+      {
+        "word": "weiterklicken",
+        "meaning": {
+          "greek": [
+            "συνεχίζω με κλικ"
+          ],
+          "english": [
+            "to click onward"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "das Intro",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Intros",
+    "meaning": {
+      "greek": [
+        "εισαγωγή, εισαγωγικό μέρος"
+      ],
+      "english": [
+        "intro, introduction"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Intro des Videos dauert nur zehn Sekunden.",
+        "el": "Η εισαγωγή του βίντεο διαρκεί μόνο δέκα δευτερόλεπτα.",
+        "en": "The video intro lasts only ten seconds."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «εισαγωγή, εισαγωγικό μέρος». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “intro, introduction”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Intro"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "das Intro",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Miniaturansicht",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Miniaturansichten",
+    "meaning": {
+      "greek": [
+        "μικρογραφία, προεπισκόπηση σε μικρό μέγεθος"
+      ],
+      "english": [
+        "thumbnail, miniature view"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Miniaturansicht zeigt den Inhalt des Videos.",
+        "el": "Η μικρογραφία δείχνει το περιεχόμενο του βίντεο.",
+        "en": "The thumbnail shows what the video is about."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύνθετο από Miniatur «μικρογραφία» και Ansicht «όψη/προβολή». Το Miniatur ανάγεται στο ιταλικό miniatura, αρχικά «ζωγραφική με κιννάβαρι», από το μεσαιωνικό λατινικό miniatura και miniare «βάφω κόκκινο»· η σημασία «μικρό έργο» επηρεάστηκε από το λατινικό minor «μικρότερος».",
+      "english": "A compound of Miniatur, “miniature,” and Ansicht, “view/display.” Miniatur goes back to Italian miniatura, originally “painting with vermilion,” from Medieval Latin miniatura and miniare, “to paint red”; the sense “small-scale work” was influenced by Latin minor, “smaller.”"
+    },
+    "funFact": {
+      "greek": "Η λέξη Miniatur ξεκίνησε ως όρος για ζωγραφική με κόκκινο κιννάβαρι· η σημερινή σημασία «μικρογραφία» επηρεάστηκε αργότερα από το λατινικό minor «μικρότερος».",
+      "english": "Miniatur began as a term for painting with red vermilion; its modern “miniature” sense was later influenced by Latin minor, “smaller.”"
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Miniaturansicht"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "die Miniaturansicht",
+    "prefixFamily": []
+  },
+  {
+    "word": "sich vernetzen mit",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "δικτυώνομαι με, συνδέομαι με"
+      ],
+      "english": [
+        "to network with"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie vernetzt sich mit anderen Fachleuten.",
+        "el": "Δικτυώνεται με άλλους επαγγελματίες.",
+        "en": "She networks with other professionals."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση: πρόκειται για την κατασκευή „sich vernetzen mit“, όπου το „mit“ εισάγει συμπλήρωμα και η συνολική σημασία είναι «δικτυώνομαι με, συνδέομαι με». Η σημασία της φράσης δεν προκύπτει απαραίτητα από κυριολεκτική άθροιση των λέξεων· ιστορική προέλευση δεν προστίθεται χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day analysis: this is the construction “sich vernetzen mit”, in which “mit” introduces a complement; the expression as a whole means “to network with”. Its sense is not necessarily a literal sum of the words. No historical origin is asserted without specific evidence."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "sich vernetzen mit"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "netz",
+    "prefixFamily": [
+      {
+        "word": "das Netz",
+        "meaning": {
+          "greek": [
+            "δίκτυο"
+          ],
+          "english": [
+            "network"
+          ]
+        }
+      },
+      {
+        "word": "das Netzwerk",
+        "meaning": {
+          "greek": [
+            "δίκτυο"
+          ],
+          "english": [
+            "network"
+          ]
+        }
+      },
+      {
+        "word": "netzwerken",
+        "meaning": {
+          "greek": [
+            "δικτυώνομαι"
+          ],
+          "english": [
+            "to network"
+          ]
+        }
+      },
+      {
+        "word": "vernetzt",
+        "meaning": {
+          "greek": [
+            "διασυνδεδεμένος"
+          ],
+          "english": [
+            "networked"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "profitieren von",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ωφελούμαι από"
+      ],
+      "english": [
+        "to benefit from"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Kleine Firmen profitieren von der Zusammenarbeit.",
+        "el": "Οι μικρές εταιρείες ωφελούνται από τη συνεργασία.",
+        "en": "Small companies benefit from the collaboration."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση: πρόκειται για την κατασκευή „profitieren von“, όπου το „von“ εισάγει συμπλήρωμα και η συνολική σημασία είναι «ωφελούμαι από». Η σημασία της φράσης δεν προκύπτει απαραίτητα από κυριολεκτική άθροιση των λέξεων· ιστορική προέλευση δεν προστίθεται χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day analysis: this is the construction “profitieren von”, in which “von” introduces a complement; the expression as a whole means “to benefit from”. Its sense is not necessarily a literal sum of the words. No historical origin is asserted without specific evidence."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "profitieren von"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "profitieren von",
+    "prefixFamily": []
+  },
+  {
+    "word": "gegenseitig",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αμοιβαίος, ο ένας τον άλλον"
+      ],
+      "english": [
+        "mutual, each other"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die beiden Teams unterstützen sich gegenseitig.",
+        "el": "Οι δύο ομάδες υποστηρίζουν η μία την άλλη.",
+        "en": "The two teams support each other."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη μορφολογική ανάλυση: το επίθημα „-ig“ σχηματίζει επίθετα που δηλώνουν ιδιότητα ή χαρακτηριστικό που συνδέεται με τη βάση. Η σημερινή σημασία του συγκεκριμένου λήμματος είναι «αμοιβαίος, ο ένας τον άλλον». Το ακριβές ιστορικό βάθος της βάσης δεν δηλώνεται χωρίς τεκμηριωμένη πηγή.",
+      "english": "Present-day morphological analysis: the suffix “-ig” forms adjectives that can express a quality or characteristic associated with the base. The current meaning of this entry is “mutual, each other”. The historical development of its base is not stated without a supporting source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "wechselseitig"
+    ],
+    "antonyms": [
+      "einseitig"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "gegenseitig"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "gegenseitig",
+    "prefixFamily": []
+  },
+  {
+    "word": "verlinken",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συνδέω με σύνδεσμο"
+      ],
+      "english": [
+        "to link"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bitte verlinken Sie die Quelle im Beitrag.",
+        "el": "Παρακαλώ προσθέστε σύνδεσμο προς την πηγή στην ανάρτηση.",
+        "en": "Please link to the source in the post."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „ver-“ + βάση „linken“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «συνδέω με σύνδεσμο» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “ver-” + base “linken”. German prefixes have more than one function; here the prefixed verb means “to link” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "verlinken"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "link",
+    "prefixFamily": []
+  },
+  {
+    "word": "beständig",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σταθερός, διαρκής"
+      ],
+      "english": [
+        "constant, steady"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie arbeitet beständig an ihrem Profil.",
+        "el": "Εργάζεται σταθερά για να βελτιώσει το προφίλ της.",
+        "en": "She works steadily on her profile."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden καταγράφει τη μεσαιωνική υψηλογερμανική μορφή bestendec. Η λέξη συνδέεται μορφολογικά με το bestehen «αντέχω, εξακολουθώ να ισχύω» και δηλώνει αυτό που παραμένει σταθερό.",
+      "english": "Duden records the Middle High German form bestendec. The word is morphologically related to bestehen, “to endure, remain in force,” and denotes what remains steady."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "dauerhaft",
+      "konstant",
+      "stetig"
+    ],
+    "antonyms": [
+      "unbeständig"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "beständig"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "beständig",
+    "prefixFamily": []
+  },
+  {
+    "word": "rasend",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ιλιγγιώδης, εξαιρετικά γρήγορος"
+      ],
+      "english": [
+        "breakneck, extremely fast"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Video verbreitete sich rasend schnell.",
+        "el": "Το βίντεο διαδόθηκε με αστραπιαία ταχύτητα.",
+        "en": "The video spread at breakneck speed."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «ιλιγγιώδης, εξαιρετικά γρήγορος». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “breakneck, extremely fast”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "rasend"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "rasend",
+    "prefixFamily": []
+  },
+  {
+    "word": "posten",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αναρτώ"
+      ],
+      "english": [
+        "to post"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er postet regelmäßig neue Fotos.",
+        "el": "Αναρτά τακτικά νέες φωτογραφίες.",
+        "en": "He regularly posts new photos."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «αναρτώ». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “to post”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "posten"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "posten",
+    "prefixFamily": []
+  },
+  {
+    "word": "kommentieren",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σχολιάζω"
+      ],
+      "english": [
+        "to comment"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Leser kommentierten den Beitrag.",
+        "el": "Πολλοί αναγνώστες σχολίασαν την ανάρτηση.",
+        "en": "Many readers commented on the post."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «σχολιάζω». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “to comment”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "kommentieren"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "kommentieren",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Berufseinstieg",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Berufseinstiege",
+    "meaning": {
+      "greek": [
+        "είσοδος στην επαγγελματική ζωή"
+      ],
+      "english": [
+        "entry into working life"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Praktika können den Berufseinstieg erleichtern.",
+        "el": "Οι πρακτικές ασκήσεις μπορούν να διευκολύνουν την είσοδο στην επαγγελματική ζωή.",
+        "en": "Internships can make it easier to enter the workforce."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «είσοδος στην επαγγελματική ζωή». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “entry into working life”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Berufseinstieg"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Berufseinstieg",
+    "prefixFamily": []
+  },
+  {
+    "word": "empfehlenswert",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "που αξίζει να συστήσει κανείς"
+      ],
+      "english": [
+        "recommendable"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Kurs ist für Berufseinsteiger empfehlenswert.",
+        "el": "Το σεμινάριο αξίζει να συστηθεί σε όσους ξεκινούν την επαγγελματική τους πορεία.",
+        "en": "The course is worth recommending to people starting their careers."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «που αξίζει να συστήσει κανείς». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “recommendable”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "empfehlenswert"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "empfehlenswert",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Image",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Images",
+    "meaning": {
+      "greek": [
+        "εικόνα, προφίλ (δημόσια εντύπωση)"
+      ],
+      "english": [
+        "image, public profile"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Unternehmen möchte sein Image verbessern.",
+        "el": "Η εταιρεία θέλει να βελτιώσει την εικόνα της.",
+        "en": "The company wants to improve its image."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden καταγράφει τη διαδρομή αγγλικό image < γαλλικό image < λατινικό imago «εικόνα». Στα γερμανικά το Image δηλώνει τη δημόσια εικόνα ή εντύπωση για πρόσωπο/οργανισμό.",
+      "english": "Duden records the route English image < French image < Latin imago, “image.” In German, Image denotes the public image or impression of a person or organization."
+    },
+    "funFact": {
+      "greek": "Το Duden σημειώνει ότι το Image εμφανίστηκε για πρώτη φορά στο Rechtschreibduden το 1967.",
+      "english": "Duden notes that Image first appeared in its spelling dictionary in 1967."
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Image"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "das Image",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Gesicht",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Gesichter",
+    "meaning": {
+      "greek": [
+        "πρόσωπο"
+      ],
+      "english": [
+        "face"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ein freundliches Gesicht auf der Webseite wirkt einladend.",
+        "el": "Ένα φιλικό πρόσωπο στον ιστότοπο δημιουργεί φιλόξενη εντύπωση.",
+        "en": "A friendly face on the website makes it feel welcoming."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «πρόσωπο». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “face”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Gesicht"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "das Gesicht",
+    "prefixFamily": []
+  },
+  {
+    "word": "ausführlich",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "λεπτομερής, διεξοδικός"
+      ],
+      "english": [
+        "detailed, extensive"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie beschrieb ihre Aufgaben ausführlich.",
+        "el": "Περιέγραψε αναλυτικά τα καθήκοντά της.",
+        "en": "She described her responsibilities in detail."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη μορφολογική ανάλυση: το επίθημα „-lich“ σχηματίζει επίθετα που δηλώνουν σχέση με τη βάση ή χαρακτηριστικό που συνδέεται με αυτήν. Η σημερινή σημασία του συγκεκριμένου λήμματος είναι «λεπτομερής, διεξοδικός». Το ακριβές ιστορικό βάθος της βάσης δεν δηλώνεται χωρίς τεκμηριωμένη πηγή.",
+      "english": "Present-day morphological analysis: the suffix “-lich” forms adjectives expressing a relation to or quality associated with the base. The current meaning of this entry is “detailed, extensive”. The historical development of its base is not stated without a supporting source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "ausführlich"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "ausführlich",
+    "prefixFamily": []
+  },
+  {
+    "word": "gezielt",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "στοχευμένος, σκόπιμα"
+      ],
+      "english": [
+        "targeted, deliberately"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er sucht gezielt nach neuen Kontakten.",
+        "el": "Αναζητά στοχευμένα νέες επαφές.",
+        "en": "He is deliberately looking for new contacts."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «στοχευμένος, σκόπιμα». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “targeted, deliberately”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "gezielt"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "gezielt",
+    "prefixFamily": []
+  },
+  {
+    "word": "überraschend",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "απρόσμενος, εκπληκτικός"
+      ],
+      "english": [
+        "surprising"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Rückmeldungen waren überraschend positiv.",
+        "el": "Οι απαντήσεις ήταν απροσδόκητα θετικές.",
+        "en": "The feedback was surprisingly positive."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «απρόσμενος, εκπληκτικός». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “surprising”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "überraschend"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "überraschend",
+    "prefixFamily": []
+  },
+  {
+    "word": "abgeben",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "παραδίδω, δίνω"
+      ],
+      "english": [
+        "to hand in, give"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bitte geben Sie den Bericht bis Freitag ab.",
+        "el": "Παρακαλώ παραδώστε την αναφορά μέχρι την Παρασκευή.",
+        "en": "Please hand in the report by Friday."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „ab-“ + βάση „geben“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «παραδίδω, δίνω» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “ab-” + base “geben”. German prefixes have more than one function; here the prefixed verb means “to hand in, give” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "abgeben"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "geb",
+    "prefixFamily": [
+      {
+        "word": "aufgeben",
+        "meaning": {
+          "greek": [
+            "παραδίδω· εγκαταλείπω"
+          ],
+          "english": [
+            "to give up; hand in"
+          ]
+        }
+      },
+      {
+        "word": "ausgeben",
+        "meaning": {
+          "greek": [
+            "ξοδεύω· διανέμω"
+          ],
+          "english": [
+            "to spend; give out"
+          ]
+        }
+      },
+      {
+        "word": "zugeben",
+        "meaning": {
+          "greek": [
+            "παραδέχομαι"
+          ],
+          "english": [
+            "to admit"
+          ]
+        }
+      },
+      {
+        "word": "mitgeben",
+        "meaning": {
+          "greek": [
+            "δίνω μαζί"
+          ],
+          "english": [
+            "to give along"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "die Kompetenz",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Kompetenzen",
+    "meaning": {
+      "greek": [
+        "ικανότητα, αρμοδιότητα"
+      ],
+      "english": [
+        "competence, authority"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Für diese Aufgabe braucht man fachliche Kompetenz.",
+        "el": "Για αυτή την εργασία χρειάζεται κανείς επαγγελματική ικανότητα.",
+        "en": "This task requires professional competence."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden ανάγει την Kompetenz στο λατινικό competentia «συνάντηση, σύμπτωση». Η νεότερη σημασία «ικανότητα/αρμοδιότητα» εξελίχθηκε από αυτή τη λατινική βάση.",
+      "english": "Duden traces Kompetenz to Latin competentia, “meeting, coincidence.” The modern sense “ability/authority” developed from this Latin base."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Kompetenz"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "die Kompetenz",
+    "prefixFamily": []
+  },
+  {
+    "word": "einbringen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συνεισφέρω, εισφέρω"
+      ],
+      "english": [
+        "to contribute"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Jedes Teammitglied kann eigene Ideen einbringen.",
+        "el": "Κάθε μέλος της ομάδας μπορεί να συνεισφέρει τις δικές του ιδέες.",
+        "en": "Every team member can contribute their own ideas."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „ein-“ + βάση „bringen“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «συνεισφέρω, εισφέρω» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “ein-” + base “bringen”. German prefixes have more than one function; here the prefixed verb means “to contribute” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "einbringen"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "bring",
+    "prefixFamily": [
+      {
+        "word": "mitbringen",
+        "meaning": {
+          "greek": [
+            "φέρνω μαζί"
+          ],
+          "english": [
+            "to bring along"
+          ]
+        }
+      },
+      {
+        "word": "anbringen",
+        "meaning": {
+          "greek": [
+            "τοποθετώ· προσαρτώ"
+          ],
+          "english": [
+            "to attach"
+          ]
+        }
+      },
+      {
+        "word": "aufbringen",
+        "meaning": {
+          "greek": [
+            "συγκεντρώνω"
+          ],
+          "english": [
+            "to raise; muster"
+          ]
+        }
+      },
+      {
+        "word": "unterbringen",
+        "meaning": {
+          "greek": [
+            "στεγάζω· τακτοποιώ"
+          ],
+          "english": [
+            "to accommodate; place"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "die Wertschätzung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Wertschätzungen",
+    "meaning": {
+      "greek": [
+        "εκτίμηση, αναγνώριση"
+      ],
+      "english": [
+        "appreciation"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie zeigte ihrem Team große Wertschätzung.",
+        "el": "Έδειξε μεγάλη εκτίμηση στην ομάδα της.",
+        "en": "She showed her team great appreciation."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός από wert «άξιος/πολύτιμος» και schätzen «εκτιμώ», με το ουσιαστικό επίθημα -ung: η πράξη ή στάση αναγνώρισης της αξίας.",
+      "english": "A modern formation from wert, “valuable,” and schätzen, “to value,” with the noun suffix -ung: the act or attitude of recognizing worth."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Wertschätzung"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "schätz",
+    "prefixFamily": []
+  },
+  {
+    "word": "entgegenbringen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "δείχνω, επιδεικνύω (σε κάποιον)"
+      ],
+      "english": [
+        "to show, extend (to someone)"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Kolleginnen brachten ihm viel Vertrauen entgegen.",
+        "el": "Οι συνάδελφοι τού έδειξαν μεγάλη εμπιστοσύνη.",
+        "en": "His colleagues showed him a great deal of trust."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „entgegen-“ + βάση „bringen“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «δείχνω, επιδεικνύω (σε κάποιον)» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “entgegen-” + base “bringen”. German prefixes have more than one function; here the prefixed verb means “to show, extend (to someone)” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "entgegenbringen"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "bring",
+    "prefixFamily": [
+      {
+        "word": "entgegenkommen",
+        "meaning": {
+          "greek": [
+            "έρχομαι προς· δείχνω κατανόηση"
+          ],
+          "english": [
+            "to come toward; accommodate"
+          ]
+        }
+      },
+      {
+        "word": "entgegennehmen",
+        "meaning": {
+          "greek": [
+            "παραλαμβάνω"
+          ],
+          "english": [
+            "to receive"
+          ]
+        }
+      },
+      {
+        "word": "entgegenwirken",
+        "meaning": {
+          "greek": [
+            "αντισταθμίζω· αντιδρώ"
+          ],
+          "english": [
+            "to counteract"
+          ]
+        }
+      },
+      {
+        "word": "entgegenstellen",
+        "meaning": {
+          "greek": [
+            "αντιπαραθέτω"
+          ],
+          "english": [
+            "to oppose"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "word": "der Auftrag",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Aufträge",
+    "meaning": {
+      "greek": [
+        "ανάθεση, παραγγελία"
+      ],
+      "english": [
+        "assignment, order"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Auftrag muss bis Monatsende fertig sein.",
+        "el": "Η ανάθεση πρέπει να ολοκληρωθεί μέχρι το τέλος του μήνα.",
+        "en": "The assignment must be finished by the end of the month."
+      }
+    ],
+    "etymology": {
+      "greek": "Σχηματισμός από το ρήμα auftragen (auf- + tragen). Το Duden καταγράφει τόσο τη σημασία «ανάθεση/εντολή» όσο και την κυριολεκτική «επάλειψη/εφαρμογή υλικού πάνω σε επιφάνεια»· οι δύο χρήσεις παραμένουν διακριτές στη σύγχρονη γλώσσα.",
+      "english": "Formed from the verb auftragen (auf- + tragen). Duden records both “commission/instruction” and the literal “applying material onto a surface”; these remain distinct modern senses."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Aufgabe",
+      "die Anweisung",
+      "die Bestellung"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Auftrag"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "trag",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Verantwortung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ευθύνη"
+      ],
+      "english": [
+        "responsibility"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie trägt die Verantwortung für das ganze Projekt.",
+        "el": "Έχει την ευθύνη για ολόκληρο το έργο.",
+        "en": "She is responsible for the entire project."
+      }
+    ],
+    "etymology": {
+      "greek": "Παράγωγο από verantworten «αναλαμβάνω/λογοδοτώ για κάτι» με το επίθημα -ung. Αυτό εξηγεί τη σημερινή σύνθεση· η παλαιότερη ιστορία της λέξης δεν επαληθεύτηκε σε ξεχωριστή ετυμολογική πηγή.",
+      "english": "Derived from verantworten, “to answer for/be accountable for something,” with the suffix -ung. This explains the modern formation; the older history was not verified in a separate etymological source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Verantwortung"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "die Verantwortung",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Eigeninitiative",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Eigeninitiativen",
+    "meaning": {
+      "greek": [
+        "προσωπική πρωτοβουλία"
+      ],
+      "english": [
+        "personal initiative"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Für diese Stelle ist Eigeninitiative wichtig.",
+        "el": "Για αυτή τη θέση είναι σημαντική η προσωπική πρωτοβουλία.",
+        "en": "Personal initiative is important for this position."
+      }
+    ],
+    "etymology": {
+      "greek": "Διαφανές σύνθετο από eigen «δικός του/αυτόνομος» και Initiative «πρωτοβουλία». Το Duden ορίζει τη λέξη ως «δική του πρωτοβουλία»· η ιστορική διαδρομή του δανείου Initiative δεν προσδιορίζεται εδώ.",
+      "english": "A transparent compound of eigen, “one’s own,” and Initiative, “initiative.” Duden defines it as “one’s own initiative”; the historical route of the loanword Initiative is not specified here."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Selbstständigkeit",
+      "die Eigenverantwortlichkeit"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Eigeninitiative"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "initiativ",
+    "prefixFamily": []
+  },
+  {
+    "word": "bedeutsam",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σημαντικός, με σημασία"
+      ],
+      "english": [
+        "significant, meaningful"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Gespräch war für seine berufliche Entwicklung bedeutsam.",
+        "el": "Η συζήτηση ήταν σημαντική για την επαγγελματική του εξέλιξη.",
+        "en": "The conversation was significant for his career development."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη μορφολογική ανάλυση: το επίθημα „-sam“ σχηματίζει επίθετα που δηλώνουν τάση ή ιδιότητα σχετική με τη βάση. Η σημερινή σημασία του συγκεκριμένου λήμματος είναι «σημαντικός, με σημασία». Το ακριβές ιστορικό βάθος της βάσης δεν δηλώνεται χωρίς τεκμηριωμένη πηγή.",
+      "english": "Present-day morphological analysis: the suffix “-sam” forms adjectives expressing a tendency or quality associated with the base. The current meaning of this entry is “significant, meaningful”. The historical development of its base is not stated without a supporting source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "bedeutsam"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "bedeutsam",
+    "prefixFamily": []
+  },
+  {
+    "word": "wesentlich",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ουσιώδης, σημαντικός"
+      ],
+      "english": [
+        "essential, significant"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Vertrauen ist ein wesentlicher Teil guter Zusammenarbeit.",
+        "el": "Η εμπιστοσύνη είναι ουσιώδες μέρος της καλής συνεργασίας.",
+        "en": "Trust is an essential part of good collaboration."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη μορφολογική ανάλυση: το επίθημα „-lich“ σχηματίζει επίθετα που δηλώνουν σχέση με τη βάση ή χαρακτηριστικό που συνδέεται με αυτήν. Η σημερινή σημασία του συγκεκριμένου λήμματος είναι «ουσιώδης, σημαντικός». Το ακριβές ιστορικό βάθος της βάσης δεν δηλώνεται χωρίς τεκμηριωμένη πηγή.",
+      "english": "Present-day morphological analysis: the suffix “-lich” forms adjectives expressing a relation to or quality associated with the base. The current meaning of this entry is “essential, significant”. The historical development of its base is not stated without a supporting source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "wesentlich"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "wesentlich",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Aspekt",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Aspekte",
+    "meaning": {
+      "greek": [
+        "πλευρά, πτυχή"
+      ],
+      "english": [
+        "aspect"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ein wichtiger Aspekt der Arbeit ist die Kommunikation.",
+        "el": "Μια σημαντική πτυχή της εργασίας είναι η επικοινωνία.",
+        "en": "An important aspect of the work is communication."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «πλευρά, πτυχή». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “aspect”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Aspekt"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der Aspekt",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Einzelkämpfer / die Einzelkämpferin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Einzelkämpfer / Einzelkämpferinnen",
+    "meaning": {
+      "greek": [
+        "μοναχικός αγωνιστής, άνθρωπος που δρα μόνος"
+      ],
+      "english": [
+        "lone fighter, someone who works alone"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Als Einzelkämpferin wollte sie alle Aufgaben allein lösen.",
+        "el": "Ως άνθρωπος που λειτουργεί μόνος της, ήθελε να λύσει όλες τις εργασίες μόνη της.",
+        "en": "As a lone operator, she wanted to solve every task on her own."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: η θηλυκή ονομασία „Einzelkämpferin“ σχηματίζεται από την αντίστοιχη ονομασία προσώπου „Einzelkämpfer“ με το επίθημα „-in“. Το λήμμα σημαίνει «μοναχικός αγωνιστής, άνθρωπος που δρα μόνος». Το „-in“ σχηματίζει θηλυκούς τύπους ονομασιών προσώπων· η ιστορική προέλευση της βάσης δεν προστίθεται χωρίς ειδική πηγή.",
+      "english": "Present-day formation: the feminine designation “Einzelkämpferin” is formed from the corresponding person noun “Einzelkämpfer” with the suffix “-in”. The entry means “lone fighter, someone who works alone”. “-in” forms feminine person nouns; no historical origin for the base is asserted without a specific source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Einzelkämpfer/Einzelkämpferin"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der Einzelkämpfer / die Einzelkämpferin",
+    "prefixFamily": []
+  },
+  {
+    "word": "programmieren",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "προγραμματίζω"
+      ],
+      "english": [
+        "to program"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er programmiert eine neue Anwendung.",
+        "el": "Προγραμματίζει μια νέα εφαρμογή.",
+        "en": "He is programming a new application."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «προγραμματίζω». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “to program”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "programmieren"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "programmieren",
+    "prefixFamily": []
+  },
+  {
+    "word": "flach",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "επίπεδος, χαμηλός"
+      ],
+      "english": [
+        "flat, shallow"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Unternehmen hat eine flache Hierarchie.",
+        "el": "Η εταιρεία έχει επίπεδη ιεραρχία.",
+        "en": "The company has a flat hierarchy."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «επίπεδος, χαμηλός». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “flat, shallow”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "eben"
+    ],
+    "antonyms": [
+      "tief"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "flach"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "flach",
+    "prefixFamily": []
+  },
+  {
+    "word": "zwanglos",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ανεπιτήδευτος, χαλαρός"
+      ],
+      "english": [
+        "informal, relaxed"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Gespräch fand in einer zwanglosen Atmosphäre statt.",
+        "el": "Η συζήτηση έγινε σε χαλαρή ατμόσφαιρα.",
+        "en": "The conversation took place in a relaxed atmosphere."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη μορφολογική ανάλυση: το επίθημα „-los“ σχηματίζει επίθετα που δηλώνουν απουσία αυτού που εκφράζει η βάση. Η σημερινή σημασία του συγκεκριμένου λήμματος είναι «ανεπιτήδευτος, χαλαρός». Το ακριβές ιστορικό βάθος της βάσης δεν δηλώνεται χωρίς τεκμηριωμένη πηγή.",
+      "english": "Present-day morphological analysis: the suffix “-los” forms adjectives expressing absence of what the base denotes. The current meaning of this entry is “informal, relaxed”. The historical development of its base is not stated without a supporting source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "ungezwungen",
+      "locker"
+    ],
+    "antonyms": [
+      "gezwungen"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "zwanglos"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "zwanglos",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Arbeitnehmer / die Arbeitnehmerin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Arbeitnehmer / Arbeitnehmerinnen",
+    "meaning": {
+      "greek": [
+        "εργαζόμενος / εργαζόμενη"
+      ],
+      "english": [
+        "employee"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Arbeitnehmerinnen forderten bessere Arbeitsbedingungen.",
+        "el": "Οι εργαζόμενες ζήτησαν καλύτερες συνθήκες εργασίας.",
+        "en": "The employees demanded better working conditions."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύνθετο από Arbeit «εργασία» και Nehmer/Nehmerin, πρόσωπο που «λαμβάνει»· πρόκειται για σύγχρονο όρο της εργασιακής σχέσης, σε αντιδιαστολή προς τον Arbeitgeber.",
+      "english": "A compound of Arbeit, “work,” and Nehmer/Nehmerin, a person who “takes/receives”; a modern employment term contrasted with Arbeitgeber, “employer.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Arbeitnehmer/Arbeitnehmerin"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der Arbeitnehmer / die Arbeitnehmerin",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Stichwort",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Stichwörter",
+    "meaning": {
+      "greek": [
+        "λέξη-κλειδί, σύνθημα/υπόδειξη"
+      ],
+      "english": [
+        "keyword, cue"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Beim Stichwort „Teamarbeit“ meldeten sich alle.",
+        "el": "Στη λέξη-κλειδί «ομαδική εργασία» ανταποκρίθηκαν όλοι.",
+        "en": "When the keyword “teamwork” came up, everyone responded."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden αναφέρει ως αρχική σημασία του Stichwort το «προσβλητική λέξη». Αργότερα η λέξη χρησιμοποιήθηκε θεατρικά για το σύνθημα που δίνει σε ηθοποιό το έναυσμα να μιλήσει και έπειτα γενικεύτηκε ως λέξη-κλειδί ή ερέθισμα.",
+      "english": "Duden gives the original meaning of Stichwort as “insulting word.” It later became the theatre cue prompting an actor to speak, and then generalized to “keyword” or “trigger.”"
+    },
+    "funFact": {
+      "greek": "Πριν σημαίνει «λέξη-κλειδί», το Stichwort σήμαινε σύμφωνα με το Duden «προσβλητική λέξη»· η θεατρική χρήση ως σύνθημα εισόδου ή ομιλίας εμφανίστηκε αργότερα.",
+      "english": "Before it meant “keyword,” Stichwort meant “insulting word” according to Duden; its theatre use as a cue to enter or speak came later."
+    },
+    "synonyms": [
+      "das Schlagwort",
+      "das Leitwort",
+      "das Einsatzzeichen"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Stichwort"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "stich",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Selbstverwirklichung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Selbstverwirklichungen",
+    "meaning": {
+      "greek": [
+        "αυτοπραγμάτωση"
+      ],
+      "english": [
+        "self-fulfilment, self-realization"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Für sie bedeutet der Beruf auch Selbstverwirklichung.",
+        "el": "Για εκείνη, το επάγγελμα σημαίνει και αυτοπραγμάτωση.",
+        "en": "For her, her profession also means self-fulfilment."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: selbst «ο ίδιος» + Verwirklichung «πραγμάτωση», από verwirklichen «κάνω πραγματικότητα». Το Duden σημειώνει ότι η λέξη εμφανίστηκε για πρώτη φορά στο Rechtschreibduden το 1973.",
+      "english": "A modern formation: selbst, “self,” + Verwirklichung, “realization,” from verwirklichen, “to make real.” Duden notes that the word first appeared in its spelling dictionary in 1973."
+    },
+    "funFact": {
+      "greek": "Το Duden σημειώνει ότι η λέξη καταγράφηκε για πρώτη φορά στο Rechtschreibduden το 1973.",
+      "english": "Duden notes that the word first appeared in its spelling dictionary in 1973."
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Selbstverwirklichung"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "wirklich",
+    "prefixFamily": []
+  },
+  {
+    "word": "offen für",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ανοιχτός σε"
+      ],
+      "english": [
+        "open to"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Unser Team ist offen für neue Ideen.",
+        "el": "Η ομάδα μας είναι ανοιχτή σε νέες ιδέες.",
+        "en": "Our team is open to new ideas."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση: πρόκειται για την κατασκευή „offen für“, όπου το „für“ εισάγει συμπλήρωμα και η συνολική σημασία είναι «ανοιχτός σε». Η σημασία της φράσης δεν προκύπτει απαραίτητα από κυριολεκτική άθροιση των λέξεων· ιστορική προέλευση δεν προστίθεται χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day analysis: this is the construction “offen für”, in which “für” introduces a complement; the expression as a whole means “open to”. Its sense is not necessarily a literal sum of the words. No historical origin is asserted without specific evidence."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "offen für"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "offen für",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Teamarbeit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Teamarbeiten",
+    "meaning": {
+      "greek": [
+        "ομαδική εργασία"
+      ],
+      "english": [
+        "teamwork"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Gute Teamarbeit braucht klare Absprachen.",
+        "el": "Η καλή ομαδική εργασία χρειάζεται σαφείς συνεννοήσεις.",
+        "en": "Good teamwork requires clear agreements."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύνθετο από το αγγλικό δάνειο Team «ομάδα» και Arbeit «εργασία»: εργασία που γίνεται από ομάδα.",
+      "english": "A compound of the English loan Team, “group,” and Arbeit, “work”: work carried out by a team."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Teamarbeit"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "die Teamarbeit",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Stand",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κατάσταση, επίπεδο"
+      ],
+      "english": [
+        "state, status"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der aktuelle Stand des Projekts ist im Bericht beschrieben.",
+        "el": "Η τρέχουσα κατάσταση του έργου περιγράφεται στην αναφορά.",
+        "en": "The current status of the project is described in the report."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «κατάσταση, επίπεδο». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “state, status”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Stand"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der Stand",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Zufriedenheit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Zufriedenheiten",
+    "meaning": {
+      "greek": [
+        "ικανοποίηση"
+      ],
+      "english": [
+        "satisfaction"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Zufriedenheit der Mitarbeitenden ist gestiegen.",
+        "el": "Η ικανοποίηση των εργαζομένων έχει αυξηθεί.",
+        "en": "Employee satisfaction has increased."
+      }
+    ],
+    "etymology": {
+      "greek": "Παράγωγο από zufrieden «ικανοποιημένος» με το επίθημα -heit, που σχηματίζει ουσιαστικά κατάστασης ή ιδιότητας.",
+      "english": "Derived from zufrieden, “satisfied,” with -heit, a suffix forming nouns for states or qualities."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Zufriedenheit"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "zufrieden",
+    "prefixFamily": []
+  },
+  {
+    "word": "der/die Vorgesetzte",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Vorgesetzten",
+    "meaning": {
+      "greek": [
+        "προϊστάμενος / προϊσταμένη"
+      ],
+      "english": [
+        "supervisor"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Vorgesetzte bespricht die Ziele mit dem Team.",
+        "el": "Η προϊσταμένη συζητά τους στόχους με την ομάδα.",
+        "en": "The supervisor discusses the goals with the team."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση έκφρασης: τα στοιχεία „der/die + Vorgesetzte“ σχηματίζουν μαζί τη σημασία «προϊστάμενος / προϊσταμένη». Η καθιερωμένη σημασία της έκφρασης μπορεί να είναι ιδιωματική και δεν συνάγεται μόνο από τα μεμονωμένα μέρη· ιστορική προέλευση δεν προστίθεται χωρίς πηγή.",
+      "english": "Present-day expression analysis: the elements “der/die + Vorgesetzte” together mean “supervisor”. The established sense may be idiomatic and cannot be inferred from the individual parts alone; no historical origin is asserted without a source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Vorgesetzte"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der/die Vorgesetzte",
+    "prefixFamily": []
+  },
+  {
+    "word": "autoritär",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αυταρχικός"
+      ],
+      "english": [
+        "authoritarian"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ein autoritärer Führungsstil lässt wenig Raum für Diskussionen.",
+        "el": "Ένα αυταρχικό στυλ ηγεσίας αφήνει ελάχιστα περιθώρια για συζήτηση.",
+        "en": "An authoritarian leadership style leaves little room for discussion."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «αυταρχικός». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “authoritarian”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "autoritär"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "autoritär",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Führungsstil",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Führungsstile",
+    "meaning": {
+      "greek": [
+        "στυλ ηγεσίας"
+      ],
+      "english": [
+        "leadership style"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ein kooperativer Führungsstil stärkt das Team.",
+        "el": "Ένα συνεργατικό στυλ ηγεσίας ενισχύει την ομάδα.",
+        "en": "A collaborative leadership style strengthens the team."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύνθετο από Führung, ουσιαστικό από führen «καθοδηγώ/ηγούμαι», και Stil «τρόπος/ύφος»: ο τρόπος άσκησης ηγεσίας.",
+      "english": "A compound of Führung, a noun from führen, “to lead,” and Stil, “style”: the manner of exercising leadership."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Führungsstil"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der Führungsstil",
+    "prefixFamily": []
+  },
+  {
+    "word": "motivieren",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "παρακινώ"
+      ],
+      "english": [
+        "to motivate"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Anerkennung kann Mitarbeitende motivieren.",
+        "el": "Η αναγνώριση μπορεί να παρακινήσει τους εργαζομένους.",
+        "en": "Recognition can motivate employees."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «παρακινώ». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “to motivate”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "motivieren"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "motivieren",
+    "prefixFamily": []
+  },
+  {
+    "word": "verantwortungsvoll",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "υπεύθυνος"
+      ],
+      "english": [
+        "responsible"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie übernahm eine verantwortungsvolle Aufgabe.",
+        "el": "Ανέλαβε ένα υπεύθυνο καθήκον.",
+        "en": "She took on a responsible role."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη μορφολογική ανάλυση: το επίθημα „-voll“ σχηματίζει επίθετα που δηλώνουν πληρότητα ή έντονη παρουσία αυτού που εκφράζει η βάση. Η σημερινή σημασία του συγκεκριμένου λήμματος είναι «υπεύθυνος». Το ακριβές ιστορικό βάθος της βάσης δεν δηλώνεται χωρίς τεκμηριωμένη πηγή.",
+      "english": "Present-day morphological analysis: the suffix “-voll” forms adjectives expressing fullness or strong presence of what the base denotes. The current meaning of this entry is “responsible”. The historical development of its base is not stated without a supporting source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "verantwortungsvoll"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "verantwortungsvoll",
+    "prefixFamily": []
+  },
+  {
+    "word": "starr",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "άκαμπτος, άκαμπτα"
+      ],
+      "english": [
+        "rigid, inflexible"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Starre Regeln erschweren die Zusammenarbeit.",
+        "el": "Οι άκαμπτοι κανόνες δυσκολεύουν τη συνεργασία.",
+        "en": "Rigid rules make collaboration harder."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «άκαμπτος, άκαμπτα». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “rigid, inflexible”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "rigide",
+      "unbeweglich"
+    ],
+    "antonyms": [
+      "flexibel"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "starr"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "starr",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Hierarchie",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Hierarchien",
+    "meaning": {
+      "greek": [
+        "ιεραρχία"
+      ],
+      "english": [
+        "hierarchy"
+      ]
+    },
+    "examples": [
+      {
+        "de": "In dieser Firma gibt es nur wenige Hierarchiestufen.",
+        "el": "Σε αυτή την εταιρεία υπάρχουν λίγα επίπεδα ιεραρχίας.",
+        "en": "There are only a few levels in this company’s hierarchy."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden ανάγει το Hierarchie στο ελληνικό hierarchía «ιερατικό αξίωμα», από hierós «ιερός» και árchein «είμαι πρώτος/ηγούμαι». Η σύγχρονη έννοια της βαθμίδωσης είναι μεταγενέστερη επέκταση.",
+      "english": "Duden traces Hierarchie to Greek hierarchía, “priestly office,” from hierós, “sacred,” and árchein, “to be first/to lead.” The modern sense of ranked organization is a later extension."
+    },
+    "funFact": {
+      "greek": "Η αρχική ελληνική σημασία συνδεόταν με ιερατική τάξη/αξίωμα· η σημερινή χρήση γενικεύτηκε σε κάθε οργανωμένη κλίμακα βαθμίδων.",
+      "english": "The original Greek sense concerned a sacred office/order; modern usage generalized to any organized ranking."
+    },
+    "synonyms": [
+      "die Rangordnung",
+      "die Rangfolge"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Hierarchie"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "die Hierarchie",
+    "prefixFamily": []
+  },
+  {
+    "word": "agil",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ευέλικτος και ευκίνητος, ευέλικτα"
+      ],
+      "english": [
+        "agile, nimbly"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das agile Team reagiert schnell auf Veränderungen.",
+        "el": "Η ευέλικτη ομάδα αντιδρά γρήγορα στις αλλαγές.",
+        "en": "The agile team responds quickly to changes."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο μέσω γαλλικού agile από το λατινικό agilis «ευκίνητος, δραστήριος».",
+      "english": "Borrowed through French agile from Latin agilis, “nimble, active.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "beweglich",
+      "wendig",
+      "regsam"
+    ],
+    "antonyms": [
+      "träge",
+      "statisch"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "agil"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "agil",
+    "prefixFamily": []
+  },
+  {
+    "word": "anpassen an",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "προσαρμόζω σε, προσαρμόζομαι σε"
+      ],
+      "english": [
+        "to adapt to"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Wir müssen den Plan an die neuen Anforderungen anpassen.",
+        "el": "Πρέπει να προσαρμόσουμε το σχέδιο στις νέες απαιτήσεις.",
+        "en": "We need to adapt the plan to the new requirements."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση: πρόκειται για την κατασκευή „anpassen an“, όπου το „an“ εισάγει συμπλήρωμα και η συνολική σημασία είναι «προσαρμόζω σε, προσαρμόζομαι σε». Η σημασία της φράσης δεν προκύπτει απαραίτητα από κυριολεκτική άθροιση των λέξεων· ιστορική προέλευση δεν προστίθεται χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day analysis: this is the construction “anpassen an”, in which “an” introduces a complement; the expression as a whole means “to adapt to”. Its sense is not necessarily a literal sum of the words. No historical origin is asserted without specific evidence."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "anpassen an"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "pass",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Anforderung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Anforderungen",
+    "meaning": {
+      "greek": [
+        "απαίτηση, προϋπόθεση"
+      ],
+      "english": [
+        "requirement"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Stelle stellt hohe Anforderungen an die Bewerber.",
+        "el": "Η θέση έχει υψηλές απαιτήσεις από τους υποψηφίους.",
+        "en": "The position places high demands on applicants."
+      }
+    ],
+    "etymology": {
+      "greek": "Ουσιαστικό σε -ung από anfordern «ζητώ/απαιτώ». Η σύγχρονη σύνθεση αποδίδει αυτό που ζητείται από κάποιον· η ειδικότερη ιστορική διαδρομή δεν επαληθεύτηκε εδώ.",
+      "english": "A noun in -ung from anfordern, “to request/demand.” The modern formation denotes what is demanded of someone; the more specific historical pathway was not verified here."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Anforderung"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "die Anforderung",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Psychologe / die Psychologin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Psychologen / Psychologinnen",
+    "meaning": {
+      "greek": [
+        "ψυχολόγος"
+      ],
+      "english": [
+        "psychologist"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Psychologin untersuchte die Zusammenarbeit im Team.",
+        "el": "Η ψυχολόγος μελέτησε τη συνεργασία στην ομάδα.",
+        "en": "The psychologist studied teamwork."
+      }
+    ],
+    "etymology": {
+      "greek": "Σχηματίζεται από το Psychologie «ψυχολογία» και τα επιθήματα προσώπου -e/-in. Το Psychologie ανάγεται στα ελληνικά ψυχή «νους/ψυχή» και λόγος «μελέτη/διδασκαλία».",
+      "english": "Formed from Psychologie, “psychology,” with the personal suffixes -e/-in. Psychologie goes back to Greek psychḗ, “mind/soul,” and lógos, “study/discourse.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Psychologe/Psychologin"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der Psychologe / die Psychologin",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Flexibilität",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ευελιξία"
+      ],
+      "english": [
+        "flexibility"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Flexibilität hilft, auf Veränderungen zu reagieren.",
+        "el": "Η ευελιξία βοηθά να ανταποκρίνεται κανείς στις αλλαγές.",
+        "en": "Flexibility helps people respond to change."
+      }
+    ],
+    "etymology": {
+      "greek": "Παράγωγο του flexibel με το επίθημα ουσιαστικών -ität, που δηλώνει ιδιότητα ή κατάσταση. Το Duden ανάγει το flexibel στο λατινικό flexibilis «εύκαμπτος», από flectere «λυγίζω».",
+      "english": "Derived from flexibel with the noun-forming suffix -ität, denoting a quality or state. Duden traces flexibel to Latin flexibilis, “bendable,” from flectere, “to bend.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Wendigkeit",
+      "die Anpassungsfähigkeit"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Flexibilität"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "die Flexibilität",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Argument",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Argumente",
+    "meaning": {
+      "greek": [
+        "επιχείρημα"
+      ],
+      "english": [
+        "argument"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sein stärkstes Argument war die fehlende Zeit.",
+        "el": "Το ισχυρότερο επιχείρημά του ήταν η έλλειψη χρόνου.",
+        "en": "His strongest argument was the lack of time."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το λατινικό argumentum «επιχείρημα, απόδειξη», από arguere «κάνω σαφές, αποδεικνύω»· αρχικά κάτι που φωτίζει ή τεκμηριώνει μια θέση.",
+      "english": "Borrowed from Latin argumentum, “argument, proof,” from arguere, “to make clear, prove”; originally, something that clarifies or substantiates a position."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Argument"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "das Argument",
+    "prefixFamily": []
+  },
+  {
+    "word": "ausreden",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "μιλώ μέχρι τέλους, αποτρέπω κάποιον από κάτι"
+      ],
+      "english": [
+        "to finish speaking, talk someone out of"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Lass mich bitte ausreden, bevor du antwortest.",
+        "el": "Άφησέ με σε παρακαλώ να ολοκληρώσω πριν απαντήσεις.",
+        "en": "Please let me finish speaking before you answer."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „aus-“ + βάση „reden“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «μιλώ μέχρι τέλους, αποτρέπω κάποιον από κάτι» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “aus-” + base “reden”. German prefixes have more than one function; here the prefixed verb means “to finish speaking, talk someone out of” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "ausreden"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "ausreden",
+    "prefixFamily": []
+  },
+  {
+    "word": "hinzufügen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "προσθέτω"
+      ],
+      "english": [
+        "to add"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie fügte dem Bericht noch zwei Beispiele hinzu.",
+        "el": "Πρόσθεσε ακόμη δύο παραδείγματα στην αναφορά.",
+        "en": "She added two more examples to the report."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονος σχηματισμός: πρόθημα „hin-“ + βάση „zufügen“. Τα γερμανικά προθήματα έχουν περισσότερες από μία λειτουργίες· εδώ η σημασία του σύνθετου ρήματος είναι «προσθέτω» και δεν αναλύεται ως μηχανικό άθροισμα των μερών. Η ιστορική προέλευση δεν προστίθεται χωρίς ειδική λεξικογραφική πηγή.",
+      "english": "Present-day formation: prefix “hin-” + base “zufügen”. German prefixes have more than one function; here the prefixed verb means “to add” and is not treated as a mechanical sum of its parts. No historical origin is asserted without a specific lexicographic source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "hinzufügen"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "füg",
+    "prefixFamily": []
+  },
+  {
+    "word": "plädieren für",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "τάσσομαι υπέρ, συνηγορώ υπέρ"
+      ],
+      "english": [
+        "to argue for, advocate"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Beschäftigte plädieren für flexible Arbeitszeiten.",
+        "el": "Πολλοί εργαζόμενοι τάσσονται υπέρ του ευέλικτου ωραρίου.",
+        "en": "Many employees argue for flexible working hours."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση: πρόκειται για την κατασκευή „plädieren für“, όπου το „für“ εισάγει συμπλήρωμα και η συνολική σημασία είναι «τάσσομαι υπέρ, συνηγορώ υπέρ». Η σημασία της φράσης δεν προκύπτει απαραίτητα από κυριολεκτική άθροιση των λέξεων· ιστορική προέλευση δεν προστίθεται χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day analysis: this is the construction “plädieren für”, in which “für” introduces a complement; the expression as a whole means “to argue for, advocate”. Its sense is not necessarily a literal sum of the words. No historical origin is asserted without specific evidence."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "plädieren für"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "plädieren für",
+    "prefixFamily": []
+  },
+  {
+    "word": "bestehen in",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συνίσταμαι σε"
+      ],
+      "english": [
+        "to consist in"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Schwierigkeit besteht in der Abstimmung der Termine.",
+        "el": "Η δυσκολία έγκειται στον συντονισμό των ραντεβού.",
+        "en": "The difficulty lies in coordinating the appointments."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύγχρονη ανάλυση: πρόκειται για την κατασκευή „bestehen in“, όπου το „in“ εισάγει συμπλήρωμα και η συνολική σημασία είναι «συνίσταμαι σε». Η σημασία της φράσης δεν προκύπτει απαραίτητα από κυριολεκτική άθροιση των λέξεων· ιστορική προέλευση δεν προστίθεται χωρίς ειδική τεκμηρίωση.",
+      "english": "Present-day analysis: this is the construction “bestehen in”, in which “in” introduces a complement; the expression as a whole means “to consist in”. Its sense is not necessarily a literal sum of the words. No historical origin is asserted without specific evidence."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "bestehen in"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "bestehen in",
+    "prefixFamily": []
+  },
+  {
+    "word": "durchaus",
+    "type": "Adverb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "οπωσδήποτε, πράγματι"
+      ],
+      "english": [
+        "definitely, indeed"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das ist durchaus eine sinnvolle Lösung.",
+        "el": "Αυτή είναι πράγματι μια λογική λύση.",
+        "en": "That is indeed a sensible solution."
+      }
+    ],
+    "etymology": {
+      "greek": "Διαφανής σύνθεση από durch «μέσα/διαμέσου» και aus «έξω/πλήρως», με τη σημερινή επιρρηματική σημασία «εντελώς, πράγματι». Η σημασιολογική εξέλιξη δεν αναλύεται περαιτέρω χωρίς ειδική ιστορική πηγή.",
+      "english": "A transparent compound of durch, “through,” and aus, “out/fully,” with the modern adverbial sense “quite, indeed.” The semantic development is not further specified without a dedicated historical source."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "durchaus"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "durchaus",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Erachten",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κρίση, άποψη (κατά την κρίση κάποιου)"
+      ],
+      "english": [
+        "opinion, judgment"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Meines Erachtens sollte das Team früher informiert werden.",
+        "el": "Κατά τη γνώμη μου, η ομάδα πρέπει να ενημερωθεί νωρίτερα.",
+        "en": "In my opinion, the team should be informed earlier."
+      }
+    ],
+    "etymology": {
+      "greek": "Ουσιαστικοποιημένο απαρέμφατο του erachten «θεωρώ, κρίνω». Στη φράση meines Erachtens έχει την παγιωμένη σημασία «κατά τη γνώμη μου».",
+      "english": "A nominalized infinitive of erachten, “to consider, judge.” In the fixed phrase meines Erachtens it means “in my opinion.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Erachten"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "das Erachten",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Fazit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Fazite / die Fazits",
+    "meaning": {
+      "greek": [
+        "συμπέρασμα"
+      ],
+      "english": [
+        "conclusion"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Fazit des Berichts ist klar.",
+        "el": "Το συμπέρασμα της αναφοράς είναι σαφές.",
+        "en": "The report’s conclusion is clear."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Duden εξηγεί το Fazit ως ουσιαστικοποιημένο λατινικό facit «(αυτό) κάνει», γ΄ ενικό του facere «κάνω». Από την καταληκτική διατύπωση σε λογιστικούς/συλλογιστικούς υπολογισμούς προέκυψε η σημασία «συμπέρασμα».",
+      "english": "Duden explains Fazit as substantivized Latin facit, “(it) makes,” the third-person singular of facere, “to do/make.” Its sense “conclusion” developed from a concluding formula in reckoning or reasoning."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "das Ergebnis",
+      "das Resümee",
+      "die Schlussfolgerung"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Fazit"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "das Fazit",
+    "prefixFamily": []
+  },
+  {
+    "word": "lauten",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "διατυπώνομαι, έχω ως εξής"
+      ],
+      "english": [
+        "to read, state"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Frage lautet: Wie können wir besser zusammenarbeiten?",
+        "el": "Το ερώτημα είναι: Πώς μπορούμε να συνεργαστούμε καλύτερα;",
+        "en": "The question is: How can we work together better?"
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «διατυπώνομαι, έχω ως εξής». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “to read, state”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "lauten"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "lauten",
+    "prefixFamily": []
+  },
+  {
+    "word": "zusammenfassend",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συνοπτικά, συνοψίζοντας"
+      ],
+      "english": [
+        "in summary, summarizing"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Zusammenfassend lässt sich sagen, dass die Zusammenarbeit gut war.",
+        "el": "Συνοψίζοντας, μπορούμε να πούμε ότι η συνεργασία ήταν καλή.",
+        "en": "In summary, we can say that the collaboration went well."
+      }
+    ],
+    "etymology": {
+      "greek": "Σημασία της λέξης στη συγκεκριμένη χρήση: «συνοπτικά, συνοψίζοντας». Δεν διακρίνεται εδώ ασφαλής, παραγωγική διάσπαση σε σημερινά μορφήματα· η ιστορική προέλευση αφήνεται αδιευκρίνιστη αντί να εικαστεί.",
+      "english": "Meaning in this use: “in summary, summarizing”. No reliable productive split into present-day morphemes is established here; the historical origin is left unspecified rather than guessed."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "zusammenfassend"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "zusammenfassend",
+    "prefixFamily": []
+  }
+]

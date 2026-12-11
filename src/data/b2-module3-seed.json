@@ -1,0 +1,584 @@
+{
+  "id": "b2cat-module-3",
+  "name": "Modul 1 · Alltag & Migration",
+  "description": "B2 Modul 1 — Alltag, Migration, Stadt & Wandel",
+  "createdAt": 1796934300762,
+  "words": [
+    {
+      "word": "das Unternehmen",
+      "type": "Nomen"
+    },
+    {
+      "word": "großartig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "hervorragend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "bedenklich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "halten für",
+      "type": "Verb"
+    },
+    {
+      "word": "die Veränderung",
+      "type": "Nomen"
+    },
+    {
+      "word": "wagen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Weg",
+      "type": "Nomen"
+    },
+    {
+      "word": "gestalten",
+      "type": "Verb"
+    },
+    {
+      "word": "schwerfallen",
+      "type": "Verb"
+    },
+    {
+      "word": "vertraut",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "einschlagen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Grund",
+      "type": "Nomen"
+    },
+    {
+      "word": "vielfältig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Angst",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Misserfolg",
+      "type": "Nomen"
+    },
+    {
+      "word": "hinterfragen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Pädagoge / die Pädagogin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Großstadt",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich sehnen nach",
+      "type": "Verb"
+    },
+    {
+      "word": "verwirklichen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Begeisterung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Anregung",
+      "type": "Nomen"
+    },
+    {
+      "word": "verbunden mit",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Welle",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Ausbildung",
+      "type": "Nomen"
+    },
+    {
+      "word": "eingesperrt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Mut",
+      "type": "Nomen"
+    },
+    {
+      "word": "zusammennehmen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Lebensunterhalt",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Nähe",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Unternehmensberater / die Unternehmensberaterin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Führungsposition",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Druck",
+      "type": "Nomen"
+    },
+    {
+      "word": "überleben",
+      "type": "Verb"
+    },
+    {
+      "word": "der Schock",
+      "type": "Nomen"
+    },
+    {
+      "word": "entscheidend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Wendepunkt",
+      "type": "Nomen"
+    },
+    {
+      "word": "meditieren",
+      "type": "Verb"
+    },
+    {
+      "word": "die Einstellung",
+      "type": "Nomen"
+    },
+    {
+      "word": "bewusst",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "umstellen",
+      "type": "Verb"
+    },
+    {
+      "word": "ankommen",
+      "type": "Verb"
+    },
+    {
+      "word": "auswandern",
+      "type": "Verb"
+    },
+    {
+      "word": "sich anlügen",
+      "type": "Verb"
+    },
+    {
+      "word": "zugeben",
+      "type": "Verb"
+    },
+    {
+      "word": "zusammenhängen mit",
+      "type": "Verb"
+    },
+    {
+      "word": "der Beitrag",
+      "type": "Nomen"
+    },
+    {
+      "word": "erforschen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Urgroßvater",
+      "type": "Nomen"
+    },
+    {
+      "word": "wirtschaftlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "emigrieren",
+      "type": "Verb"
+    },
+    {
+      "word": "der Migrationshintergrund",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Gastarbeiter / die Gastarbeiterin",
+      "type": "Nomen"
+    },
+    {
+      "word": "einwandern",
+      "type": "Verb"
+    },
+    {
+      "word": "ehemalig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "fliehen",
+      "type": "Verb"
+    },
+    {
+      "word": "das Asyl",
+      "type": "Nomen"
+    },
+    {
+      "word": "zurückkehren",
+      "type": "Verb"
+    },
+    {
+      "word": "die Heimat",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Staatsbürgerschaft",
+      "type": "Nomen"
+    },
+    {
+      "word": "nachweisen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Vorfahr / die Vorfahrin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Spätaussiedler / die Spätaussiedlerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Lebensbedingung",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Fernweh",
+      "type": "Nomen"
+    },
+    {
+      "word": "aufbrechen",
+      "type": "Verb"
+    },
+    {
+      "word": "sich niederlassen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Flüchtling",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich zu Hause fühlen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Kontakt",
+      "type": "Nomen"
+    },
+    {
+      "word": "überwinden",
+      "type": "Verb"
+    },
+    {
+      "word": "die Tradition",
+      "type": "Nomen"
+    },
+    {
+      "word": "pflegen",
+      "type": "Verb"
+    },
+    {
+      "word": "hin- und hergerissen sein",
+      "type": "Redewendung"
+    },
+    {
+      "word": "die Erfahrung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Nachfahre / die Nachfahrin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Schutz",
+      "type": "Nomen"
+    },
+    {
+      "word": "beherrschen",
+      "type": "Verb"
+    },
+    {
+      "word": "sich heimisch fühlen",
+      "type": "Verb"
+    },
+    {
+      "word": "der/die Einheimische",
+      "type": "Nomen"
+    },
+    {
+      "word": "knüpfen",
+      "type": "Verb"
+    },
+    {
+      "word": "beibringen",
+      "type": "Verb"
+    },
+    {
+      "word": "zurücklassen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Lage",
+      "type": "Nomen"
+    },
+    {
+      "word": "heutzutage",
+      "type": "Adverb"
+    },
+    {
+      "word": "beitragen zu",
+      "type": "Verb"
+    },
+    {
+      "word": "der Staatsbürger / die Staatsbürgerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "liegen in",
+      "type": "Verb"
+    },
+    {
+      "word": "die Perspektive",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Stadtführer / die Stadtführerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Stadtführung",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Stammlokal",
+      "type": "Nomen"
+    },
+    {
+      "word": "fein",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "kombinieren",
+      "type": "Verb"
+    },
+    {
+      "word": "stundenlang",
+      "type": "Adverb"
+    },
+    {
+      "word": "der Instrumentenbauer / die Instrumentenbauerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Nationalpark",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Geräusch",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Dom",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Heiratsantrag",
+      "type": "Nomen"
+    },
+    {
+      "word": "abbrechen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Studienabschluss",
+      "type": "Nomen"
+    },
+    {
+      "word": "Fernost",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Blick",
+      "type": "Nomen"
+    },
+    {
+      "word": "bummeln",
+      "type": "Verb"
+    },
+    {
+      "word": "die Gasse",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Altstadt",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Einkaufsviertel",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Pulsieren",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Melange",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Akzent",
+      "type": "Nomen"
+    },
+    {
+      "word": "fehlerfrei",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Pianist / die Pianistin",
+      "type": "Nomen"
+    },
+    {
+      "word": "begeistert von",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Denkpause",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich orientieren",
+      "type": "Verb"
+    },
+    {
+      "word": "aus",
+      "type": "Präposition"
+    },
+    {
+      "word": "das Interesse an",
+      "type": "Nomen"
+    },
+    {
+      "word": "ablegen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Studiengang",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Management",
+      "type": "Nomen"
+    },
+    {
+      "word": "dank",
+      "type": "Präposition"
+    },
+    {
+      "word": "vertraut mit",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "hetzen",
+      "type": "Verb"
+    },
+    {
+      "word": "einschlafen",
+      "type": "Verb"
+    },
+    {
+      "word": "vor",
+      "type": "Präposition"
+    },
+    {
+      "word": "die Müdigkeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "deutschsprachig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "aufgrund",
+      "type": "Präposition"
+    },
+    {
+      "word": "der Hintergrund",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Sicht auf",
+      "type": "Nomen"
+    },
+    {
+      "word": "abschließen",
+      "type": "Verb"
+    },
+    {
+      "word": "das Studienfach",
+      "type": "Nomen"
+    },
+    {
+      "word": "absolvieren",
+      "type": "Verb"
+    },
+    {
+      "word": "der Auslandsaufenthalt",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Geldnot",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Zeitmangel",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Aufregung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Architektur",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Säule",
+      "type": "Nomen"
+    },
+    {
+      "word": "flanieren",
+      "type": "Verb"
+    },
+    {
+      "word": "schlendern",
+      "type": "Verb"
+    },
+    {
+      "word": "trödeln",
+      "type": "Verb"
+    }
+  ]
+}

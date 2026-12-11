@@ -1,0 +1,620 @@
+{
+  "id": "b2cat-module-9",
+  "name": "Modul 7 · Geschichte & Politik",
+  "description": "B2 Modul 7 — Geschichte, Politik, Emotionen & Kommunikation",
+  "createdAt": 1796934308960,
+  "words": [
+    {
+      "word": "beschreiten",
+      "type": "Verb"
+    },
+    {
+      "word": "meiden",
+      "type": "Verb"
+    },
+    {
+      "word": "aufpoppen",
+      "type": "Verb (ugs.)"
+    },
+    {
+      "word": "das Highlight",
+      "type": "Nomen"
+    },
+    {
+      "word": "bergauf gehen",
+      "type": "Redewendung"
+    },
+    {
+      "word": "geil (ugs.)",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "bahnbrechend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "danebengehen",
+      "type": "Verb"
+    },
+    {
+      "word": "farblos",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "verunsichern",
+      "type": "Verb"
+    },
+    {
+      "word": "irritieren",
+      "type": "Verb"
+    },
+    {
+      "word": "verwirrend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "irritierend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "vergleichen mit",
+      "type": "Verb"
+    },
+    {
+      "word": "die Weile",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Begabung für",
+      "type": "Nomen"
+    },
+    {
+      "word": "irgendwas",
+      "type": "Pronomen (ugs.)"
+    },
+    {
+      "word": "sich anfühlen wie",
+      "type": "Verb"
+    },
+    {
+      "word": "dazugehören",
+      "type": "Verb"
+    },
+    {
+      "word": "der Vergleich mit",
+      "type": "Nomen"
+    },
+    {
+      "word": "attraktiv",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "sich vorkommen",
+      "type": "Verb"
+    },
+    {
+      "word": "irgendwie",
+      "type": "Adverb"
+    },
+    {
+      "word": "benachteiligt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Backpacker / die Backpackerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Felsenwand",
+      "type": "Nomen"
+    },
+    {
+      "word": "neidisch sein auf",
+      "type": "Verbgruppe"
+    },
+    {
+      "word": "beneiden",
+      "type": "Verb"
+    },
+    {
+      "word": "der Post",
+      "type": "Nomen"
+    },
+    {
+      "word": "bügeln",
+      "type": "Verb"
+    },
+    {
+      "word": "das Klopapier (ugs.)",
+      "type": "Nomen"
+    },
+    {
+      "word": "nicht aus dem Kopf gehen",
+      "type": "Redewendung"
+    },
+    {
+      "word": "bis dahin",
+      "type": "Adverb"
+    },
+    {
+      "word": "von etw. / jdn. die Nase voll haben",
+      "type": "Redewendung"
+    },
+    {
+      "word": "scheinbar",
+      "type": "Adverb"
+    },
+    {
+      "word": "sich etw. eingestehen",
+      "type": "Verb"
+    },
+    {
+      "word": "stehen zu",
+      "type": "Verb"
+    },
+    {
+      "word": "entspannt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "genervt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "lustlos",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "zuversichtlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "skeptisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "am Herzen liegen",
+      "type": "Redewendung"
+    },
+    {
+      "word": "sich hineinversetzen",
+      "type": "Verb"
+    },
+    {
+      "word": "von etw. genug haben",
+      "type": "Redewendung"
+    },
+    {
+      "word": "die Verhandlung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Sessellift",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Date",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Neid auf",
+      "type": "Nomen"
+    },
+    {
+      "word": "nachempfinden",
+      "type": "Verb"
+    },
+    {
+      "word": "definitiv",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "selbstbewusst",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Account",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Album",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Melodie",
+      "type": "Nomen"
+    },
+    {
+      "word": "wecken",
+      "type": "Verb"
+    },
+    {
+      "word": "der Notarzt / die Notärztin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Einsatz",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Schiedsrichter / die Schiedsrichterin",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Spielfeld",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Pilot / die Pilotin",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Cockpit",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Prozess",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Wahlkampf",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Makler / die Maklerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Börse",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Ansehen",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Einschätzung",
+      "type": "Nomen"
+    },
+    {
+      "word": "einschätzen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Zeitdruck",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Gesprächsrunde",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Emotion",
+      "type": "Nomen"
+    },
+    {
+      "word": "je nachdem",
+      "type": "Adverbialkonnektor"
+    },
+    {
+      "word": "der Retter / die Retterin",
+      "type": "Nomen"
+    },
+    {
+      "word": "bedrohen",
+      "type": "Verb"
+    },
+    {
+      "word": "zu Gast sein bei",
+      "type": "Verbgruppe"
+    },
+    {
+      "word": "die Bundesliga",
+      "type": "Nomen"
+    },
+    {
+      "word": "tätig sein",
+      "type": "Verbgruppe"
+    },
+    {
+      "word": "weiterempfehlen",
+      "type": "Verb"
+    },
+    {
+      "word": "erhalten",
+      "type": "Verb"
+    },
+    {
+      "word": "komplex",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Kriterium / die Kriterien",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Handlungsempfehlung",
+      "type": "Nomen"
+    },
+    {
+      "word": "ausblenden",
+      "type": "Verb"
+    },
+    {
+      "word": "der Begriff",
+      "type": "Nomen"
+    },
+    {
+      "word": "mit jdm. / etw. nicht viel / nichts anfangen können",
+      "type": "Redewendung"
+    },
+    {
+      "word": "die Dankbarkeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "mental",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "die Strategie",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Assistent / die Assistentin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Schlagzeile",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Beleidigung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Drohung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Fokus",
+      "type": "Nomen"
+    },
+    {
+      "word": "betonen",
+      "type": "Verb"
+    },
+    {
+      "word": "unterstreichen",
+      "type": "Verb"
+    },
+    {
+      "word": "zusammenhalten",
+      "type": "Verb"
+    },
+    {
+      "word": "anhalten",
+      "type": "Verb"
+    },
+    {
+      "word": "bewahren",
+      "type": "Verb"
+    },
+    {
+      "word": "sich zurückhalten",
+      "type": "Verb"
+    },
+    {
+      "word": "auseinanderhalten",
+      "type": "Verb"
+    },
+    {
+      "word": "der Hass",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Intelligenz",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Diagnose",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Urteilsfindung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der / die Befragte",
+      "type": "Nomen"
+    },
+    {
+      "word": "befürworten",
+      "type": "Verb"
+    },
+    {
+      "word": "auffällig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "bemerkenswert",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "vielmehr",
+      "type": "Adverb"
+    },
+    {
+      "word": "der Mitbegründer / die Mitbegründerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Widerstand gegen",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Diktatur",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Nationalsozialismus",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Flugblatt",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Biografie",
+      "type": "Nomen"
+    },
+    {
+      "word": "mithilfe von",
+      "type": "Präposition"
+    },
+    {
+      "word": "das Tagebuch",
+      "type": "Nomen"
+    },
+    {
+      "word": "christlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Elternhaus",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Nationalsozialist / die Nationalistin",
+      "type": "Nomen"
+    },
+    {
+      "word": "einschränken",
+      "type": "Verb"
+    },
+    {
+      "word": "schockieren",
+      "type": "Verb"
+    },
+    {
+      "word": "die Brutalität",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Unmenschlichkeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "nationalsozialistisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Kommilitone / die Kommilitonin",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Verbrechen",
+      "type": "Nomen"
+    },
+    {
+      "word": "scharf",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "aufrufen zu",
+      "type": "Verb"
+    },
+    {
+      "word": "hinrichten",
+      "type": "Verb"
+    },
+    {
+      "word": "sich auseinandersetzen mit",
+      "type": "Verb"
+    },
+    {
+      "word": "soweit",
+      "type": "Adverb/Konjunktion"
+    },
+    {
+      "word": "umfassen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Nazi",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Theaterstück",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Soldat / die Soldatin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Offizier / die Offizierin",
+      "type": "Nomen"
+    },
+    {
+      "word": "umsetzen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Zwang",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Schlüsselerlebnis",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich äußern",
+      "type": "Verb"
+    },
+    {
+      "word": "etw. in Kauf nehmen",
+      "type": "Redewendung"
+    },
+    {
+      "word": "Kritik üben an",
+      "type": "Verbgruppe"
+    },
+    {
+      "word": "etw. in Frage stellen",
+      "type": "Redewendung"
+    },
+    {
+      "word": "Widerstand leisten",
+      "type": "Verbgruppe"
+    },
+    {
+      "word": "brutal",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "Stellung nehmen zu",
+      "type": "Verbgruppe"
+    },
+    {
+      "word": "sich inspirieren lassen",
+      "type": "Verbgruppe"
+    },
+    {
+      "word": "die Flut",
+      "type": "Nomen"
+    },
+    {
+      "word": "ehrenamtlich",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "inwiefern",
+      "type": "Adverb/Konnektor"
+    },
+    {
+      "word": "klar werden",
+      "type": "Verbgruppe"
+    }
+  ]
+}

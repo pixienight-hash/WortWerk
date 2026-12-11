@@ -219,4 +219,81 @@ describe("Storage Isolation — Sentences vs Expressions (shared localStorage ke
     expect(rehydrated.some((x) => x.id === "S9201")).toBe(true);
     expect(rehydrated.some((x) => x.id === "S9202")).toBe(false);
   });
+
+  it("preserves all 7 protected storage keys and restores morphologyColors, 6-stage evidence, and 4-rating flashcards losslessly", async () => {
+    const {
+      applyAnswer,
+      fullBackup,
+      getWordMasteryStage,
+      normalizeEntry,
+      parseImport,
+      restoreState,
+    } = await import("@/lib/wortwerk-data");
+
+    expect(STORAGE_KEYS.VOCAB_LIST).toBe("vocab-list");
+    expect(STORAGE_KEYS.PROGRESS_META).toBe("progress-meta");
+    expect(STORAGE_KEYS.BACKUP_EXTRAS).toBe("backup-extras");
+    expect(STORAGE_KEYS.PROGRESS_RESET_V1).toBe("progress-reset-v1");
+    expect(STORAGE_KEYS.APP_LANG).toBe("wortwerk-app-lang");
+    expect(STORAGE_KEYS.SENTENCES_LIST).toBe("wortwerk-sentences-list");
+    expect(STORAGE_KEYS.SENTENCES_META).toBe("wortwerk-sentences-meta");
+
+    const baseWord = applyAnswer(
+      applyAnswer(
+        normalizeEntry({
+          id: "bk-1",
+          word: "die Verantwortung",
+          type: "Nomen",
+          cefr: "B2",
+          meaning: { greek: ["η ευθύνη"], english: ["responsibility"] },
+        }),
+        true,
+        0,
+        {
+          id: "ev-fc-mod",
+          timestamp: Date.now() - 2000,
+          mode: "flashcard",
+          selfRating: "moderate",
+          prompt: "die Verantwortung",
+          context: "die Verantwortung",
+          contextId: "fc:bk-1",
+          answer: "moderate",
+          sessionId: "s-bk",
+        },
+      ),
+      true,
+      1,
+      {
+        id: "ev-rec-1",
+        timestamp: Date.now() - 1000,
+        mode: "recall",
+        typed: true,
+        exact: true,
+        articleCorrect: true,
+        prompt: "η ευθύνη",
+        context: "η ευθύνη",
+        contextId: "recall:bk-1",
+        answer: "die Verantwortung",
+        sessionId: "s-bk",
+      },
+    );
+
+    const backupObj = fullBackup(
+      [baseWord],
+      { ...DEFAULT_META, streak: 7, xp: 350, morphologyColors: false },
+      { customNote: "keep-me" },
+      { activePanel: "b2" },
+    );
+    const parsed = parseImport(JSON.stringify(backupObj));
+    const restored = restoreState({ vocab: [], meta: DEFAULT_META, extras: {}, stateExtras: {} }, parsed);
+
+    expect(restored.meta.morphologyColors).toBe(false);
+    expect(restored.meta.streak).toBe(7);
+    expect(restored.meta.xp).toBe(350);
+    expect(restored.extras.customNote).toBe("keep-me");
+    expect(restored.stateExtras.activePanel).toBe("b2");
+    expect(restored.vocab).toHaveLength(1);
+    expect(getWordMasteryStage(restored.vocab[0]!)).toBe("recall");
+    expect(restored.vocab[0]!.evidence).toHaveLength(2);
+  });
 });

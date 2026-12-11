@@ -43,7 +43,6 @@ function isModuleImportError(error: unknown): boolean {
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
-  console.error(error);
   const router = useRouter();
   const isChunkError = isModuleImportError(error);
 
@@ -61,6 +60,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
         // Ignore sessionStorage errors and fall through to error reporting
       }
     }
+    console.error(error);
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error, isChunkError]);
 

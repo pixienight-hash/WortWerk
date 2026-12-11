@@ -29,7 +29,7 @@ export function ExpressionAddView({
   onCancelEdit,
   onGoToList,
 }: ExpressionAddViewProps) {
-  const { lang, isEn, t } = useAppLang();
+  const { lang, t } = useAppLang();
   const [mode, setMode] = useState<"form" | "json">(editingEntry ? "form" : "form");
   const [jsonText, setJsonText] = useState("");
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
@@ -280,7 +280,7 @@ export function ExpressionAddView({
                     {phraseTypeLabel(
                       tp,
                       lang,
-                      isEn ? EXPRESSION_TYPE_LABELS[tp].en : EXPRESSION_TYPE_LABELS[tp].el,
+                      t(EXPRESSION_TYPE_LABELS[tp].el, EXPRESSION_TYPE_LABELS[tp].en),
                     )}
                     )
                   </option>

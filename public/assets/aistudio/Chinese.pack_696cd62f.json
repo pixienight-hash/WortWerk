@@ -1,0 +1,6985 @@
+{
+  "format": "wortwerk-language-pack",
+  "schemaVersion": 1,
+  "lang": "zh",
+  "nativeName": "中文（简体）",
+  "shortLabel": "简中",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-10",
+  "wordTypes": {
+    "Nomen": "名词",
+    "Verb": "动词",
+    "Adjektiv": "形容词",
+    "Adverb": "副词",
+    "Redewendung": "惯用表达",
+    "Präposition": "介词",
+    "Konjunktion": "连词",
+    "Adjektiv/Adverb": "形容词/副词",
+    "Präposition/Postposition": "介词/后置词",
+    "Verb/Adjektiv": "动词/形容词",
+    "Nomen Plural": "复数名词",
+    "Verb (ugs.)": "动词（口语）",
+    "Verb (CH)": "动词（瑞士用法）",
+    "Präpositionalgruppe": "介词短语",
+    "Pronomen (ugs.)": "代词（口语）",
+    "Adverbialkonnektor": "副词性连接词",
+    "Adverb/Konjunktion": "副词/连词",
+    "Adverb/Konnektor": "副词/连接词",
+    "Adverb/Adjektiv": "副词/形容词",
+    "Indefinitpronomen/Determinativ": "不定代词/限定词",
+    "Adverbialausdruck": "副词性表达",
+    "Verbgruppe": "动词短语"
+  },
+  "phraseTypes": {
+    "everyday_expression": "日常表达",
+    "polite_request": "礼貌请求",
+    "polite_question": "礼貌提问",
+    "idiom": "习语",
+    "fixed_expression": "固定表达",
+    "sentence": "句子",
+    "sentence_pattern": "句型",
+    "professional_expression": "专业表达"
+  },
+  "prefixes": {
+    "-": {
+      "label": "无前缀",
+      "meaning": "不带前缀的基本形式。"
+    },
+    "be-": {
+      "label": "be-",
+      "meaning": "常使动词带宾语，也可表示对对象施加动作；具体含义取决于词。"
+    },
+    "ent-": {
+      "label": "ent-",
+      "meaning": "可表示移除、分离或相反动作；具体含义取决于词。"
+    },
+    "er-": {
+      "label": "er-",
+      "meaning": "常表示达到结果或完成过程。"
+    },
+    "ge-": {
+      "label": "ge-",
+      "meaning": "常用于过去分词；个别词中可有集合意义。"
+    },
+    "ver-": {
+      "label": "ver-",
+      "meaning": "多义前缀，可表示变化、错误、失去或动作完成。"
+    },
+    "zer-": {
+      "label": "zer-",
+      "meaning": "常表示破坏或分解成部分。"
+    },
+    "an-": {
+      "label": "an-",
+      "meaning": "可表示接近、接触或动作开始。"
+    },
+    "auf-": {
+      "label": "auf-",
+      "meaning": "可表示向上、打开或开始。"
+    },
+    "aus-": {
+      "label": "aus-",
+      "meaning": "可表示向外或彻底完成。"
+    },
+    "ein-": {
+      "label": "ein-",
+      "meaning": "可表示进入或纳入。"
+    },
+    "mit-": {
+      "label": "mit-",
+      "meaning": "常表示参与或共同进行。"
+    },
+    "nach-": {
+      "label": "nach-",
+      "meaning": "可表示时间或空间上的跟随。"
+    },
+    "vor-": {
+      "label": "vor-",
+      "meaning": "可表示在前、展示或提出。"
+    },
+    "zu-": {
+      "label": "zu-",
+      "meaning": "可表示朝向、添加或加强。"
+    },
+    "ab-": {
+      "label": "ab-",
+      "meaning": "可表示离开、减少或完成。"
+    },
+    "um-": {
+      "label": "um-",
+      "meaning": "可表示方向、形式或状态的改变。"
+    },
+    "unter-": {
+      "label": "unter-",
+      "meaning": "可表示在下方，也可表示仔细研究。"
+    },
+    "über-": {
+      "label": "über-",
+      "meaning": "可表示在上方、过度或承担责任。"
+    },
+    "durch-": {
+      "label": "durch-",
+      "meaning": "可表示从头到尾或彻底完成。"
+    },
+    "wider-": {
+      "label": "wider-",
+      "meaning": "表示反对或抵抗。"
+    },
+    "wieder-": {
+      "label": "wieder-",
+      "meaning": "表示重复动作。"
+    },
+    "teil-": {
+      "label": "teil-",
+      "meaning": "表示部分参与。"
+    },
+    "weg-": {
+      "label": "weg-",
+      "meaning": "表示从原处离开。"
+    }
+  },
+  "ui": {},
+  "vocab": {
+    "ww-chl5ub": {
+      "meanings": [
+        "企业",
+        "事业"
+      ]
+    },
+    "ww-1ww5mf1": {
+      "meanings": [
+        "了不起的",
+        "出色的"
+      ]
+    },
+    "ww-a9v4o4": {
+      "meanings": [
+        "卓越的",
+        "优秀的"
+      ]
+    },
+    "ww-94irgl": {
+      "meanings": [
+        "令人担忧的",
+        "值得怀疑的"
+      ]
+    },
+    "ww-n2jrs2": {
+      "meanings": [
+        "认为",
+        "视为"
+      ]
+    },
+    "ww-15t9hez": {
+      "meanings": [
+        "变化",
+        "改变"
+      ]
+    },
+    "ww-bhd3gb": {
+      "meanings": [
+        "敢于",
+        "冒险"
+      ]
+    },
+    "ww-1vvmlvy": {
+      "meanings": [
+        "道路",
+        "途径",
+        "方法"
+      ]
+    },
+    "ww-d6l8a4": {
+      "meanings": [
+        "塑造",
+        "设计"
+      ]
+    },
+    "ww-z0vxzd": {
+      "meanings": [
+        "觉得难",
+        "难以做到"
+      ]
+    },
+    "ww-xxhxfc": {
+      "meanings": [
+        "熟悉的",
+        "亲近的"
+      ]
+    },
+    "ww-k0mmhx": {
+      "meanings": [
+        "选择（道路）",
+        "击打"
+      ]
+    },
+    "ww-1l6i2n9": {
+      "meanings": [
+        "原因",
+        "理由",
+        "地面"
+      ]
+    },
+    "ww-15fv2yz": {
+      "meanings": [
+        "多样的",
+        "丰富多彩的"
+      ]
+    },
+    "ww-1okp2xe": {
+      "meanings": [
+        "恐惧",
+        "焦虑"
+      ]
+    },
+    "ww-8t7skf": {
+      "meanings": [
+        "失败",
+        "不成功"
+      ]
+    },
+    "ww-uigb4z": {
+      "meanings": [
+        "质疑",
+        "批判性审视"
+      ]
+    },
+    "ww-itlw2f": {
+      "meanings": [
+        "教育工作者",
+        "教育学家"
+      ]
+    },
+    "ww-bnqxhu": {
+      "meanings": [
+        "大城市",
+        "都市"
+      ]
+    },
+    "ww-17mzii3": {
+      "meanings": [
+        "渴望",
+        "思念"
+      ]
+    },
+    "ww-zdl56n": {
+      "meanings": [
+        "实现",
+        "使成为现实"
+      ]
+    },
+    "ww-xs1t5y": {
+      "meanings": [
+        "热情",
+        "兴奋"
+      ]
+    },
+    "ww-146kz54": {
+      "meanings": [
+        "建议",
+        "启发"
+      ]
+    },
+    "ww-q771wa": {
+      "meanings": [
+        "与……相关",
+        "联系在一起"
+      ]
+    },
+    "ww-15vqm65": {
+      "meanings": [
+        "波浪"
+      ]
+    },
+    "ww-16mc8i0": {
+      "meanings": [
+        "培训",
+        "教育"
+      ]
+    },
+    "ww-1blwrlz": {
+      "meanings": [
+        "被关起来",
+        "被囚禁"
+      ]
+    },
+    "ww-nya0uh": {
+      "meanings": [
+        "勇气",
+        "胆量"
+      ]
+    },
+    "ww-18of8j7": {
+      "meanings": [
+        "收拢",
+        "振作精神"
+      ]
+    },
+    "ww-19p8vpm": {
+      "meanings": [
+        "生计",
+        "生活来源"
+      ]
+    },
+    "ww-rd6hxg": {
+      "meanings": [
+        "靠近",
+        "邻近"
+      ]
+    },
+    "ww-10aeapi": {
+      "meanings": [
+        "企业顾问"
+      ]
+    },
+    "ww-115hzqn": {
+      "meanings": [
+        "领导职位",
+        "管理岗位"
+      ]
+    },
+    "ww-lf7a48": {
+      "meanings": [
+        "压力",
+        "压迫"
+      ]
+    },
+    "ww-v62y1k": {
+      "meanings": [
+        "生存",
+        "活下来"
+      ]
+    },
+    "ww-aodlyf": {
+      "meanings": [
+        "震惊",
+        "冲击"
+      ]
+    },
+    "ww-1lc8eri": {
+      "meanings": [
+        "决定性的",
+        "关键的"
+      ]
+    },
+    "ww-dshvil": {
+      "meanings": [
+        "转折点"
+      ]
+    },
+    "ww-11y8tw8": {
+      "meanings": [
+        "冥想"
+      ]
+    },
+    "ww-qq5sfn": {
+      "meanings": [
+        "态度",
+        "设置"
+      ]
+    },
+    "ww-hok8xc": {
+      "meanings": [
+        "有意识的",
+        "意识到的"
+      ]
+    },
+    "ww-k6y47d": {
+      "meanings": [
+        "重新安排",
+        "改换"
+      ]
+    },
+    "ww-1ekak2c": {
+      "meanings": [
+        "到达"
+      ]
+    },
+    "ww-1kc2dh9": {
+      "meanings": [
+        "移居国外"
+      ]
+    },
+    "ww-va8r4f": {
+      "meanings": [
+        "对自己撒谎",
+        "欺骗某人"
+      ]
+    },
+    "ww-1os64y3": {
+      "meanings": [
+        "承认",
+        "供认"
+      ]
+    },
+    "ww-jx44l6": {
+      "meanings": [
+        "与……有关",
+        "相联系"
+      ]
+    },
+    "ww-1hqq7r4": {
+      "meanings": [
+        "贡献",
+        "文章/帖子",
+        "费用"
+      ]
+    },
+    "ww-9qv3f7": {
+      "meanings": [
+        "研究",
+        "探索"
+      ]
+    },
+    "ww-uq5960": {
+      "meanings": [
+        "曾祖父"
+      ]
+    },
+    "ww-1pfjub2": {
+      "meanings": [
+        "经济的",
+        "节俭的"
+      ]
+    },
+    "ww-1msff92": {
+      "meanings": [
+        "移居国外",
+        "移民"
+      ]
+    },
+    "ww-1cltrfc": {
+      "meanings": [
+        "移民背景"
+      ]
+    },
+    "ww-ovhm7i": {
+      "meanings": [
+        "外来劳工",
+        "客籍工人"
+      ]
+    },
+    "ww-1c4qw5u": {
+      "meanings": [
+        "移民进入",
+        "迁入定居"
+      ]
+    },
+    "ww-1fov2pb": {
+      "meanings": [
+        "以前的",
+        "前任的"
+      ]
+    },
+    "ww-5vrksp": {
+      "meanings": [
+        "逃离",
+        "逃跑"
+      ]
+    },
+    "ww-74ltrj": {
+      "meanings": [
+        "庇护",
+        "避难"
+      ]
+    },
+    "ww-gugtcs": {
+      "meanings": [
+        "返回",
+        "归来"
+      ]
+    },
+    "ww-8zi96c": {
+      "meanings": [
+        "故乡",
+        "祖国"
+      ]
+    },
+    "ww-18pdvmi": {
+      "meanings": [
+        "公民身份",
+        "国籍"
+      ]
+    },
+    "ww-1hicq9q": {
+      "meanings": [
+        "证明",
+        "查明",
+        "检测出"
+      ]
+    },
+    "ww-lbme0p": {
+      "meanings": [
+        "祖先"
+      ]
+    },
+    "ww-wdk3gg": {
+      "meanings": [
+        "德裔回迁者"
+      ]
+    },
+    "ww-aoev3g": {
+      "meanings": [
+        "生活条件"
+      ]
+    },
+    "ww-9hk1hh": {
+      "meanings": [
+        "向往远方",
+        "旅行憧憬"
+      ]
+    },
+    "ww-16sujds": {
+      "meanings": [
+        "出发",
+        "启程",
+        "打破",
+        "拆卸"
+      ]
+    },
+    "ww-cwg53f": {
+      "meanings": [
+        "定居",
+        "安顿下来",
+        "开业"
+      ]
+    },
+    "ww-1x7t6ut": {
+      "meanings": [
+        "难民",
+        "逃亡者"
+      ]
+    },
+    "ww-1fzm1xq": {
+      "meanings": [
+        "感到自在",
+        "感到像在家一样"
+      ]
+    },
+    "ww-f42mek": {
+      "meanings": [
+        "联系",
+        "交往"
+      ]
+    },
+    "ww-49xh0y": {
+      "meanings": [
+        "克服",
+        "战胜"
+      ]
+    },
+    "ww-4h4r3n": {
+      "meanings": [
+        "传统",
+        "习俗"
+      ]
+    },
+    "ww-1y6cdnu": {
+      "meanings": [
+        "照料",
+        "维护",
+        "培养",
+        "遵循"
+      ]
+    },
+    "ww-q5yq0x": {
+      "meanings": [
+        "左右为难",
+        "心情矛盾"
+      ]
+    },
+    "ww-1k2h8pt": {
+      "meanings": [
+        "经历",
+        "经验"
+      ]
+    },
+    "ww-cz3s82": {
+      "meanings": [
+        "后代",
+        "子孙"
+      ]
+    },
+    "ww-qebay6": {
+      "meanings": [
+        "保护",
+        "庇护"
+      ]
+    },
+    "ww-1d70f35": {
+      "meanings": [
+        "掌握",
+        "控制",
+        "支配"
+      ]
+    },
+    "ww-1u1dlih": {
+      "meanings": [
+        "感到有归属感",
+        "感到安顿下来"
+      ]
+    },
+    "ww-h4qlcf": {
+      "meanings": [
+        "当地人",
+        "本地居民"
+      ]
+    },
+    "ww-tate3x": {
+      "meanings": [
+        "系",
+        "打结",
+        "建立（联系）"
+      ]
+    },
+    "ww-10m12ro": {
+      "meanings": [
+        "教会",
+        "传授"
+      ]
+    },
+    "ww-16qn6us": {
+      "meanings": [
+        "留下",
+        "抛下"
+      ]
+    },
+    "ww-1cb66rp": {
+      "meanings": [
+        "情况",
+        "位置",
+        "地点"
+      ]
+    },
+    "ww-135brxg": {
+      "meanings": [
+        "如今",
+        "现今"
+      ]
+    },
+    "ww-hy3lbb": {
+      "meanings": [
+        "促成",
+        "有助于"
+      ]
+    },
+    "ww-1j9jiqw": {
+      "meanings": [
+        "公民",
+        "国民"
+      ]
+    },
+    "ww-1hm70x5": {
+      "meanings": [
+        "位于",
+        "在于",
+        "原因是"
+      ]
+    },
+    "ww-2covcx": {
+      "meanings": [
+        "视角",
+        "前景"
+      ]
+    },
+    "ww-1xl45ss": {
+      "meanings": [
+        "城市导游"
+      ]
+    },
+    "ww-xp438g": {
+      "meanings": [
+        "城市导览",
+        "带领游览"
+      ]
+    },
+    "ww-lrgq0q": {
+      "meanings": [
+        "常去的酒馆",
+        "常去的咖啡馆"
+      ]
+    },
+    "ww-120kpbt": {
+      "meanings": [
+        "精致的",
+        "不错的"
+      ]
+    },
+    "ww-ot7kdw": {
+      "meanings": [
+        "结合",
+        "组合"
+      ]
+    },
+    "ww-193wkyx": {
+      "meanings": [
+        "好几个小时",
+        "长达数小时"
+      ]
+    },
+    "ww-1hpfq78": {
+      "meanings": [
+        "乐器制造商"
+      ]
+    },
+    "ww-18axysb": {
+      "meanings": [
+        "国家公园"
+      ]
+    },
+    "ww-1aicj4s": {
+      "meanings": [
+        "声音",
+        "噪音"
+      ]
+    },
+    "ww-1olm1li": {
+      "meanings": [
+        "大教堂"
+      ]
+    },
+    "ww-1vovzym": {
+      "meanings": [
+        "求婚",
+        "婚姻提议"
+      ]
+    },
+    "ww-wrq0od": {
+      "meanings": [
+        "中断",
+        "取消",
+        "折断"
+      ]
+    },
+    "ww-v85xi": {
+      "meanings": [
+        "学位",
+        "完成学业"
+      ]
+    },
+    "ww-1467vux": {
+      "meanings": [
+        "远东"
+      ]
+    },
+    "ww-1hcvh5c": {
+      "meanings": [
+        "一瞥",
+        "目光",
+        "看法"
+      ]
+    },
+    "ww-80fz6t": {
+      "meanings": [
+        "闲逛",
+        "逛商店"
+      ]
+    },
+    "ww-18ionuz": {
+      "meanings": [
+        "小巷",
+        "街巷"
+      ]
+    },
+    "ww-cydks7": {
+      "meanings": [
+        "老城区",
+        "历史街区"
+      ]
+    },
+    "ww-pmy0bo": {
+      "meanings": [
+        "购物区"
+      ]
+    },
+    "ww-1u6gc9b": {
+      "meanings": [
+        "脉动",
+        "充满活力的景象"
+      ]
+    },
+    "ww-yqcvm": {
+      "meanings": [
+        "维也纳牛奶咖啡",
+        "混合物"
+      ]
+    },
+    "ww-68tf2a": {
+      "meanings": [
+        "重音",
+        "口音",
+        "强调"
+      ]
+    },
+    "ww-1ddssr4": {
+      "meanings": [
+        "无错误的",
+        "完美的"
+      ]
+    },
+    "ww-mhbnhm": {
+      "meanings": [
+        "钢琴家"
+      ]
+    },
+    "ww-1hztctt": {
+      "meanings": [
+        "对……感到热情",
+        "对……着迷"
+      ]
+    },
+    "ww-58ql4q": {
+      "meanings": [
+        "思考的停顿"
+      ]
+    },
+    "ww-1o6vket": {
+      "meanings": [
+        "确定方向",
+        "找到路"
+      ]
+    },
+    "ww-qn0djs": {
+      "meanings": [
+        "从",
+        "由于"
+      ]
+    },
+    "ww-dejj0x": {
+      "meanings": [
+        "对……的兴趣"
+      ]
+    },
+    "ww-1t5ezu1": {
+      "meanings": [
+        "脱下",
+        "参加（考试）",
+        "放下"
+      ]
+    },
+    "ww-s76czy": {
+      "meanings": [
+        "学位课程",
+        "专业课程"
+      ]
+    },
+    "ww-1ulheuf": {
+      "meanings": [
+        "管理",
+        "经营"
+      ]
+    },
+    "ww-bi80i0": {
+      "meanings": [
+        "由于",
+        "多亏"
+      ]
+    },
+    "ww-15onrwc": {
+      "meanings": [
+        "熟悉",
+        "了解"
+      ]
+    },
+    "ww-1kqxudu": {
+      "meanings": [
+        "催促",
+        "匆忙"
+      ]
+    },
+    "ww-x1r3s": {
+      "meanings": [
+        "入睡"
+      ]
+    },
+    "ww-19aqv4k": {
+      "meanings": [
+        "由于",
+        "在……之前"
+      ]
+    },
+    "ww-1id134g": {
+      "meanings": [
+        "疲劳",
+        "困倦"
+      ]
+    },
+    "ww-1ap0d9u": {
+      "meanings": [
+        "德语区的",
+        "使用德语的"
+      ]
+    },
+    "ww-1eyh2ze": {
+      "meanings": [
+        "由于",
+        "基于"
+      ]
+    },
+    "ww-1t92fm1": {
+      "meanings": [
+        "背景",
+        "背景情况"
+      ]
+    },
+    "ww-1b5677j": {
+      "meanings": [
+        "对……的看法",
+        "视角"
+      ]
+    },
+    "ww-1z04de": {
+      "meanings": [
+        "完成",
+        "结束",
+        "锁上"
+      ]
+    },
+    "ww-15zenew": {
+      "meanings": [
+        "专业",
+        "学习领域"
+      ]
+    },
+    "ww-1a3ckl1": {
+      "meanings": [
+        "完成",
+        "修完"
+      ]
+    },
+    "ww-10hiczf": {
+      "meanings": [
+        "在国外停留"
+      ]
+    },
+    "ww-1vv2gew": {
+      "meanings": [
+        "经济困难",
+        "缺钱"
+      ]
+    },
+    "ww-18bqzzc": {
+      "meanings": [
+        "时间不足",
+        "时间短缺"
+      ]
+    },
+    "ww-jnhadk": {
+      "meanings": [
+        "激动",
+        "骚动",
+        "兴奋",
+        "紧张"
+      ]
+    },
+    "ww-sw37q4": {
+      "meanings": [
+        "建筑学"
+      ]
+    },
+    "ww-1moua8w": {
+      "meanings": [
+        "柱子",
+        "支柱"
+      ]
+    },
+    "ww-t91ffa": {
+      "meanings": [
+        "漫步",
+        "闲逛"
+      ]
+    },
+    "ww-19r6bwu": {
+      "meanings": [
+        "慢慢闲逛",
+        "悠然漫步"
+      ]
+    },
+    "ww-1c9t82t": {
+      "meanings": [
+        "磨蹭",
+        "拖延",
+        "慢吞吞地做事"
+      ]
+    },
+    "ww-rvimqk": {
+      "meanings": [
+        "过得更好"
+      ]
+    },
+    "ww-lbvcui": {
+      "meanings": [
+        "决定",
+        "对……作出决定"
+      ]
+    },
+    "ww-10p917o": {
+      "meanings": [
+        "欠",
+        "亏欠"
+      ]
+    },
+    "ww-c5bfj2": {
+      "meanings": [
+        "夸大",
+        "言过其实"
+      ]
+    },
+    "ww-1saufge": {
+      "meanings": [
+        "错误",
+        "误解"
+      ]
+    },
+    "ww-4oo7ur": {
+      "meanings": [
+        "对……的理解"
+      ]
+    },
+    "ww-1h5s9xi": {
+      "meanings": [
+        "与……的谈话"
+      ]
+    },
+    "ww-ayhlz2": {
+      "meanings": [
+        "脚印",
+        "足迹"
+      ]
+    },
+    "ww-ybu65q": {
+      "meanings": [
+        "期望",
+        "期待"
+      ]
+    },
+    "ww-bsbxnf": {
+      "meanings": [
+        "压力"
+      ]
+    },
+    "ww-fyrd2t": {
+      "meanings": [
+        "决定"
+      ]
+    },
+    "ww-m19pgy": {
+      "meanings": [
+        "给某人施加压力"
+      ]
+    },
+    "ww-i45522": {
+      "meanings": [
+        "距离",
+        "差距"
+      ]
+    },
+    "ww-ydi50k": {
+      "meanings": [
+        "依赖",
+        "依存"
+      ]
+    },
+    "ww-xatua7": {
+      "meanings": [
+        "属于那里",
+        "应该在那里"
+      ]
+    },
+    "ww-9dtvgy": {
+      "meanings": [
+        "履行",
+        "满足"
+      ]
+    },
+    "ww-hvdi9w": {
+      "meanings": [
+        "行使",
+        "施加"
+      ]
+    },
+    "ww-18l59ev": {
+      "meanings": [
+        "长大",
+        "成长"
+      ]
+    },
+    "ww-enddb6": {
+      "meanings": [
+        "对……产生影响"
+      ]
+    },
+    "ww-vx0ve6": {
+      "meanings": [
+        "对……作出反应"
+      ]
+    },
+    "ww-1wclxf0": {
+      "meanings": [
+        "重逢",
+        "再次见面"
+      ]
+    },
+    "ww-ylbahk": {
+      "meanings": [
+        "看法",
+        "视角"
+      ]
+    },
+    "ww-1ta11z2": {
+      "meanings": [
+        "容易理解的",
+        "可以理解的"
+      ]
+    },
+    "ww-14jt9mm": {
+      "meanings": [
+        "诚实的",
+        "真诚的"
+      ]
+    },
+    "ww-j8pt8": {
+      "meanings": [
+        "有问题的",
+        "成问题的"
+      ]
+    },
+    "ww-1kz47pp": {
+      "meanings": [
+        "竞争",
+        "对手"
+      ]
+    },
+    "ww-76lk28": {
+      "meanings": [
+        "凝聚力",
+        "团结"
+      ]
+    },
+    "ww-12tlli0": {
+      "meanings": [
+        "自豪",
+        "骄傲"
+      ]
+    },
+    "ww-14fccwk": {
+      "meanings": [
+        "尊重"
+      ]
+    },
+    "ww-vkqivm": {
+      "meanings": [
+        "关怀",
+        "照料"
+      ]
+    },
+    "ww-eemvj1": {
+      "meanings": [
+        "权力",
+        "力量"
+      ]
+    },
+    "ww-1izr8vz": {
+      "meanings": [
+        "规定",
+        "规章"
+      ]
+    },
+    "ww-crk6wv": {
+      "meanings": [
+        "榜样",
+        "典范"
+      ]
+    },
+    "ww-16kisr5": {
+      "meanings": [
+        "安全感",
+        "归属感"
+      ]
+    },
+    "ww-62uv0w": {
+      "meanings": [
+        "只要",
+        "如果"
+      ]
+    },
+    "ww-8yv1gw": {
+      "meanings": [
+        "如果",
+        "在……情况下"
+      ]
+    },
+    "ww-15nzfnn": {
+      "meanings": [
+        "对……的期望"
+      ]
+    },
+    "ww-175m22q": {
+      "meanings": [
+        "想法",
+        "主意"
+      ]
+    },
+    "ww-bztdom": {
+      "meanings": [
+        "贡献",
+        "文章"
+      ]
+    },
+    "ww-nuy5f8": {
+      "meanings": [
+        "向某人道谢"
+      ]
+    },
+    "ww-6cc9me": {
+      "meanings": [
+        "看法",
+        "意见"
+      ]
+    },
+    "ww-146i127": {
+      "meanings": [
+        "信念",
+        "确信"
+      ]
+    },
+    "ww-1200li0": {
+      "meanings": [
+        "插话",
+        "接着提问"
+      ]
+    },
+    "ww-1sbnext": {
+      "meanings": [
+        "回应",
+        "谈及"
+      ]
+    },
+    "ww-1kj6g7r": {
+      "meanings": [
+        "有活力的",
+        "动态的"
+      ]
+    },
+    "ww-t13ugg": {
+      "meanings": [
+        "认真的",
+        "可靠的"
+      ]
+    },
+    "ww-1forezv": {
+      "meanings": [
+        "自然的",
+        "当然"
+      ]
+    },
+    "ww-1037cvt": {
+      "meanings": [
+        "守旧的",
+        "老派的"
+      ]
+    },
+    "ww-15kk9wo": {
+      "meanings": [
+        "非传统的",
+        "不拘一格的"
+      ]
+    },
+    "ww-1nfghlo": {
+      "meanings": [
+        "极其",
+        "非常"
+      ]
+    },
+    "ww-1h85r3x": {
+      "meanings": [
+        "永恒的",
+        "好久"
+      ]
+    },
+    "ww-wrx643": {
+      "meanings": [
+        "稀少的",
+        "不足的"
+      ]
+    },
+    "ww-jlv8g4": {
+      "meanings": [
+        "照亮的",
+        "灯光照明的"
+      ]
+    },
+    "ww-1anbldk": {
+      "meanings": [
+        "给人留下……印象",
+        "显得"
+      ]
+    },
+    "ww-8hyjw5": {
+      "meanings": [
+        "卡巴莱表演者",
+        "讽刺演员"
+      ]
+    },
+    "ww-1wnmtj3": {
+      "meanings": [
+        "税务顾问"
+      ]
+    },
+    "ww-1lkp6i1": {
+      "meanings": [
+        "存在",
+        "出席"
+      ]
+    },
+    "ww-1d8s83l": {
+      "meanings": [
+        "订阅者",
+        "订户"
+      ]
+    },
+    "ww-1q4i4wr": {
+      "meanings": [
+        "十分",
+        "极其（常用于强烈情绪）"
+      ]
+    },
+    "ww-1fa0yk1": {
+      "meanings": [
+        "活动",
+        "事件"
+      ]
+    },
+    "ww-96y7ss": {
+      "meanings": [
+        "设计"
+      ]
+    },
+    "ww-1c7v2kq": {
+      "meanings": [
+        "专业的",
+        "专业地"
+      ]
+    },
+    "ww-1vr8tcn": {
+      "meanings": [
+        "顾问",
+        "咨询师"
+      ]
+    },
+    "ww-cv1adq": {
+      "meanings": [
+        "段落",
+        "销售量"
+      ]
+    },
+    "ww-1pm42lb": {
+      "meanings": [
+        "小标题",
+        "副标题"
+      ]
+    },
+    "ww-1p1pti5": {
+      "meanings": [
+        "记录",
+        "理解"
+      ]
+    },
+    "ww-wp4c19": {
+      "meanings": [
+        "阅读时长"
+      ]
+    },
+    "ww-1yyrdls": {
+      "meanings": [
+        "俏皮的",
+        "活泼的"
+      ]
+    },
+    "ww-j5l3wx": {
+      "meanings": [
+        "字体"
+      ]
+    },
+    "ww-1if6k8g": {
+      "meanings": [
+        "背景"
+      ]
+    },
+    "ww-1jiql6m": {
+      "meanings": [
+        "委托",
+        "指派"
+      ]
+    },
+    "ww-5lfhrp": {
+      "meanings": [
+        "新客户"
+      ]
+    },
+    "ww-erkdhu": {
+      "meanings": [
+        "视频频道"
+      ]
+    },
+    "ww-shudbz": {
+      "meanings": [
+        "联系",
+        "联系人"
+      ]
+    },
+    "ww-ts3xyy": {
+      "meanings": [
+        "入门",
+        "开场"
+      ]
+    },
+    "ww-n51p3r": {
+      "meanings": [
+        "点击关闭",
+        "点走"
+      ]
+    },
+    "ww-13t5oac": {
+      "meanings": [
+        "开场白",
+        "简介"
+      ]
+    },
+    "ww-1vizzgj": {
+      "meanings": [
+        "缩略图",
+        "缩略视图"
+      ]
+    },
+    "ww-vssxbb": {
+      "meanings": [
+        "与……建立联系"
+      ]
+    },
+    "ww-snktxc": {
+      "meanings": [
+        "受益于"
+      ]
+    },
+    "ww-j43qbq": {
+      "meanings": [
+        "相互的",
+        "彼此"
+      ]
+    },
+    "ww-1obx41i": {
+      "meanings": [
+        "添加链接",
+        "链接"
+      ]
+    },
+    "ww-1ncnpvi": {
+      "meanings": [
+        "稳定的",
+        "持续的"
+      ]
+    },
+    "ww-1mog99x": {
+      "meanings": [
+        "飞快的",
+        "极快的"
+      ]
+    },
+    "ww-vm2mqt": {
+      "meanings": [
+        "发布",
+        "发帖"
+      ]
+    },
+    "ww-txzpmq": {
+      "meanings": [
+        "评论"
+      ]
+    },
+    "ww-125gz6y": {
+      "meanings": [
+        "初入职场",
+        "职业起步"
+      ]
+    },
+    "ww-h55rg4": {
+      "meanings": [
+        "值得推荐的"
+      ]
+    },
+    "ww-3a1410": {
+      "meanings": [
+        "形象",
+        "公众形象"
+      ]
+    },
+    "ww-y4xmpz": {
+      "meanings": [
+        "脸",
+        "面孔"
+      ]
+    },
+    "ww-10vdx9j": {
+      "meanings": [
+        "详细的",
+        "详尽的"
+      ]
+    },
+    "ww-l756q2": {
+      "meanings": [
+        "有针对性地",
+        "有意地"
+      ]
+    },
+    "ww-1bwpo7e": {
+      "meanings": [
+        "令人惊讶的"
+      ]
+    },
+    "ww-1tbjwli": {
+      "meanings": [
+        "交出",
+        "提交",
+        "给出"
+      ]
+    },
+    "ww-1b9kope": {
+      "meanings": [
+        "能力",
+        "胜任力"
+      ]
+    },
+    "ww-1xdnnga": {
+      "meanings": [
+        "贡献",
+        "投入"
+      ]
+    },
+    "ww-9xqx2g": {
+      "meanings": [
+        "赞赏",
+        "认可"
+      ]
+    },
+    "ww-wlpcon": {
+      "meanings": [
+        "给予",
+        "表示（尊重等）"
+      ]
+    },
+    "ww-wpgs90": {
+      "meanings": [
+        "任务",
+        "委托",
+        "订单"
+      ]
+    },
+    "ww-1yaxfzn": {
+      "meanings": [
+        "责任"
+      ]
+    },
+    "ww-15q8mf5": {
+      "meanings": [
+        "主动性",
+        "自主行动"
+      ]
+    },
+    "ww-1dwlne3": {
+      "meanings": [
+        "重要的",
+        "有意义的"
+      ]
+    },
+    "ww-pm4l11": {
+      "meanings": [
+        "重要的",
+        "本质的"
+      ]
+    },
+    "ww-fyv9ya": {
+      "meanings": [
+        "方面"
+      ]
+    },
+    "ww-1bvl0i7": {
+      "meanings": [
+        "单打独斗者",
+        "独自工作的人"
+      ]
+    },
+    "ww-1n5fseu": {
+      "meanings": [
+        "编程",
+        "编写程序"
+      ]
+    },
+    "ww-6dua4z": {
+      "meanings": [
+        "平的",
+        "浅的"
+      ]
+    },
+    "ww-lcpn88": {
+      "meanings": [
+        "非正式的",
+        "轻松随意的"
+      ]
+    },
+    "ww-h4645z": {
+      "meanings": [
+        "雇员",
+        "员工"
+      ]
+    },
+    "ww-dm9cu3": {
+      "meanings": [
+        "关键词",
+        "提示词"
+      ]
+    },
+    "ww-11cavys": {
+      "meanings": [
+        "自我实现"
+      ]
+    },
+    "ww-cqrcxy": {
+      "meanings": [
+        "对……持开放态度"
+      ]
+    },
+    "ww-gf7nym": {
+      "meanings": [
+        "团队合作"
+      ]
+    },
+    "ww-130iev9": {
+      "meanings": [
+        "状态",
+        "立场"
+      ]
+    },
+    "ww-1ir4yur": {
+      "meanings": [
+        "满意",
+        "满足"
+      ]
+    },
+    "ww-19rfr9s": {
+      "meanings": [
+        "主管",
+        "上司"
+      ]
+    },
+    "ww-86oox9": {
+      "meanings": [
+        "专制的",
+        "独裁的"
+      ]
+    },
+    "ww-vzdksi": {
+      "meanings": [
+        "领导风格"
+      ]
+    },
+    "ww-6azz7x": {
+      "meanings": [
+        "激励",
+        "鼓舞"
+      ]
+    },
+    "ww-v8l4x1": {
+      "meanings": [
+        "负责任的"
+      ]
+    },
+    "ww-1o3mbzx": {
+      "meanings": [
+        "僵硬的",
+        "死板的"
+      ]
+    },
+    "ww-4qybpc": {
+      "meanings": [
+        "等级制度"
+      ]
+    },
+    "ww-bozkuu": {
+      "meanings": [
+        "灵活高效的",
+        "敏捷的"
+      ]
+    },
+    "ww-15m4bw2": {
+      "meanings": [
+        "适应",
+        "调整以适应"
+      ]
+    },
+    "ww-fdf0ft": {
+      "meanings": [
+        "要求",
+        "条件"
+      ]
+    },
+    "ww-11wmvyn": {
+      "meanings": [
+        "心理学家"
+      ]
+    },
+    "ww-xep0yh": {
+      "meanings": [
+        "灵活性"
+      ]
+    },
+    "ww-x9enql": {
+      "meanings": [
+        "论据",
+        "争论"
+      ]
+    },
+    "ww-eeyvyw": {
+      "meanings": [
+        "说完",
+        "劝阻某人"
+      ]
+    },
+    "ww-1exooj": {
+      "meanings": [
+        "补充",
+        "添加"
+      ]
+    },
+    "ww-12np57n": {
+      "meanings": [
+        "主张",
+        "支持"
+      ]
+    },
+    "ww-11ub9ov": {
+      "meanings": [
+        "在于",
+        "由……构成"
+      ]
+    },
+    "ww-hzpkk1": {
+      "meanings": [
+        "确实",
+        "的确"
+      ]
+    },
+    "ww-dhlxuc": {
+      "meanings": [
+        "看法",
+        "判断"
+      ]
+    },
+    "ww-626u4l": {
+      "meanings": [
+        "结论",
+        "总结"
+      ]
+    },
+    "ww-1anxv0l": {
+      "meanings": [
+        "内容是",
+        "表述为"
+      ]
+    },
+    "ww-sog7n0": {
+      "meanings": [
+        "总结来说",
+        "概括地"
+      ]
+    },
+    "ww-fuy2sm": {
+      "meanings": [
+        "重新设计",
+        "改造"
+      ]
+    },
+    "ww-1wfypr4": {
+      "meanings": [
+        "传感器"
+      ]
+    },
+    "ww-1tzjtr9": {
+      "meanings": [
+        "声音",
+        "音调"
+      ]
+    },
+    "ww-1ywh02u": {
+      "meanings": [
+        "上去",
+        "向上走"
+      ]
+    },
+    "ww-rwx83g": {
+      "meanings": [
+        "下去",
+        "向下走"
+      ]
+    },
+    "ww-1651sdc": {
+      "meanings": [
+        "自动扶梯"
+      ]
+    },
+    "ww-1sduck4": {
+      "meanings": [
+        "内心想偷懒的阻力；（骂人）坏蛋",
+        "（骂人）坏蛋"
+      ]
+    },
+    "ww-lezswu": {
+      "meanings": [
+        "与……斗争",
+        "对抗"
+      ]
+    },
+    "ww-1dv93x2": {
+      "meanings": [
+        "借口",
+        "托词"
+      ]
+    },
+    "ww-1ni2wax": {
+      "meanings": [
+        "跑鞋"
+      ]
+    },
+    "ww-9g4rrs": {
+      "meanings": [
+        "开始行动",
+        "着手"
+      ]
+    },
+    "ww-1k5hdy3": {
+      "meanings": [
+        "放松",
+        "休息"
+      ]
+    },
+    "ww-m4fq47": {
+      "meanings": [
+        "打败",
+        "克服"
+      ]
+    },
+    "ww-8wnwbr": {
+      "meanings": [
+        "体能",
+        "耐力"
+      ]
+    },
+    "ww-pzjnpx": {
+      "meanings": [
+        "为此",
+        "此外"
+      ]
+    },
+    "ww-xr36z2": {
+      "meanings": [
+        "为此",
+        "对此"
+      ]
+    },
+    "ww-xu7k1b": {
+      "meanings": [
+        "废纸篓",
+        "纸篓"
+      ]
+    },
+    "ww-1yiflf3": {
+      "meanings": [
+        "加强",
+        "增强"
+      ]
+    },
+    "ww-13gaxo": {
+      "meanings": [
+        "脂肪分解",
+        "减脂"
+      ]
+    },
+    "ww-yo0kku": {
+      "meanings": [
+        "循环",
+        "循环系统"
+      ]
+    },
+    "ww-15lxx3e": {
+      "meanings": [
+        "耐力",
+        "毅力"
+      ]
+    },
+    "ww-1exwss0": {
+      "meanings": [
+        "马拉松"
+      ]
+    },
+    "ww-1gq93ib": {
+      "meanings": [
+        "在……之内"
+      ]
+    },
+    "ww-oz4214": {
+      "meanings": [
+        "跑上去",
+        "跑上坡"
+      ]
+    },
+    "ww-18vkzjq": {
+      "meanings": [
+        "跑下去",
+        "跑下坡"
+      ]
+    },
+    "ww-se2o2n": {
+      "meanings": [
+        "合计",
+        "加起来"
+      ]
+    },
+    "ww-bee6u2": {
+      "meanings": [
+        "冒险",
+        "承担风险"
+      ]
+    },
+    "ww-18o2pxw": {
+      "meanings": [
+        "界限",
+        "边界"
+      ]
+    },
+    "ww-xa616q": {
+      "meanings": [
+        "坚持下去",
+        "撑住"
+      ]
+    },
+    "ww-m9y04y": {
+      "meanings": [
+        "尝试",
+        "试验"
+      ]
+    },
+    "ww-1dl357a": {
+      "meanings": [
+        "风险",
+        "危险"
+      ]
+    },
+    "ww-pkko3s": {
+      "meanings": [
+        "承担",
+        "招致（风险）"
+      ]
+    },
+    "ww-1w1i53q": {
+      "meanings": [
+        "撞上",
+        "碰到"
+      ]
+    },
+    "ww-171ch2n": {
+      "meanings": [
+        "努力",
+        "费力"
+      ]
+    },
+    "ww-12wgbgr": {
+      "meanings": [
+        "克服",
+        "战胜"
+      ]
+    },
+    "ww-12ojbz6": {
+      "meanings": [
+        "保持平衡",
+        "平衡"
+      ]
+    },
+    "ww-1xrpugm": {
+      "meanings": [
+        "过山车"
+      ]
+    },
+    "ww-pexc0v": {
+      "meanings": [
+        "乘坐过山车"
+      ]
+    },
+    "ww-acnyi8": {
+      "meanings": [
+        "自由攀岩"
+      ]
+    },
+    "ww-ku4lfw": {
+      "meanings": [
+        "深海潜水"
+      ]
+    },
+    "ww-1coufzw": {
+      "meanings": [
+        "冰浴",
+        "冷水游泳"
+      ]
+    },
+    "ww-9vq5i0": {
+      "meanings": [
+        "跳伞"
+      ]
+    },
+    "ww-1qsf070": {
+      "meanings": [
+        "吸引",
+        "令人感兴趣"
+      ]
+    },
+    "ww-1m6x14l": {
+      "meanings": [
+        "试用",
+        "尝试"
+      ]
+    },
+    "ww-10zgpm2": {
+      "meanings": [
+        "有风险的",
+        "危险的"
+      ]
+    },
+    "ww-1r130y6": {
+      "meanings": [
+        "原则上",
+        "基本上"
+      ]
+    },
+    "ww-2xbis8": {
+      "meanings": [
+        "确实",
+        "事实上"
+      ]
+    },
+    "ww-10x4acd": {
+      "meanings": [
+        "打算",
+        "下定决心"
+      ]
+    },
+    "ww-1ajadrv": {
+      "meanings": [
+        "最重要的事"
+      ]
+    },
+    "ww-1gs1tzq": {
+      "meanings": [
+        "身体的",
+        "肉体的"
+      ]
+    },
+    "ww-ni8hmf": {
+      "meanings": [
+        "谚语",
+        "格言"
+      ]
+    },
+    "ww-fh38yg": {
+      "meanings": [
+        "致力于",
+        "献身于"
+      ]
+    },
+    "ww-1lypi5t": {
+      "meanings": [
+        "注意力",
+        "专注"
+      ]
+    },
+    "ww-e93fh0": {
+      "meanings": [
+        "对……好奇"
+      ]
+    },
+    "ww-1ljrffp": {
+      "meanings": [
+        "用……安慰"
+      ]
+    },
+    "ww-18770s3": {
+      "meanings": [
+        "食物",
+        "营养"
+      ]
+    },
+    "ww-r6idvk": {
+      "meanings": [
+        "摄食",
+        "营养摄入"
+      ]
+    },
+    "ww-5fu9l8": {
+      "meanings": [
+        "卡路里"
+      ]
+    },
+    "ww-7d94k6": {
+      "meanings": [
+        "营养素"
+      ]
+    },
+    "ww-1h1ob8r": {
+      "meanings": [
+        "控制",
+        "检查"
+      ]
+    },
+    "ww-1v7jjc": {
+      "meanings": [
+        "专栏",
+        "评论专栏"
+      ]
+    },
+    "ww-1mgu9si": {
+      "meanings": [
+        "彻底",
+        "完全"
+      ]
+    },
+    "ww-162cwc5": {
+      "meanings": [
+        "无忧无虑的"
+      ]
+    },
+    "ww-170xcaq": {
+      "meanings": [
+        "对……的处理方式"
+      ]
+    },
+    "ww-1jwaozs": {
+      "meanings": [
+        "冗长的",
+        "话多的"
+      ]
+    },
+    "ww-6hdiue": {
+      "meanings": [
+        "降低",
+        "减少"
+      ]
+    },
+    "ww-bq4kth": {
+      "meanings": [
+        "血糖"
+      ]
+    },
+    "ww-1rjh4fo": {
+      "meanings": [
+        "熟悉",
+        "了解"
+      ]
+    },
+    "ww-okf57f": {
+      "meanings": [
+        "低脂的"
+      ]
+    },
+    "ww-1dq0yfy": {
+      "meanings": [
+        "钙"
+      ]
+    },
+    "ww-qps671": {
+      "meanings": [
+        "鲑鱼"
+      ]
+    },
+    "ww-hqvk5z": {
+      "meanings": [
+        "高脂的"
+      ]
+    },
+    "ww-1jyxqta": {
+      "meanings": [
+        "天真的"
+      ]
+    },
+    "ww-1g2ltow": {
+      "meanings": [
+        "自我优化",
+        "自我提升"
+      ]
+    },
+    "ww-19gm8gq": {
+      "meanings": [
+        "最佳的",
+        "最理想的"
+      ]
+    },
+    "ww-1s4m5j8": {
+      "meanings": [
+        "表现",
+        "成绩",
+        "服务"
+      ]
+    },
+    "ww-8h1xqq": {
+      "meanings": [
+        "不理解的",
+        "缺乏理解的"
+      ]
+    },
+    "ww-d0t5my": {
+      "meanings": [
+        "客观的",
+        "实事求是的"
+      ]
+    },
+    "ww-me1ui5": {
+      "meanings": [
+        "偶尔",
+        "时不时"
+      ]
+    },
+    "ww-1fsv38y": {
+      "meanings": [
+        "关于……的信息"
+      ]
+    },
+    "ww-wc9g11": {
+      "meanings": [
+        "低卡路里的"
+      ]
+    },
+    "ww-1r2n03": {
+      "meanings": [
+        "富含维生素的"
+      ]
+    },
+    "ww-of8bbi": {
+      "meanings": [
+        "简单地说"
+      ]
+    },
+    "ww-1b6mcym": {
+      "meanings": [
+        "不含咖啡因的"
+      ]
+    },
+    "ww-130nh77": {
+      "meanings": [
+        "简而言之"
+      ]
+    },
+    "ww-1k5ox2z": {
+      "meanings": [
+        "握力",
+        "把手",
+        "举动"
+      ]
+    },
+    "ww-1gniv4z": {
+      "meanings": [
+        "筋疲力尽"
+      ]
+    },
+    "ww-n9m0q1": {
+      "meanings": [
+        "咧嘴笑"
+      ]
+    },
+    "ww-states": {
+      "meanings": [
+        "确定的",
+        "当然"
+      ]
+    },
+    "ww-b53bea": {
+      "meanings": [
+        "营养价值"
+      ]
+    },
+    "ww-3ck2vc": {
+      "meanings": [
+        "饮食行为",
+        "饮食习惯"
+      ]
+    },
+    "ww-1d9n831": {
+      "meanings": [
+        "直觉",
+        "预感"
+      ]
+    },
+    "ww-1bw7q38": {
+      "meanings": [
+        "时机",
+        "时间安排"
+      ]
+    },
+    "ww-1lrrwbq": {
+      "meanings": [
+        "精神的",
+        "智力的"
+      ]
+    },
+    "ww-13jz71l": {
+      "meanings": [
+        "要求高的",
+        "具有挑战性的"
+      ]
+    },
+    "ww-1hz8ab8": {
+      "meanings": [
+        "非虚构类书籍"
+      ]
+    },
+    "ww-q4g0iy": {
+      "meanings": [
+        "报告",
+        "口头陈述"
+      ]
+    },
+    "ww-gjn8pp": {
+      "meanings": [
+        "演讲",
+        "报告"
+      ]
+    },
+    "ww-11xtc3f": {
+      "meanings": [
+        "耐力运动"
+      ]
+    },
+    "ww-twwax7": {
+      "meanings": [
+        "令人放松的",
+        "有恢复作用的"
+      ]
+    },
+    "ww-nivo9k": {
+      "meanings": [
+        "合群的",
+        "善于交际的"
+      ]
+    },
+    "ww-a0ci8j": {
+      "meanings": [
+        "平衡的",
+        "起调节作用的"
+      ]
+    },
+    "ww-ri671z": {
+      "meanings": [
+        "桑拿"
+      ]
+    },
+    "ww-1ahrh1p": {
+      "meanings": [
+        "有声书"
+      ]
+    },
+    "ww-qp04xk": {
+      "meanings": [
+        "听起来",
+        "听上去"
+      ]
+    },
+    "ww-1tj629e": {
+      "meanings": [
+        "高气压区",
+        "高压系统"
+      ]
+    },
+    "ww-wu4dpq": {
+      "meanings": [
+        "低气压区",
+        "低压系统"
+      ]
+    },
+    "ww-1jugnf8": {
+      "meanings": [
+        "有能力的",
+        "表现出色的"
+      ]
+    },
+    "ww-152rqhr": {
+      "meanings": [
+        "诺贝尔奖"
+      ]
+    },
+    "ww-a697b1": {
+      "meanings": [
+        "遗传的",
+        "基因的"
+      ]
+    },
+    "ww-1y38b96": {
+      "meanings": [
+        "节奏"
+      ]
+    },
+    "ww-2dt6f3": {
+      "meanings": [
+        "决定",
+        "确定"
+      ]
+    },
+    "ww-1xlfqu6": {
+      "meanings": [
+        "早起的人"
+      ]
+    },
+    "ww-y1o5qo": {
+      "meanings": [
+        "睡懒觉的人"
+      ]
+    },
+    "ww-1l5rdfq": {
+      "meanings": [
+        "普通人",
+        "常见类型"
+      ]
+    },
+    "ww-uv64je": {
+      "meanings": [
+        "听一听",
+        "试听"
+      ]
+    },
+    "ww-ny8ud8": {
+      "meanings": [
+        "长期的"
+      ]
+    },
+    "ww-e8w5yv": {
+      "meanings": [
+        "日光",
+        "白昼光"
+      ]
+    },
+    "ww-133uylx": {
+      "meanings": [
+        "大脑"
+      ]
+    },
+    "ww-j6sycd": {
+      "meanings": [
+        "时差",
+        "时间偏移"
+      ]
+    },
+    "ww-1xa3ege": {
+      "meanings": [
+        "基因"
+      ]
+    },
+    "ww-1wlcdv6": {
+      "meanings": [
+        "机组人员",
+        "航空机组"
+      ]
+    },
+    "ww-kw1akd": {
+      "meanings": [
+        "昼夜节律"
+      ]
+    },
+    "ww-i5oytn": {
+      "meanings": [
+        "错开的",
+        "交错的"
+      ]
+    },
+    "ww-gvzi4g": {
+      "meanings": [
+        "吸收",
+        "录制",
+        "摄入"
+      ]
+    },
+    "ww-1iygujb": {
+      "meanings": [
+        "表示",
+        "发出信号"
+      ]
+    },
+    "ww-q4c3c7": {
+      "meanings": [
+        "微红的"
+      ]
+    },
+    "ww-5bqlyw": {
+      "meanings": [
+        "惊人的",
+        "了不起的"
+      ]
+    },
+    "ww-1h85ci0": {
+      "meanings": [
+        "偏离",
+        "不同于"
+      ]
+    },
+    "ww-16zy5c": {
+      "meanings": [
+        "据称",
+        "据说"
+      ]
+    },
+    "ww-s6art6": {
+      "meanings": [
+        "无可争议的"
+      ]
+    },
+    "ww-7kasiv": {
+      "meanings": [
+        "继续睡觉"
+      ]
+    },
+    "ww-1sb3mfn": {
+      "meanings": [
+        "睡过头",
+        "睡着没听见"
+      ]
+    },
+    "ww-1xy63mu": {
+      "meanings": [
+        "睡够",
+        "睡到自然醒"
+      ]
+    },
+    "ww-1eo1fxv": {
+      "meanings": [
+        "失败",
+        "未能成功"
+      ]
+    },
+    "ww-1ox6aex": {
+      "meanings": [
+        "热情",
+        "激情"
+      ]
+    },
+    "ww-18gn0pm": {
+      "meanings": [
+        "追求",
+        "调查",
+        "跟进"
+      ]
+    },
+    "ww-l57zw3": {
+      "meanings": [
+        "失败",
+        "败北"
+      ]
+    },
+    "ww-fq9mu7": {
+      "meanings": [
+        "承受（打击/批评）",
+        "收起来"
+      ]
+    },
+    "ww-91vw1a": {
+      "meanings": [
+        "评估",
+        "评价"
+      ]
+    },
+    "ww-1j92zm3": {
+      "meanings": [
+        "优势",
+        "长处"
+      ]
+    },
+    "ww-1rdbrt9": {
+      "meanings": [
+        "提炼",
+        "阐明"
+      ]
+    },
+    "ww-1a7fwrl": {
+      "meanings": [
+        "选择",
+        "可能性"
+      ]
+    },
+    "ww-1n700yu": {
+      "meanings": [
+        "大学肄业生",
+        "辍学生"
+      ]
+    },
+    "ww-1s5wo2h": {
+      "meanings": [
+        "缩短的",
+        "删节的"
+      ]
+    },
+    "ww-1rvnqjn": {
+      "meanings": [
+        "应用程序"
+      ]
+    },
+    "ww-n3j8j3": {
+      "meanings": [
+        "结束",
+        "末尾"
+      ]
+    },
+    "ww-339v2f": {
+      "meanings": [
+        "结尾",
+        "结论"
+      ]
+    },
+    "ww-hf2oyh": {
+      "meanings": [
+        "目标",
+        "目的地"
+      ]
+    },
+    "ww-xtsp92": {
+      "meanings": [
+        "程序员",
+        "软件开发者"
+      ]
+    },
+    "ww-194xlz": {
+      "meanings": [
+        "在……方面失败",
+        "败于"
+      ]
+    },
+    "ww-1g79nb4": {
+      "meanings": [
+        "奖牌"
+      ]
+    },
+    "ww-hj7tcx": {
+      "meanings": [
+        "禁忌",
+        "社会禁令"
+      ]
+    },
+    "ww-r7z4td": {
+      "meanings": [
+        "自由职业的"
+      ]
+    },
+    "ww-w8kk7m": {
+      "meanings": [
+        "教练",
+        "职业指导顾问"
+      ]
+    },
+    "ww-1gadqf7": {
+      "meanings": [
+        "处理",
+        "消化（经历）"
+      ]
+    },
+    "ww-10305jq": {
+      "meanings": [
+        "在……之前"
+      ]
+    },
+    "ww-9rog8u": {
+      "meanings": [
+        "中小型企业的",
+        "中型的"
+      ]
+    },
+    "ww-cgvrt5": {
+      "meanings": [
+        "受雇的",
+        "领薪的"
+      ]
+    },
+    "ww-1e9ipcq": {
+      "meanings": [
+        "合并",
+        "放在一起"
+      ]
+    },
+    "ww-oyyi9": {
+      "meanings": [
+        "想法",
+        "念头"
+      ]
+    },
+    "ww-1qp6pnn": {
+      "meanings": [
+        "洞",
+        "空缺"
+      ]
+    },
+    "ww-e3b6ua": {
+      "meanings": [
+        "与此同时"
+      ]
+    },
+    "ww-1sc8h3m": {
+      "meanings": [
+        "拒绝",
+        "否决"
+      ]
+    },
+    "ww-3an6jz": {
+      "meanings": [
+        "职位",
+        "雇用"
+      ]
+    },
+    "ww-8ui1m9": {
+      "meanings": [
+        "经营",
+        "操作"
+      ]
+    },
+    "ww-1gyj1sj": {
+      "meanings": [
+        "为……做好准备"
+      ]
+    },
+    "ww-hpynci": {
+      "meanings": [
+        "以……为基础",
+        "建立在……之上"
+      ]
+    },
+    "ww-1s3zfg5": {
+      "meanings": [
+        "处置",
+        "命令"
+      ]
+    },
+    "ww-kd0qev": {
+      "meanings": [
+        "决定",
+        "决心"
+      ]
+    },
+    "ww-18g61ry": {
+      "meanings": [
+        "做出（决定）",
+        "抓住"
+      ]
+    },
+    "ww-def93m": {
+      "meanings": [
+        "成为……领域的个体经营者"
+      ]
+    },
+    "ww-1amqg2g": {
+      "meanings": [
+        "后悔",
+        "遗憾"
+      ]
+    },
+    "ww-2vj57": {
+      "meanings": [
+        "思考",
+        "考虑"
+      ]
+    },
+    "ww-21qg7q": {
+      "meanings": [
+        "困难",
+        "问题"
+      ]
+    },
+    "ww-izkmkw": {
+      "meanings": [
+        "陷入",
+        "进入"
+      ]
+    },
+    "ww-xrnjen": {
+      "meanings": [
+        "调到",
+        "使进入某种状态"
+      ]
+    },
+    "ww-1xvn2sp": {
+      "meanings": [
+        "跳板",
+        "起点"
+      ]
+    },
+    "ww-8b9b1g": {
+      "meanings": [
+        "提供",
+        "完成"
+      ]
+    },
+    "ww-1s7wdv3": {
+      "meanings": [
+        "基础",
+        "依据"
+      ]
+    },
+    "ww-98ypoa": {
+      "meanings": [
+        "使气馁",
+        "使沮丧"
+      ]
+    },
+    "ww-1qtsbvv": {
+      "meanings": [
+        "弱点",
+        "缺点"
+      ]
+    },
+    "ww-1hkxhdz": {
+      "meanings": [
+        "团队负责人",
+        "团队经理"
+      ]
+    },
+    "ww-1t5n2z": {
+      "meanings": [
+        "从事",
+        "致力于"
+      ]
+    },
+    "ww-784w1": {
+      "meanings": [
+        "代表",
+        "主张"
+      ]
+    },
+    "ww-1fevxvt": {
+      "meanings": [
+        "和谐的",
+        "协调的"
+      ]
+    },
+    "ww-1dttxx4": {
+      "meanings": [
+        "回避",
+        "不愿做"
+      ]
+    },
+    "ww-2cowji": {
+      "meanings": [
+        "权衡",
+        "仔细考虑"
+      ]
+    },
+    "ww-gaouth": {
+      "meanings": [
+        "遵守",
+        "保持"
+      ]
+    },
+    "ww-fyl9s8": {
+      "meanings": [
+        "考虑",
+        "记住"
+      ]
+    },
+    "ww-1h5oqm3": {
+      "meanings": [
+        "感觉舒服",
+        "感觉良好"
+      ]
+    },
+    "ww-xhzpqv": {
+      "meanings": [
+        "床垫"
+      ]
+    },
+    "ww-1uk4fy7": {
+      "meanings": [
+        "方形的",
+        "正方形的"
+      ]
+    },
+    "ww-7wknvl": {
+      "meanings": [
+        "杂物",
+        "破烂东西（口语）"
+      ]
+    },
+    "ww-flvmax": {
+      "meanings": [
+        "零碎物品",
+        "杂乱物件"
+      ]
+    },
+    "ww-x3fq9l": {
+      "meanings": [
+        "积累",
+        "堆积"
+      ]
+    },
+    "ww-xy9oww": {
+      "meanings": [
+        "清理杂物",
+        "清空"
+      ]
+    },
+    "ww-wphy7q": {
+      "meanings": [
+        "与……分开",
+        "舍弃"
+      ]
+    },
+    "ww-11c7qbj": {
+      "meanings": [
+        "播客"
+      ]
+    },
+    "ww-1plzv1f": {
+      "meanings": [
+        "数量",
+        "……的数目"
+      ]
+    },
+    "ww-uo4iay": {
+      "meanings": [
+        "财产",
+        "所有物"
+      ]
+    },
+    "ww-1259n7u": {
+      "meanings": [
+        "激进的",
+        "彻底的"
+      ]
+    },
+    "ww-o3pc1m": {
+      "meanings": [
+        "使负担沉重",
+        "施加压力"
+      ]
+    },
+    "ww-7gvqdm": {
+      "meanings": [
+        "对……的愿望"
+      ]
+    },
+    "ww-nmvsb3": {
+      "meanings": [
+        "消费行为",
+        "消费习惯"
+      ]
+    },
+    "ww-x7lkdu": {
+      "meanings": [
+        "筛选",
+        "清理杂物"
+      ]
+    },
+    "ww-abtnqg": {
+      "meanings": [
+        "另外增加",
+        "随之而来"
+      ]
+    },
+    "ww-9jisbf": {
+      "meanings": [
+        "环保的"
+      ]
+    },
+    "ww-1qg4fo7": {
+      "meanings": [
+        "节能的"
+      ]
+    },
+    "ww-ox3c1b": {
+      "meanings": [
+        "送人",
+        "赠出"
+      ]
+    },
+    "ww-1d4kce6": {
+      "meanings": [
+        "勉强维持",
+        "应付"
+      ]
+    },
+    "ww-1mt5um0": {
+      "meanings": [
+        "捐赠"
+      ]
+    },
+    "ww-1jnink5": {
+      "meanings": [
+        "赠送",
+        "作为礼物送出"
+      ]
+    },
+    "ww-1pcnpuf": {
+      "meanings": [
+        "结果",
+        "后果"
+      ]
+    },
+    "ww-1o2jm9m": {
+      "meanings": [
+        "关于……的概况"
+      ]
+    },
+    "ww-8me9vp": {
+      "meanings": [
+        "清理杂物",
+        "清空"
+      ]
+    },
+    "ww-u4t21k": {
+      "meanings": [
+        "收纳篮",
+        "篮子"
+      ]
+    },
+    "ww-bbohm6": {
+      "meanings": [
+        "纸箱",
+        "纸板箱"
+      ]
+    },
+    "ww-bpwutq": {
+      "meanings": [
+        "送走",
+        "转送"
+      ]
+    },
+    "ww-1u0kg8f": {
+      "meanings": [
+        "收起来",
+        "处理掉（口语）"
+      ]
+    },
+    "ww-shmtnw": {
+      "meanings": [
+        "抽屉"
+      ]
+    },
+    "ww-1tubu9y": {
+      "meanings": [
+        "评估",
+        "评价"
+      ]
+    },
+    "ww-rkbe9q": {
+      "meanings": [
+        "暂存",
+        "临时存放"
+      ]
+    },
+    "ww-183e3f2": {
+      "meanings": [
+        "熨斗"
+      ]
+    },
+    "ww-1lxlvtf": {
+      "meanings": [
+        "原则上",
+        "基本上"
+      ]
+    },
+    "ww-16jhmhm": {
+      "meanings": [
+        "烦人的",
+        "恼人的"
+      ]
+    },
+    "ww-chp8wf": {
+      "meanings": [
+        "分类",
+        "整理"
+      ]
+    },
+    "ww-1kx3pzn": {
+      "meanings": [
+        "搞定",
+        "设法完成（口语）"
+      ]
+    },
+    "ww-1dobu9g": {
+      "meanings": [
+        "枪声",
+        "一枪"
+      ]
+    },
+    "ww-1w3r3d7": {
+      "meanings": [
+        "惹恼",
+        "使心烦"
+      ]
+    },
+    "ww-5vkwjp": {
+      "meanings": [
+        "毁掉",
+        "耗尽（口语）"
+      ]
+    },
+    "ww-1hkuilv": {
+      "meanings": [
+        "衣服（口语）"
+      ]
+    },
+    "ww-1t1no1e": {
+      "meanings": [
+        "清理",
+        "淘汰"
+      ]
+    },
+    "ww-srzeog": {
+      "meanings": [
+        "逃避",
+        "躲开"
+      ]
+    },
+    "ww-11iy4ae": {
+      "meanings": [
+        "而不是",
+        "代替"
+      ]
+    },
+    "ww-38nzxj": {
+      "meanings": [
+        "而不是做……"
+      ]
+    },
+    "ww-1xvwta3": {
+      "meanings": [
+        "因此",
+        "通过这种方式"
+      ]
+    },
+    "ww-144g9fs": {
+      "meanings": [
+        "通过……",
+        "由于……这一事实"
+      ]
+    },
+    "ww-1u32k4e": {
+      "meanings": [
+        "喜悦",
+        "乐趣"
+      ]
+    },
+    "ww-18mgp28": {
+      "meanings": [
+        "相反",
+        "代替"
+      ]
+    },
+    "ww-1fl9aw6": {
+      "meanings": [
+        "存放",
+        "储存"
+      ]
+    },
+    "ww-46fsxc": {
+      "meanings": [
+        "电器",
+        "电气设备"
+      ]
+    },
+    "ww-1lvtqnc": {
+      "meanings": [
+        "回收站",
+        "可回收物收集中心"
+      ]
+    },
+    "ww-r8zwbp": {
+      "meanings": [
+        "未包装的",
+        "散装的"
+      ]
+    },
+    "ww-1ws7bk8": {
+      "meanings": [
+        "原因在于",
+        "取决于"
+      ]
+    },
+    "ww-1p3m7aq": {
+      "meanings": [
+        "与……交谈"
+      ]
+    },
+    "ww-lppmge": {
+      "meanings": [
+        "与……争吵"
+      ]
+    },
+    "ww-3y4z6f": {
+      "meanings": [
+        "亲爱的姐姐（亲昵称呼）"
+      ]
+    },
+    "ww-8isbpc": {
+      "meanings": [
+        "……的供应",
+        "……的选择"
+      ]
+    },
+    "ww-k86sg1": {
+      "meanings": [
+        "邻里",
+        "街坊"
+      ]
+    },
+    "ww-hs7k3y": {
+      "meanings": [
+        "吹嘘",
+        "炫耀"
+      ]
+    },
+    "ww-wf5ghx": {
+      "meanings": [
+        "受苦",
+        "遭受影响"
+      ]
+    },
+    "ww-1a2czhf": {
+      "meanings": [
+        "求助于",
+        "联系"
+      ]
+    },
+    "ww-1s0r703": {
+      "meanings": [
+        "连接",
+        "关联"
+      ]
+    },
+    "ww-17t6tpp": {
+      "meanings": [
+        "生产",
+        "制造"
+      ]
+    },
+    "ww-ke30jn": {
+      "meanings": [
+        "停放",
+        "放置"
+      ]
+    },
+    "ww-vrv18r": {
+      "meanings": [
+        "夜班",
+        "夜间值班"
+      ]
+    },
+    "ww-1s5d0z8": {
+      "meanings": [
+        "就……达成一致"
+      ]
+    },
+    "ww-1m6hp5a": {
+      "meanings": [
+        "将……视为",
+        "感知为"
+      ]
+    },
+    "ww-13vq0zx": {
+      "meanings": [
+        "保持联系"
+      ]
+    },
+    "ww-1fv16bs": {
+      "meanings": [
+        "可扩展的",
+        "有改进空间的"
+      ]
+    },
+    "ww-2872kj": {
+      "meanings": [
+        "平台"
+      ]
+    },
+    "ww-bhce9a": {
+      "meanings": [
+        "电钻"
+      ]
+    },
+    "ww-ctdk3c": {
+      "meanings": [
+        "寻找",
+        "搜寻"
+      ]
+    },
+    "ww-1n2t7s4": {
+      "meanings": [
+        "临时爷爷",
+        "以非正式方式帮助家庭的长者"
+      ]
+    },
+    "ww-5vp1g6": {
+      "meanings": [
+        "谨慎的",
+        "不张扬的"
+      ]
+    },
+    "ww-1suds2u": {
+      "meanings": [
+        "公告",
+        "张贴的通知"
+      ]
+    },
+    "ww-1ux5jac": {
+      "meanings": [
+        "游戏之夜"
+      ]
+    },
+    "ww-m76p48": {
+      "meanings": [
+        "生活质量"
+      ]
+    },
+    "ww-1ew72du": {
+      "meanings": [
+        "可行的",
+        "可实现的"
+      ]
+    },
+    "ww-17g30tj": {
+      "meanings": [
+        "可用的",
+        "适合使用的"
+      ]
+    },
+    "ww-103kw3p": {
+      "meanings": [
+        "对……的回答"
+      ]
+    },
+    "ww-qvokdl": {
+      "meanings": [
+        "……的趋势"
+      ]
+    },
+    "ww-itqpwf": {
+      "meanings": [
+        "核心家庭",
+        "小家庭"
+      ]
+    },
+    "ww-369cal": {
+      "meanings": [
+        "交流",
+        "交换"
+      ]
+    },
+    "ww-1glckx8": {
+      "meanings": [
+        "孤独",
+        "孤立"
+      ]
+    },
+    "ww-14jammg": {
+      "meanings": [
+        "匿名",
+        "不具名"
+      ]
+    },
+    "ww-1j48rb3": {
+      "meanings": [
+        "可持续性"
+      ]
+    },
+    "ww-1tnqw4m": {
+      "meanings": [
+        "家用电器"
+      ]
+    },
+    "ww-1jv545z": {
+      "meanings": [
+        "资源",
+        "手段"
+      ]
+    },
+    "ww-id61f7": {
+      "meanings": [
+        "与……交流"
+      ]
+    },
+    "ww-1s6v7l8": {
+      "meanings": [
+        "自我呈现",
+        "自我包装"
+      ]
+    },
+    "ww-70mc4k": {
+      "meanings": [
+        "表现自己",
+        "描绘自己"
+      ]
+    },
+    "ww-wh6r3y": {
+      "meanings": [
+        "迈向……的一步"
+      ]
+    },
+    "ww-pgvjw0": {
+      "meanings": [
+        "觉得容易",
+        "轻而易举"
+      ]
+    },
+    "ww-1l6m61r": {
+      "meanings": [
+        "模拟的",
+        "非数字化的"
+      ]
+    },
+    "ww-1n620hb": {
+      "meanings": [
+        "公交接驳",
+        "公交线路"
+      ]
+    },
+    "ww-28alw0": {
+      "meanings": [
+        "交换集市",
+        "互换平台"
+      ]
+    },
+    "ww-wjgjbf": {
+      "meanings": [
+        "精力",
+        "花费"
+      ]
+    },
+    "ww-f4yi1w": {
+      "meanings": [
+        "实施",
+        "进行"
+      ]
+    },
+    "ww-19wx146": {
+      "meanings": [
+        "毫不费力地",
+        "顺利地"
+      ]
+    },
+    "ww-yx17r8": {
+      "meanings": [
+        "空气污染"
+      ]
+    },
+    "ww-1rcwuq3": {
+      "meanings": [
+        "货运自行车",
+        "载货自行车"
+      ]
+    },
+    "ww-1t9r8dd": {
+      "meanings": [
+        "在……之外",
+        "超过"
+      ]
+    },
+    "ww-c84rf7": {
+      "meanings": [
+        "快速自行车道"
+      ]
+    },
+    "ww-17hfqo6": {
+      "meanings": [
+        "设计物品"
+      ]
+    },
+    "ww-pys4vj": {
+      "meanings": [
+        "车架",
+        "框架"
+      ]
+    },
+    "ww-19h0oul": {
+      "meanings": [
+        "竹子"
+      ]
+    },
+    "ww-1i4jiyk": {
+      "meanings": [
+        "公司自行车",
+        "通勤自行车"
+      ]
+    },
+    "ww-15ee4cq": {
+      "meanings": [
+        "穿着……的"
+      ]
+    },
+    "ww-j9i1et": {
+      "meanings": [
+        "公司用车",
+        "公务车"
+      ]
+    },
+    "ww-dd8555": {
+      "meanings": [
+        "出现",
+        "露面",
+        "出版"
+      ]
+    },
+    "ww-hfc9ri": {
+      "meanings": [
+        "合乎逻辑的",
+        "合理的"
+      ]
+    },
+    "ww-1wxsp2h": {
+      "meanings": [
+        "不可想象的",
+        "不可能的"
+      ]
+    },
+    "ww-1uerlc1": {
+      "meanings": [
+        "初创公司"
+      ]
+    },
+    "ww-mgyy5": {
+      "meanings": [
+        "围绕",
+        "关于"
+      ]
+    },
+    "ww-1lku602": {
+      "meanings": [
+        "创新的"
+      ]
+    },
+    "ww-1hv6frq": {
+      "meanings": [
+        "商业构想"
+      ]
+    },
+    "ww-1idpkkm": {
+      "meanings": [
+        "工程学"
+      ]
+    },
+    "ww-1i497iw": {
+      "meanings": [
+        "随后",
+        "因此"
+      ]
+    },
+    "ww-1xvp7u6": {
+      "meanings": [
+        "独立",
+        "自主"
+      ]
+    },
+    "ww-5jsfrw": {
+      "meanings": [
+        "商业模式"
+      ]
+    },
+    "ww-1uuyaw5": {
+      "meanings": [
+        "销售经理"
+      ]
+    },
+    "ww-1gmowoj": {
+      "meanings": [
+        "负担",
+        "重担"
+      ]
+    },
+    "ww-c0eujv": {
+      "meanings": [
+        "营销",
+        "推向市场"
+      ]
+    },
+    "ww-9gzcga": {
+      "meanings": [
+        "竞争对手分析"
+      ]
+    },
+    "ww-65k34w": {
+      "meanings": [
+        "财务计划"
+      ]
+    },
+    "ww-1xfnlu7": {
+      "meanings": [
+        "与……区别开",
+        "脱颖而出"
+      ]
+    },
+    "ww-bd2577": {
+      "meanings": [
+        "广告",
+        "广告宣传"
+      ]
+    },
+    "ww-1scki1": {
+      "meanings": [
+        "区别于",
+        "辨别"
+      ]
+    },
+    "ww-1cibg2a": {
+      "meanings": [
+        "再生",
+        "重新长出"
+      ]
+    },
+    "ww-1o9uux0": {
+      "meanings": [
+        "躲避",
+        "避开",
+        "改用替代方案"
+      ]
+    },
+    "ww-1q7yy6y": {
+      "meanings": [
+        "注意到",
+        "评论"
+      ]
+    },
+    "ww-1cbpu35": {
+      "meanings": [
+        "不易受……影响的",
+        "耐……的"
+      ]
+    },
+    "ww-1cxa891": {
+      "meanings": [
+        "锈"
+      ]
+    },
+    "ww-1b72hxs": {
+      "meanings": [
+        "对……感兴趣"
+      ]
+    },
+    "ww-1wzma54": {
+      "meanings": [
+        "以……闻名"
+      ]
+    },
+    "ww-1rvby6w": {
+      "meanings": [
+        "公路自行车",
+        "赛车自行车"
+      ]
+    },
+    "ww-2v0lpr": {
+      "meanings": [
+        "使……产生兴趣",
+        "激发热情"
+      ]
+    },
+    "ww-1cv03j6": {
+      "meanings": [
+        "概况",
+        "总览"
+      ]
+    },
+    "ww-1cxg15u": {
+      "meanings": [
+        "在……之间作决定"
+      ]
+    },
+    "ww-m5a44t": {
+      "meanings": [
+        "头盔"
+      ]
+    },
+    "ww-1oqlo1f": {
+      "meanings": [
+        "居民大会",
+        "社区会议"
+      ]
+    },
+    "ww-m1mwht": {
+      "meanings": [
+        "现有的",
+        "由……组成的"
+      ]
+    },
+    "ww-1haqowi": {
+      "meanings": [
+        "自行车道"
+      ]
+    },
+    "ww-1ewsw7d": {
+      "meanings": [
+        "被取消",
+        "不再需要"
+      ]
+    },
+    "ww-17cro84": {
+      "meanings": [
+        "担心",
+        "害怕"
+      ]
+    },
+    "ww-3kqple": {
+      "meanings": [
+        "附近居民"
+      ]
+    },
+    "ww-17739fr": {
+      "meanings": [
+        "与……的距离"
+      ]
+    },
+    "ww-1y1haqe": {
+      "meanings": [
+        "改建",
+        "改造"
+      ]
+    },
+    "ww-9t8oyv": {
+      "meanings": [
+        "人行道",
+        "步道"
+      ]
+    },
+    "ww-16sa4ce": {
+      "meanings": [
+        "绿地",
+        "绿色植物"
+      ]
+    },
+    "ww-1n3umes": {
+      "meanings": [
+        "市民倡议组织"
+      ]
+    },
+    "ww-1bcc2mn": {
+      "meanings": [
+        "有责任心的",
+        "尽责的"
+      ]
+    },
+    "ww-1vybtvg": {
+      "meanings": [
+        "执政的",
+        "统治的"
+      ]
+    },
+    "ww-o1otft": {
+      "meanings": [
+        "联盟",
+        "联合政府"
+      ]
+    },
+    "ww-1uf3ige": {
+      "meanings": [
+        "市议会",
+        "市议员"
+      ]
+    },
+    "ww-mk4r22": {
+      "meanings": [
+        "反对派",
+        "反抗"
+      ]
+    },
+    "ww-1c9hpxp": {
+      "meanings": [
+        "有益于",
+        "对……有好处"
+      ]
+    },
+    "ww-1v1y52s": {
+      "meanings": [
+        "具体的",
+        "明确的"
+      ]
+    },
+    "ww-j5qqxv": {
+      "meanings": [
+        "积极参与",
+        "致力于"
+      ]
+    },
+    "ww-bqzrrg": {
+      "meanings": [
+        "气氛",
+        "氛围"
+      ]
+    },
+    "ww-1rx8tkc": {
+      "meanings": [
+        "绿地"
+      ]
+    },
+    "ww-19e6rq": {
+      "meanings": [
+        "共同生活",
+        "共存"
+      ]
+    },
+    "ww-ujocsf": {
+      "meanings": [
+        "氧气"
+      ]
+    },
+    "ww-rhtbzh": {
+      "meanings": [
+        "治愈",
+        "康复"
+      ]
+    },
+    "ww-1wljkwf": {
+      "meanings": [
+        "免疫系统"
+      ]
+    },
+    "ww-38dy2w": {
+      "meanings": [
+        "癌症",
+        "螃蟹（不同义项）"
+      ]
+    },
+    "ww-y9qriq": {
+      "meanings": [
+        "灵魂",
+        "心理"
+      ]
+    },
+    "ww-1aeyrfk": {
+      "meanings": [
+        "攻击性",
+        "敌意行为"
+      ]
+    },
+    "ww-1liynho": {
+      "meanings": [
+        "犯罪",
+        "犯罪活动"
+      ]
+    },
+    "ww-7ydxf9": {
+      "meanings": [
+        "身心健康",
+        "幸福感"
+      ]
+    },
+    "ww-tapiio": {
+      "meanings": [
+        "和平的",
+        "平静地"
+      ]
+    },
+    "ww-1yi193f": {
+      "meanings": [
+        "引用",
+        "列举",
+        "带领"
+      ]
+    },
+    "ww-16p0brm": {
+      "meanings": [
+        "处理",
+        "治疗",
+        "讨论"
+      ]
+    },
+    "ww-rcn90y": {
+      "meanings": [
+        "开绿灯",
+        "批准"
+      ]
+    },
+    "ww-1cpk4s6": {
+      "meanings": [
+        "换汤不换药",
+        "几乎一样的东西"
+      ]
+    },
+    "ww-182dqz4": {
+      "meanings": [
+        "抑郁症",
+        "经济衰退（视语境）"
+      ]
+    },
+    "ww-1nqld0l": {
+      "meanings": [
+        "悲观看待",
+        "预期最坏结果"
+      ]
+    },
+    "ww-16ghfpj": {
+      "meanings": [
+        "提示",
+        "建议",
+        "迹象"
+      ]
+    },
+    "ww-1bzx0rp": {
+      "meanings": [
+        "故意破坏",
+        "故意破坏公物的行为"
+      ]
+    },
+    "ww-z7duiq": {
+      "meanings": [
+        "勃然大怒",
+        "怒火中烧"
+      ]
+    },
+    "ww-vzb89u": {
+      "meanings": [
+        "山坡",
+        "倾向"
+      ]
+    },
+    "ww-9necsv": {
+      "meanings": [
+        "在……下方"
+      ]
+    },
+    "ww-13fjszh": {
+      "meanings": [
+        "围绕……"
+      ]
+    },
+    "ww-1pnjjb7": {
+      "meanings": [
+        "赞助",
+        "教父母身份"
+      ]
+    },
+    "ww-1ws87x7": {
+      "meanings": [
+        "花坛",
+        "菜畦"
+      ]
+    },
+    "ww-wph0ab": {
+      "meanings": [
+        "沿着"
+      ]
+    },
+    "ww-1d5bh99": {
+      "meanings": [
+        "收获",
+        "采摘"
+      ]
+    },
+    "ww-1c38b8r": {
+      "meanings": [
+        "种植",
+        "栽培"
+      ]
+    },
+    "ww-1ka8ah3": {
+      "meanings": [
+        "温室"
+      ]
+    },
+    "ww-17m1b7l": {
+      "meanings": [
+        "绝妙的",
+        "天才的"
+      ]
+    },
+    "ww-y4dvq9": {
+      "meanings": [
+        "小菜园（德式分租花园）"
+      ]
+    },
+    "ww-uikfbu": {
+      "meanings": [
+        "立面",
+        "外观"
+      ]
+    },
+    "ww-l2kd1r": {
+      "meanings": [
+        "高层建筑"
+      ]
+    },
+    "ww-1gg51r6": {
+      "meanings": [
+        "灌木"
+      ]
+    },
+    "ww-1otzz1m": {
+      "meanings": [
+        "草案",
+        "设计稿"
+      ]
+    },
+    "ww-2e1b2q": {
+      "meanings": [
+        "处理",
+        "加工",
+        "消化（经历）"
+      ]
+    },
+    "ww-18r5zho": {
+      "meanings": [
+        "迷人的"
+      ]
+    },
+    "ww-xwn0ok": {
+      "meanings": [
+        "从……出发"
+      ]
+    },
+    "ww-psy7m3": {
+      "meanings": [
+        "当然",
+        "肯定"
+      ]
+    },
+    "ww-1h1vyrs": {
+      "meanings": [
+        "在……上方"
+      ]
+    },
+    "ww-1v0vhm9": {
+      "meanings": [
+        "寂静",
+        "安静"
+      ]
+    },
+    "ww-6b6vs8": {
+      "meanings": [
+        "如释重负的"
+      ]
+    },
+    "ww-3vthvv": {
+      "meanings": [
+        "困惑的",
+        "恼怒的"
+      ]
+    },
+    "ww-1xehcud": {
+      "meanings": [
+        "紧张的",
+        "绷紧的"
+      ]
+    },
+    "ww-173esji": {
+      "meanings": [
+        "孤立的"
+      ]
+    },
+    "ww-1yj0eaw": {
+      "meanings": [
+        "和谐"
+      ]
+    },
+    "ww-c6s3ut": {
+      "meanings": [
+        "不安",
+        "动荡"
+      ]
+    },
+    "ww-1vq2iis": {
+      "meanings": [
+        "恐慌"
+      ]
+    },
+    "ww-i5o2ml": {
+      "meanings": [
+        "紧张"
+      ]
+    },
+    "ww-48whtc": {
+      "meanings": [
+        "生物",
+        "本质",
+        "性格"
+      ]
+    },
+    "ww-d7atn3": {
+      "meanings": [
+        "令人害怕的",
+        "令人担忧的"
+      ]
+    },
+    "ww-tnn10h": {
+      "meanings": [
+        "活着的",
+        "生机勃勃的"
+      ]
+    },
+    "ww-ea7hqi": {
+      "meanings": [
+        "轰鸣",
+        "隆隆作响"
+      ]
+    },
+    "ww-1fgx14v": {
+      "meanings": [
+        "啁啾",
+        "鸣叫"
+      ]
+    },
+    "ww-110t0xu": {
+      "meanings": [
+        "吱吱作响",
+        "尖叫"
+      ]
+    },
+    "ww-5nn9hx": {
+      "meanings": [
+        "钟"
+      ]
+    },
+    "ww-1bmrnpr": {
+      "meanings": [
+        "敲响",
+        "鸣响"
+      ]
+    },
+    "ww-19w61ls": {
+      "meanings": [
+        "听觉"
+      ]
+    },
+    "ww-11gdp5o": {
+      "meanings": [
+        "关掉",
+        "放松下来"
+      ]
+    },
+    "ww-13j1tlh": {
+      "meanings": [
+        "作用",
+        "影响"
+      ]
+    },
+    "ww-l06b4u": {
+      "meanings": [
+        "研究",
+        "调查"
+      ]
+    },
+    "ww-1r7c248": {
+      "meanings": [
+        "忍受",
+        "承受"
+      ]
+    },
+    "ww-lfq99h": {
+      "meanings": [
+        "威胁性的",
+        "危险的"
+      ]
+    },
+    "ww-13586g0": {
+      "meanings": [
+        "声音",
+        "音色"
+      ]
+    },
+    "ww-osmsoj": {
+      "meanings": [
+        "沙沙作响",
+        "哗哗声",
+        "轰鸣"
+      ]
+    },
+    "ww-1s2nnhx": {
+      "meanings": [
+        "身份",
+        "特征"
+      ]
+    },
+    "ww-10be14i": {
+      "meanings": [
+        "即使",
+        "尽管"
+      ]
+    },
+    "ww-1hnyvw0": {
+      "meanings": [
+        "灯光信号"
+      ]
+    },
+    "ww-rcr2c3": {
+      "meanings": [
+        "塑造",
+        "留下印记"
+      ]
+    },
+    "ww-olaafq": {
+      "meanings": [
+        "然而",
+        "尽管如此"
+      ]
+    },
+    "ww-p0sbz9": {
+      "meanings": [
+        "城市规划"
+      ]
+    },
+    "ww-1ce04pj": {
+      "meanings": [
+        "考虑",
+        "纳入考量"
+      ]
+    },
+    "ww-seh32c": {
+      "meanings": [
+        "浪费机会"
+      ]
+    },
+    "ww-1abf3nb": {
+      "meanings": [
+        "影响",
+        "后果"
+      ]
+    },
+    "ww-15nw49x": {
+      "meanings": [
+        "加强",
+        "加剧"
+      ]
+    },
+    "ww-rhu5fx": {
+      "meanings": [
+        "鸟鸣声",
+        "啁啾声"
+      ]
+    },
+    "ww-1gvx4fr": {
+      "meanings": [
+        "即使"
+      ]
+    },
+    "ww-14g3bav": {
+      "meanings": [
+        "不惜任何代价"
+      ]
+    },
+    "ww-6gah7p": {
+      "meanings": [
+        "感受",
+        "感觉到"
+      ]
+    },
+    "ww-9p0pxu": {
+      "meanings": [
+        "科学的"
+      ]
+    },
+    "ww-1ktj61f": {
+      "meanings": [
+        "证明",
+        "证实",
+        "占据"
+      ]
+    },
+    "ww-1kucag5": {
+      "meanings": [
+        "主观的"
+      ]
+    },
+    "ww-je8yh9": {
+      "meanings": [
+        "长大"
+      ]
+    },
+    "ww-19d5zc7": {
+      "meanings": [
+        "塑造",
+        "印记",
+        "形成性影响"
+      ]
+    },
+    "ww-srkogd": {
+      "meanings": [
+        "性格",
+        "个性"
+      ]
+    },
+    "ww-g9y95k": {
+      "meanings": [
+        "单调的"
+      ]
+    },
+    "ww-z37uvz": {
+      "meanings": [
+        "烟雾探测器"
+      ]
+    },
+    "ww-1n7en63": {
+      "meanings": [
+        "决定性的",
+        "关键的"
+      ]
+    },
+    "ww-1qv5chd": {
+      "meanings": [
+        "叫喊声",
+        "尖叫声"
+      ]
+    },
+    "ww-1xyrir2": {
+      "meanings": [
+        "持续",
+        "延续",
+        "停下"
+      ]
+    },
+    "ww-tal9lv": {
+      "meanings": [
+        "忍受",
+        "承受"
+      ]
+    },
+    "ww-krfqzu": {
+      "meanings": [
+        "绝不",
+        "一点也不"
+      ]
+    },
+    "ww-1srwq1x": {
+      "meanings": [
+        "即使在……情况下"
+      ]
+    },
+    "ww-rsb7q3": {
+      "meanings": [
+        "音量",
+        "响度"
+      ]
+    },
+    "ww-1p14120": {
+      "meanings": [
+        "感知",
+        "认知"
+      ]
+    },
+    "ww-m04arw": {
+      "meanings": [
+        "容忍",
+        "宽容"
+      ]
+    },
+    "ww-1e3h31x": {
+      "meanings": [
+        "主观性"
+      ]
+    },
+    "ww-g11799": {
+      "meanings": [
+        "即使在……情况下"
+      ]
+    },
+    "ww-johu57": {
+      "meanings": [
+        "多样性",
+        "丰富多样"
+      ]
+    },
+    "ww-1hj7ucy": {
+      "meanings": [
+        "宜居的",
+        "值得生活的"
+      ]
+    },
+    "ww-f8xdcs": {
+      "meanings": [
+        "令人安心的",
+        "镇静的"
+      ]
+    },
+    "ww-epd58q": {
+      "meanings": [
+        "无法忍受的"
+      ]
+    },
+    "ww-yahcce": {
+      "meanings": [
+        "尖叫",
+        "发出刺耳叫声"
+      ]
+    },
+    "ww-1v0z4sp": {
+      "meanings": [
+        "刺耳的",
+        "尖锐的"
+      ]
+    },
+    "ww-1kss6z0": {
+      "meanings": [
+        "随后",
+        "接着"
+      ]
+    },
+    "ww-ceooew": {
+      "meanings": [
+        "最后",
+        "终于"
+      ]
+    },
+    "ww-1dgmoes": {
+      "meanings": [
+        "文盲",
+        "不识字"
+      ]
+    },
+    "ww-1jtk8lu": {
+      "meanings": [
+        "学校教育"
+      ]
+    },
+    "ww-txuukn": {
+      "meanings": [
+        "受影响的",
+        "担忧的"
+      ]
+    },
+    "ww-1dzi1k3": {
+      "meanings": [
+        "文盲者",
+        "不识字的人"
+      ]
+    },
+    "ww-1i4sukc": {
+      "meanings": [
+        "与……的斗争"
+      ]
+    },
+    "ww-p4dor3": {
+      "meanings": [
+        "为……感到羞耻"
+      ]
+    },
+    "ww-1ufn1to": {
+      "meanings": [
+        "醉的",
+        "受酒精或药物影响的（口语）"
+      ]
+    },
+    "ww-1euv3k": {
+      "meanings": [
+        "可以说",
+        "也就是"
+      ]
+    },
+    "ww-1vqqccs": {
+      "meanings": [
+        "懂了",
+        "明白（口语）"
+      ]
+    },
+    "ww-1l789q5": {
+      "meanings": [
+        "先天的",
+        "天生的"
+      ]
+    },
+    "ww-1bt5z0t": {
+      "meanings": [
+        "无论如何",
+        "至少"
+      ]
+    },
+    "ww-tcmobx": {
+      "meanings": [
+        "局外人",
+        "被排斥者"
+      ]
+    },
+    "ww-1neaxp0": {
+      "meanings": [
+        "无助的",
+        "无能为力的"
+      ]
+    },
+    "ww-wlx6ot": {
+      "meanings": [
+        "使紧张",
+        "使焦虑"
+      ]
+    },
+    "ww-1sk3i6a": {
+      "meanings": [
+        "技巧",
+        "窍门"
+      ]
+    },
+    "ww-2do4ak": {
+      "meanings": [
+        "背诵",
+        "记忆"
+      ]
+    },
+    "ww-t0f3d5": {
+      "meanings": [
+        "记忆力",
+        "记忆"
+      ]
+    },
+    "ww-1drai61": {
+      "meanings": [
+        "相当",
+        "还算",
+        "在某种程度上"
+      ]
+    },
+    "ww-fggcfy": {
+      "meanings": [
+        "隐形眼镜"
+      ]
+    },
+    "ww-ym1zor": {
+      "meanings": [
+        "知道情况",
+        "了解"
+      ]
+    },
+    "ww-1ppaxaf": {
+      "meanings": [
+        "受影响的人"
+      ]
+    },
+    "ww-16gwc5t": {
+      "meanings": [
+        "与……抗争"
+      ]
+    },
+    "ww-ld7kea": {
+      "meanings": [
+        "该死的",
+        "非常（口语，常粗俗）"
+      ]
+    },
+    "ww-j6w7di": {
+      "meanings": [
+        "印象深刻的"
+      ]
+    },
+    "ww-8qupkg": {
+      "meanings": [
+        "功能",
+        "作用"
+      ]
+    },
+    "ww-2wfuzm": {
+      "meanings": [
+        "令人钦佩的"
+      ]
+    },
+    "ww-15nacrh": {
+      "meanings": [
+        "方式",
+        "方法"
+      ]
+    },
+    "ww-1jrjkxr": {
+      "meanings": [
+        "令人印象深刻的"
+      ]
+    },
+    "ww-uqq5c9": {
+      "meanings": [
+        "出路",
+        "解决办法"
+      ]
+    },
+    "ww-eq1b8r": {
+      "meanings": [
+        "援助提议",
+        "帮助服务"
+      ]
+    },
+    "ww-2hm23": {
+      "meanings": [
+        "估计",
+        "估算"
+      ]
+    },
+    "ww-u2pfet": {
+      "meanings": [
+        "根据",
+        "据……所说"
+      ]
+    },
+    "ww-11lh5u7": {
+      "meanings": [
+        "贫困"
+      ]
+    },
+    "ww-1h10mdz": {
+      "meanings": [
+        "份额",
+        "比例",
+        "贡献"
+      ]
+    },
+    "ww-5qbna2": {
+      "meanings": [
+        "外星人"
+      ]
+    },
+    "ww-154uf6i": {
+      "meanings": [
+        "信号"
+      ]
+    },
+    "ww-vvv6ty": {
+      "meanings": [
+        "消息",
+        "大使馆"
+      ]
+    },
+    "ww-8kb8qa": {
+      "meanings": [
+        "深深地",
+        "极其"
+      ]
+    },
+    "ww-d8ypdu": {
+      "meanings": [
+        "外星人"
+      ]
+    },
+    "ww-17cnh9s": {
+      "meanings": [
+        "外太空",
+        "宇宙"
+      ]
+    },
+    "ww-poux38": {
+      "meanings": [
+        "外星的"
+      ]
+    },
+    "ww-1iq4dn": {
+      "meanings": [
+        "独行者",
+        "孤僻的人"
+      ]
+    },
+    "ww-hjpluv": {
+      "meanings": [
+        "相遇",
+        "会面"
+      ]
+    },
+    "ww-14mjbng": {
+      "meanings": [
+        "面罩",
+        "护目镜"
+      ]
+    },
+    "ww-176dn01": {
+      "meanings": [
+        "社会学家"
+      ]
+    },
+    "ww-e6p89o": {
+      "meanings": [
+        "行星"
+      ]
+    },
+    "ww-zq9avr": {
+      "meanings": [
+        "生物",
+        "生命体"
+      ]
+    },
+    "ww-ngsk36": {
+      "meanings": [
+        "就……达成共识",
+        "沟通"
+      ]
+    },
+    "ww-1e7rmr5": {
+      "meanings": [
+        "考虑",
+        "优于"
+      ]
+    },
+    "ww-2s5j3w": {
+      "meanings": [
+        "人类",
+        "人类社会"
+      ]
+    },
+    "ww-v0xg7b": {
+      "meanings": [
+        "交给",
+        "提供"
+      ]
+    },
+    "ww-1na1y6f": {
+      "meanings": [
+        "传递",
+        "传播"
+      ]
+    },
+    "ww-7bzdix": {
+      "meanings": [
+        "与……交谈"
+      ]
+    },
+    "ww-q7unj6": {
+      "meanings": [
+        "与……沟通",
+        "达成共识"
+      ]
+    },
+    "ww-pj5daa": {
+      "meanings": [
+        "声音",
+        "语音"
+      ]
+    },
+    "ww-lxggt0": {
+      "meanings": [
+        "回答",
+        "反驳"
+      ]
+    },
+    "ww-1koegih": {
+      "meanings": [
+        "提到"
+      ]
+    },
+    "ww-154xxzs": {
+      "meanings": [
+        "面部表情"
+      ]
+    },
+    "ww-s1lofo": {
+      "meanings": [
+        "手势",
+        "比画"
+      ]
+    },
+    "ww-18v6s8": {
+      "meanings": [
+        "有特点的",
+        "独特的"
+      ]
+    },
+    "ww-bluln7": {
+      "meanings": [
+        "通常",
+        "一般来说"
+      ]
+    },
+    "ww-1p9fumt": {
+      "meanings": [
+        "太阳系"
+      ]
+    },
+    "ww-918fkp": {
+      "meanings": [
+        "仿佛",
+        "好像"
+      ]
+    },
+    "ww-1a26inc": {
+      "meanings": [
+        "仿佛",
+        "好像"
+      ]
+    },
+    "ww-vc73p3": {
+      "meanings": [
+        "存在",
+        "生计"
+      ]
+    },
+    "ww-t3lhlo": {
+      "meanings": [
+        "破译",
+        "解码"
+      ]
+    },
+    "ww-1oklhlh": {
+      "meanings": [
+        "发生",
+        "出现",
+        "显得"
+      ]
+    },
+    "ww-1f65jtx": {
+      "meanings": [
+        "问候",
+        "迎接"
+      ]
+    },
+    "ww-3n5no9": {
+      "meanings": [
+        "善于沟通的"
+      ]
+    },
+    "ww-1rvv6rk": {
+      "meanings": [
+        "普遍的",
+        "通用的"
+      ]
+    },
+    "ww-jjvtcz": {
+      "meanings": [
+        "画册",
+        "摄影集"
+      ]
+    },
+    "ww-r4vfgp": {
+      "meanings": [
+        "建筑物",
+        "建筑作品"
+      ]
+    },
+    "ww-1w6l5rv": {
+      "meanings": [
+        "世界文化遗产"
+      ]
+    },
+    "ww-5hqh2u": {
+      "meanings": [
+        "咏叹调"
+      ]
+    },
+    "ww-1nqn8pb": {
+      "meanings": [
+        "为某人演奏",
+        "假装"
+      ]
+    },
+    "ww-18tdkql": {
+      "meanings": [
+        "音乐风格"
+      ]
+    },
+    "ww-ss5g50": {
+      "meanings": [
+        "合适的",
+        "恰当的"
+      ]
+    },
+    "ww-11isgae": {
+      "meanings": [
+        "合适的",
+        "适宜的"
+      ]
+    },
+    "ww-4znrze": {
+      "meanings": [
+        "使易于理解",
+        "解释"
+      ]
+    },
+    "ww-1ndxskj": {
+      "meanings": [
+        "新颖的",
+        "有创意的"
+      ]
+    },
+    "ww-zqut1r": {
+      "meanings": [
+        "极其",
+        "明确地",
+        "发音的"
+      ]
+    },
+    "ww-1fr4kgx": {
+      "meanings": [
+        "好客",
+        "热情款待"
+      ]
+    },
+    "ww-1y8r648": {
+      "meanings": [
+        "同情的",
+        "怜悯的"
+      ]
+    },
+    "ww-fkhikz": {
+      "meanings": [
+        "伊斯兰教"
+      ]
+    },
+    "ww-wi6fx1": {
+      "meanings": [
+        "对……感到惊讶",
+        "思索"
+      ]
+    },
+    "ww-17xnkq2": {
+      "meanings": [
+        "对……感到惊讶"
+      ]
+    },
+    "ww-ofp434": {
+      "meanings": [
+        "对……的偏见"
+      ]
+    },
+    "ww-epc8ke": {
+      "meanings": [
+        "残疾",
+        "障碍"
+      ]
+    },
+    "ww-1d996q3": {
+      "meanings": [
+        "肤色"
+      ]
+    },
+    "ww-1y5pym8": {
+      "meanings": [
+        "生活方式"
+      ]
+    },
+    "ww-114upr": {
+      "meanings": [
+        "伴侣关系",
+        "合作关系"
+      ]
+    },
+    "ww-87shsm": {
+      "meanings": [
+        "宗教的"
+      ]
+    },
+    "ww-omdeoa": {
+      "meanings": [
+        "方向",
+        "定位"
+      ]
+    },
+    "ww-1bgl8n6": {
+      "meanings": [
+        "对……有反应"
+      ]
+    },
+    "ww-1d593kq": {
+      "meanings": [
+        "躲在……后面"
+      ]
+    },
+    "ww-1fcvacv": {
+      "meanings": [
+        "假设",
+        "接受"
+      ]
+    },
+    "ww-16bp5nf": {
+      "meanings": [
+        "把某人归入某一类"
+      ]
+    },
+    "ww-ro0b1o": {
+      "meanings": [
+        "伤人的",
+        "冒犯的"
+      ]
+    },
+    "ww-1w8lpps": {
+      "meanings": [
+        "歧视性的"
+      ]
+    },
+    "ww-ptzu9f": {
+      "meanings": [
+        "寻找",
+        "搜寻"
+      ]
+    },
+    "ww-uv7oxp": {
+      "meanings": [
+        "多元化经理"
+      ]
+    },
+    "ww-1x2b97x": {
+      "meanings": [
+        "多元化管理"
+      ]
+    },
+    "ww-1nufkae": {
+      "meanings": [
+        "信息材料"
+      ]
+    },
+    "ww-1gtu8ff": {
+      "meanings": [
+        "制定",
+        "研究出",
+        "挣得"
+      ]
+    },
+    "ww-1ceanpc": {
+      "meanings": [
+        "培训",
+        "讲习"
+      ]
+    },
+    "ww-qrn22x": {
+      "meanings": [
+        "需求",
+        "需要"
+      ]
+    },
+    "ww-qp0v8j": {
+      "meanings": [
+        "雇员",
+        "在职人员"
+      ]
+    },
+    "ww-1oa4egi": {
+      "meanings": [
+        "措施",
+        "行动"
+      ]
+    },
+    "ww-c4dvxy": {
+      "meanings": [
+        "育儿假"
+      ]
+    },
+    "ww-cudmbr": {
+      "meanings": [
+        "在家办公",
+        "家庭办公室"
+      ]
+    },
+    "ww-1mkl4tf": {
+      "meanings": [
+        "开门工具",
+        "引路人"
+      ]
+    },
+    "ww-whibru": {
+      "meanings": [
+        "无障碍",
+        "便利通行"
+      ]
+    },
+    "ww-2avkhc": {
+      "meanings": [
+        "管理者",
+        "主管"
+      ]
+    },
+    "ww-13z29q": {
+      "meanings": [
+        "仇外心理"
+      ]
+    },
+    "ww-dqv4ul": {
+      "meanings": [
+        "使……意识到",
+        "提醒"
+      ]
+    },
+    "ww-no2cfp": {
+      "meanings": [
+        "种族主义"
+      ]
+    },
+    "ww-1vw5uny": {
+      "meanings": [
+        "质疑",
+        "审视"
+      ]
+    },
+    "ww-1wtqsqc": {
+      "meanings": [
+        "抗压的",
+        "可靠的"
+      ]
+    },
+    "ww-ylyc2j": {
+      "meanings": [
+        "匿名化的"
+      ]
+    },
+    "ww-iwtmfh": {
+      "meanings": [
+        "求职材料"
+      ]
+    },
+    "ww-tqmowx": {
+      "meanings": [
+        "机会平等"
+      ]
+    },
+    "ww-1255iia": {
+      "meanings": [
+        "多样性"
+      ]
+    },
+    "ww-1i4lnge": {
+      "meanings": [
+        "潜力"
+      ]
+    },
+    "ww-104gsbx": {
+      "meanings": [
+        "劳动力",
+        "劳动者"
+      ]
+    },
+    "ww-1vyas8w": {
+      "meanings": [
+        "开发",
+        "开辟",
+        "推断"
+      ]
+    },
+    "ww-flbb5n": {
+      "meanings": [
+        "讨论",
+        "作为主题提出"
+      ]
+    },
+    "ww-95c0zk": {
+      "meanings": [
+        "对……的投入"
+      ]
+    },
+    "ww-u02jr4": {
+      "meanings": [
+        "有能力的",
+        "胜任的"
+      ]
+    },
+    "ww-b8nh3j": {
+      "meanings": [
+        "歧视"
+      ]
+    },
+    "ww-1z0ad2e": {
+      "meanings": [
+        "对……的反馈"
+      ]
+    },
+    "ww-153f29w": {
+      "meanings": [
+        "疏忽的",
+        "粗心的"
+      ]
+    },
+    "ww-lqumvl": {
+      "meanings": [
+        "仓促的",
+        "过早的"
+      ]
+    },
+    "ww-xi2qdk": {
+      "meanings": [
+        "评判",
+        "判断"
+      ]
+    },
+    "ww-114ukr1": {
+      "meanings": [
+        "针对……的措施"
+      ]
+    },
+    "ww-qi5uqc": {
+      "meanings": [
+        "处理",
+        "审视"
+      ]
+    },
+    "ww-43ygjf": {
+      "meanings": [
+        "反对",
+        "提出异议"
+      ]
+    },
+    "ww-1k0otdy": {
+      "meanings": [
+        "显而易见",
+        "说得通"
+      ]
+    },
+    "ww-1vvxbqu": {
+      "meanings": [
+        "怀疑",
+        "质疑"
+      ]
+    },
+    "ww-behxxb": {
+      "meanings": [
+        "顾虑",
+        "保留意见"
+      ]
+    },
+    "ww-1k4jlqy": {
+      "meanings": [
+        "踏上",
+        "开始走（道路/途径）"
+      ]
+    },
+    "ww-p1okis": {
+      "meanings": [
+        "避开",
+        "回避"
+      ]
+    },
+    "ww-302vjl": {
+      "meanings": [
+        "弹出",
+        "突然出现"
+      ]
+    },
+    "ww-87negl": {
+      "meanings": [
+        "亮点",
+        "高潮"
+      ]
+    },
+    "ww-1noiron": {
+      "meanings": [
+        "走上坡",
+        "逐渐好转"
+      ]
+    },
+    "ww-mq86wq": {
+      "meanings": [
+        "很棒的",
+        "酷的（年轻人口语）"
+      ]
+    },
+    "ww-11clhfy": {
+      "meanings": [
+        "开创性的",
+        "突破性的"
+      ]
+    },
+    "ww-ql7gft": {
+      "meanings": [
+        "出错",
+        "不合适"
+      ]
+    },
+    "ww-wcbqwa": {
+      "meanings": [
+        "无色的",
+        "乏味的"
+      ]
+    },
+    "ww-o3lixx": {
+      "meanings": [
+        "使不安",
+        "使缺乏安全感"
+      ]
+    },
+    "ww-53sgw4": {
+      "meanings": [
+        "使困惑",
+        "激怒"
+      ]
+    },
+    "ww-wezql1": {
+      "meanings": [
+        "令人困惑的"
+      ]
+    },
+    "ww-9zq6v5": {
+      "meanings": [
+        "令人恼火的",
+        "令人困惑的"
+      ]
+    },
+    "ww-v7maq6": {
+      "meanings": [
+        "与……比较"
+      ]
+    },
+    "ww-134oivz": {
+      "meanings": [
+        "一会儿",
+        "短暂时间"
+      ]
+    },
+    "ww-17ldsfd": {
+      "meanings": [
+        "……方面的天赋"
+      ]
+    },
+    "ww-120v31c": {
+      "meanings": [
+        "某种东西",
+        "任何东西（口语）"
+      ]
+    },
+    "ww-2ul1g2": {
+      "meanings": [
+        "感觉像……"
+      ]
+    },
+    "ww-xw529u": {
+      "meanings": [
+        "属于",
+        "成为一部分"
+      ]
+    },
+    "ww-2q3hjx": {
+      "meanings": [
+        "与……的比较"
+      ]
+    },
+    "ww-gy8t7w": {
+      "meanings": [
+        "有吸引力的"
+      ]
+    },
+    "ww-uga6k8": {
+      "meanings": [
+        "觉得自己像",
+        "感觉自己显得"
+      ]
+    },
+    "ww-1e7qvp6": {
+      "meanings": [
+        "不知怎么地",
+        "以某种方式"
+      ]
+    },
+    "ww-16ty578": {
+      "meanings": [
+        "处于不利地位的"
+      ]
+    },
+    "ww-1mpkgi8": {
+      "meanings": [
+        "背包客"
+      ]
+    },
+    "ww-1kaf658": {
+      "meanings": [
+        "岩壁",
+        "悬崖峭壁"
+      ]
+    },
+    "ww-qar74d": {
+      "meanings": [
+        "羡慕……"
+      ]
+    },
+    "ww-bp9nge": {
+      "meanings": [
+        "羡慕"
+      ]
+    },
+    "ww-z2lrfw": {
+      "meanings": [
+        "帖子",
+        "邮件"
+      ]
+    },
+    "ww-12dzbu4": {
+      "meanings": [
+        "熨烫"
+      ]
+    },
+    "ww-yedwld": {
+      "meanings": [
+        "厕纸（口语）"
+      ]
+    },
+    "ww-1ujueq6": {
+      "meanings": [
+        "挥之不去",
+        "无法忘记"
+      ]
+    },
+    "ww-wjqtaj": {
+      "meanings": [
+        "到那时",
+        "截至那时"
+      ]
+    },
+    "ww-ax5vkv": {
+      "meanings": [
+        "受够了某事/某人"
+      ]
+    },
+    "ww-1xw31rm": {
+      "meanings": [
+        "表面上",
+        "似乎"
+      ]
+    },
+    "ww-1e7qfgj": {
+      "meanings": [
+        "向自己承认某事"
+      ]
+    },
+    "ww-1b7d8bm": {
+      "meanings": [
+        "坚持",
+        "承认"
+      ]
+    },
+    "ww-1lno5gr": {
+      "meanings": [
+        "放松的"
+      ]
+    },
+    "ww-bd03cs": {
+      "meanings": [
+        "恼火的",
+        "烦躁的"
+      ]
+    },
+    "ww-19orpx6": {
+      "meanings": [
+        "没劲的",
+        "缺乏动力的"
+      ]
+    },
+    "ww-13juwo0": {
+      "meanings": [
+        "乐观的",
+        "有信心的"
+      ]
+    },
+    "ww-vlmy6j": {
+      "meanings": [
+        "怀疑的"
+      ]
+    },
+    "ww-1rbf3h5": {
+      "meanings": [
+        "令某人牵挂",
+        "对某人很重要"
+      ]
+    },
+    "ww-1anpdqq": {
+      "meanings": [
+        "设身处地为他人着想"
+      ]
+    },
+    "ww-1s3cpbw": {
+      "meanings": [
+        "受够了某事"
+      ]
+    },
+    "ww-15wofd9": {
+      "meanings": [
+        "谈判",
+        "庭审"
+      ]
+    },
+    "ww-1btlw54": {
+      "meanings": [
+        "吊椅索道"
+      ]
+    },
+    "ww-1yxakyd": {
+      "meanings": [
+        "约会",
+        "浪漫约会"
+      ]
+    },
+    "ww-1p7bjx9": {
+      "meanings": [
+        "对……的嫉妒"
+      ]
+    },
+    "ww-11ni5pg": {
+      "meanings": [
+        "感同身受",
+        "体会"
+      ]
+    },
+    "ww-1xux5sd": {
+      "meanings": [
+        "肯定的",
+        "明确地"
+      ]
+    },
+    "ww-e9dcu5": {
+      "meanings": [
+        "自信的"
+      ]
+    },
+    "ww-f5vrtz": {
+      "meanings": [
+        "账户",
+        "用户账号"
+      ]
+    },
+    "ww-1jnpbwq": {
+      "meanings": [
+        "专辑"
+      ]
+    },
+    "ww-13gz0sq": {
+      "meanings": [
+        "旋律"
+      ]
+    },
+    "ww-1a1sonf": {
+      "meanings": [
+        "唤醒",
+        "激起"
+      ]
+    },
+    "ww-aozhit": {
+      "meanings": [
+        "急救医生"
+      ]
+    },
+    "ww-15zx4rs": {
+      "meanings": [
+        "任务",
+        "部署",
+        "使用",
+        "投入"
+      ]
+    },
+    "ww-vmiq5j": {
+      "meanings": [
+        "裁判"
+      ]
+    },
+    "ww-v5eua": {
+      "meanings": [
+        "球场",
+        "比赛场地"
+      ]
+    },
+    "ww-5okvdy": {
+      "meanings": [
+        "飞行员"
+      ]
+    },
+    "ww-7efbrh": {
+      "meanings": [
+        "驾驶舱"
+      ]
+    },
+    "ww-bjcvmm": {
+      "meanings": [
+        "过程",
+        "审判"
+      ]
+    },
+    "ww-ndc65n": {
+      "meanings": [
+        "竞选活动"
+      ]
+    },
+    "ww-rfi19r": {
+      "meanings": [
+        "经纪人",
+        "代理人"
+      ]
+    },
+    "ww-4vmdjq": {
+      "meanings": [
+        "证券交易所",
+        "市场"
+      ]
+    },
+    "ww-1r56fhc": {
+      "meanings": [
+        "声望",
+        "名誉"
+      ]
+    },
+    "ww-9e84zs": {
+      "meanings": [
+        "评估",
+        "估计"
+      ]
+    },
+    "ww-1jmunh2": {
+      "meanings": [
+        "评估",
+        "估计"
+      ]
+    },
+    "ww-4is3ik": {
+      "meanings": [
+        "时间压力"
+      ]
+    },
+    "ww-6uah7l": {
+      "meanings": [
+        "讨论会",
+        "圆桌讨论"
+      ]
+    },
+    "ww-1rpqw83": {
+      "meanings": [
+        "情绪"
+      ]
+    },
+    "ww-1ogg7tq": {
+      "meanings": [
+        "视情况而定"
+      ]
+    },
+    "ww-1gbnmeb": {
+      "meanings": [
+        "救援者",
+        "救星"
+      ]
+    },
+    "ww-70qfrz": {
+      "meanings": [
+        "威胁"
+      ]
+    },
+    "ww-toa1hw": {
+      "meanings": [
+        "作为客人受邀到……"
+      ]
+    },
+    "ww-10vpszq": {
+      "meanings": [
+        "德国足球甲级联赛"
+      ]
+    },
+    "ww-tjq8mq": {
+      "meanings": [
+        "从事",
+        "活跃于"
+      ]
+    },
+    "ww-p2paks": {
+      "meanings": [
+        "推荐",
+        "转荐"
+      ]
+    },
+    "ww-1ap2vmi": {
+      "meanings": [
+        "收到",
+        "保存"
+      ]
+    },
+    "ww-1okr163": {
+      "meanings": [
+        "复杂的"
+      ]
+    },
+    "ww-1wzr7a7": {
+      "meanings": [
+        "标准",
+        "准则"
+      ]
+    },
+    "ww-1e7rtom": {
+      "meanings": [
+        "行动建议"
+      ]
+    },
+    "ww-5tm6wm": {
+      "meanings": [
+        "屏蔽",
+        "忽略"
+      ]
+    },
+    "ww-1mm8imc": {
+      "meanings": [
+        "术语",
+        "概念"
+      ]
+    },
+    "ww-1mumhgl": {
+      "meanings": [
+        "不理解",
+        "不知道如何处理某事/某人"
+      ]
+    },
+    "ww-m5rsnu": {
+      "meanings": [
+        "感激",
+        "感谢"
+      ]
+    },
+    "ww-12wu1c1": {
+      "meanings": [
+        "心理的",
+        "精神的"
+      ]
+    },
+    "ww-6aqhne": {
+      "meanings": [
+        "策略"
+      ]
+    },
+    "ww-187uyd3": {
+      "meanings": [
+        "助手"
+      ]
+    },
+    "ww-119b9xl": {
+      "meanings": [
+        "标题",
+        "头条"
+      ]
+    },
+    "ww-1eeuyx4": {
+      "meanings": [
+        "侮辱",
+        "冒犯"
+      ]
+    },
+    "ww-1xqxfk9": {
+      "meanings": [
+        "威胁"
+      ]
+    },
+    "ww-17dh8m5": {
+      "meanings": [
+        "焦点",
+        "重点"
+      ]
+    },
+    "ww-1nk9gzv": {
+      "meanings": [
+        "强调"
+      ]
+    },
+    "ww-fckawv": {
+      "meanings": [
+        "强调",
+        "划线"
+      ]
+    },
+    "ww-1w4ptky": {
+      "meanings": [
+        "团结一致",
+        "保持整体"
+      ]
+    },
+    "ww-r47os6": {
+      "meanings": [
+        "持续",
+        "延续",
+        "停下"
+      ]
+    },
+    "ww-bcpjtc": {
+      "meanings": [
+        "保存",
+        "维护"
+      ]
+    },
+    "ww-1b2lzrg": {
+      "meanings": [
+        "克制",
+        "忍住"
+      ]
+    },
+    "ww-18za2kp": {
+      "meanings": [
+        "区分",
+        "分辨"
+      ]
+    },
+    "ww-r5xlte": {
+      "meanings": [
+        "仇恨"
+      ]
+    },
+    "ww-u4jfd1": {
+      "meanings": [
+        "智力",
+        "智能"
+      ]
+    },
+    "ww-btqdd0": {
+      "meanings": [
+        "诊断"
+      ]
+    },
+    "ww-wooshq": {
+      "meanings": [
+        "判断形成",
+        "决策"
+      ]
+    },
+    "ww-1mkxj6h": {
+      "meanings": [
+        "受访者",
+        "答卷人"
+      ]
+    },
+    "ww-7r4zaw": {
+      "meanings": [
+        "支持",
+        "赞成"
+      ]
+    },
+    "ww-11dxdpm": {
+      "meanings": [
+        "显眼的",
+        "引人注意的"
+      ]
+    },
+    "ww-1oc1n4y": {
+      "meanings": [
+        "值得注意的",
+        "非凡的"
+      ]
+    },
+    "ww-1li8kmt": {
+      "meanings": [
+        "而是",
+        "相反"
+      ]
+    },
+    "ww-1ok98k2": {
+      "meanings": [
+        "共同创办人"
+      ]
+    },
+    "ww-snrlii": {
+      "meanings": [
+        "对……的抵抗",
+        "反对"
+      ]
+    },
+    "ww-1t4a7ao": {
+      "meanings": [
+        "独裁统治"
+      ]
+    },
+    "ww-1kpi6s2": {
+      "meanings": [
+        "国家社会主义",
+        "纳粹主义"
+      ]
+    },
+    "ww-uaxgh6": {
+      "meanings": [
+        "传单",
+        "宣传单"
+      ]
+    },
+    "ww-1ya2qj": {
+      "meanings": [
+        "传记"
+      ]
+    },
+    "ww-171f4rb": {
+      "meanings": [
+        "借助",
+        "利用"
+      ]
+    },
+    "ww-1n6x2kt": {
+      "meanings": [
+        "日记"
+      ]
+    },
+    "ww-44gvo": {
+      "meanings": [
+        "基督教的"
+      ]
+    },
+    "ww-z8xhim": {
+      "meanings": [
+        "父母的家",
+        "家庭住宅"
+      ]
+    },
+    "ww-3i1d4c": {
+      "meanings": [
+        "纳粹主义者/民族主义女性（原词阴阳性形式不一致）"
+      ]
+    },
+    "ww-xf6h84": {
+      "meanings": [
+        "限制",
+        "约束"
+      ]
+    },
+    "ww-19axtcw": {
+      "meanings": [
+        "使震惊"
+      ]
+    },
+    "ww-1k7j7pk": {
+      "meanings": [
+        "残暴",
+        "野蛮"
+      ]
+    },
+    "ww-1ei731y": {
+      "meanings": [
+        "不人道",
+        "残忍"
+      ]
+    },
+    "ww-1ro46ip": {
+      "meanings": [
+        "纳粹的",
+        "国家社会主义的"
+      ]
+    },
+    "ww-gshkw8": {
+      "meanings": [
+        "大学同学"
+      ]
+    },
+    "ww-102x7yh": {
+      "meanings": [
+        "犯罪",
+        "暴行"
+      ]
+    },
+    "ww-10awbqu": {
+      "meanings": [
+        "尖锐的",
+        "强烈的",
+        "严重的"
+      ]
+    },
+    "ww-1jt0hc9": {
+      "meanings": [
+        "呼吁",
+        "要求"
+      ]
+    },
+    "ww-mmakq7": {
+      "meanings": [
+        "处决",
+        "执行死刑"
+      ]
+    },
+    "ww-3jbrm7": {
+      "meanings": [
+        "探讨",
+        "正视"
+      ]
+    },
+    "ww-yrj54p": {
+      "meanings": [
+        "就……而言",
+        "只要"
+      ]
+    },
+    "ww-1a5yhej": {
+      "meanings": [
+        "包括",
+        "涵盖"
+      ]
+    },
+    "ww-bkzp1x": {
+      "meanings": [
+        "纳粹"
+      ]
+    },
+    "ww-tusd8o": {
+      "meanings": [
+        "戏剧",
+        "舞台剧"
+      ]
+    },
+    "ww-do8nc6": {
+      "meanings": [
+        "士兵"
+      ]
+    },
+    "ww-ewqs44": {
+      "meanings": [
+        "军官"
+      ]
+    },
+    "ww-55j3ep": {
+      "meanings": [
+        "实施",
+        "落实",
+        "转化"
+      ]
+    },
+    "ww-1wfu82q": {
+      "meanings": [
+        "强迫",
+        "胁迫"
+      ]
+    },
+    "ww-krc13c": {
+      "meanings": [
+        "关键经历",
+        "决定性体验"
+      ]
+    },
+    "ww-1pzgwxs": {
+      "meanings": [
+        "表达",
+        "发表意见"
+      ]
+    },
+    "ww-8b8q1": {
+      "meanings": [
+        "接受",
+        "忍受"
+      ]
+    },
+    "ww-1c8ysyq": {
+      "meanings": [
+        "提出批评",
+        "批评"
+      ]
+    },
+    "ww-2m7zih": {
+      "meanings": [
+        "质疑",
+        "对……提出疑问"
+      ]
+    },
+    "ww-9z7a2b": {
+      "meanings": [
+        "抵抗",
+        "进行反抗"
+      ]
+    },
+    "ww-108y1d3": {
+      "meanings": [
+        "残暴的",
+        "野蛮的"
+      ]
+    },
+    "ww-123dhxj": {
+      "meanings": [
+        "就……表明立场",
+        "评论"
+      ]
+    },
+    "ww-1o93o5u": {
+      "meanings": [
+        "接受启发",
+        "受到启发"
+      ]
+    },
+    "ww-7n5ycw": {
+      "meanings": [
+        "洪水",
+        "激增"
+      ]
+    },
+    "ww-d17334": {
+      "meanings": [
+        "志愿的",
+        "无偿的"
+      ]
+    },
+    "ww-1zq1q7": {
+      "meanings": [
+        "在多大程度上",
+        "如何"
+      ]
+    },
+    "ww-1sf2w4e": {
+      "meanings": [
+        "变得清楚",
+        "意识到"
+      ]
+    },
+    "ww-1uggg79": {
+      "meanings": [
+        "棋盘游戏"
+      ]
+    },
+    "ww-iwjcyd": {
+      "meanings": [
+        "商业的",
+        "营利性的"
+      ]
+    },
+    "ww-bmtzd5": {
+      "meanings": [
+        "心脏",
+        "核心"
+      ]
+    },
+    "ww-lqrz9x": {
+      "meanings": [
+        "十字",
+        "十字路口"
+      ]
+    },
+    "ww-1cckot4": {
+      "meanings": [
+        "黑桃（纸牌花色）"
+      ]
+    },
+    "ww-1ow9ro5": {
+      "meanings": [
+        "方块（纸牌花色）"
+      ]
+    },
+    "ww-13xuy7c": {
+      "meanings": [
+        "捉人游戏"
+      ]
+    },
+    "ww-8hbrk4": {
+      "meanings": [
+        "捉迷藏"
+      ]
+    },
+    "ww-qw34sr": {
+      "meanings": [
+        "创新动力"
+      ]
+    },
+    "ww-lxe17l": {
+      "meanings": [
+        "蓬勃发展",
+        "迅速增长"
+      ]
+    },
+    "ww-8natro": {
+      "meanings": [
+        "行业",
+        "领域"
+      ]
+    },
+    "ww-qdchfc": {
+      "meanings": [
+        "营业额",
+        "收入"
+      ]
+    },
+    "ww-vkgj8y": {
+      "meanings": [
+        "电影业"
+      ]
+    },
+    "ww-sjxd2c": {
+      "meanings": [
+        "趋势",
+        "倾向"
+      ]
+    },
+    "ww-18i1vdt": {
+      "meanings": [
+        "职业领域"
+      ]
+    },
+    "ww-pezhz8": {
+      "meanings": [
+        "设计",
+        "起草"
+      ]
+    },
+    "ww-11g2iwd": {
+      "meanings": [
+        "迅速的",
+        "急剧的"
+      ]
+    },
+    "ww-1wauk2i": {
+      "meanings": [
+        "劳动力市场"
+      ]
+    },
+    "ww-1mf84fw": {
+      "meanings": [
+        "转行者",
+        "跨领域进入者"
+      ]
+    },
+    "ww-1eyvkw8": {
+      "meanings": [
+        "绕路",
+        "迂回路线"
+      ]
+    },
+    "ww-ikidmh": {
+      "meanings": [
+        "进入",
+        "到达"
+      ]
+    },
+    "ww-1ehpug0": {
+      "meanings": [
+        "具体的",
+        "特定的"
+      ]
+    },
+    "ww-i4hw09": {
+      "meanings": [
+        "进入……",
+        "在……起步"
+      ]
+    },
+    "ww-1vxy0ew": {
+      "meanings": [
+        "神奇的",
+        "迷人的"
+      ]
+    },
+    "ww-5348s6": {
+      "meanings": [
+        "潜入",
+        "沉浸于"
+      ]
+    },
+    "ww-108b2zj": {
+      "meanings": [
+        "描绘",
+        "详细想象"
+      ]
+    },
+    "ww-ndms0y": {
+      "meanings": [
+        "社会工作"
+      ]
+    },
+    "ww-g5fap8": {
+      "meanings": [
+        "……之间的交界",
+        "交汇点"
+      ]
+    },
+    "ww-14dxrl6": {
+      "meanings": [
+        "带回",
+        "拿回"
+      ]
+    },
+    "ww-1xx6t9l": {
+      "meanings": [
+        "物质",
+        "学科",
+        "主题"
+      ]
+    },
+    "ww-18el8dc": {
+      "meanings": [
+        "同理心"
+      ]
+    },
+    "ww-1ewa5fe": {
+      "meanings": [
+        "沟通能力"
+      ]
+    },
+    "ww-1gez1yf": {
+      "meanings": [
+        "对……的乐趣"
+      ]
+    },
+    "ww-e69yjq": {
+      "meanings": [
+        "就此而言",
+        "在某种程度上"
+      ]
+    },
+    "ww-7qnwbs": {
+      "meanings": [
+        "想出",
+        "构思"
+      ]
+    },
+    "ww-1b88jji": {
+      "meanings": [
+        "情节",
+        "行动",
+        "行为"
+      ]
+    },
+    "ww-ahypap": {
+      "meanings": [
+        "媒体学者"
+      ]
+    },
+    "ww-sd4pd4": {
+      "meanings": [
+        "教程"
+      ]
+    },
+    "ww-tdd14f": {
+      "meanings": [
+        "反复尝试",
+        "摸索"
+      ]
+    },
+    "ww-xt9fm6": {
+      "meanings": [
+        "展示",
+        "出示",
+        "拥有（资历）"
+      ]
+    },
+    "ww-1t0c8gw": {
+      "meanings": [
+        "获得",
+        "取得"
+      ]
+    },
+    "ww-1ncx71m": {
+      "meanings": [
+        "进入……的门票",
+        "通往……的途径"
+      ]
+    },
+    "ww-6w489l": {
+      "meanings": [
+        "躺",
+        "位于",
+        "取决于"
+      ]
+    },
+    "ww-95cui3": {
+      "meanings": [
+        "平面设计师"
+      ]
+    },
+    "ww-1lwj4de": {
+      "meanings": [
+        "制片人",
+        "制作人"
+      ]
+    },
+    "ww-1cuzjno": {
+      "meanings": [
+        "重点",
+        "专业方向"
+      ]
+    },
+    "ww-1aemh1c": {
+      "meanings": [
+        "表面",
+        "界面"
+      ]
+    },
+    "ww-mrl38z": {
+      "meanings": [
+        "粗糙的",
+        "沙哑的"
+      ]
+    },
+    "ww-18i8br4": {
+      "meanings": [
+        "丝绸"
+      ]
+    },
+    "ww-1khwsby": {
+      "meanings": [
+        "发光",
+        "表现出色"
+      ]
+    },
+    "ww-1br6iki": {
+      "meanings": [
+        "媒体设计师"
+      ]
+    },
+    "ww-1n9sitl": {
+      "meanings": [
+        "当时的"
+      ]
+    },
+    "ww-9dxv8y": {
+      "meanings": [
+        "录取",
+        "确认",
+        "承诺"
+      ]
+    },
+    "ww-1j1jjm9": {
+      "meanings": [
+        "媒体信息学"
+      ]
+    },
+    "ww-otruh4": {
+      "meanings": [
+        "理解力",
+        "领悟能力"
+      ]
+    },
+    "ww-16nac8h": {
+      "meanings": [
+        "证明",
+        "展示"
+      ]
+    },
+    "ww-1b88ghb": {
+      "meanings": [
+        "剧本",
+        "电影剧本"
+      ]
+    },
+    "ww-1qma1or": {
+      "meanings": [
+        "附上",
+        "随附"
+      ]
+    },
+    "ww-jrfqvd": {
+      "meanings": [
+        "转行进入新领域"
+      ]
+    },
+    "ww-ll2vp7": {
+      "meanings": [
+        "听说",
+        "听到"
+      ]
+    },
+    "ww-1jg9om2": {
+      "meanings": [
+        "例如"
+      ]
+    },
+    "ww-1886f8e": {
+      "meanings": [
+        "机构",
+        "代理处"
+      ]
+    },
+    "ww-100v0fc": {
+      "meanings": [
+        "学术的"
+      ]
+    },
+    "ww-21d1zn": {
+      "meanings": [
+        "课程论文",
+        "学期论文"
+      ]
+    },
+    "ww-q9v31m": {
+      "meanings": [
+        "学士论文"
+      ]
+    },
+    "ww-11ij0th": {
+      "meanings": [
+        "硕士论文"
+      ]
+    },
+    "ww-1rwgoqr": {
+      "meanings": [
+        "博士论文"
+      ]
+    },
+    "ww-1tqazr9": {
+      "meanings": [
+        "制作",
+        "编写"
+      ]
+    },
+    "ww-wx1yn2": {
+      "meanings": [
+        "坚持不懈的",
+        "固执的"
+      ]
+    },
+    "ww-joq3lv": {
+      "meanings": [
+        "古代",
+        "古典时代"
+      ]
+    },
+    "ww-j90l": {
+      "meanings": [
+        "合法的",
+        "法律上的"
+      ]
+    },
+    "ww-1qn2t9v": {
+      "meanings": [
+        "服务"
+      ]
+    },
+    "ww-1c34rl4": {
+      "meanings": [
+        "灰色地带"
+      ]
+    },
+    "ww-1quhviw": {
+      "meanings": [
+        "有争议的",
+        "存在分歧的"
+      ]
+    },
+    "ww-d78nli": {
+      "meanings": [
+        "毕业论文",
+        "结业论文"
+      ]
+    },
+    "ww-1or3m7c": {
+      "meanings": [
+        "德语语言文学",
+        "日耳曼学"
+      ]
+    },
+    "ww-1wh0me4": {
+      "meanings": [
+        "查资料",
+        "研究"
+      ]
+    },
+    "ww-t0ueki": {
+      "meanings": [
+        "帮忙",
+        "恩惠"
+      ]
+    },
+    "ww-1961azl": {
+      "meanings": [
+        "人文学科相关的"
+      ]
+    },
+    "ww-8i0xyn": {
+      "meanings": [
+        "盛行",
+        "统治"
+      ]
+    },
+    "ww-1xcyorl": {
+      "meanings": [
+        "关于……的不确定",
+        "不清楚之处"
+      ]
+    },
+    "ww-1g1g05s": {
+      "meanings": [
+        "协助……",
+        "帮助实施……"
+      ]
+    },
+    "ww-1fx1lq5": {
+      "meanings": [
+        "欺诈",
+        "骗局"
+      ]
+    },
+    "ww-1856yob": {
+      "meanings": [
+        "棘手的",
+        "敏感的"
+      ]
+    },
+    "ww-8uqgv3": {
+      "meanings": [
+        "事情",
+        "事务"
+      ]
+    },
+    "ww-13u80ss": {
+      "meanings": [
+        "明确地",
+        "特意地"
+      ]
+    },
+    "ww-1v808tl": {
+      "meanings": [
+        "逐字地",
+        "字面的"
+      ]
+    },
+    "ww-1yni2vb": {
+      "meanings": [
+        "任何",
+        "丝毫没有"
+      ]
+    },
+    "ww-64rrbj": {
+      "meanings": [
+        "违反",
+        "违背"
+      ]
+    },
+    "ww-vx4ieu": {
+      "meanings": [
+        "法律上的",
+        "法学的"
+      ]
+    },
+    "ww-1t0r9vf": {
+      "meanings": [
+        "道德的",
+        "伦理的"
+      ]
+    },
+    "ww-1pisp2q": {
+      "meanings": [
+        "有效的",
+        "适用的",
+        "主张的"
+      ]
+    },
+    "ww-1l3w2xi": {
+      "meanings": [
+        "实施（罪行）",
+        "举行（活动）"
+      ]
+    },
+    "ww-e820up": {
+      "meanings": [
+        "刑事犯罪"
+      ]
+    },
+    "ww-1uafhtc": {
+      "meanings": [
+        "起诉"
+      ]
+    },
+    "ww-1uw75ra": {
+      "meanings": [
+        "交给",
+        "让给",
+        "留给"
+      ]
+    },
+    "ww-1s3hi5z": {
+      "meanings": [
+        "抓住",
+        "逮到"
+      ]
+    },
+    "ww-gxe9uy": {
+      "meanings": [
+        "否认",
+        "争辩",
+        "承担费用"
+      ]
+    },
+    "ww-831ftz": {
+      "meanings": [
+        "紧急状况",
+        "危机情形"
+      ]
+    },
+    "ww-cisv5m": {
+      "meanings": [
+        "绝望的"
+      ]
+    },
+    "ww-1r6lzxj": {
+      "meanings": [
+        "声誉",
+        "呼喊",
+        "叫声"
+      ]
+    },
+    "ww-1xavvn1": {
+      "meanings": [
+        "利用",
+        "剥削"
+      ]
+    },
+    "ww-b2s4vz": {
+      "meanings": [
+        "有争议的"
+      ]
+    },
+    "ww-5zg1m4": {
+      "meanings": [
+        "支持者",
+        "赞成者"
+      ]
+    },
+    "ww-1593uyo": {
+      "meanings": [
+        "坚持",
+        "记录",
+        "维持"
+      ]
+    },
+    "ww-10izeos": {
+      "meanings": [
+        "出发",
+        "新开始"
+      ]
+    },
+    "ww-1xsfg32": {
+      "meanings": [
+        "世界大战"
+      ]
+    },
+    "ww-1wiyt9u": {
+      "meanings": [
+        "共和国"
+      ]
+    },
+    "ww-12zpwi8": {
+      "meanings": [
+        "政权"
+      ]
+    },
+    "ww-1cta6yy": {
+      "meanings": [
+        "苦涩的",
+        "痛苦的",
+        "严酷的"
+      ]
+    },
+    "ww-1f6g6xa": {
+      "meanings": [
+        "住房短缺",
+        "住房危机"
+      ]
+    },
+    "ww-fk2z0u": {
+      "meanings": [
+        "通货膨胀"
+      ]
+    },
+    "ww-1ra93vs": {
+      "meanings": [
+        "复苏",
+        "繁荣"
+      ]
+    },
+    "ww-12mxldj": {
+      "meanings": [
+        "君主制"
+      ]
+    },
+    "ww-694kui": {
+      "meanings": [
+        "宪法"
+      ]
+    },
+    "ww-1qsfvw8": {
+      "meanings": [
+        "选举权"
+      ]
+    },
+    "ww-1up8jvl": {
+      "meanings": [
+        "稳定的"
+      ]
+    },
+    "ww-11tcus": {
+      "meanings": [
+        "此外",
+        "除此之外"
+      ]
+    },
+    "ww-11hai9q": {
+      "meanings": [
+        "袭击",
+        "暗杀企图",
+        "海报"
+      ]
+    },
+    "ww-1mmpukb": {
+      "meanings": [
+        "私人家庭"
+      ]
+    },
+    "ww-1gcxvlp": {
+      "meanings": [
+        "大众传媒"
+      ]
+    },
+    "ww-8lx2z1": {
+      "meanings": [
+        "广播",
+        "无线电"
+      ]
+    },
+    "ww-30istg": {
+      "meanings": [
+        "广播电台"
+      ]
+    },
+    "ww-1juv9hr": {
+      "meanings": [
+        "运营",
+        "企业",
+        "工作场所"
+      ]
+    },
+    "ww-ve49g0": {
+      "meanings": [
+        "翻倍"
+      ]
+    },
+    "ww-o942he": {
+      "meanings": [
+        "大众",
+        "人群",
+        "数量"
+      ]
+    },
+    "ww-mgx5h9": {
+      "meanings": [
+        "歌舞剧院"
+      ]
+    },
+    "ww-132ca4s": {
+      "meanings": [
+        "尽情欢乐的",
+        "活泼的"
+      ]
+    },
+    "ww-1x64zdk": {
+      "meanings": [
+        "愉快的",
+        "晴朗的"
+      ]
+    },
+    "ww-ud15b1": {
+      "meanings": [
+        "动荡的",
+        "多事的"
+      ]
+    },
+    "ww-alc2s6": {
+      "meanings": [
+        "阴暗的",
+        "忧郁的"
+      ]
+    },
+    "ww-bepiiz": {
+      "meanings": [
+        "令人压抑的"
+      ]
+    },
+    "ww-h5vepv": {
+      "meanings": [
+        "巡演"
+      ]
+    },
+    "ww-du7ves": {
+      "meanings": [
+        "使着迷"
+      ]
+    },
+    "ww-qjpedi": {
+      "meanings": [
+        "时装设计师"
+      ]
+    },
+    "ww-3rq4rz": {
+      "meanings": [
+        "导演"
+      ]
+    },
+    "ww-1j93wiw": {
+      "meanings": [
+        "编剧"
+      ]
+    },
+    "ww-ihza0q": {
+      "meanings": [
+        "可持续的",
+        "持久的"
+      ]
+    },
+    "ww-173c62f": {
+      "meanings": [
+        "轰动的",
+        "惊人的"
+      ]
+    },
+    "ww-brms6x": {
+      "meanings": [
+        "生活的乐趣"
+      ]
+    },
+    "ww-1m9pl3i": {
+      "meanings": [
+        "代表",
+        "象征"
+      ]
+    },
+    "ww-dv9dgd": {
+      "meanings": [
+        "解放",
+        "平权"
+      ]
+    },
+    "ww-1us7l9f": {
+      "meanings": [
+        "无声电影"
+      ]
+    },
+    "ww-1d0l0hq": {
+      "meanings": [
+        "电影制作人"
+      ]
+    },
+    "ww-13x708z": {
+      "meanings": [
+        "有影响力的"
+      ]
+    },
+    "ww-1wnw3yx": {
+      "meanings": [
+        "居民区",
+        "定居点"
+      ]
+    },
+    "ww-7m4gub": {
+      "meanings": [
+        "革命性的"
+      ]
+    },
+    "ww-pgfbbv": {
+      "meanings": [
+        "轰动",
+        "公众关注"
+      ]
+    },
+    "ww-1m288hr": {
+      "meanings": [
+        "轰动",
+        "惊人的事情"
+      ]
+    },
+    "ww-12hdn27": {
+      "meanings": [
+        "使……革命化"
+      ]
+    },
+    "ww-1fdmk0d": {
+      "meanings": [
+        "……的特别之处"
+      ]
+    },
+    "ww-15n7m4a": {
+      "meanings": [
+        "一夜之间",
+        "突然"
+      ]
+    },
+    "ww-1rf0y44": {
+      "meanings": [
+        "仍然",
+        "一如既往"
+      ]
+    },
+    "ww-o1z9st": {
+      "meanings": [
+        "迄今",
+        "到目前为止"
+      ]
+    },
+    "ww-5064vk": {
+      "meanings": [
+        "进程",
+        "奔跑",
+        "枪管"
+      ]
+    },
+    "ww-lceky5": {
+      "meanings": [
+        "欢呼",
+        "喝彩"
+      ]
+    },
+    "ww-yhj5sc": {
+      "meanings": [
+        "传达",
+        "中介",
+        "安排"
+      ]
+    }
+  },
+  "phrases": {}
+}

@@ -397,4 +397,47 @@ describe("Adaptive Expanding-Retrieval Learning Algorithm & Super Fast-Track", (
     }
     expect(step).toBe(expectedTotal);
   });
+
+  it("supports the 4 flashcard self-ratings (dont_know, moderate, well, perfect) and stage-gates new words as learning cards first", async () => {
+    const { nextTestStepForWord } = await import("@/modules/games-practice");
+    const fresh = makeWord(90);
+    expect(pickIntensiveType(fresh, BASE_TS)).toBe("flashcard");
+    expect(nextTestStepForWord(fresh)).toBe("flashcard");
+
+    const afterModerate = applyAnswer(fresh, true, 1, {
+      id: "mod-1",
+      mode: "flashcard",
+      selfRating: "moderate",
+      prompt: fresh.word,
+      answer: "moderate",
+      sessionId: "s-mod",
+      timestamp: BASE_TS,
+    });
+    expect(pickIntensiveType(afterModerate, BASE_TS + 1000)).toBe("mc");
+    expect(nextTestStepForWord(afterModerate)).toBe("flashcard");
+
+    const afterWell = applyAnswer(fresh, true, 1, {
+      id: "well-1",
+      mode: "flashcard",
+      selfRating: "well",
+      prompt: fresh.word,
+      answer: "well",
+      sessionId: "s-well",
+      timestamp: BASE_TS,
+    });
+    expect(nextTestStepForWord(afterWell)).toBe("mc");
+
+    const afterMc = applyAnswer(afterWell, true, 1, {
+      id: "mc-1",
+      mode: "mc",
+      exact: true,
+      prompt: fresh.word,
+      context: fresh.word,
+      contextId: `mc:${fresh.word}`,
+      answer: "ενότητα 90",
+      sessionId: "s-well",
+      timestamp: BASE_TS + 2000,
+    });
+    expect(nextTestStepForWord(afterMc)).toBe("schreiben");
+  });
 });

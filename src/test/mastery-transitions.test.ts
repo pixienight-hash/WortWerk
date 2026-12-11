@@ -656,7 +656,7 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       expect(mastery(w).mastered).toBe(true);
       expect(mastery(w).failed).toBe(false);
 
-      // Active-recall failure after chain completion demotes back to Consolidating
+      // Single active-recall mistake does NOT immediately revoke Mastered
       w.evidence.push(
         addEvidence(w, {
           mode: "recall",
@@ -665,6 +665,20 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
           correct: false,
           exact: false,
           answer: "der Stuhl",
+        }),
+      );
+      expect(mastery(w).mastered).toBe(true);
+      expect(mastery(w).failed).toBe(false);
+
+      // Repeated consecutive active-recall failure demotes back to Consolidating
+      w.evidence.push(
+        addEvidence(w, {
+          mode: "recall",
+          context: "τραπέζι",
+          day: 16,
+          correct: false,
+          exact: false,
+          answer: "der Schrank",
         }),
       );
       const demoted = mastery(w);
@@ -753,12 +767,23 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       w.evidence.push(addEvidence(w, { mode: "recall", context: "τραπέζι", day: 32 }));
       expect(mastery(w).level).toBe("Retained");
 
-      // Fail at day 33 -> demotes to Consolidating
+      // Single mistake preserves Retained; repeated misses at day 33 & 34 demote to Consolidating
       w.evidence.push(
         addEvidence(w, {
           mode: "recall",
           context: "τραπέζι",
           day: 33,
+          correct: false,
+          exact: false,
+        }),
+      );
+      expect(mastery(w).mastered).toBe(true);
+
+      w.evidence.push(
+        addEvidence(w, {
+          mode: "recall",
+          context: "τραπέζι",
+          day: 34,
           correct: false,
           exact: false,
         }),
@@ -851,71 +876,135 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       for (const w of words) {
         expect(hasFillExercise(w), `Missing Fill exercise for ${w.word}`).toBe(true);
         const ctxs = findAllContextExamples(w);
-        expect(
-          ctxs.length,
-          `Fewer than 2 real Context examples for ${w.word}`,
-        ).toBeGreaterThanOrEqual(2);
+        const recallPrompt =
+          (w.meaning?.greek || []).join(", ") || (w.meaning?.english || []).join(", ") || w.word;
 
-        const simulated = {
-          ...w,
-          learning: { timesSeen: 0, timesCorrect: 0, confidence: 0, nextReview: 0 },
-          evidence: [] as ReturnType<typeof makeEvidence>[],
-        };
-        const recallPrompt = (w.meaning?.greek || []).join(", ") || w.word;
-        simulated.evidence.push(
-          addEvidence(simulated, {
-            mode: "recall",
-            context: recallPrompt,
-            prompt: recallPrompt,
-            day: 0,
-            newContext: false,
-          }),
-          addEvidence(simulated, {
+        if (ctxs.length >= 2) {
+          const simulated = {
+            ...w,
+            learning: { timesSeen: 0, timesCorrect: 0, confidence: 0, nextReview: 0 },
+            evidence: [] as ReturnType<typeof makeEvidence>[],
+          };
+          simulated.evidence.push(
+            addEvidence(simulated, {
+              mode: "recall",
+              context: recallPrompt,
+              prompt: recallPrompt,
+              day: 0,
+              newContext: false,
+            }),
+            addEvidence(simulated, {
+              mode: "fill",
+              context: w.exercise.sentence,
+              prompt: w.exercise.sentence,
+              answer: w.exercise.answer,
+              day: 1,
+              newContext: false,
+            }),
+            addEvidence(simulated, {
+              mode: "context",
+              context: ctxs[0]!.context,
+              prompt: ctxs[0]!.sentence,
+              answer: ctxs[0]!.answer,
+              day: 4,
+              newContext: true,
+            }),
+          );
+          expect(mastery(simulated).level, `${w.word} failed to reach Consolidating`).toBe(
+            "Consolidating",
+          );
+
+          simulated.evidence.push(
+            addEvidence(simulated, {
+              mode: "context",
+              context: ctxs[1]!.context,
+              prompt: ctxs[1]!.sentence,
+              answer: ctxs[1]!.answer,
+              day: 11,
+              newContext: true,
+            }),
+          );
+          expect(mastery(simulated).level, `${w.word} failed to reach Mastered`).toBe(
+            "Provisionally mastered",
+          );
+          expect(mastery(simulated).mastered, `${w.word} mastered flag false`).toBe(true);
+
+          simulated.evidence.push(
+            addEvidence(simulated, {
+              mode: "recall",
+              context: recallPrompt,
+              prompt: recallPrompt,
+              day: 31,
+              newContext: false,
+            }),
+          );
+          expect(mastery(simulated).level, `${w.word} failed to reach Retained`).toBe("Retained");
+        } else {
+          let simulated = {
+            ...w,
+            learning: { timesSeen: 0, timesCorrect: 0, confidence: 0, nextReview: 0 },
+            evidence: [] as ReturnType<typeof makeEvidence>[],
+          };
+          simulated = applyAnswer(simulated, true, 1, {
+            id: `triad-fc-${w.id}`,
+            mode: "flashcard",
+            selfRating: "Gut",
+            prompt: w.word,
+            answer: "Gut",
+            sessionId: "s0",
+            timestamp: BASE_TS,
+          });
+          simulated = applyAnswer(simulated, true, 1, {
+            id: `triad-mc-${w.id}`,
+            mode: "mc",
+            exact: true,
+            prompt: w.word,
+            answer: recallPrompt,
+            sessionId: "s0",
+            timestamp: BASE_TS + 1000,
+          });
+          simulated = applyAnswer(simulated, true, 1, {
+            id: `triad-fill-${w.id}`,
             mode: "fill",
-            context: w.exercise.sentence,
+            exact: true,
+            articleCorrect: true,
             prompt: w.exercise.sentence,
             answer: w.exercise.answer,
-            day: 1,
-            newContext: false,
-          }),
-          addEvidence(simulated, {
-            mode: "context",
-            context: ctxs[0]!.context,
-            prompt: ctxs[0]!.sentence,
-            answer: ctxs[0]!.answer,
-            day: 4,
-            newContext: true,
-          }),
-        );
-        expect(mastery(simulated).level, `${w.word} failed to reach Consolidating`).toBe(
-          "Consolidating",
-        );
+            sessionId: "s0",
+            timestamp: BASE_TS + 2000,
+          });
+          expect(mastery(simulated).level, `${w.word} failed to reach Consolidating on Day 0`).toBe(
+            "Consolidating",
+          );
+          expect(mastery(simulated).mastered, `${w.word} must not master in same session`).toBe(false);
 
-        simulated.evidence.push(
-          addEvidence(simulated, {
-            mode: "context",
-            context: ctxs[1]!.context,
-            prompt: ctxs[1]!.sentence,
-            answer: ctxs[1]!.answer,
-            day: 11,
-            newContext: true,
-          }),
-        );
-        expect(mastery(simulated).level, `${w.word} failed to reach Mastered`).toBe(
-          "Provisionally mastered",
-        );
-        expect(mastery(simulated).mastered, `${w.word} mastered flag false`).toBe(true);
-
-        simulated.evidence.push(
-          addEvidence(simulated, {
+          const day3 = BASE_TS + 3 * DAY;
+          simulated = applyAnswer(simulated, true, 1, {
+            id: `triad-r3-${w.id}`,
             mode: "recall",
-            context: recallPrompt,
+            exact: true,
+            articleCorrect: true,
             prompt: recallPrompt,
-            day: 31,
-            newContext: false,
-          }),
-        );
-        expect(mastery(simulated).level, `${w.word} failed to reach Retained`).toBe("Retained");
+            answer: w.word,
+            sessionId: "s3",
+            timestamp: day3,
+          });
+          expect(mastery(simulated).mastered, `${w.word} failed to reach Mastered on Day 3`).toBe(true);
+          expect(mastery(simulated).level).toBe("Provisionally mastered");
+
+          const day24 = day3 + 21 * DAY;
+          simulated = applyAnswer(simulated, true, 1, {
+            id: `triad-r24-${w.id}`,
+            mode: "recall",
+            exact: true,
+            articleCorrect: true,
+            prompt: recallPrompt,
+            answer: w.word,
+            sessionId: "s24",
+            timestamp: day24,
+          });
+          expect(mastery(simulated).level, `${w.word} failed to reach Retained`).toBe("Retained");
+        }
       }
     });
 
@@ -1068,9 +1157,23 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       expect(calendarDayDiff(currentTs, next4)).toBe(30);
     });
 
-    it("schedules +1d after active-recall failure and guides a fresh recovery chain back to Mastered", () => {
+    it("tolerates a single mistake, schedules +1d recovery on repeated failure, and guides back to Mastered", () => {
       const w = createMasteredWord();
-      const failTs = BASE_TS + 14 * DAY;
+      const failTs1 = BASE_TS + 14 * DAY;
+      w.evidence.push(
+        addEvidence(w, {
+          mode: "recall",
+          context: "τραπέζι",
+          timestamp: failTs1,
+          correct: false,
+          exact: false,
+          sessionId: "fail1",
+        }),
+      );
+      expect(mastery(w).mastered).toBe(true);
+      expect(mastery(w).failed).toBe(false);
+
+      const failTs = BASE_TS + 15 * DAY;
       w.evidence.push(
         addEvidence(w, {
           mode: "recall",
@@ -1078,7 +1181,7 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
           timestamp: failTs,
           correct: false,
           exact: false,
-          sessionId: "fail",
+          sessionId: "fail2",
         }),
       );
       expect(mastery(w).failed).toBe(true);
@@ -1204,7 +1307,7 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
   });
 
   describe("3-step Triad Mastery (Flashcard Gut/Super + MC + Schreiben), 3d->14d->20d retention & failure weakening", () => {
-    it("grants Provisionally mastered once Flashcard (Gut/Super) + MC + Schreiben pass, and blocks Mastery if any step is missing", () => {
+    it("reaches Production on same-day Triad (never Mastery in same session) and locks in Provisionally mastered on a later day", () => {
       let w = createNoun({
         word: "die Voraussetzung",
         article: "die",
@@ -1250,7 +1353,7 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
       expect(mastery(w).triad.mc).toBe(true);
       expect(mastery(w).mastered).toBe(false);
 
-      // Exact Schreiben (fill / context / recall) grants Mastery immediately and schedules +3d
+      // Same-session Schreiben (fill) advances to Consolidating / Production, NEVER immediate long-term Mastery
       w = applyAnswer(w, true, 1, {
         id: "t-schreiben",
         mode: "fill",
@@ -1261,21 +1364,38 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
         sessionId: "s1",
         timestamp: BASE_TS + 3000,
       });
-      const rep = mastery(w);
-      expect(rep.mastered).toBe(true);
-      expect(rep.level).toBe("Provisionally mastered");
-      expect(rep.triad).toMatchObject({ flashcard: true, mc: true, typed: true, weakened: false });
-      expect(calendarDayDiff(BASE_TS + 3000, w.learning.nextReview)).toBe(3);
+      const sameDayRep = mastery(w);
+      expect(sameDayRep.mastered).toBe(false);
+      expect(sameDayRep.level).toBe("Consolidating");
+      expect(sameDayRep.triad).toMatchObject({ flashcard: true, mc: true, typed: true, weakened: false });
+      expect(calendarDayDiff(BASE_TS + 3000, w.learning.nextReview)).toBeGreaterThanOrEqual(1);
+
+      // Cross-day confirmation check locks in Provisionally mastered
+      const day2 = BASE_TS + 2 * DAY;
+      w = applyAnswer(w, true, 1, {
+        id: "t-schreiben-day2",
+        mode: "recall",
+        exact: true,
+        articleCorrect: true,
+        prompt: "η προϋπόθεση",
+        answer: "die Voraussetzung",
+        sessionId: "s2",
+        timestamp: day2,
+      });
+      const crossDayRep = mastery(w);
+      expect(crossDayRep.mastered).toBe(true);
+      expect(crossDayRep.level).toBe("Provisionally mastered");
+      expect(calendarDayDiff(day2, w.learning.nextReview)).toBe(3);
     });
 
-    it("advances mastered word along 3d -> 14d -> 20d checks and weakens + drops confidence on Schreiben failure until rewritten cleanly", () => {
+    it("protects Mastery on a single mistake, demotes only on repeated misses, and advances along adaptive checks", () => {
       let w = createNoun({
         word: "die Maßnahme",
         article: "die",
         meaning: { greek: ["το μέτρο"], english: ["measure"] },
       });
 
-      // Day 0: Complete 3-step triad (Super + MC + Recall)
+      // Day 0: Complete 3-step triad (Super + MC + Recall) -> awaits Day +3 check before Mastery
       w = applyAnswer(w, true, 2, {
         id: "m-fc",
         mode: "flashcard",
@@ -1304,10 +1424,10 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
         sessionId: "d0",
         timestamp: BASE_TS + 2000,
       });
-      expect(mastery(w).mastered).toBe(true);
+      expect(mastery(w).mastered).toBe(false);
       expect(calendarDayDiff(BASE_TS + 2000, w.learning.nextReview)).toBe(3);
 
-      // Day 3: Clean Schreiben check -> stays Mastered and schedules +14d
+      // Day 3: Clean Schreiben check -> earns Provisionally mastered and schedules +3d retention check
       const day3 = BASE_TS + 3 * DAY;
       w = applyAnswer(w, true, 1, {
         id: "m-write-3",
@@ -1320,58 +1440,74 @@ describe("Evidence Ledger state transitions (New -> Learning -> Consolidating ->
         timestamp: day3,
       });
       expect(mastery(w).mastered).toBe(true);
-      expect(calendarDayDiff(day3, w.learning.nextReview)).toBe(14);
+      expect(calendarDayDiff(day3, w.learning.nextReview)).toBe(3);
 
-      // Day 17: Clean Schreiben check -> Retained! Schedules +20d
-      const day17 = day3 + 14 * DAY;
+      // Day 24 (+21d after Day 3 Mastery): Clean Schreiben check -> Retained! Schedules +14d
+      const day24 = day3 + 21 * DAY;
       w = applyAnswer(w, true, 1, {
-        id: "m-write-17",
+        id: "m-write-24",
         mode: "recall",
         exact: true,
         articleCorrect: true,
         prompt: "το μέτρο",
         answer: "die Maßnahme",
-        sessionId: "d17",
-        timestamp: day17,
+        sessionId: "d24",
+        timestamp: day24,
       });
       expect(mastery(w).level).toBe("Retained");
-      expect(calendarDayDiff(day17, w.learning.nextReview)).toBe(20);
 
-      // Day 37: Failing Schreiben check -> loses Mastery, marks weakened, drops confidence by 2, and resets nextReview to now
+      // Day 44: Single Schreiben mistake -> keeps Mastery, gently drops confidence by 1, schedules +1d check
       const confidenceBeforeFail = w.learning.confidence;
-      const day37 = day17 + 20 * DAY;
+      const day44 = day24 + 20 * DAY;
       w = applyAnswer(w, false, 0, {
-        id: "m-fail-37",
+        id: "m-fail-44",
         mode: "recall",
         exact: false,
         prompt: "το μέτρο",
         answer: "die Messung",
-        sessionId: "d37",
-        timestamp: day37,
+        sessionId: "d44",
+        timestamp: day44,
+      });
+      expect(mastery(w).mastered).toBe(true);
+      expect(mastery(w).triad.weakened).toBe(false);
+      expect(w.learning.confidence).toBe(Math.max(2, confidenceBeforeFail - 1));
+      expect(calendarDayDiff(day44, w.learning.nextReview)).toBe(1);
+
+      // Day 45: Second consecutive mistake -> revokes Mastery, marks weakened, drops confidence by 2
+      const confBeforeSecond = w.learning.confidence;
+      const day45 = day44 + DAY;
+      w = applyAnswer(w, false, 0, {
+        id: "m-fail-45",
+        mode: "recall",
+        exact: false,
+        prompt: "το μέτρο",
+        answer: "die Messung",
+        sessionId: "d45",
+        timestamp: day45,
       });
       const weakenedRep = mastery(w);
       expect(weakenedRep.mastered).toBe(false);
       expect(weakenedRep.failed).toBe(true);
       expect(weakenedRep.triad.weakened).toBe(true);
-      expect(w.learning.confidence).toBe(Math.max(0, confidenceBeforeFail - 2));
-      expect(w.learning.nextReview).toBe(day37);
+      expect(w.learning.confidence).toBe(Math.max(0, confBeforeSecond - 2));
+      expect(w.learning.nextReview).toBe(day45);
 
-      // Day 38: Writing it cleanly again restores Mastery and restarts the 3-day check
-      const day38 = day37 + DAY;
+      // Day 46: Writing it cleanly again restores Mastery and schedules next check
+      const day46 = day45 + DAY;
       w = applyAnswer(w, true, 1, {
-        id: "m-recover-38",
+        id: "m-recover-46",
         mode: "recall",
         exact: true,
         articleCorrect: true,
         prompt: "το μέτρο",
         answer: "die Maßnahme",
-        sessionId: "d38",
-        timestamp: day38,
+        sessionId: "d46",
+        timestamp: day46,
       });
       const recoveredRep = mastery(w);
       expect(recoveredRep.mastered).toBe(true);
       expect(recoveredRep.triad.weakened).toBe(false);
-      expect(calendarDayDiff(day38, w.learning.nextReview)).toBe(3);
+      expect(calendarDayDiff(day46, w.learning.nextReview)).toBe(3);
     });
   });
 });

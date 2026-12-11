@@ -223,8 +223,10 @@ describe('Evidence-based mastery', () => {
     w.evidence.push(evidence(w, 8, 'recall', 'maintenance', 32));
     expect(mastery(w).level).toBe('Retained');
 
-    // Active-recall failure demotes from Retained/Mastered
-    w.evidence.push({ ...evidence(w, 9, 'recall', 'failed', 33), correct: false, exact: false });
+    // Single active-recall mistake does NOT erase Mastered; repeated active-recall failure demotes
+    w.evidence.push({ ...evidence(w, 9, 'recall', 'failed-1', 33), correct: false, exact: false });
+    expect(mastery(w).mastered).toBe(true);
+    w.evidence.push({ ...evidence(w, 10, 'recall', 'failed-2', 34), correct: false, exact: false });
     expect(mastery(w).mastered).toBe(false);
     expect(mastery(w).failed).toBe(true);
 

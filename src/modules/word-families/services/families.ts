@@ -72,7 +72,7 @@ export function linkHint(vocab: Word[] | undefined, word: Word, lang: AppLang = 
         "families.linkedCards",
         lang,
         { count: linked },
-        lang === "en" ? ` · ${linked} with own card` : ` · ${linked} με δική τους καρτέλα`,
+        lang === "el" ? ` · ${linked} με δική τους καρτέλα` : ` · ${linked} with own card`,
       )
     : "";
 }

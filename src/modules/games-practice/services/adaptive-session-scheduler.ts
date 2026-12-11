@@ -1,7 +1,9 @@
 import type { Word } from "@/core";
 import {
+  FLASHCARD_RATING_CODES,
   isMasteredToday,
   isSuperFastTrackedToday,
+  normalizeFlashcardRating,
   todayWordProgress,
   todayWordStatus,
 } from "@/modules/mastery-engine";
@@ -29,6 +31,7 @@ export const ACTIVE_WORKING_SET_SIZE = 7;
 export const MAX_WORKING_SET_WITH_COOLDOWN = 10;
 export const GAP_WRONG_OR_NOCHMAL = 2;
 export const GAP_CONSECUTIVE_WRONG = 4;
+export const GAP_FLASHCARD_MODERATE = 3;
 export const GAP_FLASHCARD_GUT = 3;
 export const GAP_PASS_1 = 4;
 export const GAP_PASS_2 = 6;
@@ -120,8 +123,12 @@ export function pickNextAdaptiveWord(
       const sa = state.slots[String(a.id)]!;
       const sb = state.slots[String(b.id)]!;
       if (sa.dueAtStep !== sb.dueAtStep) return sa.dueAtStep - sb.dueAtStep;
-      const aStruggling = sa.consecutiveWrong > 0 || sa.lastSelfRating === "Nochmal" ? 0 : 1;
-      const bStruggling = sb.consecutiveWrong > 0 || sb.lastSelfRating === "Nochmal" ? 0 : 1;
+      const aRating = normalizeFlashcardRating(sa.lastSelfRating);
+      const bRating = normalizeFlashcardRating(sb.lastSelfRating);
+      const aStruggling =
+        sa.consecutiveWrong > 0 || aRating === FLASHCARD_RATING_CODES.DONT_KNOW ? 0 : 1;
+      const bStruggling =
+        sb.consecutiveWrong > 0 || bRating === FLASHCARD_RATING_CODES.DONT_KNOW ? 0 : 1;
       if (aStruggling !== bStruggling) return aStruggling - bStruggling;
       return sa.lastShownStep - sb.lastShownStep;
     });
@@ -129,13 +136,14 @@ export function pickNextAdaptiveWord(
   }
 
   // Count active working-set occupancy.
-  // Words cooling down after a "Super" rating do NOT block fresh words from entering!
+  // Words cooling down after a "Super" / "perfect" rating do NOT block fresh words from entering!
   const activeLearningCount =
     startedPriorNoSlot.length +
     slotted.filter((w) => {
       const slot = state.slots[String(w.id)]!;
       const isCoolingSuper =
-        (slot.lastSelfRating === "Super" || isSuperFastTrackedToday(w, nowTs)) &&
+        (normalizeFlashcardRating(slot.lastSelfRating) === FLASHCARD_RATING_CODES.PERFECT ||
+          isSuperFastTrackedToday(w, nowTs)) &&
         slot.dueAtStep > state.step;
       return !isCoolingSuper;
     }).length;
@@ -212,9 +220,11 @@ export function recordAdaptiveAnswer(
 
   const prev = state.slots[wordId];
   const attempts = (prev?.attempts ?? 0) + 1;
-  const isNochmal = opts.mode === "flashcard" && opts.selfRating === "Nochmal";
-  const isSuper = opts.mode === "flashcard" && opts.selfRating === "Super";
-  const isGut = opts.mode === "flashcard" && opts.selfRating === "Gut";
+  const ratingCode = opts.mode === "flashcard" ? normalizeFlashcardRating(opts.selfRating) : null;
+  const isNochmal = ratingCode === FLASHCARD_RATING_CODES.DONT_KNOW;
+  const isModerate = ratingCode === FLASHCARD_RATING_CODES.MODERATE;
+  const isSuper = ratingCode === FLASHCARD_RATING_CODES.PERFECT;
+  const isGut = ratingCode === FLASHCARD_RATING_CODES.WELL;
   const isLenientPass =
     opts.mode !== "flashcard" &&
     !opts.hintUsed &&
@@ -243,6 +253,8 @@ export function recordAdaptiveAnswer(
     gap = GAP_FLASHCARD_SUPER;
   } else if (isGut) {
     gap = GAP_FLASHCARD_GUT;
+  } else if (isModerate) {
+    gap = GAP_FLASHCARD_MODERATE;
   } else if (isMiss) {
     if (attempts >= FATIGUE_THRESHOLD) {
       gap = GAP_FATIGUE_BREATHER;

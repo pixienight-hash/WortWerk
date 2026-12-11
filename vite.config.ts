@@ -50,12 +50,23 @@ export default defineConfig({
     server: {
       host: "0.0.0.0",
       port: 3000,
+      warmup: {
+        clientFiles: [
+          "./src/routes/__root.tsx",
+          "./src/routes/index.tsx",
+          "./src/components/WortwerkApp.tsx",
+        ],
+      },
     },
     optimizeDeps: {
       include: [
         "react",
         "react-dom",
         "react-dom/client",
+        "react/jsx-runtime",
+        "react/jsx-dev-runtime",
+        "@tanstack/react-query",
+        "@tanstack/react-store",
         "@tanstack/router-core",
         "@tanstack/history",
         "seroval",

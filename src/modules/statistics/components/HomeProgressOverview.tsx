@@ -17,15 +17,15 @@ const RADIUS = (RING_SIZE - STROKE_WIDTH) / 2 - 1;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 function formatCompactDuration(ms: number, lang: AppLang): string {
-  if (!ms || ms <= 0) return getUiString("stats.compactDuration.zero", lang, undefined, lang === "en" ? "0m" : "0 λ.");
+  if (!ms || ms <= 0) return getUiString("stats.compactDuration.zero", lang, undefined, lang === "el" ? "0 λ." : "0m");
   const totalMin = Math.round(ms / 60000);
-  if (totalMin < 1) return getUiString("stats.compactDuration.lt1", lang, undefined, lang === "en" ? "<1m" : "<1 λ.");
+  if (totalMin < 1) return getUiString("stats.compactDuration.lt1", lang, undefined, lang === "el" ? "<1 λ." : "<1m");
   if (totalMin < 60) {
     return getUiString(
       "stats.compactDuration.min",
       lang,
       { m: totalMin },
-      lang === "en" ? `${totalMin}m` : `${totalMin} λ.`,
+      lang === "el" ? `${totalMin} λ.` : `${totalMin}m`,
     );
   }
   const h = Math.floor(totalMin / 60);
@@ -35,10 +35,10 @@ function formatCompactDuration(ms: number, lang: AppLang): string {
       "stats.compactDuration.hm",
       lang,
       { h, m },
-      lang === "en" ? `${h}h ${m}m` : `${h}ώ ${m}λ`,
+      lang === "el" ? `${h}ώ ${m}λ` : `${h}h ${m}m`,
     );
   }
-  return getUiString("stats.compactDuration.h", lang, { h }, lang === "en" ? `${h}h` : `${h}ώ`);
+  return getUiString("stats.compactDuration.h", lang, { h }, lang === "el" ? `${h}ώ` : `${h}h`);
 }
 
 function formatDayLabel(dateStr: string, fallback: string, lang: AppLang): string {

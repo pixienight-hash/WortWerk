@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { CheckCheck, ChevronUp, Circle, Eye, Search } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { Check, CheckCheck, ChevronUp, Circle, Eye, EyeOff, Search } from "lucide-react";
 import {
   GermanWordSplit,
   MeaningHierarchy,
@@ -7,19 +7,35 @@ import {
   useAppLang,
   wordPrimaryMeanings,
   wordTypeLabel,
+  type PracticeGame,
+  type TypedDiagnosis,
   type Word,
 } from "@/core";
+import { diagnoseTyped } from "@/modules/games-practice/services/grading";
 import {
   getWordFamiliarity,
   wordAcquisitionStatus,
   type WordFamiliarityLevel,
 } from "@/modules/mastery-engine";
 
+export type ModuleExerciseMode = PracticeGame | "mix" | "schreiben";
+
+export interface QuickEvalOutcome {
+  level: WordFamiliarityLevel;
+  status: TypedDiagnosis["status"];
+  answer: string;
+}
+
 export interface HomeScopeWordListProps {
   title: string;
   words: Word[];
   onChangeFamiliarity: (wordId: string, level: WordFamiliarityLevel) => void;
-  onCollapse?: () => void;
+  onQuickEvaluateWord?: ((word: Word, typed: string) => QuickEvalOutcome) | undefined;
+  onStartModulePractice?:
+    | ((words: Word[], label: string, mode: ModuleExerciseMode) => void)
+    | undefined;
+  onStartModuleTest?: ((words: Word[], label: string, count: number) => void) | undefined;
+  onCollapse?: (() => void) | undefined;
 }
 
 type FamiliarityFilter = "all" | WordFamiliarityLevel;
@@ -39,16 +55,35 @@ function articleColorClass(article: string): string {
   return "text-[#5C5149]";
 }
 
+export function evaluateQuickGermanGuess(word: Word, typed: string): QuickEvalOutcome {
+  const trimmed = String(typed || "").trim();
+  const diag = diagnoseTyped(trimmed, word);
+  if (diag.status === "exact") {
+    return { level: "perfect", status: diag.status, answer: trimmed };
+  }
+  if (diag.status === "near" || diag.status === "article" || diag.status === "synonym") {
+    return { level: "recognized", status: diag.status, answer: trimmed };
+  }
+  return { level: "unknown", status: diag.status, answer: trimmed };
+}
+
 export function HomeScopeWordList({
   title,
   words,
   onChangeFamiliarity,
+  onQuickEvaluateWord,
+  onStartModulePractice,
+  onStartModuleTest,
   onCollapse,
 }: HomeScopeWordListProps) {
   const { lang, t } = useAppLang();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FamiliarityFilter>("all");
   const [showAll, setShowAll] = useState(false);
+  const [hideGerman, setHideGerman] = useState(false);
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [evalResults, setEvalResults] = useState<Record<string, QuickEvalOutcome>>({});
+  const inputRefs = useRef<Record<string, HTMLInputElement | null>>({});
 
   const counts = useMemo(() => {
     let unknown = 0;
@@ -69,7 +104,7 @@ export function HomeScopeWordList({
       const fam = getWordFamiliarity(w);
       if (filter !== "all" && fam !== filter) return false;
       if (!q) return true;
-      const hitWord = normalizedWord(w.word).includes(q);
+      const hitWord = !hideGerman && normalizedWord(w.word).includes(q);
       const meanings = new Set([
         ...wordPrimaryMeanings(w, lang),
         ...wordPrimaryMeanings(w, "el"),
@@ -80,13 +115,36 @@ export function HomeScopeWordList({
       const hitMeaning = Array.from(meanings).some((m) => normalizedWord(m).includes(q));
       return hitWord || hitMeaning;
     });
-  }, [words, filter, query, lang]);
+  }, [words, filter, query, lang, hideGerman]);
 
   const visibleWords =
     showAll || filtered.length <= INITIAL_VISIBLE_LIMIT
       ? filtered
       : filtered.slice(0, INITIAL_VISIBLE_LIMIT);
   const hiddenCount = Math.max(0, filtered.length - visibleWords.length);
+
+  function submitQuickEval(word: Word, rowIndex: number) {
+    const id = String(word.id);
+    const typed = (drafts[id] || "").trim();
+    if (!typed) return;
+    const outcome = onQuickEvaluateWord
+      ? onQuickEvaluateWord(word, typed)
+      : (() => {
+          const local = evaluateQuickGermanGuess(word, typed);
+          onChangeFamiliarity(id, local.level);
+          return local;
+        })();
+    setEvalResults((prev) => ({ ...prev, [id]: outcome }));
+
+    // Focus the next visible unchecked input so fast-assessment flows effortlessly
+    const nextRow = visibleWords[rowIndex + 1];
+    if (nextRow) {
+      const nextId = String(nextRow.id);
+      setTimeout(() => {
+        inputRefs.current[nextId]?.focus();
+      }, 20);
+    }
+  }
 
   return (
     <section
@@ -133,25 +191,85 @@ export function HomeScopeWordList({
           </div>
         </div>
 
-        {/* Search & Filter Track */}
-        <div className="mt-3.5 space-y-2.5">
-          <div className="relative">
-            <Search
-              size={14}
-              aria-hidden="true"
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#84776D]"
-            />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setShowAll(false);
-              }}
-              aria-label={t("Αναζήτηση στη λίστα λέξεων", "Search word list")}
-              placeholder={t("Αναζήτηση (Deutsch / Ελληνικά)…", "Search (German / English)…")}
-              className="h-10 w-full rounded-xl border border-[#DDD3C1] bg-[#FCF9F2] pl-9 pr-3 text-[13px] text-[#211B18] outline-none transition-colors focus:border-[#6E242B]"
-            />
+        {/* Module-Scoped Exercise Bar (runs ONLY on this module's words) */}
+        {(onStartModulePractice || onStartModuleTest) && words.length > 0 && (
+          <div
+            role="group"
+            aria-label={t(`Ασκήσεις μόνο για ${title}`, `Practice only ${title}`)}
+            className="mt-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-[#D4C3A6] bg-[#FCF8EE] px-3 py-2"
+          >
+            <span className="ww-mono mr-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A5D3A]">
+              {t("Παίξε μόνο αυτή την ενότητα:", "Play this module only:")}
+            </span>
+            {onStartModuleTest && (
+              <button
+                type="button"
+                onClick={() => onStartModuleTest(words, title, Math.min(20, words.length))}
+                className="rounded-lg border border-[#6E242B]/35 bg-[#6E242B] px-2.5 py-1 text-[11.5px] font-semibold text-[#FAF5EB] transition-colors hover:bg-[#571A21]"
+              >
+                {t("Τεστ ενότητας", "Module Test")}
+              </button>
+            )}
+            {onStartModulePractice &&
+              (
+                [
+                  { mode: "flashcard" as const, label: t("Κάρτες", "Cards") },
+                  { mode: "mc" as const, label: "MC" },
+                  { mode: "schreiben" as const, label: "Schreiben" },
+                  { mode: "mix" as const, label: "Mix" },
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item.mode}
+                  type="button"
+                  onClick={() => onStartModulePractice(words, title, item.mode)}
+                  className="rounded-lg border border-[#CBB690] bg-[#F6EDE0] px-2.5 py-1 text-[11.5px] font-semibold text-[#211B18] transition-colors hover:border-[#6E242B] hover:bg-[#EFE2CA] hover:text-[#6E242B]"
+                >
+                  {item.label}
+                </button>
+              ))}
+          </div>
+        )}
+
+        {/* Search, Hide-German Toggle & Filter Track */}
+        <div className="mt-3 space-y-2.5">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <div className="relative flex-1">
+              <Search
+                size={14}
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#84776D]"
+              />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setShowAll(false);
+                }}
+                aria-label={t("Αναζήτηση στη λίστα λέξεων", "Search word list")}
+                placeholder={t("Αναζήτηση (Deutsch / Ελληνικά)…", "Search (German / English)…")}
+                className="h-10 w-full rounded-xl border border-[#DDD3C1] bg-[#FCF9F2] pl-9 pr-3 text-[13px] text-[#211B18] outline-none transition-colors focus:border-[#6E242B]"
+              />
+            </div>
+
+            <button
+              type="button"
+              aria-pressed={hideGerman}
+              onClick={() => setHideGerman((prev) => !prev)}
+              className={`inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition-colors ${
+                hideGerman
+                  ? "border-[#6E242B] bg-[#6E242B] text-[#FAF5EB] shadow-sm"
+                  : "border-[#CBB690] bg-[#FCF9F2] text-[#211B18] hover:border-[#6E242B] hover:text-[#6E242B]"
+              }`}
+            >
+              {hideGerman ? <Eye size={14} aria-hidden="true" /> : <EyeOff size={14} aria-hidden="true" />}
+              <span>
+                {hideGerman
+                  ? t("Εμφάνιση γερμανικών λέξεων", "Show German words")
+                  : t("Απόκρυψη γερμανικής λέξης", "Hide German words")}
+              </span>
+            </button>
           </div>
 
           <div
@@ -201,7 +319,7 @@ export function HomeScopeWordList({
         </div>
       ) : (
         <ul className="divide-y divide-[#ECE4D5]">
-          {visibleWords.map((w) => {
+          {visibleWords.map((w, rowIndex) => {
             const id = String(w.id);
             const fam = getWordFamiliarity(w);
             const acq = wordAcquisitionStatus(w);
@@ -223,100 +341,178 @@ export function HomeScopeWordList({
               statusMeta,
             ].filter((p): p is { text: string; cls: string } => Boolean(p));
 
+            const evalOutcome = evalResults[id];
+            const showWordText = !hideGerman || Boolean(evalOutcome);
+
             return (
               <li
                 key={id}
-                className="flex flex-col gap-2.5 px-5 py-3.5 transition-colors hover:bg-[#F7F2E7] sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                className="flex flex-col gap-2.5 px-5 py-3.5 transition-colors hover:bg-[#F7F2E7]"
               >
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span className="text-[15.5px] font-semibold tracking-[-0.01em] text-[#211B18]">
-                      {article ? (
-                        <>
-                          <span className={`mr-1 font-medium ${articleColorClass(article)}`}>
-                            {article}
-                          </span>
-                          <GermanWordSplit word={rest} stem={w.stem} />
-                        </>
+                <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      {showWordText ? (
+                        <span className="text-[15.5px] font-semibold tracking-[-0.01em] text-[#211B18]">
+                          {article ? (
+                            <>
+                              <span className={`mr-1 font-medium ${articleColorClass(article)}`}>
+                                {article}{" "}
+                              </span>
+                              <GermanWordSplit word={rest} stem={w.stem} />
+                            </>
+                          ) : (
+                            <GermanWordSplit word={w.word} stem={w.stem} />
+                          )}
+                        </span>
                       ) : (
-                        <GermanWordSplit word={w.word} stem={w.stem} />
+                        <span
+                          aria-label={t("Κρυμμένη γερμανική λέξη", "Hidden German word")}
+                          className="ww-mono inline-flex items-center rounded-md border border-dashed border-[#CBB690] bg-[#FAF4E8] px-2 py-0.5 text-[12px] font-semibold tracking-widest text-[#84776D]"
+                        >
+                          ••••••
+                        </span>
                       )}
-                    </span>
-                    {metaParts.length > 0 && (
-                      <span className="ww-mono text-[10.5px] text-[#84776D]">
-                        {metaParts.map((part, i) => (
-                          <span key={part.text}>
-                            {i > 0 && <span className="mx-1" aria-hidden="true">·</span>}
-                            <span className={part.cls || undefined}>
-                              {part.text}
+
+                      {metaParts.length > 0 && (
+                        <span className="ww-mono text-[10.5px] text-[#84776D]">
+                          {metaParts.map((part, i) => (
+                            <span key={part.text}>
+                              {i > 0 && <span className="mx-1" aria-hidden="true">·</span>}
+                              <span className={part.cls || undefined}>
+                                {part.text}
+                              </span>
                             </span>
-                          </span>
-                        ))}
+                          ))}
+                        </span>
+                      )}
+                    </div>
+                    {meaningList.length > 0 && (
+                      <div className="mt-1 leading-snug text-[#211B18]">
+                        <MeaningHierarchy
+                          meanings={meaningList}
+                          primaryStyle={{ fontWeight: 600, fontSize: 13, color: "#211B18" }}
+                          secondaryStyle={{ fontSize: 12, fontWeight: 400, color: "#5C5149" }}
+                          maxSecondary={3}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Tactile Embossed 3-Level Checking Scale */}
+                  <div
+                    role="group"
+                    aria-label={t(
+                      hideGerman ? `Επίπεδο γνώσης για λέξη ${rowIndex + 1}` : `Επίπεδο γνώσης για ${w.word}`,
+                      hideGerman ? `Familiarity for word ${rowIndex + 1}` : `Familiarity for ${w.word}`,
+                    )}
+                    className="ww-tray grid grid-cols-3 gap-1 p-1 sm:inline-flex sm:w-auto sm:shrink-0"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={fam === "unknown"}
+                      onClick={() => onChangeFamiliarity(id, "unknown")}
+                      className={`inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-[9px] px-2.5 text-[11px] font-semibold transition-all duration-150 ${
+                        fam === "unknown"
+                          ? "ww-tray-tab-active"
+                          : "border border-transparent text-[#6B5F57] hover:text-[#211B18]"
+                      }`}
+                    >
+                      <Circle size={10} strokeWidth={2.1} aria-hidden="true" />
+                      <span>{t("Άγνωστη", "Unknown")}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      aria-pressed={fam === "recognized"}
+                      onClick={() => onChangeFamiliarity(id, "recognized")}
+                      className={`inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-[9px] px-2.5 text-[11px] font-semibold transition-all duration-150 ${
+                        fam === "recognized"
+                          ? "border border-[#B89352]/65 bg-gradient-to-b from-[#FAF0D6] to-[#EEDBB0] text-[#6B410D] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_3px_rgba(120,74,16,0.16)]"
+                          : "border border-transparent text-[#6B5F57] hover:text-[#211B18]"
+                      }`}
+                    >
+                      <Eye size={11} strokeWidth={2.1} aria-hidden="true" />
+                      <span>{t("Αναγνωρίσιμη", "Recognizable")}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      aria-pressed={fam === "perfect"}
+                      onClick={() => {
+                        if (fam !== "perfect") onChangeFamiliarity(id, "perfect");
+                      }}
+                      className={`inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-[9px] px-2.5 text-[11px] font-semibold transition-all duration-150 ${
+                        fam === "perfect"
+                          ? "border border-[#D8B780]/60 bg-gradient-to-b from-[#792A32] to-[#5B1C23] text-[#FAF5EB] shadow-[inset_0_1px_0_rgba(248,228,188,0.22),0_2px_5px_rgba(91,28,35,0.25)]"
+                          : "border border-transparent text-[#6B5F57] hover:text-[#211B18]"
+                      }`}
+                    >
+                      <CheckCheck size={11} strokeWidth={2.2} aria-hidden="true" />
+                      <span>Master</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Inline Rapid German Typing Evaluation Box (when German word is hidden) */}
+                {hideGerman && (
+                  <div className="flex flex-wrap items-center gap-2 border-t border-[#ECE4D5]/70 pt-2">
+                    <input
+                      ref={(el) => {
+                        inputRefs.current[id] = el;
+                      }}
+                      type="text"
+                      value={drafts[id] ?? ""}
+                      onChange={(e) =>
+                        setDrafts((prev) => ({
+                          ...prev,
+                          [id]: e.target.value,
+                        }))
+                      }
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          submitQuickEval(w, rowIndex);
+                        }
+                      }}
+                      data-word-id={id}
+                      aria-label={t(
+                        `Γρήγορη γραφή στα γερμανικά για ${meaningList[0] || id}`,
+                        `Quick German input for ${meaningList[0] || id}`,
+                      )}
+                      placeholder={t("Γράψε στα γερμανικά…", "Type in German…")}
+                      autoCapitalize="none"
+                      autoComplete="off"
+                      spellCheck={false}
+                      className="h-9 min-w-[180px] flex-1 rounded-lg border border-[#CBB690] bg-[#FCF9F2] px-3 text-[13px] text-[#211B18] outline-none transition-colors focus:border-[#6E242B]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => submitQuickEval(w, rowIndex)}
+                      className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-[#6E242B] bg-[#6E242B] px-3 text-xs font-semibold text-[#FAF5EB] transition-colors hover:bg-[#571A21]"
+                    >
+                      <Check size={13} aria-hidden="true" />
+                      <span>{t("Έλεγχος", "Check")}</span>
+                    </button>
+                    {evalOutcome && (
+                      <span
+                        className={`ww-mono inline-flex items-center rounded-md px-2 py-1 text-[11px] font-semibold ${
+                          evalOutcome.level === "perfect"
+                            ? "bg-[#2F5E45]/12 text-[#2F5E45]"
+                            : evalOutcome.level === "recognized"
+                              ? "bg-[#9A6B2F]/15 text-[#784A10]"
+                              : "bg-[#A63428]/12 text-[#A63428]"
+                        }`}
+                      >
+                        {evalOutcome.level === "perfect"
+                          ? t("✓ Αυτόματα: Master", "✓ Auto: Master")
+                          : evalOutcome.level === "recognized"
+                            ? t("~ Αυτόματα: Αναγνωρίσιμη", "~ Auto: Recognizable")
+                            : t("✕ Αυτόματα: Άγνωστη", "✕ Auto: Unknown")}
                       </span>
                     )}
                   </div>
-                  {meaningList.length > 0 && (
-                    <div className="mt-1 leading-snug text-[#211B18]">
-                      <MeaningHierarchy
-                        meanings={meaningList}
-                        primaryStyle={{ fontWeight: 600, fontSize: 13, color: "#211B18" }}
-                        secondaryStyle={{ fontSize: 12, fontWeight: 400, color: "#5C5149" }}
-                        maxSecondary={3}
-                      />
-                    </div>
-                  )}
-                </div>
-
-                {/* Tactile Embossed 3-Level Checking Scale */}
-                <div
-                  role="group"
-                  aria-label={t(`Επίπεδο γνώσης για ${w.word}`, `Familiarity for ${w.word}`)}
-                  className="ww-tray grid grid-cols-3 gap-1 p-1 sm:inline-flex sm:w-auto sm:shrink-0"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={fam === "unknown"}
-                    onClick={() => onChangeFamiliarity(id, "unknown")}
-                    className={`inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-[9px] px-2.5 text-[11px] font-semibold transition-all duration-150 ${
-                      fam === "unknown"
-                        ? "ww-tray-tab-active"
-                        : "border border-transparent text-[#6B5F57] hover:text-[#211B18]"
-                    }`}
-                  >
-                    <Circle size={10} strokeWidth={2.1} aria-hidden="true" />
-                    <span>{t("Άγνωστη", "Unknown")}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-pressed={fam === "recognized"}
-                    onClick={() => onChangeFamiliarity(id, "recognized")}
-                    className={`inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-[9px] px-2.5 text-[11px] font-semibold transition-all duration-150 ${
-                      fam === "recognized"
-                        ? "border border-[#B89352]/65 bg-gradient-to-b from-[#FAF0D6] to-[#EEDBB0] text-[#6B410D] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_3px_rgba(120,74,16,0.16)]"
-                        : "border border-transparent text-[#6B5F57] hover:text-[#211B18]"
-                    }`}
-                  >
-                    <Eye size={11} strokeWidth={2.1} aria-hidden="true" />
-                    <span>{t("Αναγνωρίσιμη", "Recognizable")}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-pressed={fam === "perfect"}
-                    onClick={() => {
-                      if (fam !== "perfect") onChangeFamiliarity(id, "perfect");
-                    }}
-                    className={`inline-flex min-h-[34px] items-center justify-center gap-1 whitespace-nowrap rounded-[9px] px-2.5 text-[11px] font-semibold transition-all duration-150 ${
-                      fam === "perfect"
-                        ? "border border-[#D8B780]/60 bg-gradient-to-b from-[#792A32] to-[#5B1C23] text-[#FAF5EB] shadow-[inset_0_1px_0_rgba(248,228,188,0.22),0_2px_5px_rgba(91,28,35,0.25)]"
-                        : "border border-transparent text-[#6B5F57] hover:text-[#211B18]"
-                    }`}
-                  >
-                    <CheckCheck size={11} strokeWidth={2.2} aria-hidden="true" />
-                    <span>Master</span>
-                  </button>
-                </div>
+                )}
               </li>
             );
           })}

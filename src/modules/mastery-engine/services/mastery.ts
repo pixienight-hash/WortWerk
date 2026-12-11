@@ -1,6 +1,7 @@
 import { DAY, DEFAULT_META, type ProgressMeta, type Word } from "@/core/types";
 import { calendarDayDiff, clamp, dateStr, localDay, now } from "@/core/utils";
 import {
+  DIAGNOSTIC_DIMENSIONS,
   INTERVALS,
   MASTERED_STAGE,
   MASTERY_DELAYED_WINDOWS,
@@ -17,6 +18,8 @@ import {
   MASTERY_TARGET_STEP_DAYS,
   TODAY_WORD_PASS_TARGET,
   type ApplyAnswerOptions,
+  type DiagnosticDimensionKey,
+  type DiagnosticDimensionMetric,
   type MasteryLevel,
   type MasteryReport,
   type MasteryScheduleStage,
@@ -25,13 +28,19 @@ import {
   type TodayWordStatus,
   type WordAcquisitionState,
   type WordHistorySummary,
+  type WordMasteryStage,
+  type WordSixStageBreakdown,
 } from "@/modules/mastery-engine/model/constants";
 import {
   canonicalContextKey,
   dedupeEvidenceList,
   isAcquired,
   isActiveRecallSuccess,
+  isFlashcardDontKnow,
+  isFlashcardModerate,
+  isFlashcardPerfect,
   isFlashcardSuccess,
+  isFlashcardWell,
   isKnownOrAcquired,
   isNonNeutralEvidence,
   isPreviouslyKnown,
@@ -53,6 +62,12 @@ interface TriadEvaluation {
   masteredAt: number;
   lastRetentionTs: number;
   postMasteryChecks: number;
+  lastTypedTs: number;
+  triadAnchorTs: number;
+  recentSoftMissTs: number;
+  hadMistakes: boolean;
+  hadPerfectFlashcard: boolean;
+  recallFailureStreak: number;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -67,29 +82,91 @@ function evaluateTriadMastery(word: Word, sortedAll: any[]): TriadEvaluation {
   let masteredAt = 0;
   let lastRetentionTs = 0;
   let postMasteryChecks = 0;
+  let triadAnchorTs = 0;
+  let triadAnchorSessionId = "";
+  let firstTypedTs = 0;
+  let firstTypedSessionId = "";
+  let lastTypedTs = 0;
+  let weakenedAt = 0;
+  let recentSoftMissTs = 0;
+  let recallFailureStreak = 0;
+  let hadMistakes = false;
+  let hadPerfectFlashcard = false;
 
   for (const e of sortedAll) {
     if (!e || e.category === "unscored" || e.neutral || e.status === "synonym") continue;
     const isComplete = !!(e.contextId && e.prompt && e.answer !== "" && e.sessionId);
 
     if (e.category === "recall/production" && e.correct === false) {
-      if (mastered) {
+      hadMistakes = true;
+      recallFailureStreak += 1;
+      recentSoftMissTs = e.timestamp;
+      if (mastered && recallFailureStreak >= 2) {
         mastered = false;
         retained = false;
         weakened = true;
+        weakenedAt = e.timestamp;
         postMasteryChecks = 0;
         lastRetentionTs = 0;
       }
       continue;
     }
 
+    if (e.category === "recognition" && e.correct === false) {
+      hadMistakes = true;
+    }
+    if (isFlashcardDontKnow(e) || isFlashcardModerate(e)) {
+      hadMistakes = true;
+      if (isFlashcardDontKnow(e)) hadPerfectFlashcard = false;
+    }
+
     if (!isComplete) continue;
 
     if (isFlashcardSuccess(e)) {
       flashcard = true;
+      if (isFlashcardPerfect(e)) hadPerfectFlashcard = true;
+      if (!triadAnchorTs) {
+        triadAnchorTs = e.timestamp;
+        triadAnchorSessionId = String(e.sessionId || "");
+      }
+      if (!mastered && !weakened && flashcard && mc && typed) {
+        const crossDayFromAnchor =
+          triadAnchorTs > 0 && calendarDayDiff(triadAnchorTs, e.timestamp) >= 1;
+        const crossDayFromTyped =
+          firstTypedTs > 0 && calendarDayDiff(firstTypedTs, e.timestamp) >= 1;
+        if ((crossDayFromAnchor || crossDayFromTyped) && lastTypedTs > 0) {
+          mastered = true;
+          everMastered = true;
+          masteredAt = Math.max(lastTypedTs, triadAnchorTs);
+          lastRetentionTs = masteredAt;
+        }
+      }
     } else if (isRecognitionSuccess(e)) {
       mc = true;
+      if (!triadAnchorTs) {
+        triadAnchorTs = e.timestamp;
+        triadAnchorSessionId = String(e.sessionId || "");
+      }
+      if (!mastered && !weakened && flashcard && mc && typed) {
+        const crossDayFromAnchor =
+          triadAnchorTs > 0 && calendarDayDiff(triadAnchorTs, e.timestamp) >= 1;
+        const crossDayFromTyped =
+          firstTypedTs > 0 && calendarDayDiff(firstTypedTs, e.timestamp) >= 1;
+        if ((crossDayFromAnchor || crossDayFromTyped) && lastTypedTs > 0) {
+          mastered = true;
+          everMastered = true;
+          masteredAt = Math.max(lastTypedTs, triadAnchorTs);
+          lastRetentionTs = masteredAt;
+        }
+      }
     } else if (isActiveRecallSuccess(word, e)) {
+      recallFailureStreak = 0;
+      lastTypedTs = e.timestamp;
+      if (!triadAnchorTs) {
+        triadAnchorTs = e.timestamp;
+        triadAnchorSessionId = String(e.sessionId || "");
+      }
+
       if (mastered && !weakened) {
         if (masteredAt > 0 && calendarDayDiff(masteredAt, e.timestamp) >= 1) {
           postMasteryChecks += 1;
@@ -102,22 +179,38 @@ function evaluateTriadMastery(word: Word, sortedAll: any[]): TriadEvaluation {
           }
         }
       } else if (weakened) {
-        weakened = false;
-        mastered = true;
-        masteredAt = e.timestamp;
-        lastRetentionTs = e.timestamp;
-        postMasteryChecks = 0;
-        retained = false;
+        if (weakenedAt > 0 && calendarDayDiff(weakenedAt, e.timestamp) >= 1) {
+          weakened = false;
+          mastered = true;
+          masteredAt = e.timestamp;
+          lastRetentionTs = e.timestamp;
+          postMasteryChecks = 0;
+          retained = false;
+        }
       } else {
-        typed = true;
+        if (!typed) {
+          typed = true;
+          firstTypedTs = e.timestamp;
+          firstTypedSessionId = String(e.sessionId || "");
+        }
+        if (flashcard && mc && typed) {
+          const crossDayFromAnchor =
+            triadAnchorTs > 0 && calendarDayDiff(triadAnchorTs, e.timestamp) >= 1;
+          const crossDayFromTyped =
+            firstTypedTs > 0 && calendarDayDiff(firstTypedTs, e.timestamp) >= 1;
+          const currSession = String(e.sessionId || "");
+          const differentSession =
+            e.timestamp !== firstTypedTs
+              ? currSession !== firstTypedSessionId
+              : currSession !== triadAnchorSessionId;
+          if ((crossDayFromAnchor || crossDayFromTyped) && differentSession) {
+            mastered = true;
+            everMastered = true;
+            masteredAt = e.timestamp;
+            lastRetentionTs = e.timestamp;
+          }
+        }
       }
-    }
-
-    if (!mastered && !weakened && flashcard && mc && typed) {
-      mastered = true;
-      everMastered = true;
-      masteredAt = e.timestamp;
-      lastRetentionTs = e.timestamp;
     }
   }
 
@@ -132,7 +225,45 @@ function evaluateTriadMastery(word: Word, sortedAll: any[]): TriadEvaluation {
     masteredAt,
     lastRetentionTs,
     postMasteryChecks,
+    lastTypedTs,
+    triadAnchorTs,
+    recentSoftMissTs,
+    hadMistakes,
+    hadPerfectFlashcard,
+    recallFailureStreak,
   };
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function findLatestRepeatedActiveFailure(sortedAll: any[]): any | undefined {
+  let missStreak = 0;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let latestRepeated: any | undefined;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const exactPasses: any[] = [];
+
+  for (const e of sortedAll) {
+    if (!e || e.neutral || e.status === "synonym") continue;
+    if (e.correct && e.exact) {
+      exactPasses.push(e);
+    }
+    if (e.category === "recall/production") {
+      if (e.correct === false) {
+        const hasPriorDayPass = exactPasses.some(
+          (p) => p.timestamp < e.timestamp && calendarDayDiff(p.timestamp, e.timestamp) >= 1,
+        );
+        if (hasPriorDayPass) {
+          missStreak += 1;
+          if (missStreak >= 2) {
+            latestRepeated = e;
+          }
+        }
+      } else if (e.correct === true && e.exact === true) {
+        missStreak = 0;
+      }
+    }
+  }
+  return latestRepeated;
 }
 
 export function mastery(word: Word): MasteryReport {
@@ -180,24 +311,7 @@ export function mastery(word: Word): MasteryReport {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (e: any, i: number) => !active.slice(0, i).some((p: any) => localDay(p.timestamp) === localDay(e.timestamp)),
   );
-  const latestFailure = all
-    .filter(
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (e: any) =>
-        e.category === "recall/production" &&
-        e.correct === false &&
-        !e.neutral &&
-        e.status !== "synonym" &&
-        all.some(
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          (p: any) =>
-            p.timestamp < e.timestamp &&
-            calendarDayDiff(p.timestamp, e.timestamp) >= 1 &&
-            p.correct &&
-            p.exact,
-        ),
-    )
-    .at(-1);
+  const latestFailure = findLatestRepeatedActiveFailure(all);
 
   const failureCutoff = latestFailure ? latestFailure.timestamp : -Infinity;
   const postFailureDated = dated.filter((e: { timestamp: number }) => e.timestamp > failureCutoff);
@@ -228,7 +342,7 @@ export function mastery(word: Word): MasteryReport {
   }
 
   // Long-Gap Fast Mastery: if the learner cleanly recalls the word in a typed active exercise
-  // at least MASTERY_LONG_GAP_DAYS (14d) after a prior clean active day (with no failure in between
+  // at least MASTERY_LONG_GAP_DAYS (14d) after a prior clean active day (with no repeated failure in between
   // or afterwards), that strong long-term retrieval earns Mastery directly.
   let earliestLongGapEnd = Number.POSITIVE_INFINITY;
   if (postFailureDated.length >= 2) {
@@ -273,7 +387,8 @@ export function mastery(word: Word): MasteryReport {
   const retained = mastered && (triadEval.retained || legacyRetained) && !failed;
   const consolidating =
     (activities >= MASTERY_MIN_ACTIVITIES && contexts >= MASTERY_MIN_CONTEXTS && active.length >= 1) ||
-    (successes >= MASTERY_MIN_SUCCESSES && activeContexts >= MASTERY_MIN_CONTEXTS);
+    (successes >= MASTERY_MIN_SUCCESSES && activeContexts >= MASTERY_MIN_CONTEXTS) ||
+    (triadEval.flashcard && triadEval.mc && triadEval.typed);
   const level: MasteryLevel = retained
     ? "Retained"
     : mastered
@@ -448,8 +563,29 @@ export function masteryScheduleState(word: Word, nowTs = Date.now()): MasterySch
     };
   }
 
-  // Triad-mastered words follow the 3d -> 14d -> 20d -> 30d retention ladder
+  // Triad-mastered words follow an adaptive 3d -> 14d -> 20d -> 30d retention ladder
+  // (or check +1d sooner if a single recent mistake occurred without losing Mastery)
   if (triadEval.mastered) {
+    if (triadEval.recentSoftMissTs > triadEval.lastRetentionTs) {
+      const sinceMiss = Math.max(0, calendarDayDiff(triadEval.recentSoftMissTs, nowTs));
+      if (sinceMiss >= 1) {
+        return {
+          stage: "retention_ready",
+          inWindow: true,
+          daysLeftInWindow: null,
+          elapsedInWindow: Math.max(0, sinceMiss - 1),
+          recommendedDays: 0,
+          chainStep: MASTERY_DELAYED_WINDOWS.length,
+        };
+      }
+      return {
+        stage: "awaiting_retention",
+        inWindow: false,
+        daysLeftInWindow: null,
+        recommendedDays: 1,
+        chainStep: MASTERY_DELAYED_WINDOWS.length,
+      };
+    }
     const stepIdx = Math.min(triadEval.postMasteryChecks, MASTERY_RETENTION_CHECK_DAYS.length - 1);
     const targetDays = MASTERY_RETENTION_CHECK_DAYS[stepIdx] ?? 30;
     const anchorTs = triadEval.lastRetentionTs || triadEval.masteredAt;
@@ -482,6 +618,37 @@ export function masteryScheduleState(word: Word, nowTs = Date.now()): MasterySch
     };
   }
 
+  // Same-day/same-session triad completed (Production stage) -> awaits cross-day verification to lock in Mastered
+  if (
+    !m.mastered &&
+    triadEval.flashcard &&
+    triadEval.mc &&
+    triadEval.typed &&
+    !triadEval.mastered &&
+    !triadEval.weakened
+  ) {
+    const anchorTs = triadEval.lastTypedTs || triadEval.triadAnchorTs;
+    const elapsed = anchorTs ? Math.max(0, calendarDayDiff(anchorTs, nowTs)) : 0;
+    if (elapsed >= 1) {
+      return {
+        stage: "awaiting_step_1",
+        inWindow: true,
+        daysLeftInWindow: null,
+        elapsedInWindow: Math.max(0, elapsed - 1),
+        recommendedDays: 0,
+        chainStep: 0,
+      };
+    }
+    const adaptiveDelay = triadEval.hadMistakes ? 1 : triadEval.hadPerfectFlashcard ? 3 : 2;
+    return {
+      stage: "awaiting_step_1",
+      inWindow: false,
+      daysLeftInWindow: null,
+      recommendedDays: adaptiveDelay,
+      chainStep: 0,
+    };
+  }
+
   if (m.level === "Retained") {
     return {
       stage: "retained",
@@ -510,24 +677,7 @@ export function masteryScheduleState(word: Word, nowTs = Date.now()): MasterySch
     (e: any, i: number) => !active.slice(0, i).some((p: any) => localDay(p.timestamp) === localDay(e.timestamp)),
   );
 
-  const latestFailure = all
-    .filter(
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (e: any) =>
-        e.category === "recall/production" &&
-        e.correct === false &&
-        !e.neutral &&
-        e.status !== "synonym" &&
-        all.some(
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          (p: any) =>
-            p.timestamp < e.timestamp &&
-            calendarDayDiff(p.timestamp, e.timestamp) >= 1 &&
-            p.correct &&
-            p.exact,
-        ),
-    )
-    .at(-1);
+  const latestFailure = findLatestRepeatedActiveFailure(all);
 
   if (m.mastered) {
     const cutoff = latestFailure ? latestFailure.timestamp : -Infinity;
@@ -770,8 +920,8 @@ export function todayAccuracy(word: Word, timestamp = Date.now()): { attempts: n
 }
 
 /**
- * Returns true when the user explicitly rated a flashcard "Super" today and has
- * not failed any graded check or tapped "Nochmal" on this word afterwards today.
+ * Returns true when the user explicitly rated a flashcard "Super" / "perfect" today and has
+ * not failed any graded check or tapped "Nochmal" / "dont_know" on this word afterwards today.
  */
 export function isSuperFastTrackedToday(word: Word, timestamp = Date.now()): boolean {
   const day = localDay(timestamp);
@@ -786,8 +936,8 @@ export function isSuperFastTrackedToday(word: Word, timestamp = Date.now()): boo
   for (const ev of todayEvents) {
     if (ev.neutral || ev.status === "synonym") continue;
     if (ev.category === "exposure") {
-      if (ev.selfRating === "Super") fastTracked = true;
-      else if (ev.selfRating === "Nochmal") fastTracked = false;
+      if (isFlashcardPerfect(ev)) fastTracked = true;
+      else if (isFlashcardDontKnow(ev) || isFlashcardModerate(ev)) fastTracked = false;
       continue;
     }
     if (["recognition", "recall/production"].includes(ev.category)) {
@@ -798,8 +948,8 @@ export function isSuperFastTrackedToday(word: Word, timestamp = Date.now()): boo
 }
 
 /**
- * Returns true when the user rated a flashcard "Gut" today and has not missed
- * a graded check or tapped "Nochmal" afterwards today.
+ * Returns true when the user rated a flashcard "Gut" / "well" today and has not missed
+ * a graded check or tapped "Nochmal" / "dont_know" afterwards today.
  * Allows graduating today's cycle with 1 typed active check instead of 3+ touches.
  */
 export function isFlashcardGutToday(word: Word, timestamp = Date.now()): boolean {
@@ -815,8 +965,8 @@ export function isFlashcardGutToday(word: Word, timestamp = Date.now()): boolean
   for (const ev of todayEvents) {
     if (ev.neutral || ev.status === "synonym") continue;
     if (ev.category === "exposure") {
-      if (ev.selfRating === "Gut") gut = true;
-      else if (ev.selfRating === "Nochmal") gut = false;
+      if (isFlashcardWell(ev)) gut = true;
+      else if (isFlashcardDontKnow(ev) || isFlashcardModerate(ev)) gut = false;
       continue;
     }
     if (["recognition", "recall/production"].includes(ev.category)) {
@@ -874,7 +1024,7 @@ export function todayWordProgress(word: Word, timestamp = Date.now()): number {
   const day = localDay(timestamp);
   const exposedToday = (word.evidence || []).some(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    (e: any) => localDay(e.timestamp) === day && e.category === "exposure" && e.selfRating !== "Nochmal",
+    (e: any) => localDay(e.timestamp) === day && e.category === "exposure" && !isFlashcardDontKnow(e),
   );
   return exposedToday ? 0.2 : 0;
 }
@@ -954,9 +1104,15 @@ export function applyAnswer(
       currentTs,
     );
   } else {
-    const penalty = prevMastery.mastered || isTyped ? 2 : 1;
-    learning.confidence = clamp((learning.confidence || 0) - penalty, 0, MASTERED_STAGE);
     const nextMastery = mastery({ ...word, learning, evidence });
+    const lostMastery = prevMastery.mastered && !nextMastery.mastered;
+    const isRepeatedMiss = nextMastery.triad.weakened || nextMastery.failed || lostMastery;
+    const penalty = isRepeatedMiss ? 2 : 1;
+    learning.confidence = clamp(
+      (learning.confidence || 0) - penalty,
+      prevMastery.mastered && !lostMastery ? 2 : 0,
+      MASTERED_STAGE,
+    );
     learning.nextReview = nextMastery.triad.weakened
       ? currentTs
       : computeAlignedNextReview({ ...word, learning, evidence }, false, DAY, currentTs);
@@ -1051,4 +1207,150 @@ export function applyFreshProgressReset(
     deletedKeys: meta.deletedKeys || [],
   };
   return { vocab: nextVocab, meta: nextMeta };
+}
+
+/**
+ * Classifies a word into one of 6 explicit per-word mastery stages (independent of CEFR):
+ * new -> introduced -> recognition -> recall -> production -> mastered
+ */
+export function getWordMasteryStage(word: Word): WordMasteryStage {
+  if (!word) return "new";
+  const m = mastery(word);
+  if (!isPreviouslyKnown(word) && m.mastered) {
+    return "mastered";
+  }
+  const evs = Array.isArray(word.evidence) ? word.evidence : [];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const hasSentenceProduction = evs.some((e: any) =>
+    isActiveRecallSuccess(word, e) && ["fill", "context", "production"].includes(String(e?.mode || "")),
+  );
+  if (
+    !m.triad.weakened &&
+    (m.novel || hasSentenceProduction || (m.triad.flashcard && m.triad.mc && m.triad.typed))
+  ) {
+    return "production";
+  }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const hasAnyActiveRecall = evs.some((e: any) => isActiveRecallSuccess(word, e));
+  if (m.typed || m.triad.typed || hasAnyActiveRecall || m.triad.weakened) {
+    return "recall";
+  }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const hasRecognition = m.triad.mc || isRecognizedWord(word) || evs.some((e: any) => isRecognitionSuccess(e));
+  if (hasRecognition) {
+    return "recognition";
+  }
+  if (hasWorkedOnWord(word) || m.triad.flashcard) {
+    return "introduced";
+  }
+  return "new";
+}
+
+export function computeSixStageBreakdown(words: Word[]): WordSixStageBreakdown {
+  const out: WordSixStageBreakdown = {
+    new: 0,
+    introduced: 0,
+    recognition: 0,
+    recall: 0,
+    production: 0,
+    mastered: 0,
+    knownExternal: 0,
+    total: 0,
+  };
+  const list = Array.isArray(words) ? words : [];
+  out.total = list.length;
+  for (const w of list) {
+    if (!w) continue;
+    const m = mastery(w);
+    if (isPreviouslyKnown(w) || (isAcquired(w) && !m.mastered)) {
+      out.knownExternal += 1;
+      continue;
+    }
+    const stage = getWordMasteryStage(w);
+    out[stage] += 1;
+  }
+  return out;
+}
+
+/**
+ * Tracks 6 separate diagnostic dimensions from available evidence without conflating them:
+ * meaningRecognition, meaningRecall, article, spelling, grammarSyntax, semanticUse.
+ */
+export function computeDiagnosticDimensions(
+  words: Word[],
+): Record<DiagnosticDimensionKey, DiagnosticDimensionMetric> {
+  const counts: Record<DiagnosticDimensionKey, { attempts: number; correct: number }> = {
+    meaningRecognition: { attempts: 0, correct: 0 },
+    meaningRecall: { attempts: 0, correct: 0 },
+    article: { attempts: 0, correct: 0 },
+    spelling: { attempts: 0, correct: 0 },
+    grammarSyntax: { attempts: 0, correct: 0 },
+    semanticUse: { attempts: 0, correct: 0 },
+  };
+
+  for (const w of Array.isArray(words) ? words : []) {
+    if (!w || !Array.isArray(w.evidence)) continue;
+    const hasArticle = Boolean(w.article && String(w.article).trim());
+    for (const e of w.evidence) {
+      if (!e || e.neutral || e.status === "synonym" || e.category === "unscored") continue;
+
+      if (e.category === "recognition") {
+        counts.meaningRecognition.attempts += 1;
+        if (e.correct === true && !e.hintUsed) {
+          counts.meaningRecognition.correct += 1;
+        }
+        continue;
+      }
+
+      if (e.category === "recall/production") {
+        const mode = String(e.mode || "");
+        const hintFree = !e.hintUsed;
+
+        if (mode === "recall") {
+          counts.meaningRecall.attempts += 1;
+          if (isActiveRecallSuccess(w, e)) {
+            counts.meaningRecall.correct += 1;
+          }
+        }
+
+        if (hasArticle) {
+          counts.article.attempts += 1;
+          if (hintFree && e.articleCorrect === true) {
+            counts.article.correct += 1;
+          }
+        }
+
+        counts.spelling.attempts += 1;
+        if (hintFree && e.status !== "near" && (e.exact === true || e.status === "article")) {
+          counts.spelling.correct += 1;
+        }
+
+        if (mode === "fill" || mode === "context" || mode === "production") {
+          counts.grammarSyntax.attempts += 1;
+          if (isActiveRecallSuccess(w, e)) {
+            counts.grammarSyntax.correct += 1;
+          }
+        }
+
+        if (mode === "context" || e.newContext === true) {
+          counts.semanticUse.attempts += 1;
+          if (isActiveRecallSuccess(w, e)) {
+            counts.semanticUse.correct += 1;
+          }
+        }
+      }
+    }
+  }
+
+  const result = {} as Record<DiagnosticDimensionKey, DiagnosticDimensionMetric>;
+  for (const key of DIAGNOSTIC_DIMENSIONS) {
+    const b = counts[key];
+    result[key] = {
+      key,
+      attempts: b.attempts,
+      correct: b.correct,
+      accuracyPct: b.attempts > 0 ? Math.round((b.correct / b.attempts) * 100) : null,
+    };
+  }
+  return result;
 }

@@ -36,6 +36,10 @@ import {
 } from "../services/analytics";
 import { BackupRestoreSection } from "./BackupRestoreSection";
 import { HomeProgressOverview } from "./HomeProgressOverview";
+import {
+  MasteryDiagnosticsPanel,
+  MorphologyToggleCard,
+} from "./MasteryDiagnosticsPanel";
 
 function isB2Cefr(w: Word): boolean {
   return /^b2(\b|[.\s/+-]|$)/i.test(String(w?.cefr || "").trim());
@@ -44,14 +48,14 @@ function isB2Cefr(w: Word): boolean {
 function formatDuration(ms: number, lang: AppLang = "el"): string {
   const totalMin = Math.round(ms / 60000);
   if (totalMin < 1) {
-    return getUiString("stats.duration.lt1", lang, undefined, lang === "en" ? "<1 min" : "<1 λεπτό");
+    return getUiString("stats.duration.lt1", lang, undefined, lang === "el" ? "<1 λεπτό" : "<1 min");
   }
   if (totalMin < 60) {
     return getUiString(
       "stats.duration.min",
       lang,
       { m: totalMin },
-      lang === "en" ? `${totalMin} min` : `${totalMin} λεπτά`,
+      lang === "el" ? `${totalMin} λεπτά` : `${totalMin} min`,
     );
   }
   const h = Math.floor(totalMin / 60);
@@ -61,14 +65,14 @@ function formatDuration(ms: number, lang: AppLang = "el"): string {
       "stats.duration.hm",
       lang,
       { h, m },
-      lang === "en" ? `${h}h ${m}m` : `${h} ώρ. ${m} λεπ.`,
+      lang === "el" ? `${h} ώρ. ${m} λεπ.` : `${h}h ${m}m`,
     );
   }
   return getUiString(
     "stats.duration.h",
     lang,
     { h },
-    lang === "en" ? `${h}h` : `${h} ώρες`,
+    lang === "el" ? `${h} ώρες` : `${h}h`,
   );
 }
 
@@ -315,6 +319,8 @@ export function StatsScreen({
         })}
       </div>
 
+      <MorphologyToggleCard />
+
       {isB2View ? (
         renderB2Panel?.({ vocab, testLogs, onStartB2Practice: onOpenB2Practice })
       ) : (
@@ -494,6 +500,12 @@ export function StatsScreen({
               </span>
             </div>
           </div>
+
+          <div style={sectionTitle}>{t("Εκπαιδευτική Ανάλυση & Δεξιότητες", "Mastery Stages & Skills")}</div>
+          <MasteryDiagnosticsPanel
+            sixStage={progressStats.sixStage}
+            diagnostics={progressStats.diagnostics}
+          />
 
           <div style={sectionTitle}>{t("Πρόοδος ανά επίπεδο", "Progress by CEFR level")}</div>
           <div className="ww-tag-card" style={{ padding: "16px" }}>

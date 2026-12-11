@@ -126,7 +126,7 @@ export function TestSession({
       if (correct) {
         nt.exposuresGood += 1;
       } else {
-        nm = [...nm, { word: baseWord, status: "flashcard", answer: inf.selfRating || "Nochmal", game: item.type }];
+        nm = [...nm, { word: baseWord, status: "flashcard", answer: inf.selfRating || "dont_know", game: item.type }];
       }
     } else if (st === "exact") {
       nt.exact += 1;
@@ -330,7 +330,7 @@ export function TestSession({
                   {m.status === "article"
                     ? t("Λάθος άρθρο", "Wrong article")
                     : m.status === "flashcard"
-                      ? t("Κάρτα · Ξανά σύντομα", "Flashcard · Again soon")
+                      ? t("Κάρτα · Δεν τη γνωρίζω", "Flashcard · Don't know yet")
                       : t("Λάθος", "Wrong")}
                   {m.game ? ` (${gameLabel(m.game)})` : ""}
                   {m.status !== "flashcard" && m.answer

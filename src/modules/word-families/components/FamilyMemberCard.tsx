@@ -78,7 +78,7 @@ export function FamilyMemberCard({
             )}
             {item.separable && (
               <Pill color="#2A4B6C" bg="rgba(42, 75, 108, 0.11)">
-                {getUiString("families.separable", lang, undefined, lang === "en" ? "separable" : "trennbar")}
+                {getUiString("families.separable", lang, undefined, lang === "el" ? "trennbar" : "separable")}
               </Pill>
             )}
           </div>

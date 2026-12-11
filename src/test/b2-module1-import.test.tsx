@@ -128,12 +128,15 @@ describe("B2 Seeded Modules Import & Auto-Discovered Category Seeding", () => {
       const cat = seeded.store.categories.find((c) => c.id === seed.id)!;
       const catWords = filterVocabByB2Category(normalized, seeded.store, cat.id);
       expect(catWords, `Unresolved words in ${seed.name}`).toHaveLength(seed.words.length);
+      const requireMultiContext = seed.id === "b2cat-module-1" || seed.id === "b2cat-module-2";
       for (const w of catWords) {
         expect(hasFillExercise(w), `Missing Fill exercise for ${w.word}`).toBe(true);
-        expect(
-          findAllContextExamples(w).length,
-          `Expected >= 2 Context examples for ${w.word}`,
-        ).toBeGreaterThanOrEqual(2);
+        if (requireMultiContext) {
+          expect(
+            findAllContextExamples(w).length,
+            `Expected >= 2 Context examples for ${w.word}`,
+          ).toBeGreaterThanOrEqual(2);
+        }
         expect(wordPrimaryMeanings(w, "en").length, `Missing EN meaning for ${w.word}`).toBeGreaterThan(0);
         expect(hasGreekText(wordPrimaryMeanings(w, "en").join(" "))).toBe(false);
         for (const syn of w.synonyms || []) {

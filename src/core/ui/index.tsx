@@ -13,10 +13,16 @@ import {
 export { FavStar } from "@/core/ui/fav-star";
 export { EtymologyText } from "@/core/ui/etymology-text";
 export {
+  MorphologySettingsContext,
+  useMorphologyColors,
+  type MorphologySettingsContextValue,
+} from "@/core/ui/morphology-context";
+export {
   GermanWordSplit,
   PREFIX_HIGHLIGHT_STYLE,
   STEM_HIGHLIGHT_STYLE,
   STANDALONE_STEM_HIGHLIGHT_STYLE,
+  SUFFIX_HIGHLIGHT_STYLE,
   splitGermanWordPrefixStem,
   type GermanWordSplitProps,
 } from "@/core/ui/german-word-split";

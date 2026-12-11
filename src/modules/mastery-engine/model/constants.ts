@@ -133,11 +133,62 @@ export interface WordHistorySummary {
   lastReviewed: number | null;
 }
 
+export const WORD_MASTERY_STAGES = [
+  "new",
+  "introduced",
+  "recognition",
+  "recall",
+  "production",
+  "mastered",
+] as const;
+
+export type WordMasteryStage = (typeof WORD_MASTERY_STAGES)[number];
+
+export interface WordSixStageBreakdown {
+  new: number;
+  introduced: number;
+  recognition: number;
+  recall: number;
+  production: number;
+  mastered: number;
+  knownExternal: number;
+  total: number;
+}
+
+export const DIAGNOSTIC_DIMENSIONS = [
+  "meaningRecognition",
+  "meaningRecall",
+  "article",
+  "spelling",
+  "grammarSyntax",
+  "semanticUse",
+] as const;
+
+export type DiagnosticDimensionKey = (typeof DIAGNOSTIC_DIMENSIONS)[number];
+
+export interface DiagnosticDimensionMetric {
+  key: DiagnosticDimensionKey;
+  attempts: number;
+  correct: number;
+  accuracyPct: number | null;
+}
+
+export const FLASHCARD_RATING_CODES = {
+  DONT_KNOW: "dont_know",
+  MODERATE: "moderate",
+  WELL: "well",
+  PERFECT: "perfect",
+} as const;
+
+export type FlashcardRatingCode =
+  (typeof FLASHCARD_RATING_CODES)[keyof typeof FLASHCARD_RATING_CODES];
+
 export interface ApplyAnswerOptions {
   mode?: string | undefined;
   timestamp?: number | undefined;
   neutral?: boolean | undefined;
   status?: string | undefined;
+  reason?: string | undefined;
   exact?: boolean | undefined;
   typed?: boolean | undefined;
   hintUsed?: boolean | undefined;

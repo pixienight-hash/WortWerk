@@ -24,7 +24,11 @@ import {
   getWordFamiliarity,
   type WordFamiliarityLevel,
 } from "@/modules/mastery-engine";
-import { HomeScopeWordList } from "./HomeScopeWordList";
+import {
+  HomeScopeWordList,
+  type ModuleExerciseMode,
+  type QuickEvalOutcome,
+} from "./HomeScopeWordList";
 
 export interface HomeModuleOption {
   id: string | null;
@@ -55,9 +59,10 @@ export interface HomeScreenProps {
   onSelectB2Module: (categoryId: string | null) => void;
   onSelectWeek?: (weekId: string | null) => void;
   onStartTest: (words: Word[], label: string, count: number) => void;
-  onStartPractice?: (words: Word[], label: string) => void;
+  onStartPractice?: (words: Word[], label: string, mode?: ModuleExerciseMode) => void;
   onOpenLearn: () => void;
   onChangeWordFamiliarity?: (wordId: string, level: WordFamiliarityLevel) => void;
+  onQuickEvaluateWord?: (word: Word, typed: string) => QuickEvalOutcome;
 }
 
 type HomeLedgerView = "none" | "scope";
@@ -81,6 +86,7 @@ export function HomeScreen({
   onStartPractice,
   onOpenLearn,
   onChangeWordFamiliarity,
+  onQuickEvaluateWord,
 }: HomeScreenProps) {
   const { t } = useAppLang();
   const [ledgerView, setLedgerView] = useState<HomeLedgerView>("none");
@@ -670,6 +676,15 @@ export function HomeScreen({
             title={ledgerConfig.title}
             words={ledgerConfig.words}
             onChangeFamiliarity={(wordId, level) => onChangeWordFamiliarity?.(wordId, level)}
+            onQuickEvaluateWord={onQuickEvaluateWord}
+            onStartModulePractice={
+              onStartPractice
+                ? (modWords, modLabel, modMode) => onStartPractice(modWords, modLabel, modMode)
+                : undefined
+            }
+            onStartModuleTest={(modWords, modLabel, modCount) =>
+              onStartTest(modWords, modLabel, modCount)
+            }
             onCollapse={() => setLedgerView("none")}
           />
         </div>

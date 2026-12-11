@@ -182,42 +182,42 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
 
     const importBatch = [
       {
-        word: "die Nachhaltigkeit",
+        word: "die Kreislaufwirtschaft",
         type: "Nomen",
         cefr: "B2",
-        plural: "die Nachhaltigkeiten",
-        meaning: { greek: ["η βιωσιμότητα"], english: ["sustainability"] },
+        plural: "die Kreislaufwirtschaften",
+        meaning: { greek: ["η κυκλική οικονομία"], english: ["circular economy"] },
         usage: "Χρησιμοποιείται συχνά σε κείμενα B2 για περιβάλλον.",
-        memoryHook: "nach + halten = κρατάει σε βάθος χρόνου",
-        etymology: "Από τη δασοκομία του 18ου αιώνα.",
+        memoryHook: "Kreislauf + Wirtschaft = κυκλική οικονομία",
+        etymology: "Από τη δασοκομία και την ανακύκλωση πόρων.",
         examples: [
           {
-            de: "Die Nachhaltigkeit spielt in der Wirtschaft eine große Rolle.",
-            el: "Η βιωσιμότητα παίζει σημαντικό ρόλο στην οικονομία.",
+            de: "Die Kreislaufwirtschaft spielt in der Umweltpolitik eine große Rolle.",
+            el: "Η κυκλική οικονομία παίζει σημαντικό ρόλο στην περιβαλλοντική πολιτική.",
           },
         ],
         exercise: {
-          sentence: "Die ______ spielt in der Wirtschaft eine große Rolle.",
-          answer: "Nachhaltigkeit",
+          sentence: "Die ______ spielt in der Umweltpolitik eine große Rolle.",
+          answer: "Kreislaufwirtschaft",
         },
       },
       {
-        word: "die Auswirkung",
+        word: "die Resilienz",
         type: "Nomen",
         cefr: "B2",
-        plural: "die Auswirkungen",
-        meaning: { greek: ["η επίπτωση"], english: ["impact"] },
-        usage: "Συχνά με την πρόθεση auf + Akkusativ.",
-        memoryHook: "aus + wirken = το αποτέλεσμα που βγαίνει προς τα έξω",
+        plural: "die Resilienzen",
+        meaning: { greek: ["η ανθεκτικότητα"], english: ["resilience"] },
+        usage: "Συχνά σε κείμενα ψυχολογίας και κοινωνίας.",
+        memoryHook: "resilire (λατ.) = αναπηδώ πίσω",
         examples: [
           {
-            de: "Das Gesetz hat eine große Auswirkung auf den Markt.",
-            el: "Ο νόμος έχει μεγάλη επίπτωση στην αγορά.",
+            de: "Das Training stärkt die Resilienz im Arbeitsalltag.",
+            el: "Η εκπαίδευση ενισχύει την ανθεκτικότητα στην καθημερινή εργασία.",
           },
         ],
         exercise: {
-          sentence: "Das Gesetz hat eine große ______ auf den Markt.",
-          answer: "Auswirkung",
+          sentence: "Das Training stärkt die ______ im Arbeitsalltag.",
+          answer: "Resilienz",
         },
       },
     ];
@@ -241,12 +241,12 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
     const storedAfterImport = JSON.parse(
       window.localStorage.getItem(STORAGE_KEYS.VOCAB_LIST) || "[]",
     ) as Word[];
-    const importedW1 = storedAfterImport.find((w) => w.word === "die Nachhaltigkeit");
-    const importedW2 = storedAfterImport.find((w) => w.word === "die Auswirkung");
+    const importedW1 = storedAfterImport.find((w) => w.word === "die Kreislaufwirtschaft");
+    const importedW2 = storedAfterImport.find((w) => w.word === "die Resilienz");
     expect(importedW1).toBeTruthy();
     expect(importedW2).toBeTruthy();
     expect(wordUsage(importedW1, "el")).toContain("περιβάλλον");
-    expect(wordMemoryHook(importedW1, "el")).toContain("nach + halten");
+    expect(wordMemoryHook(importedW1, "el")).toContain("Kreislauf + Wirtschaft");
 
     const storedCatsAfterImport = JSON.parse(
       window.localStorage.getItem(STORAGE_KEYS.B2_CATEGORIES) || "{}",
@@ -265,12 +265,12 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
 
     for (let q = 0; q < 2; q++) {
       const promptIsW1 = Boolean(
-        screen.queryByText(/η βιωσιμότητα/) || screen.queryByText(/in der Wirtschaft eine große Rolle/),
+        screen.queryByText(/η κυκλική οικονομία/) || screen.queryByText(/in der Umweltpolitik eine große Rolle/),
       );
       const isCloze = Boolean(screen.queryByText(/______/));
       // Target German word must NOT be spoiled before answering
-      expect(screen.queryByText(/die Nachhaltigkeit/i)).not.toBeInTheDocument();
-      expect(screen.queryByText(/die Auswirkung/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/die Kreislaufwirtschaft/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/die Resilienz/i)).not.toBeInTheDocument();
 
       const input = screen.getByRole("textbox");
       // Answer W1 correctly and W2 wrongly to verify both outcomes persist
@@ -278,8 +278,8 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
         target: {
           value: promptIsW1
             ? isCloze
-              ? "Nachhaltigkeit"
-              : "die Nachhaltigkeit"
+              ? "Kreislaufwirtschaft"
+              : "die Kreislaufwirtschaft"
             : "falsche Antwort",
         },
       });
@@ -292,9 +292,9 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
     // Step 3 & 4 (Game 2 — Multiple Choice): Practice again in a second game!
     fireEvent.click(screen.getByRole("button", { name: /Multiple Choice/ }));
     for (let q = 0; q < 2; q++) {
-      const isW1 = Boolean(screen.queryByText("die Nachhaltigkeit"));
+      const isW1 = Boolean(screen.queryByText("die Kreislaufwirtschaft"));
       fireEvent.click(
-        screen.getByRole("button", { name: isW1 ? "η βιωσιμότητα" : "η επίπτωση" }),
+        screen.getByRole("button", { name: isW1 ? "η κυκλική οικονομία" : "η ανθεκτικότητα" }),
       );
       fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
     }
@@ -307,8 +307,8 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
     const metaBeforeReload = JSON.parse(
       window.localStorage.getItem(STORAGE_KEYS.PROGRESS_META) || "{}",
     );
-    const w1Before = vocabBeforeReload.find((w) => w.word === "die Nachhaltigkeit")!;
-    const w2Before = vocabBeforeReload.find((w) => w.word === "die Auswirkung")!;
+    const w1Before = vocabBeforeReload.find((w) => w.word === "die Kreislaufwirtschaft")!;
+    const w2Before = vocabBeforeReload.find((w) => w.word === "die Resilienz")!;
 
     expect(w1Before.evidence?.length).toBe(2);
     expect(w1Before.evidence?.some((e: { mode: string }) => e.mode === "mc")).toBe(true);
@@ -348,15 +348,15 @@ describe("WortWerk B2 UX, Memory & Navigation Audit", () => {
 
     // Expand category word list and verify both words are still linked
     fireEvent.click(screen.getByRole("button", { name: /Προβολή λέξεων κατηγορίας \(2\)/ }));
-    expect(screen.getByText("die Nachhaltigkeit")).toBeInTheDocument();
-    expect(screen.getByText("die Auswirkung")).toBeInTheDocument();
+    expect(screen.getByText("die Kreislaufwirtschaft")).toBeInTheDocument();
+    expect(screen.getByText("die Resilienz")).toBeInTheDocument();
 
     // Verify stored records after full reload hydration kept all fields, history, and learning state
     const vocabAfterReload = JSON.parse(
       window.localStorage.getItem(STORAGE_KEYS.VOCAB_LIST) || "[]",
     ) as Word[];
-    const w1After = vocabAfterReload.find((w) => w.word === "die Nachhaltigkeit")!;
-    const w2After = vocabAfterReload.find((w) => w.word === "die Auswirkung")!;
+    const w1After = vocabAfterReload.find((w) => w.word === "die Kreislaufwirtschaft")!;
+    const w2After = vocabAfterReload.find((w) => w.word === "die Resilienz")!;
     expect(String(w1After.id)).toBe(String(w1Before.id));
     expect(String(w2After.id)).toBe(String(w2Before.id));
     expect(wordUsage(w1After, "el")).toBe(wordUsage(w1Before, "el"));

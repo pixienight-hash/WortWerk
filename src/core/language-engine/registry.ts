@@ -43,6 +43,17 @@ function registerDefaults(): void {
       return (mod.default ?? mod) as unknown as LanguagePackV1;
     },
   });
+
+  registryMap.set("ru", {
+    code: "ru",
+    nativeName: "Русский",
+    shortLabel: "РУ",
+    builtin: true,
+    load: async () => {
+      const mod = await import("@/data/packs/ru.pack.json");
+      return (mod.default ?? mod) as unknown as LanguagePackV1;
+    },
+  });
 }
 
 export function registerLanguageDescriptor(descriptor: LanguageDescriptor): void {

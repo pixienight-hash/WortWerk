@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useAppLang, wordMemoryHook, wordPrimaryMeanings } from "@/core/i18n";
+import { GermanWordSplit } from "@/core/ui";
 import type { TypedDiagnosis, Word } from "@/core/types";
 import { nearReasonText } from "../../services/grading";
 
@@ -91,7 +92,10 @@ export function TypedFeedback({ result, answer, note, detail, word }: TypedFeedb
           </div>
         )}
         <div style={{ fontSize: 13.5, marginTop: 2 }}>
-          {t("Σωστή γραφή:", "Correct spelling:")} <strong style={{ fontSize: 16 }}>{answer}</strong>
+          {t("Σωστή γραφή:", "Correct spelling:")}{" "}
+          <strong style={{ fontSize: 16 }}>
+            <GermanWordSplit word={answer} stem={word?.stem} />
+          </strong>
         </div>
         {reinforcement}
       </>,
@@ -105,7 +109,10 @@ export function TypedFeedback({ result, answer, note, detail, word }: TypedFeedb
       t("Σωστά, αλλά με υπόδειξη — δεν ανεβάζει τη γνώση", "Correct with hint — does not count toward mastery"),
       <>
         <div style={{ fontSize: 13.5, marginTop: 3 }}>
-          {t("Απάντηση:", "Answer:")} <strong style={{ fontSize: 16 }}>{answer}</strong>
+          {t("Απάντηση:", "Answer:")}{" "}
+          <strong style={{ fontSize: 16 }}>
+            <GermanWordSplit word={answer} stem={word?.stem} />
+          </strong>
         </div>
         {reinforcement}
       </>,
@@ -120,7 +127,10 @@ export function TypedFeedback({ result, answer, note, detail, word }: TypedFeedb
       <>
         {reasonLine && <div style={{ fontSize: 12.5, color: "#8C2A20", marginTop: 2 }}>{reasonLine}</div>}
         <div style={{ fontSize: 13.5, marginTop: 4 }}>
-          {t("Σωστό:", "Correct:")} <strong style={{ fontSize: 16 }}>{answer}</strong>
+          {t("Σωστό:", "Correct:")}{" "}
+          <strong style={{ fontSize: 16 }}>
+            <GermanWordSplit word={answer} stem={word?.stem} />
+          </strong>
         </div>
         {reinforcement}
       </>,
@@ -139,7 +149,10 @@ export function TypedFeedback({ result, answer, note, detail, word }: TypedFeedb
           </div>
         )}
         <div style={{ fontSize: 13.5, marginTop: 2 }}>
-          {t("Στόχος:", "Target:")} <strong style={{ fontSize: 16 }}>{answer}</strong>
+          {t("Στόχος:", "Target:")}{" "}
+          <strong style={{ fontSize: 16 }}>
+            <GermanWordSplit word={answer} stem={word?.stem} />
+          </strong>
         </div>
         {reinforcement}
       </>,
@@ -158,7 +171,10 @@ export function TypedFeedback({ result, answer, note, detail, word }: TypedFeedb
         </div>
       )}
       <div style={{ fontSize: 13.5, marginTop: 2 }}>
-        {t("Σωστό:", "Correct:")} <strong style={{ fontSize: 16 }}>{answer}</strong>
+        {t("Σωστό:", "Correct:")}{" "}
+        <strong style={{ fontSize: 16 }}>
+          <GermanWordSplit word={answer} stem={word?.stem} />
+        </strong>
       </div>
       {reinforcement}
     </>,

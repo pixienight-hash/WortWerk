@@ -6,7 +6,9 @@ import {
   MASTERY_MIN_CONTEXTS,
   MASTERY_MIN_SUCCESSES,
   canonicalContextKey,
+  computeDiagnosticDimensions,
   computeOverallVocabProgress,
+  computeSixStageBreakdown,
   hasWorkedOnWord,
   isAcquired,
   isActiveRecallSuccess,
@@ -16,6 +18,9 @@ import {
   isRecognizedWord,
   mastery,
   masteryScheduleState,
+  type DiagnosticDimensionKey,
+  type DiagnosticDimensionMetric,
+  type WordSixStageBreakdown,
 } from "@/modules/mastery-engine";
 
 export type XpTimelinePoint = {
@@ -282,6 +287,8 @@ export type VocabProgressStats = {
   activeRecallAttempts: number;
   activeRecallExact: number;
   activeRecallAccuracy: number | null;
+  sixStage: WordSixStageBreakdown;
+  diagnostics: Record<DiagnosticDimensionKey, DiagnosticDimensionMetric>;
 };
 
 export function vocabProgressStats(vocab: Word[] = [], nowTs = Date.now()): VocabProgressStats {
@@ -366,6 +373,8 @@ export function vocabProgressStats(vocab: Word[] = [], nowTs = Date.now()): Voca
     activeRecallExact,
     activeRecallAccuracy:
       activeRecallAttempts > 0 ? Math.round((activeRecallExact / activeRecallAttempts) * 100) : null,
+    sixStage: computeSixStageBreakdown(vocab),
+    diagnostics: computeDiagnosticDimensions(vocab),
   };
 }
 

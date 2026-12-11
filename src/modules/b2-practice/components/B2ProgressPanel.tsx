@@ -18,6 +18,7 @@ import { normalizedWord } from "@/core/utils";
 import type { Word } from "@/core/types";
 import { FolderOpen } from "lucide-react";
 import { MasteryEvidence } from "@/modules/mastery-engine";
+import { MasteryDiagnosticsPanel } from "@/modules/statistics/components/MasteryDiagnosticsPanel";
 import { useB2Categories } from "../context/B2CategoriesContext";
 import { b2ProgressSummary, filterVocabByPracticeScope, type B2StageKey } from "../services/b2-analytics";
 import { filterVocabByB2Category } from "../services/b2-categories";
@@ -674,6 +675,12 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
           </div>
         )}
       </div>
+
+      <MasteryDiagnosticsPanel
+        sixStage={summary.sixStage}
+        diagnostics={summary.diagnostics}
+        scopeTag={activeCategory ? activeCategory.name : "B2"}
+      />
 
       <div className="ww-tag-card p-4">
         <div className="ww-tag-hole" />

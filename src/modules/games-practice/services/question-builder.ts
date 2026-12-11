@@ -18,6 +18,7 @@ import {
   MASTERY_MIN_CONTEXTS,
   TODAY_WORD_PASS_TARGET,
   canonicalContextKey,
+  getWordMasteryStage,
   hasPriorDayActiveSuccess,
   isActiveRecallSuccess,
   isFlashcardGutToday,
@@ -425,7 +426,7 @@ export function selectRecallPrompt(
             "recall.altMeaning",
             lang,
             undefined,
-            lang === "en" ? "Alt meaning" : "Εναλλακτική σημασία",
+            lang === "el" ? "Εναλλακτική σημασία" : "Alt meaning",
           ),
         };
       }
@@ -441,7 +442,7 @@ export function selectRecallPrompt(
   ) {
     return {
       prompt: usageNote,
-      cueLabel: getUiString("recall.usageCue", lang, undefined, lang === "en" ? "Usage cue" : "Χρήση"),
+      cueLabel: getUiString("recall.usageCue", lang, undefined, lang === "el" ? "Χρήση" : "Usage cue"),
     };
   }
 
@@ -461,7 +462,7 @@ export function selectRecallPrompt(
           "recall.synonymCue",
           lang,
           undefined,
-          lang === "en" ? "Synonym cue" : "Συνώνυμο",
+          lang === "el" ? "Συνώνυμο" : "Synonym cue",
         ),
       };
     }
@@ -539,16 +540,19 @@ export const MASTERY_TEST_GAMES: readonly PracticeGame[] = ["recall", "fill", "c
 export type ProgressiveTestStep = "flashcard" | "mc" | "schreiben";
 
 /**
- * Determines the next progressive step for a word inside a TestSession:
- * - Mastered (due for retention check) or weakened words -> "schreiben"
- * - New words (no Gut/Super flashcard yet) -> "flashcard"
- * - Words with flashcard done but no MC yet -> "mc"
- * - Words with flashcard + MC done -> "schreiben"
+ * Determines the next progressive step for a word inside a TestSession,
+ * strictly gated by the word's 6-stage mastery level:
+ * - "new" -> "flashcard" (always starts as a learning card)
+ * - "introduced" without well/perfect flashcard -> "flashcard"
+ * - "introduced" with flashcard done -> "mc"
+ * - "recognition" / "recall" / "production" / "mastered" / weakened -> "schreiben"
  */
 export function nextTestStepForWord(word: Word): ProgressiveTestStep {
   const m = mastery(word);
+  const stage = getWordMasteryStage(word);
+  if (stage === "new") return "flashcard";
   if (m.mastered || m.triad.weakened || m.triad.typed) return "schreiben";
-  if (!m.triad.flashcard) return "flashcard";
+  if (stage === "introduced" && !m.triad.flashcard) return "flashcard";
   if (!m.triad.mc) return "mc";
   return "schreiben";
 }
@@ -612,6 +616,10 @@ export function buildQuestions(words: Word[], mode: string): PracticeQuestion[] 
 }
 
 export function pickIntensiveType(word: Word, ts = now()): PracticeGame {
+  const stage = getWordMasteryStage(word);
+  // New words must always appear first as a learning card before any quiz/typing test.
+  if (stage === "new") return "flashcard";
+
   if (!isPreviouslyKnown(word) && masteryScheduleState(word, ts).inWindow) {
     return preferredActiveGameForWord(word);
   }
@@ -627,7 +635,11 @@ export function pickIntensiveType(word: Word, ts = now()): PracticeGame {
     return preferredActiveGameForWord(word);
   }
   const seen = (word.learning && word.learning.timesSeen) || 0;
-  if (seen === 0) return "flashcard";
-  if (seen === 1) return "mc";
+  if (stage === "introduced") {
+    return seen <= 0 ? "flashcard" : "mc";
+  }
+  if (stage === "recognition") {
+    return preferredActiveGameForWord(word, ["recall", "fill", "context"]);
+  }
   return preferredActiveGameForWord(word);
 }

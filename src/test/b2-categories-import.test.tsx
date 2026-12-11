@@ -570,6 +570,6 @@ describe("B2 Bulk Import Categorization", () => {
     // Switching category inside B2ProgressPanel updates its displayed metrics to Wissenschaft (0/1)
     fireEvent.click(screen.getByRole("button", { name: /Wissenschaft/ }));
     expect(screen.getByText(/Πρόοδος B2 · Wissenschaft/)).toBeInTheDocument();
-    expect(screen.getByText("1 λέξεις")).toBeInTheDocument();
+    expect(screen.getAllByText("1 λέξεις").length).toBeGreaterThanOrEqual(1);
   });
 });

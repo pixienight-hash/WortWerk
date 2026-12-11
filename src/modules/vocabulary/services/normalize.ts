@@ -162,6 +162,23 @@ export function normalizeEntry(raw: Word): Word {
       w[field] = clone(w[alias]);
     }
   }
+  for (const [elField, enField] of [
+    ["usage", "usageEn"],
+    ["memoryHook", "memoryHookEn"],
+    ["etymology", "etymologyEn"],
+    ["funFact", "funFactEn"],
+  ] as const) {
+    const val = w[elField];
+    if (val && typeof val === "object" && !Array.isArray(val)) {
+      const obj = val as Record<string, unknown>;
+      const elText = typeof (obj["greek"] ?? obj["el"]) === "string" ? String(obj["greek"] ?? obj["el"]).trim() : "";
+      const enText = typeof (obj["english"] ?? obj["en"]) === "string" ? String(obj["english"] ?? obj["en"]).trim() : "";
+      w[elField] = elText;
+      if (!w[enField] && enText) {
+        w[enField] = enText;
+      }
+    }
+  }
   if (Array.isArray(w.examples)) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     w.examples = w.examples.map((ex: any) => {
@@ -186,10 +203,21 @@ export function normalizeEntry(raw: Word): Word {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const normalizeFamilyItem = (item: any) => {
     if (!item || typeof item !== "object") return item;
-    if (!item.meaningEn && typeof item.meaning_en === "string" && item.meaning_en.trim()) {
-      return { ...item, meaningEn: item.meaning_en.trim() };
+    let nextItem = item;
+    if (nextItem.meaning && typeof nextItem.meaning === "object" && !Array.isArray(nextItem.meaning)) {
+      const mObj = nextItem.meaning as Record<string, unknown>;
+      const elVal = typeof (mObj["greek"] ?? mObj["el"]) === "string" ? String(mObj["greek"] ?? mObj["el"]).trim() : "";
+      const enVal = typeof (mObj["english"] ?? mObj["en"]) === "string" ? String(mObj["english"] ?? mObj["en"]).trim() : "";
+      nextItem = {
+        ...nextItem,
+        meaning: elVal,
+        ...(enVal && !nextItem.meaningEn ? { meaningEn: enVal } : {}),
+      };
     }
-    return item;
+    if (!nextItem.meaningEn && typeof nextItem.meaning_en === "string" && nextItem.meaning_en.trim()) {
+      return { ...nextItem, meaningEn: nextItem.meaning_en.trim() };
+    }
+    return nextItem;
   };
   if (Array.isArray(w.prefixFamily)) {
     w.prefixFamily = w.prefixFamily.map(normalizeFamilyItem);

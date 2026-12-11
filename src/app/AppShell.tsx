@@ -4,14 +4,19 @@ import {
   BottomNav,
   CodexLexiconIcon,
   GlobalStyle,
+  MorphologySettingsContext,
   QuillCrestIcon,
   ScrollQuoteIcon,
+  localDay,
+  now,
   useAppLang,
+  wordPrimaryMeanings,
   type AppTab,
   type PracticeScope,
   type Word,
 } from "@/core";
 import {
+  applyAnswer,
   applyWordFamiliarity,
   isDue,
 } from "@/modules/mastery-engine";
@@ -28,6 +33,7 @@ import {
 } from "@/modules/b2-practice";
 import { HomeScreen, LevelWelcomeScreen, StatsScreen } from "@/modules/statistics";
 import type { HomeModuleOption } from "@/modules/statistics/components/HomeScreen";
+import { evaluateQuickGermanGuess } from "@/modules/statistics/components/HomeScopeWordList";
 import { SentencesModule } from "@/modules/sentences";
 import { ExpressionsModule } from "@/modules/expressions";
 import { AppProvider, useAppRuntime } from "./AppProvider";
@@ -163,7 +169,16 @@ function AppShellContent() {
     });
   }
 
+  const morphologyEnabled = meta.morphologyColors !== false;
+
   return (
+    <MorphologySettingsContext.Provider
+      value={{
+        enabled: morphologyEnabled,
+        setEnabled: (enabled) => updateMeta({ ...meta, morphologyColors: enabled }),
+        toggle: () => updateMeta({ ...meta, morphologyColors: !morphologyEnabled }),
+      }}
+    >
     <div className="ww-root">
       <GlobalStyle />
       <header
@@ -408,7 +423,7 @@ function AppShellContent() {
                   });
                   setTab("learn");
                 }}
-                onStartPractice={(words, label) => {
+                onStartPractice={(words, label, practiceMode = "mix") => {
                   if (!words.length) return;
                   setPracticeScope(resolvedLevel);
                   b2Cats.setSelectedCategoryId(resolvedLevel === "b2" ? resolvedB2CategoryId : null);
@@ -417,7 +432,7 @@ function AppShellContent() {
                   setPendingPracticeLaunch({
                     words,
                     label,
-                    mode: "mix",
+                    mode: practiceMode,
                     nonce: Date.now(),
                   });
                   setTab("learn");
@@ -431,6 +446,34 @@ function AppShellContent() {
                 }}
                 onChangeWordFamiliarity={(wordId, level) => {
                   updateVocab((prev) => applyWordFamiliarity(prev, wordId, level));
+                }}
+                onQuickEvaluateWord={(word, typed) => {
+                  const outcome = evaluateQuickGermanGuess(word, typed);
+                  const ts = now();
+                  const promptText = wordPrimaryMeanings(word, lang)[0] || word.word;
+                  const exact = outcome.status === "exact";
+                  const ok = exact || outcome.status === "near" || outcome.status === "article";
+                  updateVocab((prev) => {
+                    const nextWithEvidence = prev.map((entry) => {
+                      if (String(entry.id) !== String(word.id)) return entry;
+                      return applyAnswer(entry, ok, exact ? 1 : 0, {
+                        id: `quick-eval:${word.id}:${ts}`,
+                        timestamp: ts,
+                        mode: "recall",
+                        typed: true,
+                        exact,
+                        status: outcome.status,
+                        articleCorrect: outcome.status !== "article",
+                        prompt: promptText,
+                        context: promptText,
+                        contextId: `quick-eval:${word.id}`,
+                        answer: outcome.answer,
+                        sessionId: `quick-eval-${localDay(ts)}`,
+                      });
+                    });
+                    return applyWordFamiliarity(nextWithEvidence, word.id, outcome.level);
+                  });
+                  return outcome;
                 }}
               />
             )}
@@ -534,6 +577,7 @@ function AppShellContent() {
         </>
       )}
     </div>
+    </MorphologySettingsContext.Provider>
   );
 }
 

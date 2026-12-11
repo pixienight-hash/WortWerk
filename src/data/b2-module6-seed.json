@@ -1,0 +1,636 @@
+{
+  "id": "b2cat-module-6",
+  "name": "Modul 4 · Karriere & Digitales",
+  "description": "B2 Modul 4 — Scheitern, Karriere, Digitales & Projekte",
+  "createdAt": 1796934304775,
+  "words": [
+    {
+      "word": "das Scheitern",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Leidenschaft",
+      "type": "Nomen"
+    },
+    {
+      "word": "nachgehen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Niederlage",
+      "type": "Nomen"
+    },
+    {
+      "word": "einstecken",
+      "type": "Verb"
+    },
+    {
+      "word": "die Bewertung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Stärke",
+      "type": "Nomen"
+    },
+    {
+      "word": "herausarbeiten",
+      "type": "Verb"
+    },
+    {
+      "word": "die Option",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Studienabbrecher / die Studienabbrecherin",
+      "type": "Nomen"
+    },
+    {
+      "word": "verkürzt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die App",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Ende",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Schluss",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Ziel",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Programmierer / die Programmiererin",
+      "type": "Nomen"
+    },
+    {
+      "word": "scheitern an",
+      "type": "Verb"
+    },
+    {
+      "word": "die Medaille",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Tabu",
+      "type": "Nomen"
+    },
+    {
+      "word": "freiberuflich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Coach",
+      "type": "Nomen"
+    },
+    {
+      "word": "verarbeiten",
+      "type": "Verb"
+    },
+    {
+      "word": "ehe",
+      "type": "Konjunktion"
+    },
+    {
+      "word": "mittelständisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "angestellt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "zusammenlegen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Gedanke",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Loch",
+      "type": "Nomen"
+    },
+    {
+      "word": "währenddessen",
+      "type": "Adverb"
+    },
+    {
+      "word": "die Ablehnung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Anstellung",
+      "type": "Nomen"
+    },
+    {
+      "word": "betreiben",
+      "type": "Verb"
+    },
+    {
+      "word": "bereit für",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "aufbauen auf",
+      "type": "Verb"
+    },
+    {
+      "word": "die Verfügung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Entschluss",
+      "type": "Nomen"
+    },
+    {
+      "word": "fassen",
+      "type": "Verb"
+    },
+    {
+      "word": "sich selbstständig machen als",
+      "type": "Verb"
+    },
+    {
+      "word": "bereuen",
+      "type": "Verb"
+    },
+    {
+      "word": "nachdenken über",
+      "type": "Verb"
+    },
+    {
+      "word": "die Schwierigkeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "geraten in",
+      "type": "Verb"
+    },
+    {
+      "word": "versetzen in",
+      "type": "Verb"
+    },
+    {
+      "word": "das Sprungbrett",
+      "type": "Nomen"
+    },
+    {
+      "word": "leisten",
+      "type": "Verb"
+    },
+    {
+      "word": "die Basis für",
+      "type": "Nomen"
+    },
+    {
+      "word": "entmutigen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Schwäche",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Teamleiter / die Teamleiterin",
+      "type": "Nomen"
+    },
+    {
+      "word": "arbeiten an",
+      "type": "Verb"
+    },
+    {
+      "word": "vertreten",
+      "type": "Verb"
+    },
+    {
+      "word": "harmonisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "scheuen",
+      "type": "Verb"
+    },
+    {
+      "word": "abwägen",
+      "type": "Verb"
+    },
+    {
+      "word": "einhalten",
+      "type": "Verb"
+    },
+    {
+      "word": "bedenken",
+      "type": "Verb"
+    },
+    {
+      "word": "sich wohlfühlen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Matratze",
+      "type": "Nomen"
+    },
+    {
+      "word": "quadratisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Krempel",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Krimskrams",
+      "type": "Nomen"
+    },
+    {
+      "word": "ansammeln",
+      "type": "Verb"
+    },
+    {
+      "word": "entrümpeln",
+      "type": "Verb"
+    },
+    {
+      "word": "sich trennen von",
+      "type": "Verb"
+    },
+    {
+      "word": "der Podcast",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Zahl an",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Besitz",
+      "type": "Nomen"
+    },
+    {
+      "word": "radikal",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "belasten",
+      "type": "Verb"
+    },
+    {
+      "word": "der Wunsch nach",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Konsumverhalten",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Aussortieren",
+      "type": "Nomen"
+    },
+    {
+      "word": "hinzukommen",
+      "type": "Verb"
+    },
+    {
+      "word": "umweltfreundlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "energiesparend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Weggeben",
+      "type": "Nomen"
+    },
+    {
+      "word": "auskommen",
+      "type": "Verb"
+    },
+    {
+      "word": "spenden",
+      "type": "Verb"
+    },
+    {
+      "word": "verschenken",
+      "type": "Verb"
+    },
+    {
+      "word": "die Folge",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Überblick über",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Entrümpelung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Korb",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Karton",
+      "type": "Nomen"
+    },
+    {
+      "word": "weggeben",
+      "type": "Verb"
+    },
+    {
+      "word": "wegtun",
+      "type": "Verb"
+    },
+    {
+      "word": "die Schublade",
+      "type": "Nomen"
+    },
+    {
+      "word": "bewerten",
+      "type": "Verb"
+    },
+    {
+      "word": "zwischenlagern",
+      "type": "Verb"
+    },
+    {
+      "word": "das Bügeleisen",
+      "type": "Nomen"
+    },
+    {
+      "word": "grundsätzlich",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "nervig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "sortieren",
+      "type": "Verb"
+    },
+    {
+      "word": "hinkriegen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Schuss",
+      "type": "Nomen"
+    },
+    {
+      "word": "nerven",
+      "type": "Verb"
+    },
+    {
+      "word": "draufgehen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Klamotten",
+      "type": "Nomen"
+    },
+    {
+      "word": "ausmisten",
+      "type": "Verb"
+    },
+    {
+      "word": "sich drücken vor",
+      "type": "Verb"
+    },
+    {
+      "word": "anstatt dass",
+      "type": "Konjunktion"
+    },
+    {
+      "word": "anstatt … zu",
+      "type": "Konjunktion"
+    },
+    {
+      "word": "dadurch",
+      "type": "Adverb"
+    },
+    {
+      "word": "dadurch, dass",
+      "type": "Konjunktion"
+    },
+    {
+      "word": "die Freude",
+      "type": "Nomen"
+    },
+    {
+      "word": "stattdessen",
+      "type": "Adverb"
+    },
+    {
+      "word": "lagern",
+      "type": "Verb"
+    },
+    {
+      "word": "das Elektrogerät",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Wertstoffhof",
+      "type": "Nomen"
+    },
+    {
+      "word": "unverpackt",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "liegen an",
+      "type": "Verb"
+    },
+    {
+      "word": "sich unterhalten mit",
+      "type": "Verb"
+    },
+    {
+      "word": "sich streiten mit",
+      "type": "Verb"
+    },
+    {
+      "word": "das Schwesterherz",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Angebot an",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Nachbarschaft",
+      "type": "Nomen"
+    },
+    {
+      "word": "angeben mit",
+      "type": "Verb"
+    },
+    {
+      "word": "leiden",
+      "type": "Verb"
+    },
+    {
+      "word": "sich wenden an",
+      "type": "Verb"
+    },
+    {
+      "word": "verbinden mit",
+      "type": "Verb"
+    },
+    {
+      "word": "herstellen",
+      "type": "Verb"
+    },
+    {
+      "word": "abstellen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Nachtdienst",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich einigen auf",
+      "type": "Verb"
+    },
+    {
+      "word": "wahrnehmen als",
+      "type": "Verb"
+    },
+    {
+      "word": "in Kontakt bleiben",
+      "type": "Verb"
+    },
+    {
+      "word": "ausbaufähig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Plattform",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Bohrmaschine",
+      "type": "Nomen"
+    },
+    {
+      "word": "suchen nach",
+      "type": "Verb"
+    },
+    {
+      "word": "der Leihopa",
+      "type": "Nomen"
+    },
+    {
+      "word": "diskret",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "der Aushang",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Spieleabend",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Lebensqualität",
+      "type": "Nomen"
+    },
+    {
+      "word": "realisierbar",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "benutzbar",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Antwort auf",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Trend zu",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Kleinfamilie",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Austausch",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Vereinsamung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Anonymität",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Nachhaltigkeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Haushaltsgerät",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Ressource",
+      "type": "Nomen"
+    },
+    {
+      "word": "kommunizieren mit",
+      "type": "Verb"
+    },
+    {
+      "word": "die Selbstinszenierung",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich darstellen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Schritt zu",
+      "type": "Nomen"
+    },
+    {
+      "word": "leichtfallen",
+      "type": "Verb"
+    },
+    {
+      "word": "analog",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "die Busanbindung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Tauschbörse",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Aufwand",
+      "type": "Nomen"
+    },
+    {
+      "word": "durchführen",
+      "type": "Verb"
+    },
+    {
+      "word": "problemlos",
+      "type": "Adjektiv/Adverb"
+    }
+  ]
+}

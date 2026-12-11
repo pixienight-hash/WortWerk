@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "@/core/i18n";
 import { EtymologyText, GermanWordSplit, MeaningHierarchy, splitGermanWordPrefixStem } from "@/core/ui";
-import type { ProgressMeta, Word } from "@/core";
+import { DEFAULT_META, type ProgressMeta, type Word } from "@/core";
 import { normalizeEntry } from "@/lib/wortwerk-data";
 import { applyAnswer } from "@/modules/mastery-engine";
 import { FamilyMemberCard } from "@/modules/word-families/components/FamilyMemberCard";
@@ -14,12 +14,8 @@ function wrap(ui: React.ReactNode) {
 }
 
 const META: ProgressMeta = {
-  xp: 0,
+  ...DEFAULT_META,
   streak: 3,
-  lastDay: "",
-  totalRight: 0,
-  totalAnswered: 0,
-  sessions: [],
 };
 
 const SAMPLE_WORD: Word = {
@@ -187,5 +183,140 @@ describe("UI refinements — uniform prefix+stem, meaning hierarchy, welcome bac
     expect(container.querySelector("svg.lucide-check")).not.toBeInTheDocument();
     // Gilded wax seal SVG present
     expect(container.querySelector("svg.ww-seal-enter")).toBeInTheDocument();
+  });
+
+  it("highlights suffixes cleanly, obeys shared MorphologySettingsContext toggle, and keeps prompts uncolored while coloring corrections", async () => {
+    const { MorphologySettingsContext } = await import("@/core/ui");
+    const { FillQ } = await import("@/modules/games-practice/components/games/FillQ");
+    const { TypedFeedback } = await import("@/modules/games-practice/components/games/TypedFeedback");
+
+    const { container, rerender } = render(
+      <LanguageProvider>
+        <MorphologySettingsContext.Provider value={{ enabled: true }}>
+          <div data-testid="morph-on">
+            <GermanWordSplit word="die Entscheidung" stem="scheiden" />
+            <div data-testid="adj">
+              <GermanWordSplit word="freundlich" />
+            </div>
+            <div data-testid="etym-suf">
+              <EtymologyText text="zusammen + fassen + '-end' (μετοχή)." />
+            </div>
+            <div data-testid="prompt">
+              <FillQ
+                item={{
+                  word: {
+                    ...SAMPLE_WORD,
+                    word: "entscheiden",
+                    exercise: { sentence: "Wir müssen das heute ____.", answer: "entscheiden" },
+                  },
+                  type: "fill",
+                }}
+              />
+            </div>
+            <div data-testid="feedback">
+              <TypedFeedback
+                result="wrong"
+                answer="die Entscheidung"
+                word={{ ...SAMPLE_WORD, word: "die Entscheidung" }}
+              />
+            </div>
+          </div>
+        </MorphologySettingsContext.Provider>
+      </LanguageProvider>,
+    );
+
+    // Suffix highlighting on word and etymology
+    const suffixEl = container.querySelector('[data-testid="morph-on"] [data-word-suffix="true"]') as HTMLElement;
+    expect(suffixEl).toHaveTextContent("ung");
+    expect(suffixEl.style.color).toBe("rgb(42, 88, 90)");
+
+    const adjStem = container.querySelector('[data-testid="adj"] [data-word-stem="true"]') as HTMLElement;
+    const adjSuffix = container.querySelector('[data-testid="adj"] [data-word-suffix="true"]') as HTMLElement;
+    expect(adjStem).toHaveTextContent("freund");
+    expect(adjSuffix).toHaveTextContent("lich");
+
+    const etymSuffix = container.querySelector('[data-testid="etym-suf"] [data-etym-suffix="true"]') as HTMLElement;
+    expect(etymSuffix).toHaveTextContent("'-end' (μετοχή)");
+
+    // Active FillQ prompt has no morphology highlights, while TypedFeedback correction DOES
+    expect(container.querySelectorAll('[data-testid="prompt"] [data-word-prefix="true"]')).toHaveLength(0);
+    expect(container.querySelectorAll('[data-testid="prompt"] [data-word-stem="true"]')).toHaveLength(0);
+    expect(container.querySelectorAll('[data-testid="feedback"] [data-word-prefix="true"]')).toHaveLength(1);
+    expect(container.querySelectorAll('[data-testid="feedback"] [data-word-suffix="true"]')).toHaveLength(1);
+
+    // Turning shared morphology toggle OFF removes all educational morphology highlights everywhere
+    rerender(
+      <LanguageProvider>
+        <MorphologySettingsContext.Provider value={{ enabled: false }}>
+          <div data-testid="morph-off">
+            <GermanWordSplit word="die Entscheidung" stem="scheiden" />
+            <EtymologyText text="Από το 'gegenüber-' (απέναντι) + 'stehen' (στέκομαι)." />
+            <TypedFeedback
+              result="wrong"
+              answer="die Entscheidung"
+              word={{ ...SAMPLE_WORD, word: "die Entscheidung" }}
+            />
+          </div>
+        </MorphologySettingsContext.Provider>
+      </LanguageProvider>,
+    );
+
+    expect(container.querySelectorAll('[data-testid="morph-off"] [data-word-prefix="true"]')).toHaveLength(0);
+    expect(container.querySelectorAll('[data-testid="morph-off"] [data-word-suffix="true"]')).toHaveLength(0);
+    expect(container.querySelectorAll('[data-testid="morph-off"] [data-etym-prefix="true"]')).toHaveLength(0);
+  });
+
+  it("renders 6 mastery stages, 6 diagnostic dimensions, and morphology switch in StatsScreen", async () => {
+    const { StatsScreen } = await import("@/modules/statistics/components/StatsScreen");
+    const wordRec = applyAnswer(
+      normalizeEntry({
+        id: "st-1",
+        word: "die Entscheidung",
+        stem: "scheiden",
+        type: "Nomen",
+        cefr: "B2",
+        meaning: { greek: ["η απόφαση"], english: ["decision"] },
+      }),
+      true,
+      1,
+      {
+        id: "ev-st-1",
+        timestamp: Date.now() - 1000,
+        mode: "mc",
+        prompt: "die Entscheidung",
+        context: "die Entscheidung",
+        contextId: "mc:st-1",
+        answer: "η απόφαση",
+        exact: true,
+        sessionId: "s-1",
+      },
+    );
+
+    wrap(<StatsScreen vocab={[wordRec]} meta={META} />);
+
+    // Shared morphology toggle switch is present
+    expect(screen.getByRole("switch", { name: "Εναλλαγή χρωμάτων μορφολογίας" })).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+
+    // 6 Word Mastery Stages region
+    const stagesRegion = screen.getByRole("region", { name: "6 Στάδια Κατάκτησης Λέξεων" });
+    expect(stagesRegion).toHaveTextContent("Νέες");
+    expect(stagesRegion).toHaveTextContent("Γνωριμία");
+    expect(stagesRegion).toHaveTextContent("Αναγνώριση");
+    expect(stagesRegion).toHaveTextContent("Ανάκληση");
+    expect(stagesRegion).toHaveTextContent("Παραγωγή");
+    expect(stagesRegion).toHaveTextContent("Κατάκτηση");
+
+    // 6 Diagnostic Skill Dimensions region (with neutral untested fallback when attempts === 0)
+    const diagRegion = screen.getByRole("region", { name: "6 Διαγνωστικές Διαστάσεις Δεξιοτήτων" });
+    expect(diagRegion).toHaveTextContent("Αναγνώριση σημασίας");
+    expect(diagRegion).toHaveTextContent("Ανάκληση σημασίας");
+    expect(diagRegion).toHaveTextContent("Άρθρο (der/die/das)");
+    expect(diagRegion).toHaveTextContent("Ορθογραφία");
+    expect(diagRegion).toHaveTextContent("Γραμματική & Σύνταξη");
+    expect(diagRegion).toHaveTextContent("Σημασιολογική χρήση");
+    expect(diagRegion).toHaveTextContent("Δεν έχει ελεγχθεί ακόμη");
   });
 });

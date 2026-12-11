@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
 import WortwerkApp from "@/components/WortwerkApp";
-import { DEFAULT_META, STORAGE_KEYS, type Word } from "@/core";
+import { DEFAULT_META, STORAGE_KEYS, wordPrimaryMeanings, type Word } from "@/core";
 import { applyAnswer } from "@/modules/mastery-engine";
 import { normalizeEntry } from "@/lib/wortwerk-data";
 import { HomeScreen } from "@/modules/statistics";
@@ -239,4 +239,57 @@ describe("Navigation, Level Welcome Gateway, Daily Goals, and Fortschritt layout
       expect(known).toHaveLength(1);
     });
   }, 15000);
+
+  it("supports module-only exercises and inline hidden-word German evaluation that persists and counts toward progress", async () => {
+    render(<WortwerkApp />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Είσοδος στο B2/ })).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Είσοδος στο B2/ }));
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /Module 1/ })).toBeInTheDocument();
+    });
+
+    // Click Module 1 -> shows module ledger + module-only practice bar + hide-German toggle
+    fireEvent.click(screen.getByRole("button", { name: /Module 1/ }));
+    const ledger = screen.getByRole("region", { name: /Λέξεις ενότητας · B2 · Module 1$/ });
+    const firstRow = ledger.querySelector("ul li")!;
+    const firstWordText = firstRow
+      .querySelector("span.text-\\[15\\.5px\\]")!
+      .textContent!.replace(/\s+/g, " ")
+      .trim();
+    expect(firstWordText.length).toBeGreaterThan(2);
+
+    // Toggle Hide German words -> hides German words and reveals inline typing boxes
+    fireEvent.click(within(ledger).getByRole("button", { name: /Απόκρυψη γερμανικής λέξης/ }));
+    expect(within(ledger).queryByText(firstWordText)).not.toBeInTheDocument();
+    const quickInputs = within(ledger).getAllByPlaceholderText(/Γράψε στα γερμανικά/);
+    expect(quickInputs.length).toBeGreaterThan(5);
+    const firstWordId = quickInputs[0]!.getAttribute("data-word-id") || "";
+
+    // Type exact German word and press Enter -> auto-evaluates as Master, reveals word, persists to memory & progress
+    fireEvent.change(quickInputs[0]!, { target: { value: firstWordText } });
+    fireEvent.keyDown(quickInputs[0]!, { key: "Enter", code: "Enter" });
+
+    expect(within(ledger).getByText("✓ Αυτόματα: Master")).toBeInTheDocument();
+    expect(within(ledger).getByRole("button", { name: "Master (1)" })).toBeInTheDocument();
+
+    // Type wrong German word on second word -> auto-evaluates as Άγνωστη
+    fireEvent.change(quickInputs[1]!, { target: { value: "zzzzzz" } });
+    fireEvent.keyDown(quickInputs[1]!, { key: "Enter", code: "Enter" });
+    expect(within(ledger).getByText("✕ Αυτόματα: Άγνωστη")).toBeInTheDocument();
+
+    await waitFor(() => {
+      const savedAfter = JSON.parse(localStorage.getItem("vocab-list") || "[]") as Word[];
+      const updated = savedAfter.find((w) => String(w.id) === firstWordId)!;
+      expect(updated.status).toBe("previously_known");
+      expect(updated.evidence?.some((e: { mode?: string; exact?: boolean }) => e.mode === "recall" && e.exact === true)).toBe(true);
+    });
+
+    // Launch MC strictly scoped to Module 1 from the module bar
+    fireEvent.click(within(ledger).getByRole("button", { name: "MC" }));
+    expect(screen.getByText(/B2 · Module 1/)).toBeInTheDocument();
+  }, 30000);
 });

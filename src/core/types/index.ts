@@ -91,6 +91,7 @@ export interface ProgressMeta {
     categoryId?: string | null;
     weekId?: string | null;
   };
+  morphologyColors?: boolean;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   [key: string]: any;
 }
@@ -105,4 +106,5 @@ export const DEFAULT_META: ProgressMeta = {
   newPerDay: 10,
   lastActivation: "",
   deletedKeys: [],
+  morphologyColors: true,
 };

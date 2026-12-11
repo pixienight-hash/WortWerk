@@ -2,8 +2,10 @@ import { type Word } from "@/core/types";
 import { normalizedWord } from "@/core/utils";
 import {
   ACQUIRED_STATUS,
+  FLASHCARD_RATING_CODES,
   PREVIOUSLY_KNOWN_STATUS,
   PREVIOUSLY_KNOWN_DEMOTE_THRESHOLD,
+  type FlashcardRatingCode,
 } from "@/modules/mastery-engine/model/constants";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -42,15 +44,61 @@ export function isRecognitionSuccess(e: any): boolean {
   );
 }
 
+export function normalizeFlashcardRating(raw: unknown): FlashcardRatingCode | null {
+  if (typeof raw !== "string") return null;
+  const norm = raw.trim().toLowerCase();
+  if (norm === "dont_know" || norm === "nochmal") return FLASHCARD_RATING_CODES.DONT_KNOW;
+  if (norm === "moderate") return FLASHCARD_RATING_CODES.MODERATE;
+  if (norm === "well" || norm === "gut") return FLASHCARD_RATING_CODES.WELL;
+  if (norm === "perfect" || norm === "super") return FLASHCARD_RATING_CODES.PERFECT;
+  return null;
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function isFlashcardSuccess(e: any): boolean {
+function isValidFlashcardExposure(e: any): boolean {
   return !!(
     e &&
     (e.mode === "flashcard" || e.category === "exposure") &&
-    (e.selfRating === "Gut" || e.selfRating === "Super") &&
     !e.neutral &&
     e.status !== "synonym"
   );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function isFlashcardDontKnow(e: any): boolean {
+  return (
+    isValidFlashcardExposure(e) &&
+    normalizeFlashcardRating(e.selfRating) === FLASHCARD_RATING_CODES.DONT_KNOW
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function isFlashcardModerate(e: any): boolean {
+  return (
+    isValidFlashcardExposure(e) &&
+    normalizeFlashcardRating(e.selfRating) === FLASHCARD_RATING_CODES.MODERATE
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function isFlashcardWell(e: any): boolean {
+  return (
+    isValidFlashcardExposure(e) &&
+    normalizeFlashcardRating(e.selfRating) === FLASHCARD_RATING_CODES.WELL
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function isFlashcardPerfect(e: any): boolean {
+  return (
+    isValidFlashcardExposure(e) &&
+    normalizeFlashcardRating(e.selfRating) === FLASHCARD_RATING_CODES.PERFECT
+  );
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function isFlashcardSuccess(e: any): boolean {
+  return isFlashcardWell(e) || isFlashcardPerfect(e);
 }
 
 export function makeEvidence(word: Word, correct: boolean, opts: Word) {
@@ -80,7 +128,7 @@ export function makeEvidence(word: Word, correct: boolean, opts: Word) {
     opts.id != null && String(opts.id).trim() !== ""
       ? String(opts.id).trim()
       : `${stableWordId || "w"}-${timestamp}-${Math.random().toString(36).slice(2)}`;
-  return {
+  const evidenceEntry: Record<string, unknown> = {
     id: resolvedId,
     wordId: stableWordId,
     timestamp,
@@ -103,6 +151,10 @@ export function makeEvidence(word: Word, correct: boolean, opts: Word) {
     newContext: !!opts.newContext,
     verified: mode !== "production" || opts.verified === true,
   };
+  if (typeof opts.reason === "string" && opts.reason.trim()) {
+    evidenceEntry.reason = opts.reason.trim();
+  }
+  return evidenceEntry;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

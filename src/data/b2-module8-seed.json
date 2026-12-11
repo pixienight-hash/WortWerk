@@ -1,0 +1,564 @@
+{
+  "id": "b2cat-module-8",
+  "name": "Modul 6 · Bildung & Dialog",
+  "description": "B2 Modul 6 — Bildung, Gesellschaft, Arbeit & Dialog",
+  "createdAt": 1796934307528,
+  "words": [
+    {
+      "word": "der Analphabetismus",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Schulbildung",
+      "type": "Nomen"
+    },
+    {
+      "word": "betroffen",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Analphabet / die Analphabetin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Kampf mit",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich schämen für",
+      "type": "Verb"
+    },
+    {
+      "word": "dicht (ugs.)",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "sozusagen",
+      "type": "Adverb"
+    },
+    {
+      "word": "kapieren",
+      "type": "Verb"
+    },
+    {
+      "word": "angeboren",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "jedenfalls",
+      "type": "Adverb"
+    },
+    {
+      "word": "die Außenseiterin / der Außenseiter",
+      "type": "Nomen"
+    },
+    {
+      "word": "hilflos",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "stressen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Trick",
+      "type": "Nomen"
+    },
+    {
+      "word": "auswendig lernen",
+      "type": "Verb"
+    },
+    {
+      "word": "das Gedächtnis",
+      "type": "Nomen"
+    },
+    {
+      "word": "einigermaßen",
+      "type": "Adverb"
+    },
+    {
+      "word": "die Kontaktlinse",
+      "type": "Nomen"
+    },
+    {
+      "word": "Bescheid wissen",
+      "type": "Redewendung"
+    },
+    {
+      "word": "der Betroffene",
+      "type": "Nomen"
+    },
+    {
+      "word": "kämpfen mit",
+      "type": "Verb"
+    },
+    {
+      "word": "verdammt (ugs.)",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "beeindruckt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Funktion",
+      "type": "Nomen"
+    },
+    {
+      "word": "bewundernswert",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Weise",
+      "type": "Nomen"
+    },
+    {
+      "word": "beeindruckend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Ausweg",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Hilfsangebot",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Schätzung",
+      "type": "Nomen"
+    },
+    {
+      "word": "zufolge",
+      "type": "Präposition/Postposition"
+    },
+    {
+      "word": "die Armut",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Anteil",
+      "type": "Nomen"
+    },
+    {
+      "word": "der / die Außerirdische",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Signal",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Botschaft",
+      "type": "Nomen"
+    },
+    {
+      "word": "zutiefst",
+      "type": "Adverb"
+    },
+    {
+      "word": "der / das Alien",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Weltall",
+      "type": "Nomen"
+    },
+    {
+      "word": "außerirdisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Einzelgänger / die Einzelgängerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Begegnung",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Visier",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Soziologe / die Soziologin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Planet",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Lebewesen",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich verständigen über",
+      "type": "Verb"
+    },
+    {
+      "word": "überlegen",
+      "type": "Verb/Adjektiv"
+    },
+    {
+      "word": "die Menschheit",
+      "type": "Nomen"
+    },
+    {
+      "word": "mitgeben",
+      "type": "Verb"
+    },
+    {
+      "word": "weitergeben",
+      "type": "Verb"
+    },
+    {
+      "word": "reden mit",
+      "type": "Verb"
+    },
+    {
+      "word": "sich verständigen mit",
+      "type": "Verb"
+    },
+    {
+      "word": "der Laut",
+      "type": "Nomen"
+    },
+    {
+      "word": "entgegnen",
+      "type": "Verb"
+    },
+    {
+      "word": "erwähnen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Mimik",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Gestik",
+      "type": "Nomen"
+    },
+    {
+      "word": "kennzeichnend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "üblicherweise",
+      "type": "Adverb"
+    },
+    {
+      "word": "das Sonnensystem",
+      "type": "Nomen"
+    },
+    {
+      "word": "als",
+      "type": "Konjunktion"
+    },
+    {
+      "word": "als wenn",
+      "type": "Konjunktion"
+    },
+    {
+      "word": "die Existenz",
+      "type": "Nomen"
+    },
+    {
+      "word": "entschlüsseln",
+      "type": "Verb"
+    },
+    {
+      "word": "vorkommen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Begrüßung",
+      "type": "Nomen"
+    },
+    {
+      "word": "kommunikativ",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "universell",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Bildband",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Bauwerk",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Weltkulturerbe",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Arie",
+      "type": "Nomen"
+    },
+    {
+      "word": "vorspielen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Musikstil",
+      "type": "Nomen"
+    },
+    {
+      "word": "passend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "angebracht",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "verständlich machen",
+      "type": "Verb"
+    },
+    {
+      "word": "originell",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "ausgesprochen",
+      "type": "Adverb/Adjektiv"
+    },
+    {
+      "word": "die Gastfreundschaft",
+      "type": "Nomen"
+    },
+    {
+      "word": "mitleidig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Islam",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich wundern über",
+      "type": "Verb"
+    },
+    {
+      "word": "erstaunt sein über",
+      "type": "Verbgruppe"
+    },
+    {
+      "word": "das Vorurteil gegen",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Behinderung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Hautfarbe",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Lebensstil",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Partnerschaft",
+      "type": "Nomen"
+    },
+    {
+      "word": "religiös",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Orientierung",
+      "type": "Nomen"
+    },
+    {
+      "word": "ansprechen auf",
+      "type": "Verb"
+    },
+    {
+      "word": "sich verbergen hinter",
+      "type": "Verb"
+    },
+    {
+      "word": "die Annahme",
+      "type": "Nomen"
+    },
+    {
+      "word": "jdn. in eine Schublade stecken",
+      "type": "Redewendung"
+    },
+    {
+      "word": "verletzend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "diskriminierend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Suche nach",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Diversitätsmanager / die Diversitätsmanagerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Diversitätsmanagement",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Informationsmaterial",
+      "type": "Nomen"
+    },
+    {
+      "word": "erarbeiten",
+      "type": "Verb"
+    },
+    {
+      "word": "die Schulung",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Bedürfnis",
+      "type": "Nomen"
+    },
+    {
+      "word": "der / die Beschäftigte",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Maßnahme",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Elternurlaub",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Homeoffice",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Türöffner",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Barrierefreiheit",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Führungskraft",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Fremdenfeindlichkeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "bewusst machen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Rassismus",
+      "type": "Nomen"
+    },
+    {
+      "word": "hinterfragen",
+      "type": "Verb"
+    },
+    {
+      "word": "belastbar",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "anonymisiert",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Bewerbungsunterlagen",
+      "type": "Nomen Plural"
+    },
+    {
+      "word": "die Chancengleichheit",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Diversität",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Potenzial",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Arbeitskraft",
+      "type": "Nomen"
+    },
+    {
+      "word": "erschließen",
+      "type": "Verb"
+    },
+    {
+      "word": "thematisieren",
+      "type": "Verb"
+    },
+    {
+      "word": "das Engagement für",
+      "type": "Nomen"
+    },
+    {
+      "word": "kompetent",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Diskriminierung",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Feedback zu",
+      "type": "Nomen"
+    },
+    {
+      "word": "fahrlässig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "vorschnell",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "urteilen über",
+      "type": "Verb"
+    },
+    {
+      "word": "die Maßnahme gegen",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich befassen mit",
+      "type": "Verb"
+    },
+    {
+      "word": "einwenden gegen",
+      "type": "Verb"
+    },
+    {
+      "word": "einleuchten",
+      "type": "Verb"
+    },
+    {
+      "word": "bezweifeln",
+      "type": "Verb"
+    },
+    {
+      "word": "das Bedenken",
+      "type": "Nomen"
+    }
+  ]
+}

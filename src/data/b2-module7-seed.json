@@ -1,0 +1,676 @@
+{
+  "id": "b2cat-module-7",
+  "name": "Modul 5 · Umwelt & Mobilität",
+  "description": "B2 Modul 5 — Umwelt, Mobilität, Natur & Gesellschaft",
+  "createdAt": 1796934306150,
+  "words": [
+    {
+      "word": "die Luftverschmutzung",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Lastenrad",
+      "type": "Nomen"
+    },
+    {
+      "word": "außerhalb",
+      "type": "Präposition"
+    },
+    {
+      "word": "der Radschnellweg",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Design-Objekt",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Rahmen",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Bambus",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Dienstrad",
+      "type": "Nomen"
+    },
+    {
+      "word": "gekleidet",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Dienstwagen",
+      "type": "Nomen"
+    },
+    {
+      "word": "erscheinen",
+      "type": "Verb"
+    },
+    {
+      "word": "logisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "undenkbar",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Start-up",
+      "type": "Nomen"
+    },
+    {
+      "word": "rund um",
+      "type": "Präposition"
+    },
+    {
+      "word": "innovativ",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Geschäftsidee",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Ingenieurwissenschaft",
+      "type": "Nomen"
+    },
+    {
+      "word": "daraufhin",
+      "type": "Adverb"
+    },
+    {
+      "word": "die Unabhängigkeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Geschäftsmodell",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Verkaufsleiterin",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Last",
+      "type": "Nomen"
+    },
+    {
+      "word": "vermarkten",
+      "type": "Verb"
+    },
+    {
+      "word": "die Konkurrenzanalyse",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Finanzplan",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich abheben von",
+      "type": "Verb"
+    },
+    {
+      "word": "die Werbung",
+      "type": "Nomen"
+    },
+    {
+      "word": "unterscheiden von",
+      "type": "Verb"
+    },
+    {
+      "word": "nachwachsen",
+      "type": "Verb"
+    },
+    {
+      "word": "ausweichen",
+      "type": "Verb"
+    },
+    {
+      "word": "anmerken",
+      "type": "Verb"
+    },
+    {
+      "word": "unempfindlich gegen",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Rost",
+      "type": "Nomen"
+    },
+    {
+      "word": "interessiert an",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "bekannt für",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Rennrad",
+      "type": "Nomen"
+    },
+    {
+      "word": "begeistern für",
+      "type": "Verb"
+    },
+    {
+      "word": "die Übersicht",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich entscheiden zwischen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Helm",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Bürgerversammlung",
+      "type": "Nomen"
+    },
+    {
+      "word": "bestehend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Radweg",
+      "type": "Nomen"
+    },
+    {
+      "word": "wegfallen",
+      "type": "Verb"
+    },
+    {
+      "word": "befürchten",
+      "type": "Verb"
+    },
+    {
+      "word": "der Anwohner / die Anwohnerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Abstand zu",
+      "type": "Nomen"
+    },
+    {
+      "word": "umbauen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Gehweg",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Grün",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Bürgerinitiative",
+      "type": "Nomen"
+    },
+    {
+      "word": "verantwortungsbewusst",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "regierend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Koalition",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Stadtrat",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Opposition",
+      "type": "Nomen"
+    },
+    {
+      "word": "guttun",
+      "type": "Verb"
+    },
+    {
+      "word": "konkret",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "sich engagieren für",
+      "type": "Verb"
+    },
+    {
+      "word": "die Atmosphäre",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Grünfläche",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Zusammenleben",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Sauerstoff",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Heilung",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Immunsystem",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Krebs",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Seele",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Aggression",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Kriminalität",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Wohlbefinden",
+      "type": "Nomen"
+    },
+    {
+      "word": "friedlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "anführen",
+      "type": "Verb"
+    },
+    {
+      "word": "behandeln",
+      "type": "Verb"
+    },
+    {
+      "word": "grünes Licht geben",
+      "type": "Redewendung"
+    },
+    {
+      "word": "dasselbe in Grün",
+      "type": "Redewendung"
+    },
+    {
+      "word": "die Depression",
+      "type": "Nomen"
+    },
+    {
+      "word": "schwarzsehen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Hinweis",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Vandalismus",
+      "type": "Nomen"
+    },
+    {
+      "word": "rotsehen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Hang",
+      "type": "Nomen"
+    },
+    {
+      "word": "unterhalb",
+      "type": "Präposition"
+    },
+    {
+      "word": "um … herum",
+      "type": "Präposition"
+    },
+    {
+      "word": "die Patenschaft",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Beet",
+      "type": "Nomen"
+    },
+    {
+      "word": "entlang",
+      "type": "Präposition"
+    },
+    {
+      "word": "ernten",
+      "type": "Verb"
+    },
+    {
+      "word": "der Anbau",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Gewächshaus",
+      "type": "Nomen"
+    },
+    {
+      "word": "genial",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Schrebergarten",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Fassade",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Hochhaus",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Strauch",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Entwurf",
+      "type": "Nomen"
+    },
+    {
+      "word": "verarbeiten",
+      "type": "Verb"
+    },
+    {
+      "word": "faszinierend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "von … aus",
+      "type": "Präposition"
+    },
+    {
+      "word": "sicherlich",
+      "type": "Adverb"
+    },
+    {
+      "word": "oberhalb",
+      "type": "Präposition"
+    },
+    {
+      "word": "die Stille",
+      "type": "Nomen"
+    },
+    {
+      "word": "erleichtert",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "irritiert",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "angespannt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "isoliert",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Harmonie",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Unruhe",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Panik",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Nervosität",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Wesen",
+      "type": "Nomen"
+    },
+    {
+      "word": "beängstigend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "lebendig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "dröhnen",
+      "type": "Verb"
+    },
+    {
+      "word": "zwitschern",
+      "type": "Verb"
+    },
+    {
+      "word": "quietschen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Glocke",
+      "type": "Nomen"
+    },
+    {
+      "word": "läuten",
+      "type": "Verb"
+    },
+    {
+      "word": "das Gehör",
+      "type": "Nomen"
+    },
+    {
+      "word": "abschalten",
+      "type": "Verb"
+    },
+    {
+      "word": "die Wirkung",
+      "type": "Nomen"
+    },
+    {
+      "word": "forschen",
+      "type": "Verb"
+    },
+    {
+      "word": "aushalten",
+      "type": "Verb"
+    },
+    {
+      "word": "bedrohlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Klang",
+      "type": "Nomen"
+    },
+    {
+      "word": "rauschen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Identität",
+      "type": "Nomen"
+    },
+    {
+      "word": "auch wenn",
+      "type": "Konjunktion"
+    },
+    {
+      "word": "das Lichtsignal",
+      "type": "Nomen"
+    },
+    {
+      "word": "prägen",
+      "type": "Verb"
+    },
+    {
+      "word": "dennoch",
+      "type": "Adverb"
+    },
+    {
+      "word": "die Stadtplanung",
+      "type": "Nomen"
+    },
+    {
+      "word": "berücksichtigen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Chance verschenken",
+      "type": "Redewendung"
+    },
+    {
+      "word": "die Auswirkung",
+      "type": "Nomen"
+    },
+    {
+      "word": "verstärken",
+      "type": "Verb"
+    },
+    {
+      "word": "das Gezwitscher",
+      "type": "Nomen"
+    },
+    {
+      "word": "selbst wenn",
+      "type": "Konjunktion"
+    },
+    {
+      "word": "um jeden Preis",
+      "type": "Redewendung"
+    },
+    {
+      "word": "empfinden",
+      "type": "Verb"
+    },
+    {
+      "word": "wissenschaftlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "belegen",
+      "type": "Verb"
+    },
+    {
+      "word": "subjektiv",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "gross werden",
+      "type": "Verb (CH)"
+    },
+    {
+      "word": "die Prägung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Charakter",
+      "type": "Nomen"
+    },
+    {
+      "word": "monoton",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Rauchmelder",
+      "type": "Nomen"
+    },
+    {
+      "word": "ausschlaggebend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Geschrei",
+      "type": "Nomen"
+    },
+    {
+      "word": "anhalten",
+      "type": "Verb"
+    },
+    {
+      "word": "ertragen",
+      "type": "Verb"
+    },
+    {
+      "word": "keineswegs",
+      "type": "Adverb"
+    },
+    {
+      "word": "selbst bei",
+      "type": "Präpositionalgruppe"
+    },
+    {
+      "word": "die Lautstärke",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Wahrnehmung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Toleranz",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Subjektivität",
+      "type": "Nomen"
+    },
+    {
+      "word": "auch bei",
+      "type": "Präpositionalgruppe"
+    },
+    {
+      "word": "die Vielfalt",
+      "type": "Nomen"
+    },
+    {
+      "word": "lebenswert",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "beruhigend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "unerträglich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "kreischen",
+      "type": "Verb"
+    },
+    {
+      "word": "schrill",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "anschließend",
+      "type": "Adverb"
+    },
+    {
+      "word": "zu guter Letzt",
+      "type": "Redewendung"
+    }
+  ]
+}

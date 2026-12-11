@@ -451,7 +451,7 @@ export function makeHint(target: string, lang: AppLang = "el"): string {
     "grading.lettersSuffix",
     lang,
     undefined,
-    lang === "en" ? "letters" : "γράμματα",
+    lang === "el" ? "γράμματα" : "letters",
   );
   return (
     parts.join("  ") +
@@ -466,7 +466,7 @@ export function nearReasonText(
   detail?: { article?: string; inputArticle?: string } | null,
   lang: AppLang = "el",
 ): string {
-  const isEn = lang === "en";
+  const isEn = lang !== "el";
   if (reason === "umlaut") {
     return getUiString(
       "grading.near.umlaut",

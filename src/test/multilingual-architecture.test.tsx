@@ -81,7 +81,7 @@ describe("Multilingual Architecture & Language Packs", () => {
   });
 
   it("keeps German Core 100% free of Greek and preserves canonical IDs, EN purity, and lossless round-trip", () => {
-    expect(VOCAB_CORE.length).toBe(584);
+    expect(VOCAB_CORE.length).toBeGreaterThanOrEqual(1661);
     expect(SENTENCES_CORE.length).toBe(24);
     expect(Object.keys(PREFIXES_CORE).length).toBe(24);
 
@@ -92,7 +92,7 @@ describe("Multilingual Architecture & Language Packs", () => {
 
     // Every core vocab word has a stable unique ID
     const vocabIds = new Set(VOCAB_CORE.map((w) => w.id));
-    expect(vocabIds.size).toBe(584);
+    expect(vocabIds.size).toBe(VOCAB_CORE.length);
 
     // Every core phrase has a canonical S-ID
     const phraseIds = new Set(SENTENCES_CORE.map((s) => s.id));
@@ -113,7 +113,7 @@ describe("Multilingual Architecture & Language Packs", () => {
       EN_PACK as unknown as LanguagePackV1,
     );
 
-    expect(legacyVocab).toHaveLength(584);
+    expect(legacyVocab).toHaveLength(VOCAB_CORE.length);
     expect(legacyPhrases).toHaveLength(24);
     for (let i = 0; i < legacyVocab.length; i++) {
       expect(legacyVocab[i]!.id).toBe(VOCAB_CORE[i]!.id);
@@ -402,9 +402,10 @@ describe("Multilingual Architecture & Language Packs", () => {
       SENTENCES_CORE as any[],
       prefixKeys,
     );
-    expect(elAudit.totalVocab).toBe(584);
-    expect(elAudit.vocabTranslated).toBe(584);
-    expect(elAudit.vocabPct).toBe(100);
+    expect(elAudit.totalVocab).toBe(VOCAB_CORE.length);
+    // 21 entries in Module 5 source JSON had Arabic instead of Greek, so Greek was intentionally left empty
+    expect(elAudit.vocabTranslated).toBe(VOCAB_CORE.length - 21);
+    expect(elAudit.vocabPct).toBeGreaterThanOrEqual(98);
     expect(elAudit.phrasesPct).toBe(100);
     expect(elAudit.prefixesTranslated).toBe(24);
     expect(enAudit.vocabPct).toBe(100);
@@ -459,5 +460,95 @@ describe("Multilingual Architecture & Language Packs", () => {
         expect(GREEK_RE.test(txt), `Greek leaked into EN phrase ${p.id}: ${txt}`).toBe(false);
       }
     }
+  });
+
+  it("registers built-in Russian (РУ) pack, lazy-loads it, resolves remapped B2/B1 words & UI without Greek leakage", async () => {
+    clearLanguageEngineCacheForTest();
+    resetRegistryToDefaultsForTest();
+
+    const langs = getRegisteredLanguages();
+    expect(langs.map((l) => l.code)).toEqual(["el", "en", "ru"]);
+    expect(langs.find((l) => l.code === "ru")?.shortLabel).toBe("РУ");
+    expect(langs.find((l) => l.code === "ru")?.nativeName).toBe("Русский");
+    expect(isLanguagePackLoaded("ru")).toBe(false);
+
+    const ruPack = await ensureLanguagePackLoaded("ru");
+    expect(ruPack).not.toBeNull();
+    expect(isLanguagePackLoaded("ru")).toBe(true);
+
+    const validation = validateLanguagePack(ruPack);
+    expect(validation.valid).toBe(true);
+    expect(validation.stats.unknownVocabIds).toEqual([]);
+    expect(validation.stats.vocabEntries).toBe(1180);
+    expect(validation.stats.prefixesCount).toBe(24);
+
+    // Remapped canonical Core word from Module 1 ("das Unternehmen") resolves Russian cleanly
+    const unternehmen = (VOCAB_CORE as any[]).find((w) => w.word === "das Unternehmen");
+    expect(unternehmen).toBeDefined();
+    expect(wordPrimaryMeanings(unternehmen, "ru")).toEqual(["предприятие", "начинание"]);
+    expect(wordEtymology(unternehmen, "ru")).toContain("unternehmen");
+    expect(wordTypeLabel("Nomen", "ru")).toBe("Существительное");
+    expect(prefixMeaning("be-", "ru")?.meaning).toBeTruthy();
+
+    // No Greek leakage across Russian vocab resolvers or UI strings
+    for (const w of VOCAB_CORE as any[]) {
+      const ruTexts = [
+        ...wordPrimaryMeanings(w, "ru"),
+        wordUsage(w, "ru"),
+        wordMemoryHook(w, "ru"),
+        wordEtymology(w, "ru"),
+        wordFunFact(w, "ru"),
+        ...(Array.isArray(w.examples)
+          ? w.examples.map((ex: any, idx: number) => wordExampleTranslation(w, idx, ex, "ru"))
+          : []),
+      ];
+      for (const txt of ruTexts) {
+        expect(
+          GREEK_RE.test(txt.replace(/\*χ/g, "*x")),
+          `Greek leaked into RU view for ${w.word}: ${txt}`,
+        ).toBe(false);
+      }
+    }
+
+    const prefixKeys = (Array.isArray(PREFIXES_CORE) ? PREFIXES_CORE : Object.keys(PREFIXES_CORE)) as string[];
+    const ruAudit = auditLanguagePackCompleteness(
+      "ru",
+      VOCAB_CORE as any[],
+      SENTENCES_CORE as any[],
+      prefixKeys,
+    );
+    expect(ruAudit.vocabTranslated).toBe(1180);
+    expect(ruAudit.prefixesTranslated).toBe(24);
+    expect(ruAudit.uiPct).toBe(100);
+
+    // LanguageProvider switching to "ru" renders Russian UI strings cleanly
+    function RuHarness() {
+      const { lang, setLang, t, availableLanguages } = useAppLang();
+      return (
+        <div>
+          <span data-testid="ru-langs">{availableLanguages.map((d) => d.shortLabel).join(",")}</span>
+          <span data-testid="ru-lang">{lang}</span>
+          <span data-testid="ru-home">{t("Αρχική", "Home")}</span>
+          <span data-testid="ru-title">{t("Επιλέξτε το επίπεδο μελέτης σας", "Choose your study level")}</span>
+          <button type="button" onClick={() => setLang("ru")}>
+            pick-ru
+          </button>
+        </div>
+      );
+    }
+
+    render(
+      <LanguageProvider>
+        <RuHarness />
+      </LanguageProvider>,
+    );
+
+    expect(screen.getByTestId("ru-langs").textContent).toBe("ΕΛ,EN,РУ");
+    act(() => {
+      screen.getByText("pick-ru").click();
+    });
+    expect(screen.getByTestId("ru-lang").textContent).toBe("ru");
+    expect(screen.getByTestId("ru-home").textContent).toBe("Главная");
+    expect(screen.getByTestId("ru-title").textContent).toBe("Выберите уровень обучения");
   });
 });

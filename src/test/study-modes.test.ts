@@ -69,29 +69,29 @@ function markMasteredToday(w: Word, ts: number): Word {
   };
 }
 
-describe("Heute lernen (15-word default, 10/15/20 presets, +10 bonus, 3-streak completion)", () => {
-  it("defaults today's Heute lernen plan to 15 words and stays stable within the same day", () => {
+describe("Heute lernen (10-word ~20-min default, 10/15/20 presets, +10 bonus, 3-streak completion)", () => {
+  it("defaults today's Heute lernen plan to 10 words and stays stable within the same day", () => {
     const deck = Array.from({ length: 120 }, (_, i) => makeFreshWord(i));
     const plan1 = getHeuteLernenPlan(deck, BASE_TS);
     const plan2 = getHeuteLernenPlan(deck, BASE_TS + 2 * 60 * 60 * 1000);
 
-    expect(HEUTE_LERNEN_DEFAULT_WORDS).toBe(15);
-    expect(HEUTE_LERNEN_MAX_WORDS).toBe(15);
+    expect(HEUTE_LERNEN_DEFAULT_WORDS).toBe(10);
+    expect(HEUTE_LERNEN_MAX_WORDS).toBe(10);
     expect([...HEUTE_LERNEN_GOAL_OPTIONS]).toEqual([10, 15, 20]);
-    expect(plan1.words).toHaveLength(15);
-    expect(plan1.remaining).toHaveLength(15);
+    expect(plan1.words).toHaveLength(10);
+    expect(plan1.remaining).toHaveLength(10);
     expect(plan1.completed).toHaveLength(0);
     expect(plan1.words.map((w) => w.id)).toEqual(plan2.words.map((w) => w.id));
   });
 
   it("supports 10/15/20 daily goal presets and +10 bonus that resets the next day", () => {
-    expect(resolveDailyWordGoal({}, BASE_TS)).toEqual({ baseGoal: 15, bonusToday: 0, effectiveGoal: 15 });
-    expect(resolveDailyWordGoal({ dailyWordGoal: 10 }, BASE_TS)).toEqual({ baseGoal: 10, bonusToday: 0, effectiveGoal: 10 });
+    expect(resolveDailyWordGoal({}, BASE_TS)).toEqual({ baseGoal: 10, bonusToday: 0, effectiveGoal: 10 });
+    expect(resolveDailyWordGoal({ dailyWordGoal: 15 }, BASE_TS)).toEqual({ baseGoal: 15, bonusToday: 0, effectiveGoal: 15 });
     expect(resolveDailyWordGoal({ dailyWordGoal: 20 }, BASE_TS)).toEqual({ baseGoal: 20, bonusToday: 0, effectiveGoal: 20 });
 
-    const withBonus = { dailyWordGoal: 15, dailyBonus: { day: localDay(BASE_TS), extra: 10 } };
-    expect(resolveDailyWordGoal(withBonus, BASE_TS)).toEqual({ baseGoal: 15, bonusToday: 10, effectiveGoal: 25 });
-    expect(resolveDailyWordGoal(withBonus, BASE_TS + DAY)).toEqual({ baseGoal: 15, bonusToday: 0, effectiveGoal: 15 });
+    const withBonus = { dailyWordGoal: 10, dailyBonus: { day: localDay(BASE_TS), extra: 10 } };
+    expect(resolveDailyWordGoal(withBonus, BASE_TS)).toEqual({ baseGoal: 10, bonusToday: 10, effectiveGoal: 20 });
+    expect(resolveDailyWordGoal(withBonus, BASE_TS + DAY)).toEqual({ baseGoal: 10, bonusToday: 0, effectiveGoal: 10 });
   });
 
   it("completes a word after 3 consecutive clean passes (with >=1 active recall) even after early mistakes", () => {
@@ -549,6 +549,80 @@ describe("B2 JSON import -> today's full goal -> smooth mastery path", () => {
     expect(plan.newWords.status).toBe("active");
     expect(plan.newWords.remaining).toHaveLength(15);
     expect(plan.nextStep).toBe("newWords");
+  });
+
+  it("targets ~10 new words + ~20 min at default settings and preserves progress when reviews are deferred", async () => {
+    const { buildDailyStudyPlan } = await import("@/modules/games-practice");
+    const day0 = BASE_TS - 4 * DAY;
+    const dueWord = makeFreshWord(700, { cefr: "B2" });
+    dueWord.evidence = [
+      makeEvidence(dueWord, true, {
+        timestamp: day0,
+        mode: "flashcard",
+        selfRating: "well",
+        prompt: dueWord.word,
+        answer: "well",
+        sessionId: "s0",
+      }),
+      makeEvidence(dueWord, true, {
+        timestamp: day0 + 500,
+        mode: "mc",
+        exact: true,
+        prompt: dueWord.word,
+        answer: "λέξη 700",
+        sessionId: "s0",
+      }),
+      makeEvidence(dueWord, true, {
+        timestamp: day0 + 1000,
+        mode: "recall",
+        exact: true,
+        articleCorrect: true,
+        prompt: "λέξη 700",
+        answer: dueWord.word,
+        sessionId: "s0",
+      }),
+    ];
+    dueWord.learning = { confidence: 3, timesSeen: 3, timesCorrect: 3, lastReviewed: day0 + 1000, nextReview: BASE_TS - DAY };
+
+    const freshDeck = Array.from({ length: 25 }, (_, i) => makeFreshWord(710 + i, { cefr: "B2" }));
+    const meta = {
+      streak: 2,
+      lastPlayDate: null,
+      xp: 30,
+      sessionLogs: [],
+      totalStudyTimeMs: 0,
+      testLogs: [],
+      newPerDay: 10,
+      lastActivation: "",
+      deletedKeys: [],
+    };
+    const planToday = buildDailyStudyPlan({
+      allVocab: [dueWord, ...freshDeck],
+      b2Vocab: [dueWord, ...freshDeck],
+      focusVocab: freshDeck,
+      focusScope: "b2",
+      focusLabel: "B2",
+      meta,
+      nowTs: BASE_TS,
+    });
+    expect(planToday.pace.wordsPerDay).toBe(10);
+    expect(planToday.pace.baselineMin).toBe(20);
+    expect(planToday.newWords.totalCount).toBe(10);
+    expect(planToday.reviews.remaining.some((w) => w.id === dueWord.id)).toBe(true);
+
+    // Deferring the review for another 3 days preserves existing confidence, evidence, and keeps it in reviews
+    const planLater = buildDailyStudyPlan({
+      allVocab: [dueWord, ...freshDeck],
+      b2Vocab: [dueWord, ...freshDeck],
+      focusVocab: freshDeck,
+      focusScope: "b2",
+      focusLabel: "B2",
+      meta,
+      nowTs: BASE_TS + 3 * DAY,
+    });
+    expect(planLater.reviews.remaining.some((w) => w.id === dueWord.id)).toBe(true);
+    expect(dueWord.learning.confidence).toBe(3);
+    expect(dueWord.evidence).toHaveLength(3);
   });
 });
 

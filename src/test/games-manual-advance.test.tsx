@@ -117,7 +117,7 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     vi.useRealTimers();
   });
 
-  it("FlashcardQ flips via card tap without a separate flip button, records once, and advances immediately on Nochmal / Gut / Super", () => {
+  it("FlashcardQ flips via card tap without a separate flip button, records once, and advances immediately on 4 self-ratings", () => {
     const onRecord = vi.fn();
     const onNext = vi.fn();
     const item: PracticeQuestionItem = { word: POOL[0]!, type: "flashcard" };
@@ -139,6 +139,12 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     // Redundant flip-to-front button must not exist
     expect(screen.queryByRole("button", { name: /Επιστροφή στην πρόσοψη/ })).not.toBeInTheDocument();
 
+    // All 4 rating buttons exist
+    expect(screen.getByRole("button", { name: /Δεν τη γνωρίζω/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Τη γνωρίζω μέτρια/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Τη γνωρίζω καλά/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Τη γνωρίζω τέλεια/ })).toBeInTheDocument();
+
     // Tapping the card itself flips back to front and back again freely before rating
     fireEvent.click(screen.getByText("η απόφαση"));
     expect(screen.getByText(/Πάτησε για αναστροφή κάρτας/)).toBeInTheDocument();
@@ -147,15 +153,15 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     );
     expect(screen.getByText(/Από το ρήμα entscheiden/)).toBeInTheDocument();
 
-    // Rating ("Gut") immediately records ONCE and advances directly without an extra Next click
-    fireEvent.click(screen.getByRole("button", { name: /Gut/ }));
+    // Rating ("well" / Τη γνωρίζω καλά) immediately records ONCE and advances directly without an extra Next click
+    fireEvent.click(screen.getByRole("button", { name: /Τη γνωρίζω καλά/ }));
     expect(onRecord).toHaveBeenCalledTimes(1);
     expect(onRecord.mock.calls[0]?.[0]).toBe(true);
-    expect(onRecord.mock.calls[0]?.[2]?.selfRating).toBe("Gut");
+    expect(onRecord.mock.calls[0]?.[2]?.selfRating).toBe("well");
     expect(onNext).toHaveBeenCalledTimes(1);
 
     // Rapid second click never double-records or double-advances
-    fireEvent.click(screen.getByRole("button", { name: /Super/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Τη γνωρίζω τέλεια/ }));
     expect(onRecord).toHaveBeenCalledTimes(1);
     expect(onNext).toHaveBeenCalledTimes(1);
   });
@@ -297,11 +303,11 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
       />,
     );
 
-    // Flip first flashcard and rate "Gut" -> records once and moves directly to card 2 / 2
+    // Flip first flashcard and rate "well" -> records once and moves directly to card 2 / 2
     fireEvent.click(
       screen.getByText((_c, el) => el?.classList.contains("ww-display") === true && el.textContent === "die Entscheidung"),
     );
-    fireEvent.click(screen.getByRole("button", { name: /Gut/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Τη γνωρίζω καλά/ }));
 
     expect(onUpdateWords).toHaveBeenCalledTimes(1);
     expect(screen.getByText(/2 \/ 2/)).toBeInTheDocument();
@@ -415,7 +421,11 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     expect(screen.getByText(/Η σημερινή εξάσκηση ολοκληρώθηκε!/)).toBeInTheDocument();
   });
 
-  it("TestSession (B2 scope) shows each word once per Test and advances across Flashcard -> MC -> Schreiben tests with manual 'Επόμενο'", () => {
+  it("TestSession (B2 scope) advances across Flashcard -> MC -> same-day Production -> cross-day Mastered with manual 'Επόμενο'", () => {
+    vi.useFakeTimers();
+    const day0 = new Date("2026-12-01T10:00:00.000Z");
+    vi.setSystemTime(day0);
+
     let liveWord = POOL[0]!;
     const onUpdateWords = vi.fn((updates: Record<string, Word>) => {
       if (updates["w-1"]) liveWord = updates["w-1"]!;
@@ -423,7 +433,7 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     const onFinish = vi.fn();
     const onExit = vi.fn();
 
-    // Test 1: New word appears once on Flashcard -> tap Gut -> shows summary immediately
+    // Test 1: New word appears once on Flashcard -> tap well -> shows summary immediately
     const { unmount } = render(
       <LanguageProvider>
         <AppContext.Provider
@@ -458,7 +468,7 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     fireEvent.click(
       screen.getByText((_c, el) => el?.classList.contains("ww-display") === true && el.textContent === "die Entscheidung"),
     );
-    fireEvent.click(screen.getByRole("button", { name: /Gut/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Τη γνωρίζω καλά/ }));
     expect(onUpdateWords).toHaveBeenCalledTimes(1);
     expect(screen.getByText(/Αποτέλεσμα τεστ B2/)).toBeInTheDocument();
     unmount();
@@ -481,7 +491,29 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     expect(screen.getByText(/Αποτέλεσμα τεστ B2/)).toBeInTheDocument();
     r2.unmount();
 
-    // Test 3: Appears once on Schreiben -> type exact answer, waits for manual 'Επόμενο' -> Mastered!
+    // Test 3 (same day): Appears once on Schreiben -> enters Production (same-day recall never fakes long-term Mastered)
+    const r3 = wrap(
+      <TestSession
+        words={[liveWord]}
+        scope="b2"
+        distractorPool={POOL}
+        onFinish={onFinish}
+        onUpdateWords={onUpdateWords}
+        onExit={onExit}
+      />,
+    );
+    const input3 = screen.getByRole("textbox");
+    const isCloze3 = Boolean(screen.queryByText(/______/));
+    fireEvent.change(input3, { target: { value: isCloze3 ? "Entscheidung" : "die Entscheidung" } });
+    fireEvent.click(screen.getByRole("button", { name: "OK" }));
+    expect(onUpdateWords).toHaveBeenCalledTimes(3);
+    fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
+    expect(screen.getByText(/Αποτέλεσμα τεστ B2/)).toBeInTheDocument();
+    expect(screen.queryByText(/1 νέα κατάκτηση \(Mastered\)!/)).not.toBeInTheDocument();
+    r3.unmount();
+
+    // Test 4 (+2 days): Cross-day active verification promotes the word cleanly to Mastered!
+    vi.setSystemTime(new Date("2026-12-03T10:00:00.000Z"));
     wrap(
       <TestSession
         words={[liveWord]}
@@ -492,17 +524,17 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
         onExit={onExit}
       />,
     );
-    const input = screen.getByRole("textbox");
-    const isCloze = Boolean(screen.queryByText(/______/));
-    fireEvent.change(input, { target: { value: isCloze ? "Entscheidung" : "die Entscheidung" } });
+    const input4 = screen.getByRole("textbox");
+    const isCloze4 = Boolean(screen.queryByText(/______/));
+    fireEvent.change(input4, { target: { value: isCloze4 ? "Entscheidung" : "die Entscheidung" } });
     fireEvent.click(screen.getByRole("button", { name: "OK" }));
-    expect(onUpdateWords).toHaveBeenCalledTimes(3);
+    expect(onUpdateWords).toHaveBeenCalledTimes(4);
     expect(screen.queryByText(/Αποτέλεσμα τεστ B2/)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
     expect(screen.getByText(/Αποτέλεσμα τεστ B2/)).toBeInTheDocument();
     expect(screen.getByText(/1 νέα κατάκτηση \(Mastered\)!/)).toBeInTheDocument();
-    expect(onUpdateWords).toHaveBeenCalledTimes(3);
+    expect(onUpdateWords).toHaveBeenCalledTimes(4);
   });
 
   it("SentencePracticeRunner & ExpressionPracticeView support post-answer card flip, record once, and advance strictly on 'Επόμενο'", () => {

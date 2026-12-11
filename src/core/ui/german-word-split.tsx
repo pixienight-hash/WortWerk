@@ -1,9 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
+import { useMorphologyColors } from "./morphology-context";
 
 /**
- * Canonical uniform palette for German prefix & base/stem visual separation:
+ * Canonical uniform palette for German prefix, base/root & suffix visual separation:
  * - Prefix: Signature Oxblood Burgundy (#6E242B) across ALL prefixes everywhere
- * - Base / Stem: Complementary Antique Bronze (#784A10) so prefix + stem read distinctly at a glance
+ * - Base / Stem: Complementary Antique Bronze (#784A10)
+ * - Suffix: Deep Slate Teal (#2A585A) so derivational/participle endings stand out cleanly
  */
 export const PREFIX_HIGHLIGHT_STYLE: CSSProperties = {
   color: "#6E242B",
@@ -31,6 +33,96 @@ export const STANDALONE_STEM_HIGHLIGHT_STYLE: CSSProperties = {
   padding: "0.5px 4px",
   fontWeight: 600,
 };
+
+export const SUFFIX_HIGHLIGHT_STYLE: CSSProperties = {
+  color: "#2A585A",
+  background: "rgba(42, 88, 90, 0.11)",
+  borderBottom: "1.5px solid rgba(42, 88, 90, 0.42)",
+  borderRadius: "0 5px 5px 0",
+  padding: "0.5px 4px 0.5px 2px",
+  fontWeight: 700,
+};
+
+const KNOWN_SUFFIXES = [
+  "igkeit",
+  "schaft",
+  "keit",
+  "heit",
+  "tion",
+  "sion",
+  "ment",
+  "tät",
+  "ung",
+  "ling",
+  "nis",
+  "tum",
+  "lich",
+  "isch",
+  "haft",
+  "voll",
+  "sam",
+  "bar",
+  "los",
+  "end",
+  "ig",
+] as const;
+
+const NON_SUFFIX_WORDS = new Set([
+  "ding",
+  "ring",
+  "essig",
+  "honig",
+  "könig",
+  "käfig",
+  "teppich",
+  "pfirsich",
+  "rettich",
+  "wenig",
+  "ewig",
+  "fertig",
+  "richtig",
+  "wichtig",
+  "günstig",
+  "billig",
+  "traurig",
+  "abend",
+  "jugend",
+  "tugend",
+  "tausend",
+  "moment",
+  "element",
+  "talent",
+  "datum",
+  "zentrum",
+  "museum",
+  "nation",
+  "station",
+  "person",
+  "tension",
+  "pension",
+]);
+
+function splitSuffixToken(
+  token: string,
+  hasPrefix: boolean,
+): { base: string; suffix: string } | null {
+  const lower = token.toLowerCase();
+  if (!hasPrefix && NON_SUFFIX_WORDS.has(lower)) return null;
+  for (const suf of KNOWN_SUFFIXES) {
+    if (!lower.endsWith(suf)) continue;
+    const minBase = suf.length === 2 ? 4 : hasPrefix ? 3 : 4;
+    if (token.length < suf.length + minBase) continue;
+    // Only split "-end" on clearly participial words with stem >= 4 + vowel
+    if (suf === "end" && NON_SUFFIX_WORDS.has(lower)) continue;
+    const base = token.slice(0, token.length - suf.length);
+    if (!/[aeiouyäöü]/i.test(base)) continue;
+    return {
+      base,
+      suffix: token.slice(token.length - suf.length),
+    };
+  }
+  return null;
+}
 
 const KNOWN_PREFIXES = [
   "auseinander",
@@ -374,13 +466,40 @@ export function splitGermanWordPrefixStem(
   return null;
 }
 
+function splitStandaloneStemSuffix(
+  rawWord: string,
+): { lead: string; base: string; suffix: string; tail: string } | null {
+  const input = String(rawWord || "");
+  if (!input.trim()) return null;
+  const leadMatch = /^(\s*(?:der|die|das|ein|eine|sich)\s+)(.+)$/i.exec(input);
+  const lead = leadMatch ? leadMatch[1]! : "";
+  const rest = leadMatch ? leadMatch[2]! : input;
+  const coreMatch = /^([A-Za-zÄÖÜäöüß-]+)(.*)$/.exec(rest.trimStart());
+  if (!coreMatch) return null;
+  const leadingSpaces = rest.slice(0, rest.length - rest.trimStart().length);
+  const token = coreMatch[1]!;
+  const tail = coreMatch[2] || "";
+  if (tail.trim() && !/^[.,!?;:)\]]+$/.test(tail.trim())) return null;
+  const suf = splitSuffixToken(token, false);
+  if (!suf) return null;
+  return {
+    lead: lead + leadingSpaces,
+    base: suf.base,
+    suffix: suf.suffix,
+    tail,
+  };
+}
+
 export interface GermanWordSplitProps {
   word: string;
   prefix?: string | null | undefined;
   stem?: string | null | undefined;
   prefixStyle?: CSSProperties | undefined;
   stemStyle?: CSSProperties | undefined;
+  suffixStyle?: CSSProperties | undefined;
   leadNode?: ReactNode | undefined;
+  /** Explicitly overrides the shared morphology setting when false. */
+  showMorphology?: boolean | undefined;
 }
 
 export function GermanWordSplit({
@@ -389,10 +508,14 @@ export function GermanWordSplit({
   stem,
   prefixStyle,
   stemStyle,
+  suffixStyle,
   leadNode,
+  showMorphology,
 }: GermanWordSplitProps) {
-  const split = splitGermanWordPrefixStem(word, prefix, stem);
-  if (!split) {
+  const { enabled: sharedEnabled } = useMorphologyColors();
+  const active = showMorphology ?? sharedEnabled;
+
+  if (!active) {
     return (
       <>
         {leadNode}
@@ -400,6 +523,43 @@ export function GermanWordSplit({
       </>
     );
   }
+
+  const split = splitGermanWordPrefixStem(word, prefix, stem);
+  if (!split) {
+    const standalone = splitStandaloneStemSuffix(word);
+    if (!standalone) {
+      return (
+        <>
+          {leadNode}
+          {word}
+        </>
+      );
+    }
+    return (
+      <>
+        {leadNode}
+        {standalone.lead}
+        <span
+          data-word-stem="true"
+          style={{
+            ...STANDALONE_STEM_HIGHLIGHT_STYLE,
+            borderRadius: "5px 0 0 5px",
+            padding: "0.5px 2px 0.5px 4px",
+            ...stemStyle,
+          }}
+        >
+          {standalone.base}
+        </span>
+        <span data-word-suffix="true" style={{ ...SUFFIX_HIGHLIGHT_STYLE, ...suffixStyle }}>
+          {standalone.suffix}
+        </span>
+        {standalone.tail}
+      </>
+    );
+  }
+
+  const suffixPart = splitSuffixToken(split.stem, true);
+
   return (
     <>
       {leadNode}
@@ -407,10 +567,27 @@ export function GermanWordSplit({
       <span data-word-prefix="true" style={{ ...PREFIX_HIGHLIGHT_STYLE, ...prefixStyle }}>
         {split.prefix}
       </span>
-      <span data-word-stem="true" style={{ ...STEM_HIGHLIGHT_STYLE, ...stemStyle }}>
-        {split.stem}
+      <span
+        data-word-stem="true"
+        style={{
+          ...STEM_HIGHLIGHT_STYLE,
+          padding: suffixPart ? "0.5px 0 0.5px 2px" : STEM_HIGHLIGHT_STYLE.padding,
+          ...stemStyle,
+        }}
+      >
+        {suffixPart ? (
+          <>
+            {suffixPart.base}
+            <span data-word-suffix="true" style={{ ...SUFFIX_HIGHLIGHT_STYLE, ...suffixStyle }}>
+              {suffixPart.suffix}
+            </span>
+          </>
+        ) : (
+          split.stem
+        )}
       </span>
       {split.tail}
     </>
   );
 }
+

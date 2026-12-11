@@ -7,9 +7,73 @@ import {
   coreForm,
   hash,
   leadingArticleDe,
+  wordExampleTranslation,
+  wordPrimaryMeanings,
   type Word,
 } from "@/core";
 import { classify, normalizeEntry, safeMerge } from "@/modules/vocabulary/services/normalize";
+
+export type WordCompletenessWarningCode =
+  | "fewer_than_two_examples"
+  | "missing_el_meaning"
+  | "missing_en_meaning"
+  | "missing_example_translation"
+  | "missing_exercise";
+
+export interface WordCompletenessWarning {
+  code: WordCompletenessWarningCode;
+  el: string;
+  en: string;
+}
+
+export function assessWordCompleteness(entry: Word): WordCompletenessWarning[] {
+  const warnings: WordCompletenessWarning[] = [];
+  const exList = Array.isArray(entry?.examples) ? entry.examples.filter((x: { de?: string }) => String(x?.de || "").trim()) : [];
+  if (exList.length < 2) {
+    warnings.push({
+      code: "fewer_than_two_examples",
+      el: `Λιγότερα από 2 παραδείγματα (${exList.length}) — χρειάζεται έλεγχο.`,
+      en: `Fewer than 2 examples (${exList.length}) — flagged for review.`,
+    });
+  }
+  const elMeanings = wordPrimaryMeanings(entry, "el");
+  if (elMeanings.length === 0) {
+    warnings.push({
+      code: "missing_el_meaning",
+      el: "Λείπει η ελληνική σημασία.",
+      en: "Missing Greek translation.",
+    });
+  }
+  const enMeanings = wordPrimaryMeanings(entry, "en");
+  if (enMeanings.length === 0) {
+    warnings.push({
+      code: "missing_en_meaning",
+      el: "Λείπει η αγγλική σημασία.",
+      en: "Missing English translation.",
+    });
+  }
+  const missingExTrans = exList.some(
+    (ex: { de?: string; el?: string; en?: string }, idx: number) =>
+      !wordExampleTranslation(entry, idx, ex, "el") && !wordExampleTranslation(entry, idx, ex, "en"),
+  );
+  if (missingExTrans) {
+    warnings.push({
+      code: "missing_example_translation",
+      el: "Λείπει μετάφραση σε παράδειγμα.",
+      en: "Missing translation on an example sentence.",
+    });
+  }
+  const exSent = String(entry?.exercise?.sentence || "").trim();
+  const exAns = String(entry?.exercise?.answer || "").trim();
+  if (!exSent || !exAns || !/_{3,}/.test(exSent)) {
+    warnings.push({
+      code: "missing_exercise",
+      el: "Λείπει άσκηση συμπλήρωσης κενού.",
+      en: "Missing cloze exercise.",
+    });
+  }
+  return warnings;
+}
 
 export function reviewEntries(existing: Word[], incoming: Word[]) {
   const pool = [...existing];
@@ -17,7 +81,14 @@ export function reviewEntries(existing: Word[], incoming: Word[]) {
     const entry = normalizeEntry(raw);
     const c = classify(entry, pool);
     pool.push(entry);
-    return { entry, ...c, action: c.kind === "new" ? "add" : "skip", reason: "" };
+    const warnings = assessWordCompleteness(entry);
+    return {
+      entry,
+      ...c,
+      action: c.kind === "new" ? "add" : "skip",
+      reason: "",
+      warnings,
+    };
   });
 }
 

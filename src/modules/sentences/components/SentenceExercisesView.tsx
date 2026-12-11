@@ -142,7 +142,7 @@ interface Props {
 }
 
 export default function SentenceExercisesView({ sentences, onRecordAnswer }: Props) {
-  const { lang, isEn, t } = useAppLang();
+  const { lang, t } = useAppLang();
   const [cefrFilter, setCefrFilter] = useState<SentenceCefr | "all">("all");
   const [typeFilter, setTypeFilter] = useState<SentenceType | "all">("all");
   const [sessionSize, setSessionSize] = useState<number>(8);
@@ -274,9 +274,9 @@ export default function SentenceExercisesView({ sentences, onRecordAnswer }: Pro
         {EXERCISE_CARDS.map((card) => {
           const Icon = card.icon;
           const disabled = filteredPool.length === 0;
-          const title = isEn ? card.titleEn : card.titleEl;
-          const desc = isEn ? card.descEn : card.descEl;
-          const weight = isEn ? card.weightEn : card.weightEl;
+          const title = t(card.titleEl, card.titleEn);
+          const desc = t(card.descEl, card.descEn);
+          const weight = t(card.weightEl, card.weightEn);
           return (
             <button
               key={card.id}

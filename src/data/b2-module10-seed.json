@@ -1,0 +1,636 @@
+{
+  "id": "b2cat-module-10",
+  "name": "Modul 8 · Wirtschaft & Recht",
+  "description": "B2 Modul 8 — Wirtschaft, Recht, Studium & Spiele",
+  "createdAt": 1796934310360,
+  "words": [
+    {
+      "word": "das Brettspiel",
+      "type": "Nomen"
+    },
+    {
+      "word": "kommerziell",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Herz",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Kreuz",
+      "type": "Nomen"
+    },
+    {
+      "word": "das / die Pik",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Karo",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Fangen",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Verstecken",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Innovationsmotor",
+      "type": "Nomen"
+    },
+    {
+      "word": "boomen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Branche",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Umsatz",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Filmindustrie",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Tendenz",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Berufsfeld",
+      "type": "Nomen"
+    },
+    {
+      "word": "entwerfen",
+      "type": "Verb"
+    },
+    {
+      "word": "rasant",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "der Arbeitsmarkt",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Quereinsteiger / die Quereinsteigerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Umweg",
+      "type": "Nomen"
+    },
+    {
+      "word": "gelangen in",
+      "type": "Verb"
+    },
+    {
+      "word": "spezifisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Einstieg in",
+      "type": "Nomen"
+    },
+    {
+      "word": "magisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "eintauchen",
+      "type": "Verb"
+    },
+    {
+      "word": "ausmalen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Soziale Arbeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Schnittstelle zwischen",
+      "type": "Nomen"
+    },
+    {
+      "word": "zurücktragen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Materie",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Empathie",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Kommunikationsfähigkeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Spaß an",
+      "type": "Nomen"
+    },
+    {
+      "word": "insofern",
+      "type": "Adverb/Konnektor"
+    },
+    {
+      "word": "sich etw. ausdenken",
+      "type": "Verb"
+    },
+    {
+      "word": "die Handlung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Medienwissenschaftler / die Medienwissenschaftlerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Tutorial",
+      "type": "Nomen"
+    },
+    {
+      "word": "herumprobieren",
+      "type": "Verb"
+    },
+    {
+      "word": "vorweisen",
+      "type": "Verb"
+    },
+    {
+      "word": "erwerben",
+      "type": "Verb"
+    },
+    {
+      "word": "die Eintrittskarte in",
+      "type": "Nomen"
+    },
+    {
+      "word": "liegen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Grafikdesigner / die Grafikdesignerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Produzent / die Produzentin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Schwerpunkt",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Oberfläche",
+      "type": "Nomen"
+    },
+    {
+      "word": "rau",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Seide",
+      "type": "Nomen"
+    },
+    {
+      "word": "glänzen",
+      "type": "Verb"
+    },
+    {
+      "word": "der Mediengestalter / die Mediengestalterin",
+      "type": "Nomen"
+    },
+    {
+      "word": "damalig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Zusage",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Medieninformatik",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Auffassungsgabe",
+      "type": "Nomen"
+    },
+    {
+      "word": "unter Beweis stellen",
+      "type": "Redewendung"
+    },
+    {
+      "word": "das Drehbuch",
+      "type": "Nomen"
+    },
+    {
+      "word": "beigefügt sein",
+      "type": "Verbgruppe"
+    },
+    {
+      "word": "der Quereinstieg",
+      "type": "Nomen"
+    },
+    {
+      "word": "hören von",
+      "type": "Verb"
+    },
+    {
+      "word": "beispielsweise",
+      "type": "Adverb"
+    },
+    {
+      "word": "die Agentur",
+      "type": "Nomen"
+    },
+    {
+      "word": "akademisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Hausarbeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Bachelorarbeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Masterarbeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Doktorarbeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Erstellung",
+      "type": "Nomen"
+    },
+    {
+      "word": "hartnäckig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Antike",
+      "type": "Nomen"
+    },
+    {
+      "word": "legal",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Dienstleistung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Grauzone",
+      "type": "Nomen"
+    },
+    {
+      "word": "umstritten",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Abschlussarbeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Germanistik",
+      "type": "Nomen"
+    },
+    {
+      "word": "recherchieren",
+      "type": "Verb"
+    },
+    {
+      "word": "der Gefallen",
+      "type": "Nomen"
+    },
+    {
+      "word": "geisteswissenschaftlich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "herrschen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Unklarheit über",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Beihilfe zu",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Betrug",
+      "type": "Nomen"
+    },
+    {
+      "word": "heikel",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Angelegenheit",
+      "type": "Nomen"
+    },
+    {
+      "word": "ausdrücklich",
+      "type": "Adverb/Adjektiv"
+    },
+    {
+      "word": "wörtlich",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "keinerlei",
+      "type": "Indefinitpronomen/Determinativ"
+    },
+    {
+      "word": "verstoßen gegen",
+      "type": "Verb"
+    },
+    {
+      "word": "juristisch",
+      "type": "Adjektiv/Adverb"
+    },
+    {
+      "word": "moralisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "geltend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "begehen",
+      "type": "Verb"
+    },
+    {
+      "word": "die Straftat",
+      "type": "Nomen"
+    },
+    {
+      "word": "verklagen",
+      "type": "Verb"
+    },
+    {
+      "word": "überlassen",
+      "type": "Verb"
+    },
+    {
+      "word": "erwischen",
+      "type": "Verb"
+    },
+    {
+      "word": "bestreiten",
+      "type": "Verb"
+    },
+    {
+      "word": "die Notsituation",
+      "type": "Nomen"
+    },
+    {
+      "word": "verzweifelt",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Ruf",
+      "type": "Nomen"
+    },
+    {
+      "word": "ausnutzen",
+      "type": "Verb"
+    },
+    {
+      "word": "kontrovers",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Befürworter / die Befürworterin",
+      "type": "Nomen"
+    },
+    {
+      "word": "festhalten",
+      "type": "Verb"
+    },
+    {
+      "word": "der Aufbruch",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Weltkrieg",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Republik",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Regime",
+      "type": "Nomen"
+    },
+    {
+      "word": "bitter",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Wohnungsnot",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Inflation",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Aufschwung",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Monarchie",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Verfassung",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Wahlrecht",
+      "type": "Nomen"
+    },
+    {
+      "word": "stabil",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "darüber hinaus",
+      "type": "Adverbialausdruck"
+    },
+    {
+      "word": "der Anschlag",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Privathaushalt",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Massenmedium",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Rundfunk",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Rundfunksender",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Betrieb",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich verdoppeln",
+      "type": "Verb"
+    },
+    {
+      "word": "die Masse",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Revuetheater",
+      "type": "Nomen"
+    },
+    {
+      "word": "ausgelassen",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "heiter",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "turbulent",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "düster",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "bedrückend",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Tournee",
+      "type": "Nomen"
+    },
+    {
+      "word": "faszinieren",
+      "type": "Verb"
+    },
+    {
+      "word": "der Modedesigner / die Modedesignerin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Regisseur / die Regisseurin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Drehbuchautor / die Drehbuchautorin",
+      "type": "Nomen"
+    },
+    {
+      "word": "nachhaltig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "sensationell",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Lebensfreude",
+      "type": "Nomen"
+    },
+    {
+      "word": "stehen für + Akk.",
+      "type": "Verb"
+    },
+    {
+      "word": "die Emanzipation",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Stummfilm",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Filmemacher / die Filmemacherin",
+      "type": "Nomen"
+    },
+    {
+      "word": "einflussreich",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "die Siedlung",
+      "type": "Nomen"
+    },
+    {
+      "word": "revolutionär",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Aufsehen",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Sensation",
+      "type": "Nomen"
+    },
+    {
+      "word": "revolutionieren",
+      "type": "Verb"
+    },
+    {
+      "word": "das Außergewöhnliche an + Dat.",
+      "type": "Nomen"
+    },
+    {
+      "word": "von heute auf morgen",
+      "type": "Redewendung"
+    },
+    {
+      "word": "nach wie vor",
+      "type": "Adverb"
+    },
+    {
+      "word": "bislang",
+      "type": "Adverb"
+    },
+    {
+      "word": "der Lauf",
+      "type": "Nomen"
+    },
+    {
+      "word": "zujubeln",
+      "type": "Verb"
+    },
+    {
+      "word": "vermitteln",
+      "type": "Verb"
+    }
+  ]
+}
