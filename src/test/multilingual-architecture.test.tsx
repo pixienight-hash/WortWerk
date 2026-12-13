@@ -5,7 +5,7 @@ import SENTENCES_CORE from "@/data/core/sentences-core.json";
 import PREFIXES_CORE from "@/data/core/prefixes-core.json";
 import EL_PACK from "@/data/packs/el.pack.json";
 import EN_PACK from "@/data/packs/en.pack.json";
-import MODULE1_SEED from "@/data/b2-module1-seed.json";
+import MODULE1_SEED from "@/data/b2-module3-seed.json";
 import {
   LanguageProvider,
   useAppLang,

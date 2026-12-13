@@ -5064,7 +5064,7 @@
       ],
       "usage": "Very informal and vulgar label for someone who shows off knowledge, corrects others, or acts smug. Avoid in formal settings.",
       "memoryHook": "'klug' = smart + 'scheißen' (vulgar) — a blunt mockery of a smug smart-aleck.",
-      "etymology": "Colloquial modern compound of 'klug' + 'scheißen' + agent suffix '-er'.",
+      "etymology": "Compound of klug (“clever”) + scheißen + agent suffix -er.",
       "funFact": "Unlike 'Besserwisser', 'Klugscheißer' contains an explicit swear word and is significantly more offensive.",
       "exampleTranslations": {
         "0": "Don't be such a smart-aleck!",
@@ -5495,7 +5495,7 @@
       ],
       "usage": "Used when protecting someone, something, or an opinion against an attack, criticism, or accusation. Usually takes the accusative. Präteritum: verteidigte. Partizip II: hat verteidigt.",
       "memoryHook": "Verteidigen = to stand up against an attack in order to protect something.",
-      "etymology": "Formed from the prefix ver- and the historical element degen/teidigen, associated with protection and resistance. In modern German it functions as a single verb.",
+      "etymology": "Formed from the prefix ver- and the historical element degen/teidigen, associated with protection and resistance.",
       "funFact": "verteidigen is used both in sports and in legal language: a team defends its title and a lawyer defends a client.",
       "exampleTranslations": {
         "0": "The lawyer defends his client in court.",
@@ -10117,7 +10117,8 @@
       ],
       "exampleTranslations": {
         "0": "I still owe you an answer."
-      }
+      },
+      "etymology": "Schuld (“debt, guilt”) + -en (verb ending); meaning “to owe”."
     },
     "ww-c5bfj2": {
       "meanings": [
@@ -10389,7 +10390,8 @@
       ],
       "exampleTranslations": {
         "0": "If you have time today, we can talk on the phone."
-      }
+      },
+      "etymology": "so (“so”) + fern (“far / provided that”)."
     },
     "ww-8yv1gw": {
       "meanings": [
@@ -10432,7 +10434,8 @@
       ],
       "exampleTranslations": {
         "0": "In my opinion, parents should support their children."
-      }
+      },
+      "etymology": "an- (“at, on”) + Sicht (“sight, view”, from sehen “to see”)."
     },
     "ww-146i127": {
       "meanings": [
@@ -10509,7 +10512,8 @@
       ],
       "exampleTranslations": {
         "0": "She found an unconventional solution to the problem."
-      }
+      },
+      "etymology": "un- (negation “un-, non-”) + konventionell (“conventional”)."
     },
     "ww-1nfghlo": {
       "meanings": [
@@ -10517,7 +10521,8 @@
       ],
       "exampleTranslations": {
         "0": "The feedback was extremely positive."
-      }
+      },
+      "etymology": "außen (“outside”) + -st (superlative suffix)."
     },
     "ww-1h85r3x": {
       "meanings": [
@@ -10544,7 +10549,8 @@
       ],
       "exampleTranslations": {
         "0": "The entrance is well lit even at night."
-      }
+      },
+      "etymology": "be- (prefix) + leuchten (“to shine, illuminate”) + -et (past participle ending)."
     },
     "ww-1anbldk": {
       "meanings": [
@@ -10603,7 +10609,8 @@
       ],
       "exampleTranslations": {
         "0": "The children were absolutely delighted."
-      }
+      },
+      "etymology": "hell (“brightly, clearly”) + auf (“up, open”)."
     },
     "ww-1fa0yk1": {
       "meanings": [
@@ -10638,7 +10645,8 @@
       ],
       "exampleTranslations": {
         "0": "The adviser explained the next steps to us."
-      }
+      },
+      "etymology": "be- (prefix) + raten (“to advise”) + -er (agent suffix)."
     },
     "ww-cv1adq": {
       "meanings": [
@@ -10646,7 +10654,8 @@
       ],
       "exampleTranslations": {
         "0": "The first paragraph summarizes the topic."
-      }
+      },
+      "etymology": "ab- (“off, down”) + Satz (“set, leap / paragraph”, from setzen “to set”)."
     },
     "ww-1pm42lb": {
       "meanings": [
@@ -10654,7 +10663,8 @@
       ],
       "exampleTranslations": {
         "0": "A subheading makes the text easier to read."
-      }
+      },
+      "etymology": "zwischen (“between”) + über- (“over, above”) + Schrift (“writing, text”)."
     },
     "ww-1p1pti5": {
       "meanings": [
@@ -10671,7 +10681,8 @@
       ],
       "exampleTranslations": {
         "0": "The reading time is about five minutes."
-      }
+      },
+      "etymology": "lesen (“to read”) + Dauer (“duration”)."
     },
     "ww-1yyrdls": {
       "meanings": [
@@ -10679,7 +10690,8 @@
       ],
       "exampleTranslations": {
         "0": "The website has a playful design."
-      }
+      },
+      "etymology": "ver- (prefix) + spielen (“to play”) + -t (participle ending)."
     },
     "ww-j5l3wx": {
       "meanings": [
@@ -10687,7 +10699,8 @@
       ],
       "exampleTranslations": {
         "0": "A legible typeface was chosen for the heading."
-      }
+      },
+      "etymology": "Schrift (“script, writing”) + Art (“kind, style”)."
     },
     "ww-1jiql6m": {
       "meanings": [
@@ -10713,7 +10726,8 @@
       ],
       "exampleTranslations": {
         "0": "She publishes an interview on her video channel every week."
-      }
+      },
+      "etymology": "Video (“video”) + Kanal (“channel”)."
     },
     "ww-ts3xyy": {
       "meanings": [
@@ -10721,7 +10735,8 @@
       ],
       "exampleTranslations": {
         "0": "The opening of the text makes you curious."
-      }
+      },
+      "etymology": "ein- (“in, into”) + Stieg (“ascent, entry”, from steigen “to step in, climb”)."
     },
     "ww-n51p3r": {
       "meanings": [
@@ -10827,7 +10842,8 @@
       ],
       "exampleTranslations": {
         "0": "Internships can make it easier to enter the workforce."
-      }
+      },
+      "etymology": "Beruf (“profession”) + -s- (linking element) + Einstieg (“entry, start”)."
     },
     "ww-h55rg4": {
       "meanings": [
@@ -10835,7 +10851,8 @@
       ],
       "exampleTranslations": {
         "0": "The course is worth recommending to people starting their careers."
-      }
+      },
+      "etymology": "empfehlen (“to recommend”) + -s- (linking element) + wert (“worth, worthy”)."
     },
     "ww-3a1410": {
       "meanings": [
@@ -10870,7 +10887,8 @@
       ],
       "exampleTranslations": {
         "0": "He is deliberately looking for new contacts."
-      }
+      },
+      "etymology": "ge- (participle prefix) + zielen (“to aim”, from Ziel “target”) + -t."
     },
     "ww-1bwpo7e": {
       "meanings": [
@@ -10878,7 +10896,8 @@
       ],
       "exampleTranslations": {
         "0": "The feedback was surprisingly positive."
-      }
+      },
+      "etymology": "über- (“over”) + rasch (“swift”) / überraschen (“to surprise”) + -end (present participle ending)."
     },
     "ww-1tbjwli": {
       "meanings": [
@@ -11348,7 +11367,7 @@
       "meanings": [
         "escalator"
       ],
-      "etymology": "A modern German compound of „rollen“ (“to roll”) and „Treppe“ (“staircase”), describing stairs with moving steps; Duden records the word in its dictionary from 1934.",
+      "etymology": "Compound of „rollen“ (“to roll”) and „Treppe“ (“staircase”), for stairs with moving steps; Duden records the word from 1934.",
       "funFact": "Duden records the word „Rolltreppe“ in its dictionary for the first time in 1934.",
       "exampleTranslations": {
         "0": "We took the escalator to the platform."
@@ -11382,7 +11401,8 @@
       ],
       "exampleTranslations": {
         "0": "He found an excuse not to run with us."
-      }
+      },
+      "etymology": "aus- (“out”) + Rede (“speech, talk”)."
     },
     "ww-1ni2wax": {
       "meanings": [
@@ -11451,7 +11471,8 @@
       ],
       "exampleTranslations": {
         "0": "She trains every day; for that she needs a consistent plan."
-      }
+      },
+      "etymology": "da (“there, that”) + zu (“to, toward”)."
     },
     "ww-xr36z2": {
       "meanings": [
@@ -11460,7 +11481,8 @@
       ],
       "exampleTranslations": {
         "0": "He wanted to get stronger; for that, he trained regularly."
-      }
+      },
+      "etymology": "da (“there, that”) + für (“for”)."
     },
     "ww-xu7k1b": {
       "meanings": [
@@ -11469,7 +11491,8 @@
       ],
       "exampleTranslations": {
         "0": "Please throw the draft in the wastepaper basket."
-      }
+      },
+      "etymology": "Papier (“paper”) + Korb (“basket”)."
     },
     "ww-1yiflf3": {
       "meanings": [
@@ -11478,7 +11501,8 @@
       ],
       "exampleTranslations": {
         "0": "Regular walking strengthens circulation."
-      }
+      },
+      "etymology": "stark (“strong”) + -en (verb ending)."
     },
     "ww-13gaxo": {
       "meanings": [
@@ -11693,7 +11717,8 @@
       ],
       "exampleTranslations": {
         "0": "In free climbing, a rope protects the climber but does not support their weight."
-      }
+      },
+      "etymology": "frei (“free”) + klettern (“to climb”)."
     },
     "ww-ku4lfw": {
       "meanings": [
@@ -11711,7 +11736,8 @@
       ],
       "exampleTranslations": {
         "0": "When ice bathing, she stays in the water for only a few minutes."
-      }
+      },
+      "etymology": "Eis (“ice”) + Baden (“bathing”)."
     },
     "ww-9vq5i0": {
       "meanings": [
@@ -11754,7 +11780,8 @@
       ],
       "exampleTranslations": {
         "0": "The jump without a safety line would be too risky."
-      }
+      },
+      "etymology": "Risiko (“risk”) / riskieren (“to risk”) + -ant (adjective suffix)."
     },
     "ww-1r130y6": {
       "meanings": [
@@ -11976,7 +12003,8 @@
       ],
       "exampleTranslations": {
         "0": "Blood sugar was measured after the meal."
-      }
+      },
+      "etymology": "Blut (“blood”) + Zucker (“sugar”)."
     },
     "ww-1rjh4fo": {
       "meanings": [
@@ -12306,7 +12334,8 @@
       ],
       "exampleTranslations": {
         "0": "Yoga is a balancing complement to office life."
-      }
+      },
+      "etymology": "aus- (“out, evenly”) + gleichen (“to equalize, balance”) + -end (present participle ending)."
     },
     "ww-ri671z": {
       "meanings": [
@@ -12437,7 +12466,8 @@
       ],
       "exampleTranslations": {
         "0": "Not everyone fits exactly into the average type."
-      }
+      },
+      "etymology": "normal (“normal”) + Typ (“type”)."
     },
     "ww-uv64je": {
       "meanings": [
@@ -12452,7 +12482,8 @@
         "1": "to listen to",
         "2": "to ignore by not listening",
         "3": "to miss hearing"
-      }
+      },
+      "etymology": "rein (“in”, short for herein) + hören (“to listen”)."
     },
     "ww-ny8ud8": {
       "meanings": [
@@ -12526,7 +12557,8 @@
       ],
       "exampleTranslations": {
         "0": "The two groups worked at staggered times."
-      }
+      },
+      "etymology": "ver- (prefix) + setzen (“to set, move”) + -t (participle ending)."
     },
     "ww-gvzi4g": {
       "meanings": [
@@ -12747,7 +12779,7 @@
         "option",
         "possibility"
       ],
-      "etymology": "Borrowed from Latin „optio“ (“free will, choice”). In modern German it denotes one of the available possibilities; it is not a German compound.",
+      "etymology": "Borrowed from Latin „optio“ (“free will, choice”).",
       "exampleTranslations": {
         "0": "Studying abroad is one possible option."
       }
@@ -12958,7 +12990,8 @@
       ],
       "exampleTranslations": {
         "0": "She prepared the documents; meanwhile, he called the client."
-      }
+      },
+      "etymology": "während (“during”) + dessen (“of that”)."
     },
     "ww-1sc8h3m": {
       "meanings": [
@@ -13108,7 +13141,8 @@
       ],
       "exampleTranslations": {
         "0": "The internship was a springboard for her later career."
-      }
+      },
+      "etymology": "Sprung (“jump”, from springen) + Brett (“board”)."
     },
     "ww-8b9b1g": {
       "meanings": [
@@ -13367,7 +13401,8 @@
       ],
       "exampleTranslations": {
         "0": "Advertising often influences our consumer behaviour."
-      }
+      },
+      "etymology": "Konsum (“consumption”) + Verhalten (“behavior”)."
     },
     "ww-x7lkdu": {
       "meanings": [
@@ -13376,7 +13411,8 @@
       ],
       "exampleTranslations": {
         "0": "Sorting out the old clothes took the whole afternoon."
-      }
+      },
+      "etymology": "aus- (“out”) + sortieren (“to sort”); nominalized infinitive."
     },
     "ww-abtnqg": {
       "meanings": [
@@ -13405,7 +13441,8 @@
       ],
       "exampleTranslations": {
         "0": "Energy-saving appliances reduce electricity use."
-      }
+      },
+      "etymology": "Energie (“energy”) + sparen (“to save”) + -end (present participle ending)."
     },
     "ww-ox3c1b": {
       "meanings": [
@@ -13414,7 +13451,8 @@
       ],
       "exampleTranslations": {
         "0": "Giving away unused things creates space."
-      }
+      },
+      "etymology": "weg- (“away”) + geben (“to give”); nominalized infinitive."
     },
     "ww-1d4kce6": {
       "meanings": [
@@ -13537,7 +13575,8 @@
       ],
       "exampleTranslations": {
         "0": "During the renovation, they stored the furniture temporarily with friends."
-      }
+      },
+      "etymology": "zwischen- (“in between”) + lagern (“to store”)."
     },
     "ww-183e3f2": {
       "meanings": [
@@ -13545,7 +13584,8 @@
       ],
       "exampleTranslations": {
         "0": "The old iron still works."
-      }
+      },
+      "etymology": "bügeln (“to iron”) + Eisen (“iron”)."
     },
     "ww-1lxlvtf": {
       "meanings": [
@@ -13611,7 +13651,8 @@
       ],
       "exampleTranslations": {
         "0": "Almost all her savings went on the repair."
-      }
+      },
+      "etymology": "drauf (“on it”, from darauf) + gehen (“to go”)."
     },
     "ww-1hkuilv": {
       "meanings": [
@@ -13669,7 +13710,8 @@
       ],
       "exampleTranslations": {
         "0": "She gave the books away and thereby created more space."
-      }
+      },
+      "etymology": "da (“there, that”) + durch (“through, by”)."
     },
     "ww-144g9fs": {
       "meanings": [
@@ -13697,7 +13739,8 @@
       ],
       "exampleTranslations": {
         "0": "He did not want to buy anything new; instead, he repaired the chair."
-      }
+      },
+      "etymology": "statt (“instead of”) + dessen (“of that”)."
     },
     "ww-1fl9aw6": {
       "meanings": [
@@ -13715,7 +13758,8 @@
       ],
       "exampleTranslations": {
         "0": "Broken electrical appliances should not go in household waste."
-      }
+      },
+      "etymology": "Elektro- (“electric”) + Gerät (“device, appliance”)."
     },
     "ww-1lvtqnc": {
       "meanings": [
@@ -13724,7 +13768,8 @@
       ],
       "exampleTranslations": {
         "0": "She took the old electrical appliances to the recycling centre."
-      }
+      },
+      "etymology": "Wert (“value”) + Stoff (“material”) + Hof (“yard, center”)."
     },
     "ww-r8zwbp": {
       "meanings": [
@@ -13733,7 +13778,8 @@
       ],
       "exampleTranslations": {
         "0": "He bought unpackaged vegetables at the market."
-      }
+      },
+      "etymology": "un- (negation “un-”) + ver- + packen (“to pack”) + -t (participle ending)."
     },
     "ww-1ws7bk8": {
       "meanings": [
@@ -13772,7 +13818,8 @@
       ],
       "exampleTranslations": {
         "0": "“Dear sister, I miss you,” she wrote."
-      }
+      },
+      "etymology": "Schwester (“sister”) + Herz (“heart”)."
     },
     "ww-8isbpc": {
       "meanings": [
@@ -13840,7 +13887,8 @@
       ],
       "exampleTranslations": {
         "0": "The neighbours built the old garden fence together."
-      }
+      },
+      "etymology": "her- (“hither / into being”) + stellen (“to place, produce”)."
     },
     "ww-ke30jn": {
       "meanings": [
@@ -13859,7 +13907,8 @@
       ],
       "exampleTranslations": {
         "0": "The ward must remain quiet during the night shift."
-      }
+      },
+      "etymology": "Nacht (“night”) + Dienst (“duty, shift”)."
     },
     "ww-1s5d0z8": {
       "meanings": [
@@ -13908,7 +13957,8 @@
       ],
       "exampleTranslations": {
         "0": "Neighbours can lend tools through the platform."
-      }
+      },
+      "etymology": "platt (“flat”) + Form (“form, shape”)."
     },
     "ww-bhce9a": {
       "meanings": [
@@ -13917,7 +13967,8 @@
       ],
       "exampleTranslations": {
         "0": "She borrowed a drill to put up the shelf."
-      }
+      },
+      "etymology": "bohren (“to drill”) + Maschine (“machine”)."
     },
     "ww-ctdk3c": {
       "meanings": [
@@ -13936,7 +13987,8 @@
       ],
       "exampleTranslations": {
         "0": "The surrogate grandpa picks the children up from school once a week."
-      }
+      },
+      "etymology": "leihen (“to lend”) + Opa (“grandpa”)."
     },
     "ww-5vp1g6": {
       "meanings": [
@@ -13954,7 +14006,8 @@
       ],
       "exampleTranslations": {
         "0": "There is a notice for game night posted at the entrance."
-      }
+      },
+      "etymology": "aus- (“out”) + Hang (“hanging”, from hängen “to hang”)."
     },
     "ww-1ux5jac": {
       "meanings": [
@@ -13963,7 +14016,8 @@
       ],
       "exampleTranslations": {
         "0": "The new neighbours got to know one another at game night."
-      }
+      },
+      "etymology": "Spiele (“games”) + Abend (“evening”)."
     },
     "ww-m76p48": {
       "meanings": [
@@ -14021,7 +14075,8 @@
       ],
       "exampleTranslations": {
         "0": "In a nuclear family, parents and their children live together."
-      }
+      },
+      "etymology": "klein (“small”) + Familie (“family”)."
     },
     "ww-369cal": {
       "meanings": [
@@ -14030,7 +14085,8 @@
       ],
       "exampleTranslations": {
         "0": "Interaction among the neighbours strengthens the sense of community."
-      }
+      },
+      "etymology": "aus- (“out / mutual”) + Tausch (“exchange”, from tauschen)."
     },
     "ww-1glckx8": {
       "meanings": [
@@ -14069,7 +14125,8 @@
       ],
       "exampleTranslations": {
         "0": "A household appliance that is rarely used can be shared with neighbours."
-      }
+      },
+      "etymology": "Haushalt (“household”) + -s- (linking element) + Gerät (“appliance”)."
     },
     "ww-1jv545z": {
       "meanings": [
@@ -14127,7 +14184,8 @@
       ],
       "exampleTranslations": {
         "0": "She found it easy to approach the new neighbours."
-      }
+      },
+      "etymology": "leicht (“easily”) + fallen (“to fall”)."
     },
     "ww-1l6m61r": {
       "meanings": [
@@ -14155,7 +14213,8 @@
       ],
       "exampleTranslations": {
         "0": "On the swap platform, the neighbours found a shelf and offered a table."
-      }
+      },
+      "etymology": "tauschen (“to exchange”) + Börse (“exchange, market”)."
     },
     "ww-wjgjbf": {
       "meanings": [
@@ -14164,7 +14223,8 @@
       ],
       "exampleTranslations": {
         "0": "The effort required for the organisation was less than expected."
-      }
+      },
+      "etymology": "auf- (“up”) + Wand (from aufwenden “to spend, expend”)."
     },
     "ww-f4yi1w": {
       "meanings": [
@@ -14275,7 +14335,8 @@
       ],
       "exampleTranslations": {
         "0": "The company car stays in the garage during the holiday."
-      }
+      },
+      "etymology": "Dienst (“service, duty”) + Wagen (“vehicle, car”)."
     },
     "ww-dd8555": {
       "meanings": [
@@ -14677,7 +14738,8 @@
       ],
       "exampleTranslations": {
         "0": "Pedestrians have priority on the sidewalk."
-      }
+      },
+      "etymology": "gehen (“to walk”) + Weg (“path, way”)."
     },
     "ww-16sa4ce": {
       "meanings": [
@@ -14790,7 +14852,8 @@
       ],
       "exampleTranslations": {
         "0": "A new green space is being created beside the station."
-      }
+      },
+      "etymology": "grün (“green”) + Fläche (“area, surface”)."
     },
     "ww-19e6rq": {
       "meanings": [
@@ -14799,7 +14862,8 @@
       ],
       "exampleTranslations": {
         "0": "Good planning makes it easier to live together in the city."
-      }
+      },
+      "etymology": "zusammen (“together”) + leben (“to live”); nominalized infinitive."
     },
     "ww-ujocsf": {
       "meanings": [
@@ -14827,7 +14891,8 @@
       ],
       "exampleTranslations": {
         "0": "Sleep and exercise can support the immune system."
-      }
+      },
+      "etymology": "immun (“immune”) + System (“system”)."
     },
     "ww-38dy2w": {
       "meanings": [
@@ -14879,7 +14944,8 @@
       ],
       "exampleTranslations": {
         "0": "Green spaces can promote residents’ well-being."
-      }
+      },
+      "etymology": "wohl (“well”) + Befinden (“state, well-being”)."
     },
     "ww-tapiio": {
       "meanings": [
@@ -14949,7 +15015,8 @@
       ],
       "exampleTranslations": {
         "0": "Many people are pessimistic about the city’s future."
-      }
+      },
+      "etymology": "schwarz (“black”) + sehen (“to see”)."
     },
     "ww-1bzx0rp": {
       "meanings": [
@@ -15046,7 +15113,8 @@
       ],
       "exampleTranslations": {
         "0": "Growing vegetables takes patience."
-      }
+      },
+      "etymology": "an- (“on, beside”) + Bau (“building, cultivation”, from bauen)."
     },
     "ww-1ka8ah3": {
       "meanings": [
@@ -15054,7 +15122,8 @@
       ],
       "exampleTranslations": {
         "0": "The plants grow in the greenhouse all year round."
-      }
+      },
+      "etymology": "Gewächs (“plant, growth”, from wachsen) + -s- (linking element) + Haus (“house”)."
     },
     "ww-17m1b7l": {
       "meanings": [
@@ -15104,7 +15173,8 @@
       ],
       "exampleTranslations": {
         "0": "The architect presented the design for the new park."
-      }
+      },
+      "etymology": "ent- (prefix) + Wurf (“throw, draft”, from werfen “to throw”)."
     },
     "ww-18r5zho": {
       "meanings": [
@@ -15211,7 +15281,8 @@
       ],
       "exampleTranslations": {
         "0": "The political unrest lasted several weeks."
-      }
+      },
+      "etymology": "un- (negation “un-”) + Ruhe (“calm, quiet”)."
     },
     "ww-1vq2iis": {
       "meanings": [
@@ -15309,7 +15380,8 @@
       },
       "prefixFamilyMeanings": {
         "0": "to hear"
-      }
+      },
+      "etymology": "ge- (prefix) + hören (“to hear”)."
     },
     "ww-11gdp5o": {
       "meanings": [
@@ -15423,7 +15495,8 @@
       ],
       "exampleTranslations": {
         "0": "It was raining; nevertheless, we went for a walk."
-      }
+      },
+      "etymology": "denn (“then”) + noch (“still, yet”)."
     },
     "ww-p0sbz9": {
       "meanings": [
@@ -15479,7 +15552,8 @@
       ],
       "exampleTranslations": {
         "0": "In the morning, the birds’ chirping could be heard."
-      }
+      },
+      "etymology": "Ge- (collective prefix) + zwitschern (“to chirp”)."
     },
     "ww-1gvx4fr": {
       "meanings": [
@@ -15575,7 +15649,8 @@
       ],
       "exampleTranslations": {
         "0": "The smoke detector sounded an alarm in the middle of the night."
-      }
+      },
+      "etymology": "Rauch (“smoke”) + Melder (“detector”, from melden “to report”)."
     },
     "ww-1n7en63": {
       "meanings": [
@@ -15592,7 +15667,8 @@
       ],
       "exampleTranslations": {
         "0": "The loud shouting disturbed the neighbors."
-      }
+      },
+      "etymology": "Ge- (collective prefix) + schreien (“to shout, scream”)."
     },
     "ww-1xyrir2": {
       "meanings": [
@@ -15618,7 +15694,8 @@
       ],
       "exampleTranslations": {
         "0": "That is by no means an easy solution."
-      }
+      },
+      "etymology": "kein (“no, none”) + -es- + Weg (“way”) + -s (genitive ending)."
     },
     "ww-1srwq1x": {
       "meanings": [
@@ -15820,7 +15897,8 @@
       ],
       "exampleTranslations": {
         "0": "Some abilities are partly innate."
-      }
+      },
+      "etymology": "an- (“on, from birth”) + geboren (“born”)."
     },
     "ww-1bt5z0t": {
       "meanings": [
@@ -15881,7 +15959,8 @@
       ],
       "exampleTranslations": {
         "0": "Sleep is important for memory."
-      }
+      },
+      "etymology": "Ge- (prefix) + denken (“to think” / dacht-) + -nis (noun suffix)."
     },
     "ww-1drai61": {
       "meanings": [
@@ -15916,7 +15995,8 @@
       ],
       "exampleTranslations": {
         "0": "The affected person received support from the counseling center."
-      }
+      },
+      "etymology": "be- + treffen (“to strike, affect”); nominalized participle (betroffen)."
     },
     "ww-16gwc5t": {
       "meanings": [
@@ -15986,7 +16066,8 @@
       ],
       "exampleTranslations": {
         "0": "Together they found a way out of the difficult situation."
-      }
+      },
+      "etymology": "aus- (“out”) + Weg (“way”)."
     },
     "ww-eq1b8r": {
       "meanings": [
@@ -15994,7 +16075,8 @@
       ],
       "exampleTranslations": {
         "0": "The support service is aimed at young people and their families."
-      }
+      },
+      "etymology": "Hilfe (“help”) + -s- (linking element) + Angebot (“offer”)."
     },
     "ww-2hm23": {
       "meanings": [
@@ -16012,7 +16094,8 @@
       ],
       "exampleTranslations": {
         "0": "According to the report, many families were affected."
-      }
+      },
+      "etymology": "zu (“to, according to”) + Folge (“sequence, consequence”)."
     },
     "ww-11lh5u7": {
       "meanings": [
@@ -16020,7 +16103,8 @@
       ],
       "exampleTranslations": {
         "0": "Poverty can make access to education more difficult."
-      }
+      },
+      "etymology": "arm (“poor”) + -ut (abstract noun suffix)."
     },
     "ww-1h10mdz": {
       "meanings": [
@@ -16142,7 +16226,8 @@
       ],
       "exampleTranslations": {
         "0": "Every living being needs water and energy."
-      }
+      },
+      "etymology": "leben (“to live”) + Wesen (“being”)."
     },
     "ww-ngsk36": {
       "meanings": [
@@ -16350,7 +16435,8 @@
       ],
       "exampleTranslations": {
         "0": "The ancient structure is part of the World Heritage."
-      }
+      },
+      "etymology": "Bau (“building, construction”) + Werk (“work, structure”)."
     },
     "ww-1w6l5rv": {
       "meanings": [
@@ -16428,7 +16514,8 @@
       ],
       "exampleTranslations": {
         "0": "She was extremely friendly to the guests."
-      }
+      },
+      "etymology": "aus- (“out”) + sprechen (“to speak”); past participle."
     },
     "ww-1fr4kgx": {
       "meanings": [
@@ -16641,7 +16728,8 @@
       ],
       "exampleTranslations": {
         "0": "The measure takes employees’ needs into account."
-      }
+      },
+      "etymology": "bedürfen (“to need”) + -nis (noun suffix)."
     },
     "ww-qp0v8j": {
       "meanings": [
@@ -16703,7 +16791,8 @@
       ],
       "exampleTranslations": {
         "0": "The manager spoke with the team about fair hiring."
-      }
+      },
+      "etymology": "Führung (“leadership”) + -s- (linking element) + Kraft (“force / staff”)."
     },
     "ww-13z29q": {
       "meanings": [
@@ -16918,7 +17007,8 @@
       ],
       "exampleTranslations": {
         "0": "The employees expressed concerns about the new regulation."
-      }
+      },
+      "etymology": "be- (prefix) + denken (“to think”); nominalized infinitive."
     },
     "ww-1k4jlqy": {
       "meanings": [
@@ -17066,7 +17156,8 @@
       ],
       "exampleTranslations": {
         "0": "Did you read anything interesting?"
-      }
+      },
+      "etymology": "irgend (“any-”) + was (“what, something”)."
     },
     "ww-2ul1g2": {
       "meanings": [
@@ -17118,7 +17209,8 @@
       ],
       "exampleTranslations": {
         "0": "Somehow we will definitely find a solution."
-      }
+      },
+      "etymology": "irgend (“any-”) + wie (“how”)."
     },
     "ww-16ty578": {
       "meanings": [
@@ -17407,7 +17499,8 @@
       ],
       "exampleTranslations": {
         "0": "The fire department’s operation lasted several hours."
-      }
+      },
+      "etymology": "ein- (“in, into”) + Satz (“set, deployment”, from setzen “to put”)."
     },
     "ww-vmiq5j": {
       "meanings": [
@@ -17484,7 +17577,8 @@
       ],
       "exampleTranslations": {
         "0": "The decision damaged the organization’s reputation."
-      }
+      },
+      "etymology": "an- (“at, on”) + sehen (“to look, regard”); nominalized infinitive."
     },
     "ww-9e84zs": {
       "meanings": [
@@ -17644,7 +17738,8 @@
       ],
       "exampleTranslations": {
         "0": "The term is precisely defined in the study."
-      }
+      },
+      "etymology": "be- (prefix) + Griff (“grip, grasp”, from greifen “to grasp”)."
     },
     "ww-1mumhgl": {
       "meanings": [
@@ -17695,7 +17790,8 @@
       ],
       "exampleTranslations": {
         "0": "The headline summarized the news briefly."
-      }
+      },
+      "etymology": "Schlag (“strike, punch”) + Zeile (“line”)."
     },
     "ww-1eeuyx4": {
       "meanings": [
@@ -17896,7 +17992,8 @@
       ],
       "exampleTranslations": {
         "0": "The group distributed a leaflet with information."
-      }
+      },
+      "etymology": "Flug (“flight”, from fliegen) + Blatt (“sheet, leaf”)."
     },
     "ww-1ya2qj": {
       "meanings": [
@@ -17921,7 +18018,8 @@
       ],
       "exampleTranslations": {
         "0": "She recorded her thoughts in her diary."
-      }
+      },
+      "etymology": "Tage (“days”) + Buch (“book”)."
     },
     "ww-44gvo": {
       "meanings": [
@@ -18010,7 +18108,8 @@
       ],
       "exampleTranslations": {
         "0": "The crime was investigated after the war."
-      }
+      },
+      "etymology": "ver- (prefix) + brechen (“to break”)."
     },
     "ww-10awbqu": {
       "meanings": [
@@ -18219,7 +18318,7 @@
       "meanings": [
         "board game"
       ],
-      "etymology": "A transparent modern compound of „Brett“ (“board, plank”) + „Spiel“ (“game”). For „Brett“, Duden gives the older Middle/Old High German form „bret“, originally “something cut from a tree trunk.” For „Spiel“, it gives Middle/Old High German „spil“, probably originally “dance movement,” while stating that the deeper origin is unknown.",
+      "etymology": "Compound of „Brett“ (“board, plank”) + „Spiel“ (“game”). For „Brett“, Duden gives Middle/Old High German „bret“, originally “something cut from a tree trunk”; for „Spiel“, Middle/Old High German „spil“, probably originally “dance movement”.",
       "funFact": "Duden defines a Brettspiel specifically as a game played with pieces or counters on a board, naming the two basic physical components in the definition.",
       "exampleTranslations": {
         "0": "As a child, he played a board game with his family every evening."
@@ -18290,7 +18389,8 @@
       ],
       "exampleTranslations": {
         "0": "During hide-and-seek, she found a good hiding place."
-      }
+      },
+      "etymology": "ver- (prefix) + stecken (“to put, hide”); nominalized infinitive."
     },
     "ww-qw34sr": {
       "meanings": [
@@ -18394,7 +18494,7 @@
       "meanings": [
         "career changer; entrant from another field"
       ],
-      "etymology": "Compound of quer “across, outside the usual path” and Einsteiger, from einsteigen “to enter/join.” It refers to someone entering a profession or field by a different route. Duden records the word for the first time in 2004.",
+      "etymology": "Compound of quer (“across, outside the usual path”) and Einsteiger (from einsteigen “to enter/join”). Duden records the word from 2004.",
       "funFact": "The word first appeared in the Rechtschreibduden in 2004.",
       "exampleTranslations": {
         "0": "As a career changer, he brought experience from the film industry."
@@ -18573,7 +18673,7 @@
       "meanings": [
         "tutorial"
       ],
-      "etymology": "A borrowing via English tutorial, from tutor and the adjective-forming suffix -ial. English tutor comes from Old French tuteor and Latin tutor “guardian, protector,” from tueri “watch over, protect.” In modern German the word usually denotes a guide explaining a process or function.",
+      "etymology": "Borrowing via English tutorial, from tutor and -ial; from Old French tuteor and Latin tutor (“guardian, protector”), from tueri (“to watch over, protect”).",
       "exampleTranslations": {
         "0": "The tutorial explains the software’s key functions."
       }
@@ -18707,7 +18807,8 @@
       ],
       "exampleTranslations": {
         "0": "After the interview, she received confirmation for the internship."
-      }
+      },
+      "etymology": "zu- (“to, toward”) + Sage (“saying”, from sagen “to say”)."
     },
     "ww-1j1jjm9": {
       "meanings": [
@@ -18724,7 +18825,8 @@
       ],
       "exampleTranslations": {
         "0": "The job requires a quick ability to grasp things."
-      }
+      },
+      "etymology": "Auffassung (“comprehension”, from auffassen) + -s- + Gabe (“gift, ability”)."
     },
     "ww-16nac8h": {
       "meanings": [
@@ -18741,7 +18843,8 @@
       ],
       "exampleTranslations": {
         "0": "The screenplay was revised before filming began."
-      }
+      },
+      "etymology": "drehen (“to film, turn”) + Buch (“book”)."
     },
     "ww-1qma1or": {
       "meanings": [
@@ -18758,7 +18861,8 @@
       ],
       "exampleTranslations": {
         "0": "She entered the media industry from another field through an internship."
-      }
+      },
+      "etymology": "quer (“across, laterally”) + Einstieg (“entry, start”)."
     },
     "ww-ll2vp7": {
       "meanings": [
@@ -18891,7 +18995,8 @@
       ],
       "exampleTranslations": {
         "0": "The practice is controversial in academia."
-      }
+      },
+      "etymology": "um- (“around”) + stritten (participle of streiten “to dispute, argue”)."
     },
     "ww-d78nli": {
       "meanings": [
@@ -18899,7 +19004,8 @@
       ],
       "exampleTranslations": {
         "0": "The thesis must be submitted by the end of the semester."
-      }
+      },
+      "etymology": "Abschluss (“completion, graduation”) + Arbeit (“work, thesis”)."
     },
     "ww-1or3m7c": {
       "meanings": [
@@ -18907,7 +19013,8 @@
       ],
       "exampleTranslations": {
         "0": "She studies German and history."
-      }
+      },
+      "etymology": "German(e) (“Germanic”) + -istik (academic discipline suffix)."
     },
     "ww-1wh0me4": {
       "meanings": [
@@ -18923,7 +19030,8 @@
       ],
       "exampleTranslations": {
         "0": "Can you do me a favor?"
-      }
+      },
+      "etymology": "ge- (prefix) + fallen (“to fall / please”)."
     },
     "ww-1961azl": {
       "meanings": [
@@ -18958,7 +19066,8 @@
       ],
       "exampleTranslations": {
         "0": "The fraud was uncovered after a complaint."
-      }
+      },
+      "etymology": "be- (prefix) + Trug (from trügen “to deceive”)."
     },
     "ww-1856yob": {
       "meanings": [
@@ -19055,7 +19164,8 @@
       ],
       "exampleTranslations": {
         "0": "The criminal offense was not solved until years later."
-      }
+      },
+      "etymology": "Strafe (“punishment, penalty”) + Tat (“deed, act”)."
     },
     "ww-1uafhtc": {
       "meanings": [
@@ -19160,7 +19270,8 @@
       ],
       "exampleTranslations": {
         "0": "Many artists saw the 1920s as a time of new beginnings."
-      }
+      },
+      "etymology": "auf- (“up, open”) + Bruch (“break”, from brechen)."
     },
     "ww-1xsfg32": {
       "meanings": [
@@ -19272,7 +19383,8 @@
       ],
       "exampleTranslations": {
         "0": "The attack on the building was investigated."
-      }
+      },
+      "etymology": "an- (“on, against”) + Schlag (“blow, strike”, from schlagen “to hit”)."
     },
     "ww-1mmpukb": {
       "meanings": [
@@ -19399,7 +19511,8 @@
       ],
       "exampleTranslations": {
         "0": "The oppressive silence made everyone nervous."
-      }
+      },
+      "etymology": "be- (prefix) + drücken (“to press, weigh down”) + -end (present participle ending)."
     },
     "ww-h5vepv": {
       "meanings": [
@@ -19615,7 +19728,8 @@
       ],
       "exampleTranslations": {
         "0": "So far, there has been no official explanation."
-      }
+      },
+      "etymology": "bis (“until, up to”) + lang (“long”)."
     },
     "ww-5064vk": {
       "meanings": [

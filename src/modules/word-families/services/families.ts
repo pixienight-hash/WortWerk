@@ -1,23 +1,57 @@
-import { getUiString, normalizedWord, type AppLang, type Word } from "@/core";
+import {
+  familyItemMeaning,
+  getUiString,
+  normalizedWord,
+  wordFamilyMemberMeaning,
+  wordPrimaryMeanings,
+  type AppLang,
+  type Word,
+} from "@/core";
+
+export type FamilyGroupKey = "verbs" | "nouns" | "adjectives" | "prefixFamily";
+
+export interface FamilyIndexedItem {
+  item: Word;
+  group: FamilyGroupKey;
+  index: number;
+}
 
 // Display-only family resolution: use explicit membership, never guess from spelling.
-export function familyGroups(word: Word): Record<string, Word[]> {
+export function familyIndexedGroups(word: Word): {
+  verbs: FamilyIndexedItem[];
+  nouns: FamilyIndexedItem[];
+  adjectives: FamilyIndexedItem[];
+  prefixFamily: FamilyIndexedItem[];
+} {
   const seen = new Set<string>();
-  const clean = (items: Word) =>
-    (Array.isArray(items) ? items : []).filter((item) => {
-      if (!item || typeof item.word !== "string") return false;
+  const cleanIndexed = (items: unknown, group: FamilyGroupKey): FamilyIndexedItem[] => {
+    if (!Array.isArray(items)) return [];
+    const out: FamilyIndexedItem[] = [];
+    for (let index = 0; index < items.length; index++) {
+      const item = items[index];
+      if (!item || typeof item.word !== "string") continue;
       const key = normalizedWord(item.word);
-      if (!key || seen.has(key)) return false;
+      if (!key || seen.has(key)) continue;
       seen.add(key);
-      return true;
-    });
-  const groups = Object.fromEntries(
-    ["verbs", "nouns", "adjectives"].map((k) => [k, clean(word.family?.[k])]),
-  );
-  if (!Object.values(groups).some((items) => items.length)) {
-    groups["verbs"] = clean(word.prefixFamily);
-  }
-  return groups;
+      out.push({ item, group, index });
+    }
+    return out;
+  };
+  const verbs = cleanIndexed(word.family?.["verbs"], "verbs");
+  const nouns = cleanIndexed(word.family?.["nouns"], "nouns");
+  const adjectives = cleanIndexed(word.family?.["adjectives"], "adjectives");
+  const hasStructured = verbs.length > 0 || nouns.length > 0 || adjectives.length > 0;
+  const prefixFamily = hasStructured ? [] : cleanIndexed(word.prefixFamily, "prefixFamily");
+  return { verbs, nouns, adjectives, prefixFamily };
+}
+
+export function familyGroups(word: Word): Record<string, Word[]> {
+  const indexed = familyIndexedGroups(word);
+  return {
+    verbs: indexed.verbs.length > 0 ? indexed.verbs.map((x) => x.item) : indexed.prefixFamily.map((x) => x.item),
+    nouns: indexed.nouns.map((x) => x.item),
+    adjectives: indexed.adjectives.map((x) => x.item),
+  };
 }
 
 export function familyMembers(word: Word): Word[] {
@@ -32,6 +66,55 @@ export function resolveWordFamily(word: Word, vocab: Word[]): Word | undefined {
       familyMembers(owner).length > 1 &&
       familyMembers(owner).some((member) => normalizedWord(member.word) === key),
   );
+}
+
+export function resolveDisplayWordFamily(word: Word, vocab: Word[]): Word | undefined {
+  const bidirectional = resolveWordFamily(word, vocab);
+  if (bidirectional) return bidirectional;
+  const members = familyMembers(word);
+  const selfKey = normalizedWord(word.word);
+  if (members.some((member) => {
+    const key = normalizedWord(member.word);
+    return Boolean(key) && key !== selfKey;
+  })) {
+    return word;
+  }
+  return undefined;
+}
+
+export function findLinkedVocabWord(vocab: Word[] | undefined, memberWord: string | undefined): Word | undefined {
+  if (!vocab || !memberWord) return undefined;
+  const key = normalizedWord(memberWord);
+  if (!key) return undefined;
+  return vocab.find((w) => normalizedWord(w.word) === key);
+}
+
+export function splitMeaningText(raw: string): string[] {
+  if (!raw) return [];
+  return raw
+    .split(/\s*·\s*|\s*,\s*(?![^()]*\))/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+export function resolveFamilyMemberMeanings(
+  familyOwner: Word | undefined,
+  item: Word,
+  lang: AppLang,
+  vocab?: Word[],
+  group?: FamilyGroupKey,
+  index?: number,
+): { linkedWord: Word | undefined; meanings: string[] } {
+  const linkedWord = findLinkedVocabWord(vocab, item?.word);
+  const linkedMeanings = linkedWord ? wordPrimaryMeanings(linkedWord, lang) : [];
+  const rawMeaning = familyOwner
+    ? wordFamilyMemberMeaning(familyOwner, item, lang, group, index)
+    : familyItemMeaning(item, lang);
+  const packOrInline = splitMeaningText(rawMeaning);
+  return {
+    linkedWord,
+    meanings: linkedMeanings.length > 0 ? linkedMeanings : packOrInline,
+  };
 }
 
 export function familyCatalogue(vocab: Word[], query = "", sort = "az"): Word[] {

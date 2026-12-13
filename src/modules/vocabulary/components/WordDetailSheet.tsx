@@ -1,6 +1,5 @@
 import { createPortal } from "react-dom";
-import { CheckCircle2, Shuffle, Trash2, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CheckCircle2, ChevronRight, Trash2, X } from "lucide-react";
 import {
   EtymologyText,
   FavStar,
@@ -8,7 +7,9 @@ import {
   MeaningHierarchy,
   Pill,
   auditWordEnglishLocalization,
+  getUiString,
   localDay,
+  normalizedWord,
   useAppContext,
   useAppLang,
   useWordInspector,
@@ -24,15 +25,20 @@ import {
   type Word,
 } from "@/core";
 import { isAcquired, wordAcquisitionStatus, wordHistorySummary } from "@/modules/mastery-engine";
-import { getCategoriesForWord, useB2Categories } from "@/modules/b2-practice";
-import { familyMembers, resolveWordFamily } from "@/modules/word-families";
+import {
+  familyIndexedGroups,
+  familyMembers,
+  resolveDisplayWordFamily,
+  resolveFamilyMemberMeanings,
+  type FamilyIndexedItem,
+} from "@/modules/word-families";
 
 export function WordDetailSheet({
   word,
   onClose,
   onDelete,
   vocab,
-  onOpenFamily,
+  onOpenWord,
 }: {
   word: Word;
   onClose: () => void;
@@ -43,14 +49,13 @@ export function WordDetailSheet({
 }) {
   const ctx = useAppContext();
   const inspector = useWordInspector();
-  const b2Cats = useB2Categories();
   const { lang, t } = useAppLang();
   const allV = vocab || ctx.vocab || [];
   const live = allV.find((x) => String(x.id) === String(word.id)) || word;
-  const wordB2CategoryIds = new Set(getCategoriesForWord(b2Cats.store, live.id).map((c) => c.id));
-  const familyOwner = resolveWordFamily(live, allV);
+  const familyOwner = resolveDisplayWordFamily(live, allV);
+  const indexedFamily = familyOwner ? familyIndexedGroups(familyOwner) : null;
   const familyCount = familyOwner ? familyMembers(familyOwner).length : 0;
-  const hasFamily = familyCount > 1;
+  const hasFamily = Boolean(familyOwner && familyCount > 0);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const examples = (word.examples || []).filter((x: any) => x && x.de).slice(0, 2);
   const sectionLabel: React.CSSProperties = {
@@ -72,13 +77,119 @@ export function WordDetailSheet({
   const history = wordHistorySummary(live);
   const lastReviewedLabel = history.lastReviewed ? localDay(history.lastReviewed) : "—";
 
-  const handleOpenFamily = () => {
-    if (!familyOwner) return;
-    if (onOpenFamily) {
-      onOpenFamily(familyOwner);
+  const handleOpenLinkedWord = (target: Word) => {
+    if (onOpenWord) {
+      onOpenWord(target);
     } else {
-      inspector.openWordFamily(familyOwner);
+      inspector.openWordDetail(target);
     }
+  };
+
+  const renderFamilyGroup = (
+    entries: FamilyIndexedItem[],
+    labelEl: string,
+    labelEn: string,
+    accentColor: string,
+    showHeading = true,
+  ) => {
+    if (!familyOwner || entries.length === 0) return null;
+    const currentKey = normalizedWord(live.word);
+    return (
+      <div style={{ marginTop: showHeading ? 10 : 6 }}>
+        {showHeading && (
+          <div
+            className="ww-mono"
+            style={{
+              fontSize: 10.5,
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: 0.6,
+              color: accentColor,
+              marginBottom: 6,
+            }}
+          >
+            {t(labelEl, labelEn)}
+          </div>
+        )}
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          {entries.map(({ item, group, index }, idx) => {
+            const { linkedWord, meanings } = resolveFamilyMemberMeanings(
+              familyOwner,
+              item,
+              lang,
+              allV,
+              group,
+              index,
+            );
+            const canNavigate = Boolean(
+              linkedWord && normalizedWord(linkedWord.word) !== currentKey,
+            );
+            const RowTag = canNavigate ? "button" : "div";
+            return (
+              <RowTag
+                key={`${group}-${index}-${idx}`}
+                type={canNavigate ? "button" : undefined}
+                aria-label={canNavigate ? item.word : undefined}
+                onClick={canNavigate && linkedWord ? () => handleOpenLinkedWord(linkedWord) : undefined}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 8,
+                  width: "100%",
+                  textAlign: "left",
+                  background: "#FCF9F2",
+                  border: "1px solid #E3DAC8",
+                  borderRadius: 8,
+                  padding: "8px 10px",
+                  cursor: canNavigate ? "pointer" : "default",
+                }}
+              >
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                    <span className="ww-display" style={{ fontSize: 14.5, fontWeight: 600, color: "#211B18" }}>
+                      <GermanWordSplit
+                        word={item.word}
+                        prefix={item.prefix}
+                        stem={familyOwner.stem}
+                      />
+                    </span>
+                    {item.prefix && item.prefix !== "-" && (
+                      <Pill color="#6E242B" bg="rgba(110, 36, 43, 0.10)">
+                        {item.prefix}
+                      </Pill>
+                    )}
+                    {item.separable && (
+                      <Pill color="#2A4B6C" bg="rgba(42, 75, 108, 0.11)">
+                        {getUiString(
+                          "families.separable",
+                          lang,
+                          undefined,
+                          lang === "el" ? "trennbar" : "separable",
+                        )}
+                      </Pill>
+                    )}
+                  </div>
+                  {meanings.length > 0 && (
+                    <div style={{ fontSize: 12.5, color: "#5C5149", marginTop: 2, lineHeight: 1.4 }}>
+                      <MeaningHierarchy
+                        meanings={meanings}
+                        primaryStyle={{ fontWeight: 600, fontSize: 12.5, color: "#3D3530" }}
+                        secondaryStyle={{ fontSize: 12, fontWeight: 400, color: "#5C5149" }}
+                        maxSecondary={2}
+                      />
+                    </div>
+                  )}
+                </div>
+                {canNavigate && (
+                  <ChevronRight size={15} color="#84776D" style={{ flexShrink: 0 }} aria-hidden="true" />
+                )}
+              </RowTag>
+            );
+          })}
+        </div>
+      </div>
+    );
   };
 
   const sheet = (
@@ -352,10 +463,35 @@ export function WordDetailSheet({
           </div>
         )}
 
-        {hasFamily && (
-          <Button variant="outline" className="mt-4 w-full gap-2" onClick={handleOpenFamily}>
-            <Shuffle size={14} /> {t("Οικογένεια λέξεων", "Word family")} ({familyCount})
-          </Button>
+        {hasFamily && familyOwner && indexedFamily && (
+          <div
+            data-testid="word-detail-family"
+            style={{
+              marginTop: 14,
+              fontSize: 12.5,
+              color: "#3D3530",
+              lineHeight: 1.5,
+              background: "#F3ECE0",
+              border: "1px solid #E3DAC8",
+              padding: 12,
+              borderRadius: 10,
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
+              <div style={{ ...sectionLabel, color: "#6E242B", marginBottom: 2 }}>
+                {t("Οικογένεια λέξεων", "Word family")} ({familyCount})
+              </div>
+              {familyOwner.stem && (
+                <div style={{ fontSize: 11.5, color: "#7A5D3A", fontWeight: 600 }}>
+                  {t("Stamm:", "Stem:")} {familyOwner.stem}
+                </div>
+              )}
+            </div>
+            {renderFamilyGroup(indexedFamily.verbs, "Ρήματα", "Verbs", "#6E242B", true)}
+            {renderFamilyGroup(indexedFamily.nouns, "Ουσιαστικά", "Nouns", "#9A6B2F", true)}
+            {renderFamilyGroup(indexedFamily.adjectives, "Επίθετα", "Adjectives", "#2F5E45", true)}
+            {renderFamilyGroup(indexedFamily.prefixFamily, "Οικογένεια λέξεων", "Word family", "#6E242B", false)}
+          </div>
         )}
 
         <div
@@ -388,81 +524,26 @@ export function WordDetailSheet({
         {ctx.toggleAcquired && acqState !== "mastered" && acqState !== "retained" && (
           <button
             type="button"
+            aria-pressed={acquired}
             onClick={() => ctx.toggleAcquired?.(String(live.id))}
-            style={{
-              marginTop: 12,
-              width: "100%",
-              padding: "10px 12px",
-              borderRadius: 12,
-              background: acquired ? "rgba(47, 94, 69, 0.12)" : "#F3ECE0",
-              border: `1px solid ${acquired ? "#2F5E45" : "#DDD3C1"}`,
-              color: acquired ? "#2F5E45" : "#211B18",
-              fontWeight: 600,
-              fontSize: 12.5,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 6,
-              cursor: "pointer",
-            }}
+            className={
+              acquired
+                ? "mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#2F5E45]/55 bg-gradient-to-b from-[#EDF5F0] to-[#DFEDE4] px-4 py-3 text-[13px] font-semibold text-[#1E4B37] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_2px_6px_rgba(47,94,69,0.12)] transition-all duration-150 hover:border-[#2F5E45] hover:shadow-[0_3px_10px_rgba(47,94,69,0.18)] active:scale-[0.99]"
+                : "mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#C8A464]/75 bg-gradient-to-b from-[#FAF0D8] to-[#EFE0BC] px-4 py-3 text-[13px] font-semibold text-[#5E380B] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_6px_rgba(120,74,16,0.12)] transition-all duration-150 hover:border-[#9A6B2F] hover:from-[#FCF5E3] hover:to-[#F3E5C5] hover:shadow-[0_3px_10px_rgba(120,74,16,0.18)] active:scale-[0.99]"
+            }
           >
-            <CheckCircle2 size={14} />
-            {acquired
-              ? t("Καταχωρημένη ως Acquired (αφαίρεση)", "Marked as Acquired (remove)")
-              : t(
-                  "Γνωρίζω ήδη αυτή τη λέξη → Acquired",
-                  "I already know this word → Acquired",
-                )}
+            <CheckCircle2
+              size={16}
+              strokeWidth={2.2}
+              className={acquired ? "text-[#2F5E45]" : "text-[#784A10]"}
+              aria-hidden="true"
+            />
+            <span>
+              {acquired
+                ? t("Γνωστή λέξη · Αφαίρεση", "Known word · Remove")
+                : t("Γνωρίζω τη λέξη", "I know this word")}
+            </span>
           </button>
-        )}
-
-        {b2Cats.categories.length > 0 && (
-          <div
-            aria-label={t("Κατηγορίες B2 λέξης", "Word B2 categories")}
-            style={{
-              marginTop: 14,
-              padding: "10px 12px",
-              borderRadius: 10,
-              background: "#F3ECE0",
-              border: "1px solid #DDD3C1",
-            }}
-          >
-            <div style={{ ...sectionLabel, color: "#6E242B", marginBottom: 6 }}>
-              {t("Κατηγορίες B2 (πολλαπλή επιλογή)", "B2 Categories (multi-select)")}
-            </div>
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-              {b2Cats.categories.map((cat) => {
-                const inCat = wordB2CategoryIds.has(cat.id);
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    aria-pressed={inCat}
-                    onClick={() => {
-                      if (inCat) {
-                        b2Cats.removeWordFromCategory(cat.id, live.id);
-                      } else {
-                        b2Cats.assignWordsToCategory(cat.id, [live.id]);
-                      }
-                    }}
-                    style={{
-                      padding: "5px 10px",
-                      borderRadius: 8,
-                      fontSize: 11.5,
-                      fontWeight: 600,
-                      border: `1px solid ${inCat ? "#6E242B" : "#DDD3C1"}`,
-                      background: inCat ? "#6E242B" : "#FCF9F2",
-                      color: inCat ? "#FAF5EB" : "#3D3530",
-                      cursor: "pointer",
-                    }}
-                  >
-                    {inCat ? "✓ " : "+ "}
-                    {cat.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         )}
 
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 16 }}>

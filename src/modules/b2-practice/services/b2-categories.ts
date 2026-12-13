@@ -498,5 +498,36 @@ export function ensureSeededB2Categories(
     }
   }
 
+  // Retire legacy pre-merge Module 1 / Module 2 seed IDs cleanly on existing browsers
+  // while preserving any custom user-assigned word IDs into Modul 1 / Modul 2.
+  const activeSeedIds = new Set(seeds.map((s) => s.id));
+  const retiredRedirects: readonly [string, string][] = [
+    ["b2cat-module-1", "b2cat-module-3"],
+    ["b2cat-module-2", "b2cat-module-4"],
+  ];
+  for (const [legacyId, targetId] of retiredRedirects) {
+    if (activeSeedIds.has(legacyId) || !activeSeedIds.has(targetId)) continue;
+    const hasLegacy = next.categories.some((c) => c.id === legacyId);
+    if (!hasLegacy) continue;
+    const legacyWords = next.memberships[legacyId] || [];
+    if (legacyWords.length > 0 && next.categories.some((c) => c.id === targetId)) {
+      const targetSet = new Set(next.memberships[targetId] || []);
+      const extraIds = legacyWords.filter((id) => !targetSet.has(id));
+      if (extraIds.length > 0) {
+        next = assignWordsToB2Category(next, targetId, extraIds);
+      }
+    }
+    const nextMemberships = { ...next.memberships };
+    delete nextMemberships[legacyId];
+    const nextDismissed = (next.dismissedSeedIds || []).filter((id) => id !== legacyId);
+    next = {
+      version: 1,
+      categories: next.categories.filter((c) => c.id !== legacyId),
+      memberships: nextMemberships,
+      ...(nextDismissed.length > 0 ? { dismissedSeedIds: nextDismissed } : {}),
+    };
+    changed = true;
+  }
+
   return { store: next, changed };
 }

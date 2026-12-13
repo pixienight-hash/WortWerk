@@ -1,13 +1,17 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { LanguageProvider } from "@/core/i18n";
+import { ensureLanguagePackLoaded } from "@/core/language-engine";
 import { EtymologyText, GermanWordSplit, MeaningHierarchy, splitGermanWordPrefixStem } from "@/core/ui";
-import { DEFAULT_META, type ProgressMeta, type Word } from "@/core";
+import { AppContext, DEFAULT_META, type ProgressMeta, type Word } from "@/core";
 import { normalizeEntry } from "@/lib/wortwerk-data";
 import { applyAnswer } from "@/modules/mastery-engine";
 import { FamilyMemberCard } from "@/modules/word-families/components/FamilyMemberCard";
+import { WordFamilyModal } from "@/modules/word-families/components/WordFamilyModal";
+import { WordCardBack } from "@/modules/games-practice/components/games/WordCardBack";
 import { LevelWelcomeScreen } from "@/modules/statistics/components/LevelWelcomeScreen";
 import { HomeScreen } from "@/modules/statistics/components/HomeScreen";
+import VOCAB_CORE from "@/data/core/vocab-core.json";
 
 function wrap(ui: React.ReactNode) {
   return render(<LanguageProvider>{ui}</LanguageProvider>);
@@ -318,5 +322,134 @@ describe("UI refinements — uniform prefix+stem, meaning hierarchy, welcome bac
     expect(diagRegion).toHaveTextContent("Γραμματική & Σύνταξη");
     expect(diagRegion).toHaveTextContent("Σημασιολογική χρήση");
     expect(diagRegion).toHaveTextContent("Δεν έχει ελεγχθεί ακόμη");
+  });
+
+  it("renders WordDetailSheet without B2 module clutter and with a styled known-word button", async () => {
+    const { WordDetailSheet } = await import("@/modules/vocabulary/components/WordDetailSheet");
+    const toggleAcquired = vi.fn();
+    wrap(
+      <AppContext.Provider
+        value={{
+          vocab: [SAMPLE_WORD],
+          toggleFav: vi.fn(),
+          toggleAcquired,
+          importWords: vi.fn(),
+          activateMore: vi.fn(),
+          restoreBackup: vi.fn(),
+          queuedCount: 0,
+        }}
+      >
+        <WordDetailSheet word={SAMPLE_WORD} vocab={[SAMPLE_WORD]} onClose={vi.fn()} />
+      </AppContext.Provider>,
+    );
+
+    expect(screen.queryByText(/Κατηγορίες B2 \(πολλαπλή επιλογή\)/)).not.toBeInTheDocument();
+    const knownBtn = screen.getByRole("button", { name: "Γνωρίζω τη λέξη" });
+    expect(knownBtn).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(knownBtn);
+    expect(toggleAcquired).toHaveBeenCalledWith(String(SAMPLE_WORD.id));
+  });
+
+  it("displays word family members and translations directly inline in WordDetailSheet, WordCardBack, and WordFamilyModal", async () => {
+    await ensureLanguagePackLoaded("el");
+    const { WordDetailSheet } = await import("@/modules/vocabulary/components/WordDetailSheet");
+    const coreWords = VOCAB_CORE as unknown as Word[];
+    const verurteilen = coreWords.find((w) => w.word === "verurteilen")!;
+    expect(verurteilen).toBeTruthy();
+    const memberWithoutOwnFamily: Word = {
+      id: "member-beurteilen",
+      word: "beurteilen",
+      type: "Verb",
+      cefr: "B2",
+      meaning: { greek: ["κρίνω", "αξιολογώ"] },
+      examples: [],
+    };
+    const vocabList = [verurteilen, memberWithoutOwnFamily];
+
+    // 1. WordDetailSheet on owner shows family directly (no button click required) + pack translations for non-linked members
+    const onOpenWord = vi.fn();
+    const ownerView = wrap(
+      <AppContext.Provider
+        value={{
+          vocab: vocabList,
+          toggleFav: vi.fn(),
+          importWords: vi.fn(),
+          activateMore: vi.fn(),
+          restoreBackup: vi.fn(),
+          deleteWord: vi.fn(),
+          queuedCount: 0,
+        }}
+      >
+        <WordDetailSheet
+          word={verurteilen}
+          vocab={vocabList}
+          onClose={vi.fn()}
+          onOpenWord={onOpenWord}
+        />
+      </AppContext.Provider>,
+    );
+    const familySection = screen.getByTestId("word-detail-family");
+    expect(familySection).toHaveTextContent("Οικογένεια λέξεων");
+    expect(familySection).toHaveTextContent("urteilen");
+    expect(familySection).toHaveTextContent("κρίνω · σχηματίζω γνώμη (γενικά)");
+    expect(familySection).toHaveTextContent("das Urteil");
+    expect(familySection).toHaveTextContent("η (δικαστική) απόφαση");
+    fireEvent.click(screen.getByRole("button", { name: /beurteilen/i }));
+    expect(onOpenWord).toHaveBeenCalledWith(memberWithoutOwnFamily);
+    ownerView.unmount();
+
+    // 2. WordDetailSheet on member word resolves owner's family bidirectionally and displays it directly
+    const memberView = wrap(
+      <AppContext.Provider
+        value={{
+          vocab: vocabList,
+          toggleFav: vi.fn(),
+          importWords: vi.fn(),
+          activateMore: vi.fn(),
+          restoreBackup: vi.fn(),
+          deleteWord: vi.fn(),
+          queuedCount: 0,
+        }}
+      >
+        <WordDetailSheet
+          word={memberWithoutOwnFamily}
+          vocab={vocabList}
+          onClose={vi.fn()}
+        />
+      </AppContext.Provider>,
+    );
+    const memberFamilySection = screen.getByTestId("word-detail-family");
+    expect(memberFamilySection).toHaveTextContent("verurteilen");
+    expect(memberFamilySection).toHaveTextContent("vorurteilsfrei");
+    expect(memberFamilySection).toHaveTextContent("απροκατάληπτος");
+    memberView.unmount();
+
+    // 3. WordCardBack resolves bidirectional family from AppContext.vocab + translations
+    const cardBack = wrap(
+      <AppContext.Provider
+        value={{
+          vocab: vocabList,
+          toggleFav: vi.fn(),
+          importWords: vi.fn(),
+          activateMore: vi.fn(),
+          restoreBackup: vi.fn(),
+          deleteWord: vi.fn(),
+          queuedCount: 0,
+        }}
+      >
+        <WordCardBack word={memberWithoutOwnFamily} />
+      </AppContext.Provider>,
+    );
+    expect(cardBack.container.textContent).toContain("Οικογένεια λέξεων:");
+    expect(cardBack.container.textContent).toContain("urteilen");
+    expect(cardBack.container.textContent).toContain("κρίνω");
+    cardBack.unmount();
+
+    // 4. WordFamilyModal resolves pack translations for non-linked members too
+    const modalView = wrap(
+      <WordFamilyModal word={verurteilen} vocab={[verurteilen]} onClose={vi.fn()} />,
+    );
+    expect(document.body.textContent).toContain("απροκατάληπτος");
+    modalView.unmount();
   });
 });

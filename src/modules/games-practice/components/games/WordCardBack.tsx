@@ -1,27 +1,35 @@
 import {
   auditWordEnglishLocalization,
   typeLabel,
+  useAppContext,
   useAppLang,
   wordEtymology,
   wordExampleTranslation,
-  wordFamilyMemberMeaning,
   wordFunFact,
   wordMemoryHook,
   wordPrimaryMeanings,
   wordSecondaryMeanings,
   wordSynonymOrAntonymText,
   wordUsage,
-} from "@/core/i18n";
+} from "@/core";
 import { EtymologyText, GermanWordSplit, MeaningHierarchy, Pill } from "@/core/ui";
 import type { Word } from "@/core/types";
+import {
+  familyIndexedGroups,
+  resolveDisplayWordFamily,
+  resolveFamilyMemberMeanings,
+} from "@/modules/word-families";
 
 export interface WordCardBackProps {
   word: Word;
+  vocab?: Word[];
   flipHint?: string;
 }
 
-export function WordCardBack({ word, flipHint }: WordCardBackProps) {
+export function WordCardBack({ word, vocab: vocabProp, flipHint }: WordCardBackProps) {
+  const ctx = useAppContext();
   const { lang, t } = useAppLang();
+  const allVocab = vocabProp || ctx.vocab || [];
   const primaryMeanings = wordPrimaryMeanings(word, lang);
   const secondaryMeaning = wordSecondaryMeanings(word, lang).join(", ");
   const articleText = typeof word.article === "string" ? word.article.trim() : "";
@@ -36,27 +44,16 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
   const synonyms = Array.isArray(word.synonyms) ? (word.synonyms as string[]).filter(Boolean) : [];
   const antonyms = Array.isArray(word.antonyms) ? (word.antonyms as string[]).filter(Boolean) : [];
 
-  const rawRelated: Array<{ word?: string; prefix?: string; meaning?: string; meaningEn?: string }> = [];
-  if (word.family && typeof word.family === "object") {
-    for (const grp of ["verbs", "nouns", "adjectives"] as const) {
-      const items = word.family[grp];
-      if (Array.isArray(items)) rawRelated.push(...items);
-    }
-  }
-  if (rawRelated.length === 0 && Array.isArray(word.prefixFamily)) {
-    rawRelated.push(...word.prefixFamily);
-  }
-  const seenRelated = new Set<string>();
-  const relatedWords = rawRelated
-    .filter((item) => {
-      const wText = typeof item?.word === "string" ? item.word.trim() : "";
-      if (!wText) return false;
-      const key = wText.toLowerCase();
-      if (seenRelated.has(key)) return false;
-      seenRelated.add(key);
-      return true;
-    })
-    .slice(0, 4);
+  const familyOwner = resolveDisplayWordFamily(word, allVocab);
+  const indexedFamily = familyOwner ? familyIndexedGroups(familyOwner) : null;
+  const relatedWords = indexedFamily
+    ? [
+        ...indexedFamily.verbs,
+        ...indexedFamily.nouns,
+        ...indexedFamily.adjectives,
+        ...indexedFamily.prefixFamily,
+      ]
+    : [];
 
   const enAudit = lang === "en" ? auditWordEnglishLocalization(word) : null;
 
@@ -174,7 +171,7 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
         </div>
       )}
 
-      {relatedWords.length > 0 && (
+      {relatedWords.length > 0 && familyOwner && (
         <div
           style={{
             fontSize: 12.5,
@@ -188,21 +185,26 @@ export function WordCardBack({ word, flipHint }: WordCardBackProps) {
         >
           <div style={{ fontWeight: 700, color: "#784A10", marginBottom: 4 }}>
             {t("Οικογένεια λέξεων:", "Word Family:")}
-            {word.stem ? ` ${word.stem}` : ""}
+            {familyOwner.stem ? ` ${familyOwner.stem}` : ""}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-            {relatedWords.map((item, idx) => {
-              const relMeaning = wordFamilyMemberMeaning(word, item, lang);
-              const relParts = relMeaning
-                ? relMeaning
-                    .split(/\s*[·,]\s*/)
-                    .map((s) => s.trim())
-                    .filter(Boolean)
-                : [];
+            {relatedWords.map(({ item, group, index }, idx) => {
+              const { meanings: relParts } = resolveFamilyMemberMeanings(
+                familyOwner,
+                item,
+                lang,
+                allVocab,
+                group,
+                index,
+              );
               return (
-                <div key={idx}>
+                <div key={`${group}-${index}-${idx}`}>
                   <span style={{ fontWeight: 600, color: "#211B18" }}>
-                    <GermanWordSplit word={item.word || ""} prefix={item.prefix} stem={word.stem} />
+                    <GermanWordSplit
+                      word={item.word || ""}
+                      prefix={item.prefix}
+                      stem={familyOwner.stem}
+                    />
                   </span>
                   {relParts.length > 0 ? (
                     <span style={{ color: "#5C5149" }}>

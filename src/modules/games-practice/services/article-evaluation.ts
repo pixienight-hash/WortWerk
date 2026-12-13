@@ -667,15 +667,140 @@ export function isValidDefiniteArticleFor(
   return possibleCasesForDefiniteArticle(low, gender).length > 0;
 }
 
+export interface WordGenderVariant {
+  noun: string;
+  article: DefiniteArticleForm | "";
+}
+
+/**
+ * Extracts all plural noun base forms (without leading definite articles) from `word.plural`,
+ * supporting slash-separated plurals such as "die Arbeitnehmer / Arbeitnehmerinnen".
+ */
+export function extractPluralForms(word?: Word): string[] {
+  const raw = typeof word?.plural === "string" ? word.plural.trim() : "";
+  if (!raw) return [];
+  const parts = raw
+    .split("/")
+    .map((p) => stripLeadingGermanArticle(p).trim())
+    .map((p) => p.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim())
+    .filter((p) => p.length >= 2 && !p.startsWith("-"));
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const part of parts) {
+    const key = normalizedWord(part);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(part);
+  }
+  return out;
+}
+
+/**
+ * Extracts singular (or listed) noun forms paired with their grammatical article from `word.word`.
+ * Handles "der/die Einheimische", "der Arbeitnehmer / die Arbeitnehmerin", and single nouns.
+ */
+export function extractSingularBaseForms(word?: Word): WordGenderVariant[] {
+  const raw = typeof word?.word === "string" ? word.word.trim() : "";
+  if (!raw) return [];
+  const rawArt = String(word?.article || "").trim().toLowerCase();
+  const singleFallbackArt = SINGLE_ARTICLE_RE.test(rawArt)
+    ? (rawArt as DefiniteArticleForm)
+    : "";
+
+  const clean = (s: string) =>
+    s
+      .trim()
+      .replace(/\s*\([^)]*\)\s*/g, " ")
+      .replace(/\s*\+\s*(?:dat|akk|gen|nom)\.?(?=\s|$|[.,;)])/gi, "")
+      .replace(/\s+/g, " ")
+      .replace(/[.,;:!?]+$/g, "")
+      .trim();
+
+  const out: WordGenderVariant[] = [];
+  const seen = new Set<string>();
+  const push = (noun: string, article: DefiniteArticleForm | "") => {
+    const n = clean(noun);
+    if (!n) return;
+    const key = `${article}|${normalizedWord(n)}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push({ noun: n, article });
+  };
+
+  const dualArtMatch = raw.match(/^(der|die|das)\s*\/\s*(der|die|das)\s+(.+)$/i);
+  if (dualArtMatch) {
+    const a1 = dualArtMatch[1]!.toLowerCase() as DefiniteArticleForm;
+    const a2 = dualArtMatch[2]!.toLowerCase() as DefiniteArticleForm;
+    const rest = clean(dualArtMatch[3]!);
+    push(rest, a1);
+    push(rest, a2);
+    return out;
+  }
+
+  if (raw.includes("/") && !/ob\s*\/\s*wie/i.test(raw)) {
+    const parts = raw.split("/").map((p) => p.trim()).filter(Boolean);
+    if (parts.length >= 2) {
+      for (const part of parts) {
+        const partArt = extractLeadingGermanArticle(part);
+        const noun = stripLeadingGermanArticle(part);
+        if (noun) {
+          push(noun, partArt);
+        }
+      }
+      if (out.length) return out;
+    }
+  }
+
+  const baseArt = extractLeadingGermanArticle(raw) || singleFallbackArt;
+  const baseNoun = stripLeadingGermanArticle(raw);
+  if (baseNoun) push(baseNoun, baseArt);
+  return out;
+}
+
 export function isLikelyPluralNounForm(nounForm: string, word?: Word): boolean {
   const cleaned = normalizedWord(stripLeadingGermanArticle(nounForm));
   if (!cleaned) return false;
-  if (word?.plural && typeof word.plural === "string") {
-    const plBase = normalizedWord(stripLeadingGermanArticle(word.plural));
-    if (plBase && (cleaned === plBase || cleaned === `${plBase}n`)) {
-      const sgBase = normalizedWord(stripLeadingGermanArticle(word?.word || ""));
+  const plForms = extractPluralForms(word);
+  if (!plForms.length) return false;
+
+  const plSet = new Set(plForms.map((p) => normalizedWord(p)).filter(Boolean));
+  const sgForms = extractSingularBaseForms(word);
+  const primarySgSet = new Set<string>();
+  for (const s of sgForms) {
+    const sn = normalizedWord(s.noun);
+    if (!sn) continue;
+    if (
+      sgForms.length > 1 &&
+      plSet.has(sn) &&
+      s.article === "die" &&
+      sgForms.some((o) => !plSet.has(normalizedWord(o.noun)))
+    ) {
+      continue;
+    }
+    primarySgSet.add(sn);
+  }
+  if (!primarySgSet.size && word?.word) {
+    primarySgSet.add(normalizedWord(stripLeadingGermanArticle(word.word)));
+  }
+
+  if (/\s+und\s+/i.test(cleaned)) {
+    const undParts = cleaned
+      .split(/\s+und\s+/i)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    if (
+      undParts.length >= 2 &&
+      undParts.every((p) => plSet.has(p) || (p.endsWith("n") && plSet.has(p.slice(0, -1)))) &&
+      undParts.some((p) => !primarySgSet.has(p) || (p.endsWith("n") && plSet.has(p.slice(0, -1))))
+    ) {
+      return true;
+    }
+  }
+
+  for (const plBase of plSet) {
+    if (cleaned === plBase || cleaned === `${plBase}n`) {
       // Only treat as plural if plural differs from singular, OR if it ends in dative -n (e.g. Kindern)
-      if (plBase !== sgBase || cleaned === `${plBase}n`) return true;
+      if (!primarySgSet.has(plBase) || cleaned === `${plBase}n`) return true;
     }
   }
   return false;
@@ -906,16 +1031,15 @@ function findTargetNounSliceInFullSentence(
 ): { before: string; matchedNoun: string } | null {
   if (!sentence || !word?.word) return null;
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const baseNoun = stripLeadingGermanArticle(word.word).trim();
   const candidates: string[] = [];
-  if (word.plural && typeof word.plural === "string") {
-    const pl = stripLeadingGermanArticle(word.plural).trim();
-    if (pl && !pl.startsWith("-")) {
-      candidates.push(`${pl}n`, pl);
-    }
+  for (const pl of extractPluralForms(word)) {
+    candidates.push(`${pl}n`, pl);
   }
-  if (baseNoun) {
-    candidates.push(`${baseNoun}es`, `${baseNoun}s`, `${baseNoun}en`, `${baseNoun}n`, baseNoun);
+  for (const sg of extractSingularBaseForms(word)) {
+    const baseNoun = sg.noun.trim();
+    if (baseNoun) {
+      candidates.push(`${baseNoun}es`, `${baseNoun}s`, `${baseNoun}en`, `${baseNoun}n`, baseNoun);
+    }
   }
   const uniq = Array.from(new Set(candidates.filter((c) => c.length >= 2)));
   for (const cand of uniq) {
@@ -982,12 +1106,8 @@ export function analyzeArticleContext(opts: AnalyzeArticleContextOptions): Artic
   const word = opts.word;
   const explicit = opts.explicitArticlePractice === true;
 
-  const baseArtRaw =
-    extractLeadingGermanArticle(word?.word) ||
-    (SINGLE_ARTICLE_RE.test(String(word?.article || "").trim())
-      ? (String(word?.article).trim().toLowerCase() as DefiniteArticleForm)
-      : "");
-
+  const singularForms = extractSingularBaseForms(word);
+  const pluralFormsSet = new Set(extractPluralForms(word).map((p) => normalizedWord(p)).filter(Boolean));
   const hasBlank = BLANK_RE.test(sentence);
   let beforeBlank = "";
   let afterBlank = "";
@@ -997,13 +1117,67 @@ export function analyzeArticleContext(opts: AnalyzeArticleContextOptions): Artic
     afterBlank = split.slice(1).join(" ");
   }
   const followingToken = (afterBlank.trim().match(/^([A-Za-zÄÖÜäöüß]+)/)?.[1] || "").trim();
+  const probeNounClean = normalizedWord(stripLeadingGermanArticle(target || followingToken));
+
+  const matchedSingular = probeNounClean
+    ? singularForms.find((s) => normalizedWord(s.noun) === probeNounClean && s.article)
+    : undefined;
+
+  const baseArtRaw =
+    matchedSingular?.article ||
+    extractLeadingGermanArticle(word?.word) ||
+    (SINGLE_ARTICLE_RE.test(String(word?.article || "").trim())
+      ? (String(word?.article).trim().toLowerCase() as DefiniteArticleForm)
+      : "");
+
+  const preBlankTokens = hasBlank ? tokenizeBeforeTarget(beforeBlank) : [];
+  const preBlankScan = hasBlank ? scanPrecedingNounPhrase(beforeBlank) : null;
+  const STRICT_PLURAL_QUANTIFIERS = new Set([
+    "viele",
+    "alle",
+    "einige",
+    "mehrere",
+    "wenige",
+    "beide",
+    "zahlreiche",
+    "zahllose",
+    "verschiedene",
+    "diverse",
+    "zwei",
+    "drei",
+    "vier",
+    "fünf",
+    "sechs",
+    "sieben",
+    "acht",
+    "neun",
+    "zehn",
+  ]);
+  const hasPluralQuantifierInNp =
+    probeNounClean !== "" &&
+    pluralFormsSet.has(probeNounClean) &&
+    preBlankTokens.some((tok, idx) => {
+      if (!STRICT_PLURAL_QUANTIFIERS.has(tok.lower) && !/^\d+$/.test(tok.lower)) return false;
+      // Ensure no noun/comma boundary separates the quantifier from the blank
+      return preBlankTokens
+        .slice(idx + 1)
+        .every((later) => isLikelyAttributiveAdjective(later) || ADJECTIVE_DEGREE_ADVERBS.has(later.lower));
+    });
+  const hasPluralDieBeforeSgMasc =
+    probeNounClean !== "" &&
+    pluralFormsSet.has(probeNounClean) &&
+    preBlankScan?.visible === true &&
+    preBlankScan.article === "die" &&
+    !singularForms.some((s) => normalizedWord(s.noun) === probeNounClean && s.article === "die");
 
   // Determine plural / gender
   const pluralFlag =
     opts.isPlural === true ||
     isWordPluralOnly(word) ||
     isLikelyPluralNounForm(target, word) ||
-    isLikelyPluralNounForm(followingToken, word);
+    isLikelyPluralNounForm(followingToken, word) ||
+    hasPluralQuantifierInNp ||
+    hasPluralDieBeforeSgMasc;
   const gender = genderFromBaseArticle(baseArtRaw, pluralFlag);
 
   // Case 1: No sentence provided (e.g. RecallQ or bare diagnoseTyped call)
@@ -1060,7 +1234,9 @@ export function analyzeArticleContext(opts: AnalyzeArticleContextOptions): Artic
     const exp =
       opts.expectedCase && gender
         ? getDefiniteArticle(gender, opts.expectedCase)
-        : (baseArtRaw as DefiniteArticleForm | "");
+        : pluralFlag
+          ? "die"
+          : (baseArtRaw as DefiniteArticleForm | "");
     const shouldEval = Boolean(exp && (opts.requireContextArticle || explicit));
     return {
       role: target ? "noun_blank" : "recall_no_prompt",
@@ -1171,7 +1347,9 @@ export function analyzeArticleContext(opts: AnalyzeArticleContextOptions): Artic
     const expectedArt =
       opts.expectedCase && gender
         ? getDefiniteArticle(gender, opts.expectedCase)
-        : (baseArtRaw as DefiniteArticleForm | "");
+        : pluralFlag
+          ? getDefiniteArticle("plural", detectedCases[0] || "nominativ")
+          : (baseArtRaw as DefiniteArticleForm | "");
 
     // Core Rule: If the article is ALREADY visible in the prompt, do NOT evaluate it again,
     // UNLESS explicitArticlePractice is explicitly enabled!
@@ -1222,7 +1400,9 @@ export function analyzeArticleContext(opts: AnalyzeArticleContextOptions): Artic
   const expectedArt =
     opts.expectedCase && fullSentenceGender
       ? getDefiniteArticle(fullSentenceGender, opts.expectedCase)
-      : (baseArtRaw as DefiniteArticleForm | "");
+      : fullSentencePlural
+        ? getDefiniteArticle("plural", detectedCases[0] || "nominativ")
+        : (baseArtRaw as DefiniteArticleForm | "");
   const shouldEval = Boolean(expectedArt && (explicit || (!scan.visible && opts.requireContextArticle)));
 
   return {

@@ -1,10 +1,12 @@
 import { useMemo, useRef, useState } from "react";
-import { Check, CheckCheck, ChevronUp, Circle, Eye, EyeOff, Search } from "lucide-react";
+import { Award, Check, CheckCheck, ChevronUp, Circle, Eye, EyeOff, Info, Search } from "lucide-react";
 import {
+  BrassFleuronArrow,
   GermanWordSplit,
   MeaningHierarchy,
   normalizedWord,
   useAppLang,
+  useWordInspector,
   wordPrimaryMeanings,
   wordTypeLabel,
   type PracticeGame,
@@ -29,8 +31,10 @@ export interface QuickEvalOutcome {
 export interface HomeScopeWordListProps {
   title: string;
   words: Word[];
+  isModuleScoped?: boolean;
   onChangeFamiliarity: (wordId: string, level: WordFamiliarityLevel) => void;
   onQuickEvaluateWord?: ((word: Word, typed: string) => QuickEvalOutcome) | undefined;
+  onStartModuleMastery?: ((words: Word[], label: string) => void) | undefined;
   onStartModulePractice?:
     | ((words: Word[], label: string, mode: ModuleExerciseMode) => void)
     | undefined;
@@ -70,13 +74,16 @@ export function evaluateQuickGermanGuess(word: Word, typed: string): QuickEvalOu
 export function HomeScopeWordList({
   title,
   words,
+  isModuleScoped = false,
   onChangeFamiliarity,
   onQuickEvaluateWord,
+  onStartModuleMastery,
   onStartModulePractice,
   onStartModuleTest,
   onCollapse,
 }: HomeScopeWordListProps) {
   const { lang, t } = useAppLang();
+  const inspector = useWordInspector();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<FamiliarityFilter>("all");
   const [showAll, setShowAll] = useState(false);
@@ -97,6 +104,11 @@ export function HomeScopeWordList({
     }
     return { all: words.length, unknown, recognized, perfect };
   }, [words]);
+
+  const remainingToMaster = useMemo(
+    () => words.filter((w) => getWordFamiliarity(w) !== "perfect"),
+    [words],
+  );
 
   const filtered = useMemo(() => {
     const q = normalizedWord(query);
@@ -146,13 +158,16 @@ export function HomeScopeWordList({
     }
   }
 
+  const masterPct = words.length > 0 ? Math.round((counts.perfect / words.length) * 100) : 0;
+  const allModuleMastered = words.length > 0 && remainingToMaster.length === 0;
+
   return (
     <section
       aria-label={t(`Λέξεις ενότητας · ${title}`, `Scope vocabulary · ${title}`)}
-      className="ww-tag-card mt-3.5 overflow-hidden border-[#DDD3C1]"
+      className="ww-tag-card overflow-hidden border-[#DDD3C1]"
     >
       {/* Library Lexicon Header */}
-      <div className="border-b border-[#E3DAC8] border-t-2 border-t-[#6E242B]/80 bg-[#F3ECE0] px-5 py-4">
+      <div className="border-b border-[#E3DAC8] border-t-2 border-t-[#6E242B]/80 bg-[#F3ECE0] px-4 py-4 sm:px-5">
         <div className="flex items-center justify-between gap-2">
           <div className="ww-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A5D3A]">
             {t("ΕΥΡΕΤΗΡΙΟ ΕΝΟΤΗΤΑΣ", "SELECTED LEXICON")}
@@ -191,44 +206,110 @@ export function HomeScopeWordList({
           </div>
         </div>
 
-        {/* Module-Scoped Exercise Bar (runs ONLY on this module's words) */}
-        {(onStartModulePractice || onStartModuleTest) && words.length > 0 && (
+        {/* Dedicated Single Module Mastery Game (when a specific module is selected) OR full scope bar */}
+        {isModuleScoped && (onStartModuleMastery || onStartModuleTest) && words.length > 0 ? (
           <div
-            role="group"
-            aria-label={t(`Ασκήσεις μόνο για ${title}`, `Practice only ${title}`)}
-            className="mt-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-[#D4C3A6] bg-[#FCF8EE] px-3 py-2"
+            aria-label={t(`Εκμάθηση ενότητας · ${title}`, `Module mastery · ${title}`)}
+            className="mt-3 overflow-hidden rounded-[14px] border border-[#C9A86A]/70 bg-gradient-to-br from-[#5B1C23] via-[#4C171E] to-[#3B1116] p-3.5 text-[#FAF5EB] shadow-[inset_0_1px_0_rgba(248,228,188,0.20),0_8px_20px_rgba(75,29,35,0.22)] sm:p-4"
           >
-            <span className="ww-mono mr-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A5D3A]">
-              {t("Παίξε μόνο αυτή την ενότητα:", "Play this module only:")}
-            </span>
-            {onStartModuleTest && (
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5 text-[#E8CB97]">
+                  <Award size={14} aria-hidden="true" />
+                  <span className="ww-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
+                    {t("ΠΛΗΡΗΣ ΕΚΜΑΘΗΣΗ MODULE · ΣΤΟΧΟΣ MASTER", "MODULE MASTERY · GOAL: ALL MASTER")}
+                  </span>
+                </div>
+                <p className="mt-1 text-[12.5px] leading-snug text-[#F1E7D8]">
+                  {allModuleMastered
+                    ? t(
+                        `Όλες οι ${words.length} λέξεις αυτού του module είναι ήδη Master.`,
+                        `All ${words.length} words in this module are already Mastered.`,
+                      )
+                    : t(
+                        `${remainingToMaster.length} ${remainingToMaster.length === 1 ? "λέξη απομένει" : "λέξεις απομένουν"} για να γίνουν Master (Κάρτα → MC → Schreiben).`,
+                        `${remainingToMaster.length} ${remainingToMaster.length === 1 ? "word remains" : "words remain"} to reach Master (Card → MC → Schreiben).`,
+                      )}
+                </p>
+                <div className="mt-2 flex items-center gap-2.5">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#FAF5EB]/18">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#D8B780] to-[#F3DCAD] transition-[width] duration-300"
+                      style={{ width: `${Math.max(masterPct, 3)}%` }}
+                    />
+                  </div>
+                  <span className="ww-mono shrink-0 text-[11px] font-semibold tabular-nums text-[#E8CB97]">
+                    {counts.perfect}/{words.length} ({masterPct}%)
+                  </span>
+                </div>
+              </div>
+
               <button
                 type="button"
-                onClick={() => onStartModuleTest(words, title, Math.min(20, words.length))}
-                className="rounded-lg border border-[#6E242B]/35 bg-[#6E242B] px-2.5 py-1 text-[11.5px] font-semibold text-[#FAF5EB] transition-colors hover:bg-[#571A21]"
+                onClick={() => {
+                  if (onStartModuleMastery) {
+                    onStartModuleMastery(words, title);
+                  } else if (onStartModuleTest) {
+                    const targetPool = remainingToMaster.length > 0 ? remainingToMaster : words;
+                    onStartModuleTest(targetPool, title, Math.min(20, targetPool.length));
+                  }
+                }}
+                className="ww-btn-ivory group inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2.5 whitespace-nowrap px-4 py-2 text-[13px] font-semibold"
               >
-                {t("Τεστ ενότητας", "Module Test")}
-              </button>
-            )}
-            {onStartModulePractice &&
-              (
-                [
-                  { mode: "flashcard" as const, label: t("Κάρτες", "Cards") },
-                  { mode: "mc" as const, label: "MC" },
-                  { mode: "schreiben" as const, label: "Schreiben" },
-                  { mode: "mix" as const, label: "Mix" },
-                ] as const
-              ).map((item) => (
-                <button
-                  key={item.mode}
-                  type="button"
-                  onClick={() => onStartModulePractice(words, title, item.mode)}
-                  className="rounded-lg border border-[#CBB690] bg-[#F6EDE0] px-2.5 py-1 text-[11.5px] font-semibold text-[#211B18] transition-colors hover:border-[#6E242B] hover:bg-[#EFE2CA] hover:text-[#6E242B]"
+                <span>
+                  {allModuleMastered
+                    ? t("Επανάληψη Module", "Review Module")
+                    : t("Εκμάθηση Module", "Master Module")}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="flex h-6 w-6 items-center justify-center rounded-full border border-[#E8CB97]/50 bg-[#6E242B] text-[#F7E7C4] transition-transform duration-150 group-hover:translate-x-0.5"
                 >
-                  {item.label}
-                </button>
-              ))}
+                  <BrassFleuronArrow size={12} />
+                </span>
+              </button>
+            </div>
           </div>
+        ) : (
+          (onStartModulePractice || onStartModuleTest) &&
+          words.length > 0 && (
+            <div
+              role="group"
+              aria-label={t(`Ασκήσεις μόνο για ${title}`, `Practice only ${title}`)}
+              className="mt-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-[#D4C3A6] bg-[#FCF8EE] px-3 py-2"
+            >
+              <span className="ww-mono mr-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#7A5D3A]">
+                {t("Παίξε μόνο αυτή την ενότητα:", "Play this module only:")}
+              </span>
+              {onStartModuleTest && (
+                <button
+                  type="button"
+                  onClick={() => onStartModuleTest(words, title, Math.min(20, words.length))}
+                  className="rounded-lg border border-[#6E242B]/35 bg-[#6E242B] px-2.5 py-1 text-[11.5px] font-semibold text-[#FAF5EB] transition-colors hover:bg-[#571A21]"
+                >
+                  {t("Τεστ ενότητας", "Module Test")}
+                </button>
+              )}
+              {onStartModulePractice &&
+                (
+                  [
+                    { mode: "flashcard" as const, label: t("Κάρτες", "Cards") },
+                    { mode: "mc" as const, label: "MC" },
+                    { mode: "schreiben" as const, label: "Schreiben" },
+                    { mode: "mix" as const, label: "Mix" },
+                  ] as const
+                ).map((item) => (
+                  <button
+                    key={item.mode}
+                    type="button"
+                    onClick={() => onStartModulePractice(words, title, item.mode)}
+                    className="rounded-lg border border-[#CBB690] bg-[#F6EDE0] px-2.5 py-1 text-[11.5px] font-semibold text-[#211B18] transition-colors hover:border-[#6E242B] hover:bg-[#EFE2CA] hover:text-[#6E242B]"
+                  >
+                    {item.label}
+                  </button>
+                ))}
+            </div>
+          )
         )}
 
         {/* Search, Hide-German Toggle & Filter Track */}
@@ -353,18 +434,33 @@ export function HomeScopeWordList({
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                       {showWordText ? (
-                        <span className="text-[15.5px] font-semibold tracking-[-0.01em] text-[#211B18]">
-                          {article ? (
-                            <>
-                              <span className={`mr-1 font-medium ${articleColorClass(article)}`}>
-                                {article}{" "}
-                              </span>
-                              <GermanWordSplit word={rest} stem={w.stem} />
-                            </>
-                          ) : (
-                            <GermanWordSplit word={w.word} stem={w.stem} />
-                          )}
-                        </span>
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => inspector.openWordDetail(w)}
+                            className="text-left text-[15.5px] font-semibold tracking-[-0.01em] text-[#211B18] transition-colors hover:text-[#6E242B]"
+                          >
+                            {article ? (
+                              <>
+                                <span className={`mr-1 font-medium ${articleColorClass(article)}`}>
+                                  {article}{" "}
+                                </span>
+                                <GermanWordSplit word={rest} stem={w.stem} />
+                              </>
+                            ) : (
+                              <GermanWordSplit word={w.word} stem={w.stem} />
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => inspector.openWordDetail(w)}
+                            aria-label={t(`Πληροφορίες για ${w.word}`, `Details for ${w.word}`)}
+                            title={t("Παραδείγματα & ετυμολογία", "Examples & etymology")}
+                            className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-[#DFC592] bg-[#FAF4E8] text-[#784A10] transition-colors hover:border-[#9A6B2F] hover:bg-[#F3E5C5]"
+                          >
+                            <Info size={11} strokeWidth={2.1} aria-hidden="true" />
+                          </button>
+                        </>
                       ) : (
                         <span
                           aria-label={t("Κρυμμένη γερμανική λέξη", "Hidden German word")}

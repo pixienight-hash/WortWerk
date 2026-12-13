@@ -211,6 +211,69 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     expect(onRecord).toHaveBeenCalledTimes(1);
   });
 
+  it("McQ keeps option order frozen after selecting an option even when vocab/allWords re-renders", () => {
+    const onRecord = vi.fn();
+    const item: PracticeQuestionItem = { word: { ...POOL[0]! }, type: "mc" };
+    const { rerender } = render(
+      <LanguageProvider>
+        <AppContext.Provider
+          value={{
+            vocab: POOL,
+            toggleFav: vi.fn(),
+            importWords: vi.fn(),
+            activateMore: vi.fn(),
+            restoreBackup: vi.fn(),
+            queuedCount: 0,
+          }}
+        >
+          <WordInspectorContext.Provider
+            value={{ openWordDetail: vi.fn(), openWordFamily: vi.fn(), closeAll: vi.fn() }}
+          >
+            <McQ item={item} allWords={[...POOL]} onRecord={onRecord} onNext={vi.fn()} />
+          </WordInspectorContext.Provider>
+        </AppContext.Provider>
+      </LanguageProvider>,
+    );
+
+    const expectedTexts = new Set(POOL.map((w) => w.meaning.greek[0]));
+    const getOptionOrder = () =>
+      screen
+        .getAllByRole("button")
+        .map((b) => b.textContent || "")
+        .filter((txt) => expectedTexts.has(txt));
+
+    const beforeOrder = getOptionOrder();
+    expect(beforeOrder).toHaveLength(4);
+
+    fireEvent.click(screen.getByRole("button", { name: "η απόφαση" }));
+    expect(onRecord).toHaveBeenCalledTimes(1);
+
+    // Simulate parent updating vocab/allWords references right after recording answer
+    const nextPool = POOL.map((w) => ({ ...w }));
+    rerender(
+      <LanguageProvider>
+        <AppContext.Provider
+          value={{
+            vocab: nextPool,
+            toggleFav: vi.fn(),
+            importWords: vi.fn(),
+            activateMore: vi.fn(),
+            restoreBackup: vi.fn(),
+            queuedCount: 0,
+          }}
+        >
+          <WordInspectorContext.Provider
+            value={{ openWordDetail: vi.fn(), openWordFamily: vi.fn(), closeAll: vi.fn() }}
+          >
+            <McQ item={{ ...item, word: nextPool[0]! }} allWords={nextPool} onRecord={onRecord} onNext={vi.fn()} />
+          </WordInspectorContext.Provider>
+        </AppContext.Provider>
+      </LanguageProvider>,
+    );
+
+    expect(getOptionOrder()).toEqual(beforeOrder);
+  });
+
   it("FillQ (fill & context) keeps question on screen, supports flip card with full word info, records once, and advances only on 'Επόμενο'", () => {
     vi.useFakeTimers();
     const onRecord = vi.fn();

@@ -6,6 +6,7 @@ import {
   foldGreek,
   getUiString,
   leadingArticleDe,
+  normalizedWord,
   wordPrimaryMeanings,
   type AppLang,
   type TypedDiagnosis,
@@ -15,8 +16,13 @@ import {
   analyzeArticleContext,
   coreNounFormDe,
   extractLeadingGermanArticle,
+  extractPluralForms,
+  extractSingularBaseForms,
   isDefiniteArticle,
+  isLikelyPluralNounForm,
   stripLeadingGermanArticle,
+  type ArticleContextAnalysis,
+  type DefiniteArticleForm,
   type GermanCase,
 } from "./article-evaluation";
 
@@ -340,37 +346,53 @@ export function diagnoseTyped(
     return { status: "wrong", article: expectedArt, reason: "article_missing" };
   }
 
+  const candidates = buildFillTargetCandidates(target, String(opts?.sentence ?? ""), w, analysis);
+
   // 2. Article + noun hidden together inside the blank (e.g. "Ich sehe ______." -> "den Hund")
   if (analysis.role === "article_and_noun_blank" && analysis.expectedArticle) {
-    const expectedArt = analysis.expectedArticle;
-    const inputArt = extractLeadingGermanArticle(raw);
-    const nounBase = compareTyped(
-      stripLeadingGermanArticle(raw),
-      stripLeadingGermanArticle(target),
-    );
-    if (nounBase === "exact" || nounBase === "near") {
-      if (!inputArt) {
-        return {
-          status: "near",
-          note: "article",
-          reason: "article_missing",
-          article: expectedArt,
-        };
+    let bestDiag: TypedDiagnosis = { status: "wrong" };
+    let bestScore = -1;
+    for (const cand of candidates) {
+      const expectedArt = cand.validArticles?.[0] || analysis.expectedArticle;
+      const inputArt = extractLeadingGermanArticle(raw);
+      const nounBase = compareTyped(
+        stripLeadingGermanArticle(raw),
+        stripLeadingGermanArticle(cand.text),
+      );
+      let diag: TypedDiagnosis = { status: "wrong" };
+      if (nounBase === "exact" || nounBase === "near") {
+        const allowedArts = cand.validArticles?.length ? cand.validArticles : [expectedArt];
+        if (!inputArt) {
+          diag = {
+            status: "near",
+            note: "article",
+            reason: "article_missing",
+            article: expectedArt,
+          };
+        } else if (!allowedArts.includes(inputArt)) {
+          diag = {
+            status: "article",
+            article: expectedArt,
+            inputArticle: inputArt,
+            reason: "article_wrong",
+          };
+        } else if (nounBase === "exact") {
+          diag = { status: "exact" };
+        } else {
+          diag = {
+            status: "near",
+            reason: classifyNearReason(coreNounFormDe(raw), coreNounFormDe(cand.text)),
+          };
+        }
       }
-      if (inputArt !== expectedArt) {
-        return {
-          status: "article",
-          article: expectedArt,
-          inputArticle: inputArt,
-          reason: "article_wrong",
-        };
+      const score = DIAG_RANK[diag.status] ?? 0;
+      if (score > bestScore) {
+        bestDiag = diag;
+        bestScore = score;
+        if (diag.status === "exact") return diag;
       }
-      if (nounBase === "exact") return { status: "exact" };
-      return {
-        status: "near",
-        reason: classifyNearReason(coreNounFormDe(raw), coreNounFormDe(target)),
-      };
     }
+    if (bestDiag.status !== "wrong") return bestDiag;
     if (compareTyped(stripLeadingGermanArticle(raw), w.word) === "exact") {
       return { status: "wrong", reason: "lemma" };
     }
@@ -383,54 +405,217 @@ export function diagnoseTyped(
 
   // 3. Noun-only blank (with smart awareness of whether article is already visible in the prompt)
   const inputArt = extractLeadingGermanArticle(raw);
-  const nounBase = compareTyped(inputArt ? stripLeadingGermanArticle(raw) : raw, target);
+  let bestDiag: TypedDiagnosis = { status: "wrong" };
+  let bestScore = -1;
 
-  if (analysis.shouldEvaluateArticle && analysis.expectedArticle && (nounBase === "exact" || nounBase === "near")) {
-    const expectedArt = analysis.expectedArticle;
-    const chosenArt = String(opts?.contextArticle || "").trim().toLowerCase() || inputArt;
-    if (!chosenArt) {
-      return { status: "near", note: "article", reason: "article_missing", article: expectedArt };
-    }
-    if (chosenArt !== expectedArt) {
-      return {
-        status: "article",
-        article: expectedArt,
-        inputArticle: chosenArt,
-        reason: "article_wrong",
+  for (const cand of candidates) {
+    const nounBase = compareTyped(inputArt ? stripLeadingGermanArticle(raw) : raw, cand.text);
+    let diag: TypedDiagnosis = { status: "wrong" };
+
+    if (
+      analysis.shouldEvaluateArticle &&
+      (cand.validArticles?.length || analysis.expectedArticle) &&
+      (nounBase === "exact" || nounBase === "near")
+    ) {
+      const allowedArts =
+        cand.validArticles && cand.validArticles.length > 0
+          ? cand.validArticles
+          : analysis.expectedArticle
+            ? [analysis.expectedArticle]
+            : [];
+      const expectedArt = allowedArts[0] || analysis.expectedArticle;
+      const chosenArt = String(opts?.contextArticle || "").trim().toLowerCase() || inputArt;
+      if (!chosenArt) {
+        diag = { status: "near", note: "article", reason: "article_missing", article: expectedArt };
+      } else if (allowedArts.length > 0 && !allowedArts.includes(chosenArt as DefiniteArticleForm)) {
+        diag = {
+          status: "article",
+          article: expectedArt,
+          inputArticle: chosenArt,
+          reason: "article_wrong",
+        };
+      } else if (nounBase === "exact") {
+        diag = { status: "exact" };
+      } else {
+        diag = {
+          status: "near",
+          reason: classifyNearReason(coreNounFormDe(raw), coreNounFormDe(cand.text)),
+        };
+      }
+    } else if (
+      !analysis.shouldEvaluateArticle &&
+      inputArt &&
+      (cand.validArticles?.length || analysis.detectedArticle || analysis.expectedArticle) &&
+      (nounBase === "exact" || nounBase === "near")
+    ) {
+      // Article was already visible in the prompt (not required), so bare noun is exact.
+      // Only flag if the learner explicitly typed a conflicting wrong article.
+      const validArticles = new Set<string>(
+        analysis.detectedArticle
+          ? [analysis.detectedArticle]
+          : cand.validArticles && cand.validArticles.length > 0
+            ? cand.validArticles
+            : [analysis.expectedArticle].filter(Boolean),
+      );
+      const expectedArt = analysis.detectedArticle || cand.validArticles?.[0] || analysis.expectedArticle;
+      if (validArticles.size > 0 && !validArticles.has(inputArt)) {
+        diag = {
+          status: "article",
+          article: expectedArt,
+          inputArticle: inputArt,
+          reason: "article_wrong",
+        };
+      } else if (nounBase === "exact") {
+        diag = { status: "exact" };
+      } else {
+        diag = {
+          status: "near",
+          reason: classifyNearReason(coreNounFormDe(raw), coreNounFormDe(cand.text)),
+        };
+      }
+    } else if (nounBase === "exact") {
+      diag = { status: "exact" };
+    } else if (nounBase === "near") {
+      diag = {
+        status: "near",
+        reason: classifyNearReason(coreNounFormDe(raw), coreNounFormDe(cand.text)),
       };
     }
-  } else if (
-    !analysis.shouldEvaluateArticle &&
-    inputArt &&
-    (analysis.detectedArticle || analysis.expectedArticle) &&
-    (nounBase === "exact" || nounBase === "near")
-  ) {
-    // Article was already visible in the prompt (not required), so bare noun is exact.
-    // Only flag if the learner explicitly typed a conflicting wrong article.
-    const validArticles = new Set(
-      [analysis.detectedArticle, analysis.expectedArticle].filter(Boolean),
-    );
-    if (!validArticles.has(inputArt)) {
-      const expectedArt = analysis.detectedArticle || analysis.expectedArticle;
-      return {
-        status: "article",
-        article: expectedArt,
-        inputArticle: inputArt,
-        reason: "article_wrong",
-      };
+
+    const score = DIAG_RANK[diag.status] ?? 0;
+    if (score > bestScore) {
+      bestDiag = diag;
+      bestScore = score;
+      if (diag.status === "exact") return diag;
     }
   }
 
-  if (nounBase === "exact") return { status: "exact" };
-  if (nounBase === "near") {
-    return { status: "near", reason: classifyNearReason(coreNounFormDe(raw), coreNounFormDe(target)) };
-  }
+  if (bestDiag.status !== "wrong") return bestDiag;
   if (compareTyped(raw, w.word) === "exact") return { status: "wrong", reason: "lemma" };
   const key = foldGerman(coreFormDe(raw));
   if ((w.synonyms || []).some((s: string) => foldGerman(coreFormDe(s)) === key)) {
     return { status: "wrong", reason: "synonym" };
   }
   return { status: "wrong" };
+}
+
+const DIAG_RANK: Record<TypedDiagnosis["status"], number> = {
+  exact: 5,
+  near: 4,
+  article: 3,
+  synonym: 2,
+  wrong: 1,
+  empty: 0,
+};
+
+interface FillTargetCandidate {
+  text: string;
+  validArticles?: DefiniteArticleForm[];
+}
+
+function buildFillTargetCandidates(
+  target: string,
+  sentence: string,
+  w: Word,
+  analysis: ArticleContextAnalysis,
+): FillTargetCandidate[] {
+  const out: FillTargetCandidate[] = [];
+  const seen = new Set<string>();
+  const push = (text: string, validArticles?: DefiniteArticleForm[]) => {
+    const t = String(text || "").trim();
+    if (!t) return;
+    const key = `${normalizedWord(t)}|${(validArticles || []).join(",")}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    out.push(validArticles?.length ? { text: t, validArticles } : { text: t });
+  };
+
+  push(target);
+
+  const effectiveSentence = sentence || String(w?.exercise?.sentence || "");
+  const blankCount = (effectiveSentence.match(/_{3,}/g) || []).length;
+  if (blankCount > 1 || isDefiniteArticle(target) || analysis.role === "article_only_blank") {
+    return out;
+  }
+
+  const singularForms = extractSingularBaseForms(w);
+  const pluralForms = extractPluralForms(w);
+  const pluralArts: DefiniteArticleForm[] = analysis.detectedArticle
+    ? [analysis.detectedArticle]
+    : analysis.expectedArticle
+      ? [analysis.expectedArticle]
+      : ["die"];
+
+  if (analysis.role === "article_and_noun_blank") {
+    if (analysis.isPlural || isLikelyPluralNounForm(target, w)) {
+      const leadArt = extractLeadingGermanArticle(target) || analysis.expectedArticle || "die";
+      for (const pl of pluralForms) {
+        push(`${leadArt} ${pl}`, [leadArt]);
+      }
+    }
+    return out;
+  }
+
+  const isSeparableVerbTarget =
+    /\s+\/\s+/.test(target) && String(w?.type || "").toLowerCase() === "verb";
+
+  if (target.includes("/") && !/ob\s*\/\s*wie/i.test(target) && !isSeparableVerbTarget) {
+    const parts = target
+      .split("/")
+      .map((p) => p.trim())
+      .filter((p) => p.length >= 2);
+    if (parts.length >= 2) {
+      for (const part of parts) {
+        const partNoun = stripLeadingGermanArticle(part);
+        const partClean = normalizedWord(partNoun);
+        const arts: DefiniteArticleForm[] = [];
+        const leadArt = extractLeadingGermanArticle(part);
+        if (leadArt) arts.push(leadArt);
+        for (const s of singularForms) {
+          if (normalizedWord(s.noun) === partClean && s.article) {
+            arts.push(s.article);
+          }
+        }
+        if (pluralForms.some((p) => normalizedWord(p) === partClean)) {
+          arts.push("die");
+        }
+        push(part, Array.from(new Set(arts)));
+      }
+
+      const beforeBlank = (sentence || effectiveSentence).split(/_{3,}/)[0] || "";
+      const hasDeterminerBeforeBlank =
+        /\b(?:der|die|das|den|dem|des|ein|eine|einen|einem|einer|kein|keine|keinen|keinem|keiner|mein|meine|dein|deine|sein|seine|ihr|ihre|unser|unsere|dieser|diese|dieses)\s*(?:[a-zäöüß-]+\s*){0,3}$/i.test(
+          beforeBlank.trim(),
+        );
+      const isGenericMetaPrompt =
+        !analysis.articleVisibleInPrompt && !hasDeterminerBeforeBlank;
+      if (isGenericMetaPrompt) {
+        for (const pl of pluralForms) {
+          push(pl, ["die"]);
+        }
+      }
+    }
+  }
+
+  if (analysis.isPlural || isLikelyPluralNounForm(target, w)) {
+    if (/\s+und\s+/i.test(target)) {
+      const undParts = target
+        .split(/\s+und\s+/i)
+        .map((p) => p.trim())
+        .filter((p) => p.length >= 2);
+      if (undParts.length === 2) {
+        push(`${undParts[1]} und ${undParts[0]}`, pluralArts);
+      }
+      for (const part of undParts) {
+        push(part, pluralArts);
+      }
+    }
+    for (const pl of pluralForms) {
+      push(pl, pluralArts);
+    }
+  }
+
+  return out;
 }
 
 export function makeHint(target: string, lang: AppLang = "el"): string {

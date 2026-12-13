@@ -33,6 +33,8 @@ export function McQ({ item, allWords, onAnswer, onRecord, onNext }: McQProps) {
   const correctList = wordPrimaryMeanings(w, lang);
   const correctAnswer = correctList[0] || "—";
 
+  const questionKey = `${String(w.id ?? w.word)}::${lang}`;
+  const hasPool = allWords.length > 0;
   const options = useMemo(() => {
     const correct = wordPrimaryMeanings(w, lang)[0] || "—";
     const distractorPool = trueShuffle(
@@ -44,7 +46,9 @@ export function McQ({ item, allWords, onAnswer, onRecord, onNext }: McQProps) {
       .slice(0, 3)
       .map((x) => wordPrimaryMeanings(x, lang)[0] || "—");
     return trueShuffle([correct, ...distractorPool]);
-  }, [w, allWords, lang]);
+    // Lock shuffled choice order for the active question so updating vocab/progress on pick never reorders buttons.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [questionKey, hasPool]);
 
   useEffect(() => {
     if (picked) continueRef.current?.focus();

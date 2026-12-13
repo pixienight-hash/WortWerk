@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState } from "react";
-import { ArrowLeftRight, BookMarked, ChevronDown, Info, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeftRight, BookMarked, BookOpen, Info, Layers, X } from "lucide-react";
 import libraryHeroArtwork from "@/assets/images/library_hero_artwork_1796394507570.jpg";
 import todayWeakeningArt from "@/assets/images/today_weakening_study_1796630729435.jpg";
 import todayReviewArt from "@/assets/images/today_review_hourglass_1796630730358.jpg";
@@ -59,13 +59,12 @@ export interface HomeScreenProps {
   onSelectB2Module: (categoryId: string | null) => void;
   onSelectWeek?: (weekId: string | null) => void;
   onStartTest: (words: Word[], label: string, count: number) => void;
+  onStartModuleMastery?: (words: Word[], label: string) => void;
   onStartPractice?: (words: Word[], label: string, mode?: ModuleExerciseMode) => void;
   onOpenLearn: () => void;
   onChangeWordFamiliarity?: (wordId: string, level: WordFamiliarityLevel) => void;
   onQuickEvaluateWord?: (word: Word, typed: string) => QuickEvalOutcome;
 }
-
-type HomeLedgerView = "none" | "scope";
 
 const FIXED_TEST_WORD_COUNT = 20;
 
@@ -83,17 +82,28 @@ export function HomeScreen({
   onSwitchLevel,
   onSelectB2Module,
   onStartTest,
+  onStartModuleMastery,
   onStartPractice,
   onOpenLearn,
   onChangeWordFamiliarity,
   onQuickEvaluateWord,
 }: HomeScreenProps) {
   const { t } = useAppLang();
-  const [ledgerView, setLedgerView] = useState<HomeLedgerView>("none");
+  const [isModuleModalOpen, setIsModuleModalOpen] = useState(false);
   const [heroImgError, setHeroImgError] = useState(false);
   const [failedTodayArt, setFailedTodayArt] = useState<Record<string, boolean>>({});
   const [showRepetitionInfo, setShowRepetitionInfo] = useState(false);
-  const wordLedgerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isModuleModalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsModuleModalOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isModuleModalOpen]);
 
   const activeB2Module = useMemo(() => {
     if (selectedLevel !== "b2") return null;
@@ -103,6 +113,10 @@ export function HomeScreen({
       null
     );
   }, [selectedLevel, b2ModuleOptions, selectedB2CategoryId]);
+
+  const isSingleModuleSelected = Boolean(
+    selectedLevel === "b2" && activeB2Module && activeB2Module.id !== null,
+  );
 
   const levelWords = useMemo(
     () => (selectedLevel === "b1" ? b1Vocab : b2Vocab),
@@ -147,21 +161,6 @@ export function HomeScreen({
   );
 
   const effectiveTestCount = Math.min(FIXED_TEST_WORD_COUNT, activeTargetWords.length);
-
-  function revealLedger(nextView: Exclude<HomeLedgerView, "none">) {
-    setLedgerView(nextView);
-    setTimeout(() => {
-      wordLedgerRef.current?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
-    }, 30);
-  }
-
-  const ledgerConfig = useMemo(
-    () => ({
-      title: activeLabel,
-      words: activeTargetWords,
-    }),
-    [activeLabel, activeTargetWords],
-  );
 
   const heroSubtitle = useMemo(() => {
     const w = todayBriefing.weakening.length;
@@ -342,10 +341,21 @@ export function HomeScreen({
     t,
   ]);
 
+  function launchModuleMastery(modWords: Word[], modLabel: string) {
+    setIsModuleModalOpen(false);
+    if (onStartModuleMastery) {
+      onStartModuleMastery(modWords, modLabel);
+      return;
+    }
+    const remaining = modWords.filter((w) => getWordFamiliarity(w) !== "perfect");
+    const targetPool = remaining.length > 0 ? remaining : modWords;
+    onStartTest(targetPool, modLabel, Math.max(1, Math.min(FIXED_TEST_WORD_COUNT, targetPool.length)));
+  }
+
   return (
     <div className="mx-auto w-full max-w-[780px] px-4 pb-10 pt-3.5 sm:px-6">
       {/* Whisper-quiet Archival Colophon Bar with Level Switch */}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD4C0]/75 px-0.5 pb-2 text-[11px] tabular-nums text-[#6B5F57]">
+      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#DFD4C0]/75 px-0.5 pb-2 text-[11px] tabular-nums text-[#6B5F57]">
         <div className="flex flex-wrap items-center gap-2">
           <span className="ww-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7A5D3A]">
             BIBLIOTHEK · {selectedLevel.toUpperCase()}
@@ -378,161 +388,303 @@ export function HomeScreen({
         </div>
       </div>
 
-      {/* Hero Leather-Bound Library Cover Card — Knowledge Test + Free Practice Hall */}
+      {/* 1. Daily Goals Section ("Στόχοι ημέρας") — Two-Tone Archival Folio */}
       <section
-        aria-label={t("Εξώφυλλο μελέτης WortWerk", "WortWerk study cover")}
-        className="relative overflow-hidden rounded-[20px] border border-[#D8B780]/40 bg-[#4B1D23] text-[#FAF5EB] shadow-[0_18px_40px_rgba(58,18,23,0.28),0_4px_10px_rgba(33,27,24,0.14)]"
+        aria-label={t("Στόχοι ημέρας", "Daily goals")}
+        className="overflow-hidden rounded-[20px] border border-[#C9B38C] bg-gradient-to-b from-[#EFE3CC] to-[#E9DBC2] shadow-[0_14px_34px_rgba(58,18,23,0.10),inset_0_1px_0_rgba(255,255,255,0.72)]"
       >
-        {!heroImgError ? (
-          <img
-            src={libraryHeroArtwork}
-            alt={t(
-              "Ατμοσφαιρική γερμανική βιβλιοθήκη με δερματόδετα βιβλία και ζεστό φως ανάγνωσης",
-              "Atmospheric classical library with leather-bound volumes and warm reading lamp light",
-            )}
-            referrerPolicy="no-referrer"
-            onError={() => setHeroImgError(true)}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-85"
-          />
-        ) : (
+        {/* Burgundy & Gold Header Band (mirrors WortWerk leather folio palette) */}
+        <div className="relative overflow-hidden border-b border-[#B89352]/45 bg-gradient-to-br from-[#4B1D23] via-[#5E232B] to-[#3B151A] px-6 py-5 text-[#FAF5EB] sm:px-7 sm:py-6">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex items-center justify-end bg-gradient-to-br from-[#4B1D23] via-[#64252D] to-[#3D191E] pr-8 opacity-90"
-          >
-            <BookMarked size={96} className="text-[#D8B780]/25" strokeWidth={1.1} />
-          </div>
-        )}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(102deg, rgba(56, 20, 25, 0.96) 0%, rgba(75, 29, 35, 0.87) 48%, rgba(40, 21, 20, 0.44) 100%)",
-          }}
-        />
-        {/* Sculpted Leather Spine Hinge & Gilded Spine Bands */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-[#23090C]/80 via-[#3D1318]/35 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-3.5 left-[8px] w-px bg-gradient-to-b from-transparent via-[#E8CB97]/40 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[22%] left-0 h-px w-3.5 bg-gradient-to-r from-[#E8CB97]/55 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-0 h-px w-3.5 bg-gradient-to-r from-[#E8CB97]/55 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-[78%] left-0 h-px w-3.5 bg-gradient-to-r from-[#E8CB97]/55 to-transparent"
-        />
-        {/* Double Gold-Tooled Book Cover Rule */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-2.5 rounded-[13px] border border-[#D8B780]/30 shadow-[inset_0_0_0_1px_rgba(232,203,151,0.09)]"
-        />
-        <OrnateCorners tone="gold-light" />
-
-        <div className="relative z-10 px-6 py-6 sm:px-9 sm:py-7">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#E8CB97]">
-              {activeLabel} · {t("ΤΕΣΤ ΓΝΩΣΕΩΝ", "KNOWLEDGE TEST")}
-            </span>
-            <span className="ww-mono text-[11px] font-semibold tabular-nums text-[#E8CB97]/90">
-              {activeProgress.pct}% {t("πρόοδος", "progress")}
-            </span>
-          </div>
-
-          <h1
-            className="ww-display mt-2.5 text-[36px] font-semibold leading-[1.03] text-[#FAF5EB] sm:text-[42px]"
-            style={{ textWrap: "balance" }}
-          >
-            WortWerk
-          </h1>
-
-          <div
-            aria-hidden="true"
-            className="mt-3 h-px w-16 bg-gradient-to-r from-[#E8CB97]/80 via-[#D8B780]/35 to-transparent"
+            className="pointer-events-none absolute inset-2.5 rounded-[13px] border border-[#E8CB97]/22"
           />
+          <OrnateCorners tone="gold-light" />
 
-          <p className="mt-3 max-w-[46ch] text-[13.5px] leading-relaxed text-[#F1E7D8]">
-            {heroSubtitle}
-          </p>
+          <div className="relative z-10">
+            <div className="flex flex-wrap items-end justify-between gap-2 border-b border-[#E8CB97]/20 pb-3.5">
+              <div>
+                <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.15em] text-[#E8CB97]">
+                  {activeLabel} · {t("ΗΜΕΡΗΣΙΟ ΠΛΑΝΟ", "DAILY STUDY PLAN")}
+                </span>
+                <div className="mt-0.5 flex items-center gap-2">
+                  <h1 className="ww-display text-[25px] font-semibold leading-tight text-[#FAF5EB] sm:text-[27px]">
+                    {t("Στόχοι ημέρας", "Daily goals")}
+                  </h1>
+                  <button
+                    type="button"
+                    aria-label={t("Επεξήγηση επαναλήψεων", "Why words repeat")}
+                    aria-expanded={showRepetitionInfo}
+                    onClick={() => setShowRepetitionInfo((v) => !v)}
+                    className={`inline-flex h-7 w-7 items-center justify-center rounded-full border transition-colors ${
+                      showRepetitionInfo
+                        ? "border-[#F3DCAD] bg-[#FAF5EB] text-[#5B1C23]"
+                        : "border-[#E8CB97]/45 bg-[#3B1116]/65 text-[#E8CB97] hover:border-[#F3DCAD] hover:bg-[#FAF5EB]/15 hover:text-[#FAF5EB]"
+                    }`}
+                  >
+                    <Info size={14} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
 
-          {/* Hairline Brass Progress Rule + Unboxed Literary Metrics */}
-          <div className="mt-4 max-w-[460px]">
-            <div
-              aria-hidden="true"
-              className="h-1 w-full overflow-hidden rounded-full bg-[#FAF5EB]/14"
-            >
+              <div className="flex items-center gap-2.5">
+                <span className="ww-mono text-xs font-semibold tabular-nums text-[#F3DCAD]">
+                  {goalStats.isDayComplete
+                    ? t("Ολοκληρώθηκαν για σήμερα", "Completed for today")
+                    : t(
+                        `${goalStats.completedGoals} από ${goalStats.totalGoals} στόχους`,
+                        `${goalStats.completedGoals} of ${goalStats.totalGoals} goals`,
+                      )}
+                </span>
+              </div>
+            </div>
+
+            {/* Collapsible Repetition Explanation (on clicking ⓘ) */}
+            {showRepetitionInfo && (
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#D8B780] to-[#F3DCAD] transition-[width] duration-300"
-                style={{ width: `${activeProgress.pct}%` }}
-              />
-            </div>
-
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs tabular-nums text-[#E5D7C3]">
-              <span>
-                <strong className="font-semibold text-[#FAF5EB]">
-                  {familiarityStats.perfect}/{activeTargetWords.length}
-                </strong>{" "}
-                Master
-              </span>
-              <span aria-hidden="true" className="text-[#D8B780]/60">·</span>
-              <span>
-                {familiarityStats.recognized} {t("αναγνωρίσιμες", "recognizable")}
-              </span>
-              <span aria-hidden="true" className="text-[#D8B780]/60">·</span>
-              <span>
-                {familiarityStats.unknown} {t("άγνωστες", "unknown")}
-              </span>
-            </div>
-          </div>
-
-          {/* Primary Knowledge Test + Free Practice Hall */}
-          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3.5">
-            <button
-              type="button"
-              disabled={activeTargetWords.length === 0}
-              onClick={() => onStartTest(activeTargetWords, activeLabel, Math.max(1, effectiveTestCount))}
-              className="ww-btn-ivory group inline-flex min-h-[48px] items-center justify-center gap-3 whitespace-nowrap px-5 py-2.5 text-[14.5px] font-semibold"
-            >
-              <span>
-                {t(
-                  `Τεστ γνώσεων (${effectiveTestCount})`,
-                  `Knowledge Test (${effectiveTestCount})`,
-                )}
-              </span>
-              <span
-                aria-hidden="true"
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-[#E8CB97]/50 bg-gradient-to-b from-[#7E2C35] to-[#561920] text-[#F7E7C4] shadow-[inset_0_1px_0_rgba(248,228,188,0.28)] transition-transform duration-150 group-hover:translate-x-0.5"
+                role="note"
+                className="ww-pop mt-3.5 flex items-start justify-between gap-3 rounded-[13px] border border-[#E8CB97]/55 bg-[#FFFDF8] px-4 py-3 text-[12.5px] leading-relaxed text-[#4E433B] shadow-md"
               >
-                <BrassFleuronArrow size={14} />
-              </span>
-            </button>
+                <div>
+                  <strong className="font-semibold text-[#6E242B]">
+                    {t("Γιατί επιστρέφουν οι λέξεις;", "Why do words return?")}
+                  </strong>{" "}
+                  {t(
+                    "Κάθε λέξη που μαθαίνετε προγραμματίζεται αυτόματα για επανάληψη μετά από 1, 3, 7, 14 και 30 ημέρες, ανάλογα με το πόσο σίγουρα τη θυμάστε — έτσι περνάει από τη βραχυπρόθεσμη στη μόνιμη μνήμη.",
+                    "Every word you study returns automatically after 1, 3, 7, 14, and 30 days depending on how confidently you recall it, moving from short-term to lasting memory.",
+                  )}
+                </div>
+                <button
+                  type="button"
+                  aria-label={t("Κλείσιμο επεξήγησης", "Close explanation")}
+                  onClick={() => setShowRepetitionInfo(false)}
+                  className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#7A6B5D] transition-colors hover:bg-[#EAE0CE] hover:text-[#211B18]"
+                >
+                  <X size={13} aria-hidden="true" />
+                </button>
+              </div>
+            )}
 
-            <button
-              type="button"
-              onClick={onOpenLearn}
-              className="ww-btn-ghost-dark inline-flex min-h-[48px] items-center justify-center whitespace-nowrap px-4.5 py-2.5 text-[13px] font-medium tracking-[0.01em]"
+            {/* Integrated Daily Guidance Strip inside Header (when not complete) */}
+            {!goalStats.isDayComplete && (
+              <div
+                aria-label={t("Πρόταση ημέρας", "Today's plan")}
+                className="mt-3.5 rounded-[13px] border border-[#E8CB97]/28 bg-[#2C0F13]/45 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="ww-mono inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#E8CB97]">
+                    <span aria-hidden="true" className="text-[#F3DCAD]">◆</span>
+                    <span>{t("Καθοδήγηση ημέρας", "Today's guidance")}</span>
+                  </span>
+                  <span className="ww-mono text-[11px] font-semibold tabular-nums text-[#F3DCAD]">
+                    {goalStats.pct}%
+                  </span>
+                </div>
+                <p className="mt-1 text-[13px] font-medium leading-relaxed text-[#FAF5EB]">
+                  {dailyPlanSentence}
+                </p>
+                <div
+                  aria-hidden="true"
+                  className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#FAF5EB]/16"
+                >
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#D8B780] to-[#F3DCAD] transition-[width] duration-300"
+                    style={{ width: `${Math.max(goalStats.pct, 4)}%` }}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Warm Recessed Sandstone-Vellum Tray for Seal + 3 Goal Cards */}
+        <div className="p-4 sm:p-5">
+          {goalStats.isDayComplete && (
+            <div
+              aria-label={t("Στόχος ολοκλήρωσης ημέρας", "Daily completion seal")}
+              className="mb-3.5 rounded-[15px] border border-[#C9A052]/85 bg-gradient-to-br from-[#FFFDF7] via-[#FBF1DA] to-[#F3E2BD] px-4 py-4 text-[#211B18] shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_6px_16px_rgba(122,82,22,0.10)] sm:px-5"
             >
-              {t(
-                "Αίθουσα ελεύθερης εξάσκησης →",
-                "Open free practice hall →",
-              )}
-            </button>
+              <div className="flex flex-col items-center gap-3.5 text-center sm:flex-row sm:items-center sm:text-left">
+                <CompletionWaxSeal
+                  size={78}
+                  className="ww-seal-enter shrink-0 drop-shadow-[0_6px_12px_rgba(91,48,15,0.22)]"
+                />
+
+                <div className="min-w-0 flex-1">
+                  <div className="ww-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#784A10]">
+                    {t(`ΣΦΡΑΓΙΔΑ ΗΜΕΡΑΣ · ${activeLabel}`, `DAILY SEAL · ${activeLabel}`)}
+                  </div>
+                  <h2 className="ww-display mt-0.5 text-[20px] font-semibold leading-snug text-[#211B18]">
+                    {t("Ολοκληρώσατε τους στόχους της ημέρας!", "You completed today's study goals!")}
+                  </h2>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#4E433B]">
+                    {dailyPlanSentence}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 3 Ordered Daily Goal Cards (Step 1 -> Step 2 -> Step 3) */}
+          <div
+            role="group"
+            aria-label={t("Κατηγορίες σημερινής μελέτης", "Today's study goals")}
+            className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+          >
+            {goalSteps.map((step) => {
+              const Icon = step.icon;
+              const count = step.words.length;
+              const isLockedDone = count === 0 && (step.completedToday > 0 || step.allExhausted);
+              const isClear = count === 0 && !isLockedDone;
+              const isRecommended = step.id === primaryStepId && count > 0;
+              const playLabel = `${step.title} · ${activeLabel}`;
+              const countUnit = count === 1 ? t("λέξη", "word") : t("λέξεις", "words");
+              const imgBroken = Boolean(failedTodayArt[step.id]);
+
+              return (
+                <button
+                  key={step.id}
+                  type="button"
+                  disabled={count === 0}
+                  onClick={() => {
+                    if (count === 0) return;
+                    onStartPractice?.(step.words, playLabel);
+                  }}
+                  className={`group ww-folio-card relative flex flex-row overflow-hidden p-0 text-left transition-all duration-150 sm:flex-col ${
+                    count > 0
+                      ? "hover:-translate-y-[2px] hover:border-[#B89352] hover:shadow-[0_14px_28px_rgba(75,29,35,0.14)] active:translate-y-0 active:scale-[0.99]"
+                      : isLockedDone
+                        ? "cursor-default border-[#CBB47C] bg-gradient-to-b from-[#FCF9F0] to-[#F1F5EE]"
+                        : "cursor-default border-[#D8CEBC] bg-[#F7F1E5]/95 opacity-90"
+                  }`}
+                >
+                  {/* Framed Illustrated Bookplate Artwork */}
+                  <div
+                    aria-hidden="true"
+                    className="relative w-28 shrink-0 overflow-hidden border-r border-[#D8CBB4] bg-[#2D1D1A] sm:h-28 sm:w-full sm:border-r-0 sm:border-b"
+                  >
+                    {!imgBroken ? (
+                      <img
+                        src={step.artwork}
+                        alt=""
+                        referrerPolicy="no-referrer"
+                        onError={() =>
+                          setFailedTodayArt((prev) => ({ ...prev, [step.id]: true }))
+                        }
+                        className={`h-full w-full scale-[1.15] object-cover transition-transform duration-300 ${
+                          count > 0 ? "group-hover:scale-[1.20]" : "opacity-75"
+                        }`}
+                      />
+                    ) : (
+                      <div
+                        className="flex h-full w-full items-center justify-center"
+                        style={{ background: step.fallbackBg }}
+                      >
+                        <Icon size={28} className="text-[#E8CB97]/90" />
+                      </div>
+                    )}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#190E0C]/84 via-[#190E0C]/18 to-[#190E0C]/12" />
+                    <div className="pointer-events-none absolute inset-1.5 rounded-[8px] border border-[#FAF5EB]/26" />
+
+                    <span className="ww-mono absolute top-2 left-2.5 text-[10.5px] font-bold tracking-[0.1em] text-[#F5E4BE]/92 drop-shadow">
+                      {step.stepNumber}
+                    </span>
+
+                    {isRecommended && (
+                      <span className="ww-mono absolute top-2 right-2 rounded-md border border-[#E8CB97]/65 bg-[#46161C]/92 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#F7E5BF] shadow-sm">
+                        {t("Πρώτο", "Next")}
+                      </span>
+                    )}
+
+                    {isLockedDone && (
+                      <span className="ww-mono absolute top-2 right-2 inline-flex items-center gap-1 rounded-md border border-[#E8CB97]/75 bg-gradient-to-b from-[#4C221F]/95 to-[#2D1412]/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#F9E8BE] shadow-sm">
+                        <GoalLockSealIcon size={10} className="text-[#E8C06E]" />
+                        <span>{t("Κλειστό", "Locked")}</span>
+                      </span>
+                    )}
+
+                    <span className="ww-mono absolute bottom-2 left-2.5 text-[11px] font-bold tabular-nums text-[#FAF5EB] drop-shadow">
+                      {count > 0
+                        ? `${count} ${countUnit}`
+                        : isLockedDone && step.targetToday > 0
+                          ? `${step.targetToday}/${step.targetToday}`
+                          : `0 ${t("λέξεις", "words")}`}
+                    </span>
+                  </div>
+
+                  {/* Vellum Plate Title & Locked/Active Action */}
+                  <div className="relative flex flex-1 flex-col justify-between gap-2.5 p-3.5 sm:p-4">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <Icon
+                          size={14}
+                          className={`shrink-0 ${
+                            count > 0
+                              ? step.accentText
+                              : isLockedDone
+                                ? "text-[#2F5E45]"
+                                : "text-[#84776D]"
+                          }`}
+                        />
+                        <h3 className="ww-display truncate text-[14.5px] font-semibold leading-snug text-[#211B18]">
+                          {step.title}
+                        </h3>
+                      </div>
+                      <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-[#5C5149]">
+                        {count > 0
+                          ? step.subtitle
+                          : isLockedDone
+                            ? step.completedText
+                            : step.clearText}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-end border-t border-[#EAE0CE]/80 pt-2 sm:justify-stretch">
+                      {count > 0 ? (
+                        <span className="inline-flex w-full items-center justify-between gap-2 rounded-[10px] border border-[#CBB58D]/80 bg-gradient-to-b from-[#FFFDF7] to-[#EFE2CA] px-3 py-1.5 text-[11.5px] font-semibold tracking-[0.03em] text-[#5B1C23] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(33,27,24,0.07)] transition-all duration-150 group-hover:border-[#6E242B] group-hover:from-[#792A32] group-hover:to-[#5B1C23] group-hover:text-[#FAF5EB] group-hover:shadow-[inset_0_1px_0_rgba(248,228,188,0.24),0_4px_10px_rgba(91,28,35,0.20)]">
+                          <span>{t("Παίξτε τώρα", "Play now")}</span>
+                          <span
+                            aria-hidden="true"
+                            className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-[#6E242B]/25 bg-[#6E242B] text-[#F5E4BE] transition-all duration-150 group-hover:translate-x-0.5 group-hover:border-[#E8CB97]/60 group-hover:bg-[#46161C]"
+                          >
+                            <BrassFleuronArrow size={11} />
+                          </span>
+                        </span>
+                      ) : isLockedDone ? (
+                        <span className="inline-flex w-full items-center justify-between gap-2 rounded-[10px] border border-[#C9A65B]/75 bg-gradient-to-r from-[#F9F2DF] via-[#F2E6C7] to-[#EAEFE7] px-3 py-1.5 text-[11px] font-semibold text-[#2A4B38] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
+                          <span className="flex flex-col leading-tight text-left">
+                            <span>{t("Ολοκληρώθηκε", "Completed")}</span>
+                            <span className="ww-mono text-[9px] font-medium uppercase tracking-[0.06em] text-[#785322]">
+                              {t("Κλειδωμένο έως αύριο", "Sealed for today")}
+                            </span>
+                          </span>
+                          <GoalClaspMedallion size={24} className="shrink-0" />
+                        </span>
+                      ) : isClear ? (
+                        <span className="flex w-full items-center justify-between gap-2 text-[11px] font-medium text-[#7A6E63]">
+                          <span className="ww-mono uppercase tracking-[0.06em]">
+                            {t("Τακτοποιημένο", "Clear")}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="ww-seal-medallion flex h-6 w-6 shrink-0 items-center justify-center text-[#84776D] opacity-75"
+                          >
+                            <Icon size={12} />
+                          </span>
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <ArchivalDivider className="my-4 px-4" />
+      <ArchivalDivider className="my-5 px-4" />
 
-      {/* Level-Specific Shelf: B2 Bound Volumes OR B1 Wordlist Toggle */}
+      {/* 2. Module Selection Shelf — Clicking a volume opens the Archival Module Modal */}
       {selectedLevel === "b2" && b2ModuleOptions.length > 0 ? (
         <section
           aria-label={t("Επιλογή ενότητας B2", "B2 module selection")}
@@ -545,13 +697,26 @@ export function HomeScreen({
           <OrnateCorners tone="brass" />
 
           <div className="relative z-10">
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 px-0.5">
-              <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7A5D3A]">
-                {t("Τόμοι B2 · Ενότητες", "B2 Volumes · Modules")}
-              </span>
-              <span className="text-xs text-[#6B5F57]">
-                {t("επιλέξτε τόμο για εστίαση ή προβολή λέξεων", "select a volume to focus or inspect words")}
-              </span>
+            <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 px-0.5">
+              <div>
+                <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7A5D3A]">
+                  {t("Τόμοι B2 · Ενότητες", "B2 Volumes · Modules")}
+                </span>
+                <p className="mt-0.5 text-xs text-[#5C5149]">
+                  {t(
+                    "Πατήστε ένα module για άνοιγμα παραθύρου εκμάθησης (στόχος Master) και ευρετηρίου λέξεων.",
+                    "Select a module to open its mastery window (goal: Master all words) and lexicon.",
+                  )}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsModuleModalOpen(true)}
+                className="ww-btn-secondary inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-semibold text-[#6E242B]"
+              >
+                <Layers size={13} aria-hidden="true" />
+                <span>{t("Άνοιγμα ενότητας", "Open module")}</span>
+              </button>
             </div>
 
             <div
@@ -570,7 +735,7 @@ export function HomeScreen({
                     aria-pressed={active}
                     onClick={() => {
                       onSelectB2Module(mod.id);
-                      revealLedger("scope");
+                      setIsModuleModalOpen(true);
                     }}
                     className={`group relative flex items-center justify-between gap-3 overflow-hidden rounded-[13px] border py-3 pl-4 pr-3.5 text-left transition-all duration-150 sm:flex-col sm:items-stretch sm:justify-between sm:gap-2.5 sm:py-3.5 ${
                       active
@@ -649,324 +814,302 @@ export function HomeScreen({
             </div>
             <button
               type="button"
-              aria-expanded={ledgerView === "scope"}
-              onClick={() => (ledgerView === "scope" ? setLedgerView("none") : revealLedger("scope"))}
-              className="ww-btn-secondary inline-flex min-h-[38px] items-center gap-1.5 px-3.5 text-xs font-semibold"
+              aria-expanded={isModuleModalOpen}
+              onClick={() => setIsModuleModalOpen(true)}
+              className="ww-btn-secondary inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap px-3.5 text-xs font-semibold"
             >
-              <span>
-                {ledgerView === "scope"
-                  ? t("Απόκρυψη λίστας B1", "Hide B1 word list")
-                  : t("Προβολή λίστας B1", "Inspect B1 word list")}
-              </span>
-              <ChevronDown
-                size={13}
-                aria-hidden="true"
-                className={`transition-transform duration-150 ${ledgerView === "scope" ? "rotate-180" : ""}`}
-              />
+              <BookOpen size={13} aria-hidden="true" />
+              <span>{t("Προβολή λίστας B1", "Inspect B1 word list")}</span>
             </button>
           </div>
         </section>
       )}
 
-      {/* Inline Scope Lexicon Ledger */}
-      {ledgerView === "scope" && (
-        <div ref={wordLedgerRef}>
-          <HomeScopeWordList
-            key={`${selectedLevel}:${activeB2Module?.id ?? "all"}:scope`}
-            title={ledgerConfig.title}
-            words={ledgerConfig.words}
-            onChangeFamiliarity={(wordId, level) => onChangeWordFamiliarity?.(wordId, level)}
-            onQuickEvaluateWord={onQuickEvaluateWord}
-            onStartModulePractice={
-              onStartPractice
-                ? (modWords, modLabel, modMode) => onStartPractice(modWords, modLabel, modMode)
-                : undefined
-            }
-            onStartModuleTest={(modWords, modLabel, modCount) =>
-              onStartTest(modWords, modLabel, modCount)
-            }
-            onCollapse={() => setLedgerView("none")}
-          />
-        </div>
-      )}
-
       <ArchivalDivider className="my-5 px-4" />
 
-      {/* Daily Goals Section ("Στόχοι ημέρας") */}
-      <section aria-label={t("Στόχοι ημέρας", "Daily goals")}>
-        <div className="mb-3.5 flex flex-wrap items-end justify-between gap-2 px-1">
-          <div>
-            <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.15em] text-[#7A5D3A]">
-              {activeLabel}
-            </span>
-            <div className="mt-0.5 flex items-center gap-2">
-              <h2 className="ww-display text-[24px] font-semibold leading-tight text-[#211B18]">
-                {t("Στόχοι ημέρας", "Daily goals")}
-              </h2>
-              <button
-                type="button"
-                aria-label={t("Επεξήγηση επαναλήψεων", "Why words repeat")}
-                aria-expanded={showRepetitionInfo}
-                onClick={() => setShowRepetitionInfo((v) => !v)}
-                className={`inline-flex h-7 w-7 items-center justify-center rounded-full border transition-colors ${
-                  showRepetitionInfo
-                    ? "border-[#6E242B] bg-[#6E242B] text-[#FAF5EB]"
-                    : "border-[#CBB690] bg-[#FCF8EE] text-[#7A5D3A] hover:border-[#6E242B] hover:text-[#6E242B]"
-                }`}
-              >
-                <Info size={14} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-
-          <span className="ww-mono text-xs font-semibold tabular-nums text-[#6E242B]">
-            {goalStats.isDayComplete
-              ? t("Ολοκληρώθηκαν για σήμερα", "Completed for today")
-              : t(
-                  `${goalStats.completedGoals} από ${goalStats.totalGoals} στόχους`,
-                  `${goalStats.completedGoals} of ${goalStats.totalGoals} goals`,
-                )}
-          </span>
-        </div>
-
-        {/* Collapsible Repetition Explanation (on clicking ⓘ) */}
-        {showRepetitionInfo && (
-          <div
-            role="note"
-            className="ww-pop mb-3.5 flex items-start justify-between gap-3 rounded-[14px] border border-[#CBB58D] bg-gradient-to-b from-[#FFFDF8] to-[#F6EDE0] px-4 py-3 text-[12.5px] leading-relaxed text-[#4E433B] shadow-sm"
-          >
-            <div>
-              <strong className="font-semibold text-[#6E242B]">
-                {t("Γιατί επιστρέφουν οι λέξεις;", "Why do words return?")}
-              </strong>{" "}
-              {t(
-                "Κάθε λέξη που μαθαίνετε προγραμματίζεται αυτόματα για επανάληψη μετά από 1, 3, 7, 14 και 30 ημέρες, ανάλογα με το πόσο σίγουρα τη θυμάστε — έτσι περνάει από τη βραχυπρόθεσμη στη μόνιμη μνήμη.",
-                "Every word you study returns automatically after 1, 3, 7, 14, and 30 days depending on how confidently you recall it, moving from short-term to lasting memory.",
-              )}
-            </div>
-            <button
-              type="button"
-              aria-label={t("Κλείσιμο επεξήγησης", "Close explanation")}
-              onClick={() => setShowRepetitionInfo(false)}
-              className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#7A6B5D] transition-colors hover:bg-[#EAE0CE] hover:text-[#211B18]"
-            >
-              <X size={13} aria-hidden="true" />
-            </button>
-          </div>
-        )}
-
-        {/* Gilded Daily Completion Wax Seal Banner OR Progress Guidance */}
-        {goalStats.isDayComplete ? (
-          <div
-            aria-label={t("Στόχος ολοκλήρωσης ημέρας", "Daily completion seal")}
-            className="relative mb-4 overflow-hidden rounded-[18px] border border-[#C9A052] bg-gradient-to-br from-[#FFFDF7] via-[#FBF1DA] to-[#F2E0B9] px-5 py-5 text-[#211B18] shadow-[inset_0_1px_0_rgba(255,255,255,0.96),inset_0_0_0_1px_rgba(201,160,82,0.22),0_12px_28px_rgba(122,82,22,0.12)] sm:px-6"
-          >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-2 rounded-[13px] border border-[#C59845]/45"
-            />
-            <OrnateCorners tone="brass" />
-
-            <div className="relative z-10 flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:text-left">
-              <CompletionWaxSeal size={86} className="ww-seal-enter shrink-0 drop-shadow-[0_6px_12px_rgba(91,48,15,0.22)]" />
-
-              <div className="min-w-0 flex-1">
-                <div className="ww-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#784A10]">
-                  {t(`ΣΦΡΑΓΙΔΑ ΗΜΕΡΑΣ · ${activeLabel}`, `DAILY SEAL · ${activeLabel}`)}
-                </div>
-                <h3 className="ww-display mt-1 text-[21px] font-semibold leading-snug text-[#211B18]">
-                  {t("Ολοκληρώσατε τους στόχους της ημέρας!", "You completed today's study goals!")}
-                </h3>
-                <p className="mt-1 text-[13px] leading-relaxed text-[#4E433B]">
-                  {dailyPlanSentence}
-                </p>
-              </div>
-            </div>
-          </div>
+      {/* 3. Hero Leather-Bound Library Cover Card — Knowledge Test + Free Practice Hall */}
+      <section
+        aria-label={t("Εξώφυλλο μελέτης WortWerk", "WortWerk study cover")}
+        className="relative overflow-hidden rounded-[20px] border border-[#D8B780]/40 bg-[#4B1D23] text-[#FAF5EB] shadow-[0_18px_40px_rgba(58,18,23,0.28),0_4px_10px_rgba(33,27,24,0.14)]"
+      >
+        {!heroImgError ? (
+          <img
+            src={libraryHeroArtwork}
+            alt={t(
+              "Ατμοσφαιρική γερμανική βιβλιοθήκη με δερματόδετα βιβλία και ζεστό φως ανάγνωσης",
+              "Atmospheric classical library with leather-bound volumes and warm reading lamp light",
+            )}
+            referrerPolicy="no-referrer"
+            onError={() => setHeroImgError(true)}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-85"
+          />
         ) : (
           <div
-            aria-label={t("Πρόταση ημέρας", "Today's plan")}
-            className="mb-3.5 rounded-[14px] border border-[#D4C2A0] bg-gradient-to-r from-[#FCF8EE] via-[#FAF3E5] to-[#F5EBD7] px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.94),0_2px_8px_rgba(33,27,24,0.035)]"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex items-center justify-end bg-gradient-to-br from-[#4B1D23] via-[#64252D] to-[#3D191E] pr-8 opacity-90"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="ww-mono inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#6E242B]">
-                <span aria-hidden="true" className="text-[#9A6B2F]">◆</span>
-                <span>{t("Καθοδήγηση ημέρας", "Today's guidance")}</span>
-              </span>
-              <span className="ww-mono text-[10.5px] font-semibold tabular-nums text-[#7A5D3A]">
-                {goalStats.pct}%
-              </span>
-            </div>
-            <p className="mt-1 text-[13px] font-medium leading-relaxed text-[#211B18]">
-              {dailyPlanSentence}
-            </p>
+            <BookMarked size={96} className="text-[#D8B780]/25" strokeWidth={1.1} />
+          </div>
+        )}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(102deg, rgba(56, 20, 25, 0.96) 0%, rgba(75, 29, 35, 0.87) 48%, rgba(40, 21, 20, 0.44) 100%)",
+          }}
+        />
+        {/* Sculpted Leather Spine Hinge & Gilded Spine Bands */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-[#23090C]/80 via-[#3D1318]/35 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-3.5 left-[8px] w-px bg-gradient-to-b from-transparent via-[#E8CB97]/40 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[22%] left-0 h-px w-3.5 bg-gradient-to-r from-[#E8CB97]/55 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-0 h-px w-3.5 bg-gradient-to-r from-[#E8CB97]/55 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[78%] left-0 h-px w-3.5 bg-gradient-to-r from-[#E8CB97]/55 to-transparent"
+        />
+        {/* Double Gold-Tooled Book Cover Rule */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-2.5 rounded-[13px] border border-[#D8B780]/30 shadow-[inset_0_0_0_1px_rgba(232,203,151,0.09)]"
+        />
+        <OrnateCorners tone="gold-light" />
+
+        <div className="relative z-10 px-6 py-6 sm:px-9 sm:py-7">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#E8CB97]">
+              {activeLabel} · {t("ΤΕΣΤ ΓΝΩΣΕΩΝ", "KNOWLEDGE TEST")}
+            </span>
+            <span className="ww-mono text-[11px] font-semibold tabular-nums text-[#E8CB97]/90">
+              {activeProgress.pct}% {t("πρόοδος", "progress")}
+            </span>
+          </div>
+
+          <h2
+            className="ww-display mt-2.5 text-[34px] font-semibold leading-[1.03] text-[#FAF5EB] sm:text-[40px]"
+            style={{ textWrap: "balance" }}
+          >
+            WortWerk
+          </h2>
+
+          <div
+            aria-hidden="true"
+            className="mt-3 h-px w-16 bg-gradient-to-r from-[#E8CB97]/80 via-[#D8B780]/35 to-transparent"
+          />
+
+          <p className="mt-3 max-w-[46ch] text-[13.5px] leading-relaxed text-[#F1E7D8]">
+            {heroSubtitle}
+          </p>
+
+          {/* Hairline Brass Progress Rule + Unboxed Literary Metrics */}
+          <div className="mt-4 max-w-[460px]">
             <div
               aria-hidden="true"
-              className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#E5DAC4]"
+              className="h-1 w-full overflow-hidden rounded-full bg-[#FAF5EB]/14"
             >
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#6E242B] to-[#9A6B2F] transition-[width] duration-300"
-                style={{ width: `${Math.max(goalStats.pct, 4)}%` }}
+                className="h-full rounded-full bg-gradient-to-r from-[#D8B780] to-[#F3DCAD] transition-[width] duration-300"
+                style={{ width: `${activeProgress.pct}%` }}
+              />
+            </div>
+
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs tabular-nums text-[#E5D7C3]">
+              <span>
+                <strong className="font-semibold text-[#FAF5EB]">
+                  {familiarityStats.perfect}/{activeTargetWords.length}
+                </strong>{" "}
+                Master
+              </span>
+              <span aria-hidden="true" className="text-[#D8B780]/60">·</span>
+              <span>
+                {familiarityStats.recognized} {t("αναγνωρίσιμες", "recognizable")}
+              </span>
+              <span aria-hidden="true" className="text-[#D8B780]/60">·</span>
+              <span>
+                {familiarityStats.unknown} {t("άγνωστες", "unknown")}
+              </span>
+            </div>
+          </div>
+
+          {/* Primary Knowledge Test + Free Practice Hall */}
+          <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3.5">
+            <button
+              type="button"
+              disabled={activeTargetWords.length === 0}
+              onClick={() => onStartTest(activeTargetWords, activeLabel, Math.max(1, effectiveTestCount))}
+              className="ww-btn-ivory group inline-flex min-h-[48px] items-center justify-center gap-3 whitespace-nowrap px-5 py-2.5 text-[14.5px] font-semibold"
+            >
+              <span>
+                {t(
+                  `Τεστ γνώσεων (${effectiveTestCount})`,
+                  `Knowledge Test (${effectiveTestCount})`,
+                )}
+              </span>
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-[#E8CB97]/50 bg-gradient-to-b from-[#7E2C35] to-[#561920] text-[#F7E7C4] shadow-[inset_0_1px_0_rgba(248,228,188,0.28)] transition-transform duration-150 group-hover:translate-x-0.5"
+              >
+                <BrassFleuronArrow size={14} />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenLearn}
+              className="ww-btn-ghost-dark inline-flex min-h-[48px] items-center justify-center whitespace-nowrap px-4.5 py-2.5 text-[13px] font-medium tracking-[0.01em]"
+            >
+              {t(
+                "Αίθουσα ελεύθερης εξάσκησης →",
+                "Open free practice hall →",
+              )}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Archival Pop-up Modal for Module Selection, Single Module Mastery & Word Ledger */}
+      {isModuleModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t(`Επιλογή ενότητας · ${activeLabel}`, `Module dialog · ${activeLabel}`)}
+          onClick={() => setIsModuleModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A0D0F]/65 p-3 backdrop-blur-[3px] sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`ww-pop relative flex max-h-[88vh] w-full max-w-[780px] flex-col overflow-hidden rounded-[22px] border border-[#D4B886]/70 bg-gradient-to-b from-[#FCF9F2] to-[#F4ECE0] text-[#211B18] shadow-[0_28px_70px_rgba(24,10,12,0.50),inset_0_1px_0_rgba(255,255,255,0.95)] ${
+              isSingleModuleSelected || selectedLevel !== "b2"
+                ? "border-t-[3px] border-t-[#6E242B]"
+                : ""
+            }`}
+          >
+            <OrnateCorners tone="brass" />
+
+            {/* Modal Sticky Archival Header: full switcher only when inspecting all B2; clean close strip when a Module (or B1) is already selected */}
+            {selectedLevel === "b2" && !isSingleModuleSelected && b2ModuleOptions.length > 0 ? (
+              <div className="relative z-10 shrink-0 border-b border-[#DED2BE] border-t-[3px] border-t-[#6E242B] bg-gradient-to-b from-[#FAF4E8] to-[#F3E9D7] px-4 py-3.5 sm:px-6 sm:py-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="ww-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7A5D3A]">
+                      {t("ΕΠΙΛΟΓΗ MODULE & ΕΥΡΕΤΗΡΙΟ", "MODULE SELECTION & LEXICON")}
+                    </div>
+                    <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <h2 className="ww-display text-[22px] font-semibold leading-tight text-[#211B18]">
+                        {activeLabel}
+                      </h2>
+                      <span className="ww-mono text-xs font-medium tabular-nums text-[#6B5F57]">
+                        {familiarityStats.perfect}/{activeTargetWords.length} Master · {activeProgress.pct}%
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    aria-label={t("Κλείσιμο παραθύρου", "Close modal")}
+                    onClick={() => setIsModuleModalOpen(false)}
+                    className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl border border-[#CBB690] bg-[#FFFDF8] px-3 text-xs font-semibold text-[#5C5149] shadow-sm transition-colors hover:border-[#6E242B] hover:text-[#6E242B]"
+                  >
+                    <X size={14} aria-hidden="true" />
+                    <span className="hidden sm:inline">{t("Κλείσιμο", "Close")}</span>
+                  </button>
+                </div>
+
+                {/* Quick Module Switcher inside Modal (when inspecting All B2) */}
+                <div
+                  role="group"
+                  aria-label={t("Εναλλαγή ενότητας B2", "Switch B2 module")}
+                  className="ww-tray mt-3 grid max-h-[148px] grid-cols-1 gap-1 overflow-y-auto p-1 sm:max-h-none sm:grid-cols-3"
+                >
+                  {b2ModuleOptions.map((mod) => {
+                    const active = activeB2Module?.id === mod.id;
+                    const modProg = computeOverallVocabProgress(mod.words);
+                    return (
+                      <button
+                        key={mod.id ?? "all-b2-modal"}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => onSelectB2Module(mod.id)}
+                        className={`flex min-h-[36px] items-center justify-between gap-2 rounded-[9px] px-3 text-xs font-semibold transition-all duration-150 ${
+                          active
+                            ? "ww-tray-tab-active text-[#6E242B]"
+                            : "border border-transparent text-[#5C5149] hover:text-[#211B18]"
+                        }`}
+                      >
+                        <span className="truncate">{mod.label}</span>
+                        <span className="ww-mono shrink-0 text-[11px] font-medium tabular-nums opacity-80">
+                          {modProg.pct}%
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : (
+              <div className="relative z-10 flex shrink-0 items-center justify-end px-4 pt-3.5 pb-1 sm:px-6 sm:pt-4">
+                <button
+                  type="button"
+                  aria-label={t("Κλείσιμο παραθύρου", "Close modal")}
+                  onClick={() => setIsModuleModalOpen(false)}
+                  className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-xl border border-[#CBB690] bg-[#FFFDF8] px-3 text-xs font-semibold text-[#5C5149] shadow-sm transition-colors hover:border-[#6E242B] hover:text-[#6E242B]"
+                >
+                  <X size={14} aria-hidden="true" />
+                  <span>{t("Κλείσιμο", "Close")}</span>
+                </button>
+              </div>
+            )}
+
+            {/* Modal Scrollable Lexicon Body */}
+            <div
+              className={`relative z-10 flex-1 overflow-y-auto ${
+                selectedLevel === "b2" && !isSingleModuleSelected && b2ModuleOptions.length > 0
+                  ? "p-3.5 sm:p-5"
+                  : "px-3.5 pb-4 pt-1.5 sm:px-5 sm:pb-5 sm:pt-2"
+              }`}
+            >
+              <HomeScopeWordList
+                key={`${selectedLevel}:${activeB2Module?.id ?? "all"}:modal`}
+                title={activeLabel}
+                words={activeTargetWords}
+                isModuleScoped={isSingleModuleSelected}
+                onChangeFamiliarity={(wordId, level) => onChangeWordFamiliarity?.(wordId, level)}
+                onQuickEvaluateWord={onQuickEvaluateWord}
+                onStartModuleMastery={(modWords, modLabel) =>
+                  launchModuleMastery(modWords, modLabel)
+                }
+                onStartModulePractice={
+                  onStartPractice && !isSingleModuleSelected
+                    ? (modWords, modLabel, modMode) => {
+                        setIsModuleModalOpen(false);
+                        onStartPractice(modWords, modLabel, modMode);
+                      }
+                    : undefined
+                }
+                onStartModuleTest={
+                  !isSingleModuleSelected
+                    ? (modWords, modLabel, modCount) => {
+                        setIsModuleModalOpen(false);
+                        onStartTest(modWords, modLabel, modCount);
+                      }
+                    : undefined
+                }
               />
             </div>
           </div>
-        )}
-
-        {/* 3 Ordered Daily Goal Cards (Step 1 -> Step 2 -> Step 3) */}
-        <div
-          role="group"
-          aria-label={t("Κατηγορίες σημερινής μελέτης", "Today's study goals")}
-          className="grid grid-cols-1 gap-3.5 sm:grid-cols-3"
-        >
-          {goalSteps.map((step) => {
-            const Icon = step.icon;
-            const count = step.words.length;
-            const isLockedDone = count === 0 && (step.completedToday > 0 || step.allExhausted);
-            const isClear = count === 0 && !isLockedDone;
-            const isRecommended = step.id === primaryStepId && count > 0;
-            const playLabel = `${step.title} · ${activeLabel}`;
-            const countUnit = count === 1 ? t("λέξη", "word") : t("λέξεις", "words");
-            const imgBroken = Boolean(failedTodayArt[step.id]);
-
-            return (
-              <button
-                key={step.id}
-                type="button"
-                disabled={count === 0}
-                onClick={() => {
-                  if (count === 0) return;
-                  onStartPractice?.(step.words, playLabel);
-                }}
-                className={`group ww-folio-card relative flex flex-row overflow-hidden p-0 text-left transition-all duration-150 sm:flex-col ${
-                  count > 0
-                    ? "hover:-translate-y-[2px] hover:border-[#B89352] hover:shadow-[0_14px_28px_rgba(75,29,35,0.14)] active:translate-y-0 active:scale-[0.99]"
-                    : isLockedDone
-                      ? "cursor-default border-[#CBB47C] bg-gradient-to-b from-[#FCF9F0] to-[#F1F5EE]"
-                      : "cursor-default border-[#DFD5C2] bg-[#F6F0E3]/90 opacity-85"
-                }`}
-              >
-                {/* Framed Illustrated Bookplate Artwork */}
-                <div
-                  aria-hidden="true"
-                  className="relative w-28 shrink-0 overflow-hidden border-r border-[#D8CBB4] bg-[#2D1D1A] sm:h-28 sm:w-full sm:border-r-0 sm:border-b"
-                >
-                  {!imgBroken ? (
-                    <img
-                      src={step.artwork}
-                      alt=""
-                      referrerPolicy="no-referrer"
-                      onError={() =>
-                        setFailedTodayArt((prev) => ({ ...prev, [step.id]: true }))
-                      }
-                      className={`h-full w-full scale-[1.06] object-cover transition-transform duration-300 ${
-                        count > 0 ? "group-hover:scale-[1.11]" : "opacity-75"
-                      }`}
-                    />
-                  ) : (
-                    <div
-                      className="flex h-full w-full items-center justify-center"
-                      style={{ background: step.fallbackBg }}
-                    >
-                      <Icon size={28} className="text-[#E8CB97]/90" />
-                    </div>
-                  )}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#190E0C]/88 via-[#190E0C]/22 to-[#190E0C]/15" />
-                  <div className="pointer-events-none absolute inset-1.5 rounded-[8px] border border-[#FAF5EB]/28" />
-
-                  <span className="ww-mono absolute top-2 left-2.5 text-[10.5px] font-bold tracking-[0.1em] text-[#F5E4BE]/92 drop-shadow">
-                    {step.stepNumber}
-                  </span>
-
-                  {isRecommended && (
-                    <span className="ww-mono absolute top-2 right-2 rounded-md border border-[#E8CB97]/65 bg-[#46161C]/92 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#F7E5BF] shadow-sm">
-                      {t("Πρώτο", "Next")}
-                    </span>
-                  )}
-
-                  {isLockedDone && (
-                    <span className="ww-mono absolute top-2 right-2 inline-flex items-center gap-1 rounded-md border border-[#E8CB97]/75 bg-gradient-to-b from-[#4C221F]/95 to-[#2D1412]/95 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.08em] text-[#F9E8BE] shadow-sm">
-                      <GoalLockSealIcon size={10} className="text-[#E8C06E]" />
-                      <span>{t("Κλειστό", "Locked")}</span>
-                    </span>
-                  )}
-
-                  <span className="ww-mono absolute bottom-2 left-2.5 text-[11px] font-bold tabular-nums text-[#FAF5EB] drop-shadow">
-                    {count > 0
-                      ? `${count} ${countUnit}`
-                      : isLockedDone && step.targetToday > 0
-                        ? `${step.targetToday}/${step.targetToday}`
-                        : `0 ${t("λέξεις", "words")}`}
-                  </span>
-                </div>
-
-                {/* Vellum Plate Title & Locked/Active Action */}
-                <div className="relative flex flex-1 flex-col justify-between gap-3 p-3.5 sm:p-4">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <Icon
-                        size={14}
-                        className={`shrink-0 ${
-                          count > 0
-                            ? step.accentText
-                            : isLockedDone
-                              ? "text-[#2F5E45]"
-                              : "text-[#84776D]"
-                        }`}
-                      />
-                      <h3 className="ww-display truncate text-[15px] font-semibold leading-snug text-[#211B18]">
-                        {step.title}
-                      </h3>
-                    </div>
-                    <p className="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-[#5C5149]">
-                      {count > 0
-                        ? step.subtitle
-                        : isLockedDone
-                          ? step.completedText
-                          : step.clearText}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-end border-t border-[#EAE0CE]/80 pt-2.5 sm:justify-stretch">
-                    {count > 0 ? (
-                      <span className="inline-flex w-full items-center justify-between gap-2 rounded-[10px] border border-[#CBB58D]/80 bg-gradient-to-b from-[#FFFDF7] to-[#EFE2CA] px-3 py-1.5 text-[11.5px] font-semibold tracking-[0.03em] text-[#5B1C23] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(33,27,24,0.07)] transition-all duration-150 group-hover:border-[#6E242B] group-hover:from-[#792A32] group-hover:to-[#5B1C23] group-hover:text-[#FAF5EB] group-hover:shadow-[inset_0_1px_0_rgba(248,228,188,0.24),0_4px_10px_rgba(91,28,35,0.20)]">
-                        <span>{t("Παίξτε τώρα", "Play now")}</span>
-                        <span
-                          aria-hidden="true"
-                          className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-[#6E242B]/25 bg-[#6E242B] text-[#F5E4BE] transition-all duration-150 group-hover:translate-x-0.5 group-hover:border-[#E8CB97]/60 group-hover:bg-[#46161C]"
-                        >
-                          <BrassFleuronArrow size={11} />
-                        </span>
-                      </span>
-                    ) : isLockedDone ? (
-                      <span className="inline-flex w-full items-center justify-between gap-2 rounded-[10px] border border-[#C9A65B]/75 bg-gradient-to-r from-[#F9F2DF] via-[#F2E6C7] to-[#EAEFE7] px-3 py-1.5 text-[11px] font-semibold text-[#2A4B38] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]">
-                        <span className="flex flex-col leading-tight text-left">
-                          <span>{t("Ολοκληρώθηκε", "Completed")}</span>
-                          <span className="ww-mono text-[9px] font-medium uppercase tracking-[0.06em] text-[#785322]">
-                            {t("Κλειδωμένο έως αύριο", "Sealed for today")}
-                          </span>
-                        </span>
-                        <GoalClaspMedallion size={24} className="shrink-0" />
-                      </span>
-                    ) : isClear ? (
-                      <span className="flex w-full items-center justify-between gap-2 text-[11px] font-medium text-[#7A6E63]">
-                        <span className="ww-mono uppercase tracking-[0.06em]">
-                          {t("Τακτοποιημένο", "Clear")}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className="ww-seal-medallion flex h-6 w-6 shrink-0 items-center justify-center text-[#84776D] opacity-75"
-                        >
-                          <Icon size={12} />
-                        </span>
-                      </span>
-                    ) : null}
-                  </div>
-                </div>
-              </button>
-            );
-          })}
         </div>
-      </section>
+      )}
     </div>
   );
 }

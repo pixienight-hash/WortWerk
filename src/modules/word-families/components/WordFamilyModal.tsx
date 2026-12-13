@@ -1,7 +1,11 @@
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { Pill, useAppLang, type Word } from "@/core";
-import { familyGroups, familyMembers, linkHint } from "@/modules/word-families/services/families";
+import {
+  familyIndexedGroups,
+  familyMembers,
+  linkHint,
+} from "@/modules/word-families/services/families";
 import { FamilyMemberCard } from "@/modules/word-families/components/FamilyMemberCard";
 
 export function WordFamilyModal({
@@ -16,10 +20,10 @@ export function WordFamilyModal({
   onOpenWord?: (word: Word) => void;
 }) {
   const { lang, t } = useAppLang();
-  const groups = familyGroups(word);
-  const verbs = groups["verbs"] || [];
-  const nouns = groups["nouns"] || [];
-  const adjectives = groups["adjectives"] || [];
+  const indexedGroups = familyIndexedGroups(word);
+  const verbs = indexedGroups.verbs.length > 0 ? indexedGroups.verbs : indexedGroups.prefixFamily;
+  const nouns = indexedGroups.nouns;
+  const adjectives = indexedGroups.adjectives;
   const totalCount = familyMembers(word).length;
   const hasGrouped = totalCount > 0;
 
@@ -105,11 +109,14 @@ export function WordFamilyModal({
                   {t("Ρήματα", "Verbs")}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                  {verbs.map((item, i) => (
+                  {verbs.map(({ item, group, index }, i) => (
                     <FamilyMemberCard
                       key={i}
                       item={item}
                       familyStem={word.stem || word.word}
+                      familyOwner={word}
+                      group={group}
+                      index={index}
                       isBase={item.prefix === "-"}
                       vocab={vocab}
                       onNavigate={navigate}
@@ -135,11 +142,14 @@ export function WordFamilyModal({
                   {t("Ουσιαστικά", "Nouns")}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                  {nouns.map((item, i) => (
+                  {nouns.map(({ item, group, index }, i) => (
                     <FamilyMemberCard
                       key={i}
                       item={item}
                       familyStem={word.stem || word.word}
+                      familyOwner={word}
+                      group={group}
+                      index={index}
                       isBase={item.prefix === "-"}
                       vocab={vocab}
                       onNavigate={navigate}
@@ -165,11 +175,14 @@ export function WordFamilyModal({
                   {t("Επίθετα", "Adjectives")}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                  {adjectives.map((item, i) => (
+                  {adjectives.map(({ item, group, index }, i) => (
                     <FamilyMemberCard
                       key={i}
                       item={item}
                       familyStem={word.stem || word.word}
+                      familyOwner={word}
+                      group={group}
+                      index={index}
                       isBase={item.prefix === "-"}
                       vocab={vocab}
                       onNavigate={navigate}
@@ -186,6 +199,7 @@ export function WordFamilyModal({
                 key={i}
                 item={pf}
                 familyStem={word.stem || word.word}
+                familyOwner={word}
                 isBase={pf.prefix === "-"}
                 vocab={vocab}
                 onNavigate={navigate}

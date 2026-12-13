@@ -365,7 +365,11 @@
     "Grammar & Syntax": "Грамматика и синтаксис",
     "Semantic Use": "Смысловое употребление",
     "Not yet tested": "Ещё не проверялось",
-    "correct": "верно"
+    "correct": "верно",
+    "I know this word": "Я знаю это слово",
+    "Known word · Remove": "Знакомое слово · Убрать",
+    "Examples & etymology": "Примеры и этимология",
+    "Details for {word}": "Подробнее о {word}"
   },
   "vocab": {
     "ww-1erjh2q": {

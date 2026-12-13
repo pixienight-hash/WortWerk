@@ -579,6 +579,166 @@
     {
       "word": "trödeln",
       "type": "Verb"
+    },
+    {
+      "word": "der Einfluss",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Bedarf an",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "der Anspruch auf",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "die Einladung zu",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "der Zweifel an",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "das Mittel gegen",
+      "type": "Nomenverbindung"
+    },
+    {
+      "word": "die Voraussetzung",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Mangel",
+      "type": "Nomen"
+    },
+    {
+      "word": "Zweifel haben",
+      "type": "Verbverbindung"
+    },
+    {
+      "word": "etwas nachvollziehen können",
+      "type": "Verbverbindung"
+    },
+    {
+      "word": "sich sehnen",
+      "type": "Verb"
+    },
+    {
+      "word": "sich eingesperrt fühlen",
+      "type": "Verbverbindung"
+    },
+    {
+      "word": "unter Druck stehen",
+      "type": "Verbverbindung"
+    },
+    {
+      "word": "die Ernährung umstellen",
+      "type": "Verbverbindung"
+    },
+    {
+      "word": "die Begeisterung (nur Sg.) für + Akk.",
+      "type": "Nomen"
+    },
+    {
+      "word": "verbunden mit + Dat.",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "der Mut (nur Sg.)",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Lebensunterhalt (nur Sg.)",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Nähe zu + Dat. (nur Sg.)",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Unternehmensberater",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Unternehmensberaterin",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Druck (nur Sg.)",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Schock (nur Sg.)",
+      "type": "Nomen"
+    },
+    {
+      "word": "jdn. / sich anlügen",
+      "type": "Verb"
+    },
+    {
+      "word": "etw. zugeben",
+      "type": "Verb"
+    },
+    {
+      "word": "zusammenhängen mit + Dat.",
+      "type": "Verb"
+    },
+    {
+      "word": "der Pädagoge",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Pädagogin",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Glatteis",
+      "type": "Nomen"
+    },
+    {
+      "word": "erschöpft",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "fehlen",
+      "type": "Verb"
+    },
+    {
+      "word": "zustimmen",
+      "type": "Verb"
+    },
+    {
+      "word": "differenzieren",
+      "type": "Verb"
+    },
+    {
+      "word": "widersprechen",
+      "type": "Verb"
+    },
+    {
+      "word": "immigrieren",
+      "type": "Verb"
+    },
+    {
+      "word": "flüchten",
+      "type": "Verb"
+    },
+    {
+      "word": "kehren",
+      "type": "Verb"
+    },
+    {
+      "word": "der Vorfahr",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Heimweh",
+      "type": "Nomen"
+    },
+    {
+      "word": "hin- und hergerissen",
+      "type": "Adjektiv"
     }
   ]
 }

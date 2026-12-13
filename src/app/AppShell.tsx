@@ -18,6 +18,7 @@ import {
 import {
   applyAnswer,
   applyWordFamiliarity,
+  getWordFamiliarity,
   isDue,
 } from "@/modules/mastery-engine";
 import { VocabScreen } from "@/modules/vocabulary";
@@ -419,6 +420,22 @@ function AppShellContent() {
                     words,
                     label,
                     count,
+                    nonce: Date.now(),
+                  });
+                  setTab("learn");
+                }}
+                onStartModuleMastery={(modWords, modLabel) => {
+                  if (!modWords.length) return;
+                  const remaining = modWords.filter((w) => getWordFamiliarity(w) !== "perfect");
+                  const targetPool = remaining.length > 0 ? remaining : modWords;
+                  setPracticeScope(resolvedLevel);
+                  b2Cats.setSelectedCategoryId(resolvedLevel === "b2" ? resolvedB2CategoryId : null);
+                  setPracticeOriginHome(false);
+                  setTestOriginHome(true);
+                  setPendingTestLaunch({
+                    words: targetPool,
+                    label: modLabel,
+                    count: Math.min(20, targetPool.length),
                     nonce: Date.now(),
                   });
                   setTab("learn");

@@ -3,14 +3,15 @@ import {
   GermanWordSplit,
   MeaningHierarchy,
   Pill,
-  familyItemMeaning,
   getUiString,
-  normalizedWord,
   prefixMeaning,
   useAppLang,
-  wordPrimaryMeanings,
   type Word,
 } from "@/core";
+import {
+  resolveFamilyMemberMeanings,
+  type FamilyGroupKey,
+} from "@/modules/word-families/services/families";
 
 const UNIFORM_PREFIX_COLOR = "#6E242B";
 const UNIFORM_PREFIX_BG = "rgba(110, 36, 43, 0.10)";
@@ -19,6 +20,9 @@ export function FamilyMemberCard({
   item,
   isBase,
   familyStem,
+  familyOwner,
+  group,
+  index,
   vocab,
   onNavigate,
 }: {
@@ -26,20 +30,22 @@ export function FamilyMemberCard({
   accentColor?: string;
   isBase: boolean;
   familyStem?: string | undefined;
+  familyOwner?: Word | undefined;
+  group?: FamilyGroupKey | undefined;
+  index?: number | undefined;
   vocab?: Word[] | undefined;
   onNavigate: (word: Word) => void;
 }) {
   const { lang } = useAppLang();
   const info = item.prefix ? prefixMeaning(item.prefix, lang) : null;
-  const linkedWord = vocab
-    ? vocab.find((w) => normalizedWord(w.word) === normalizedWord(item.word))
-    : null;
-  const meaningsList = linkedWord
-    ? wordPrimaryMeanings(linkedWord, lang)
-    : familyItemMeaning(item, lang)
-        .split(/\s*[·,]\s*/)
-        .map((s) => s.trim())
-        .filter(Boolean);
+  const { linkedWord, meanings: meaningsList } = resolveFamilyMemberMeanings(
+    familyOwner,
+    item,
+    lang,
+    vocab,
+    group,
+    index,
+  );
   const Wrapper = linkedWord ? "button" : "div";
 
   return (

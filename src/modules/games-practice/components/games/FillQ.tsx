@@ -61,11 +61,14 @@ export function FillQ({ item, onAnswer, onRecord, onNext, testMode = false }: Fi
       if (articleCtx.role === "article_only_blank") {
         articleOk = resStatus === "exact";
       } else if (articleCtx.role === "article_and_noun_blank") {
-        articleOk = extractLeadingGermanArticle(value) === articleCtx.expectedArticle;
+        articleOk =
+          diagDetail?.status === "exact" ||
+          extractLeadingGermanArticle(value) === articleCtx.expectedArticle;
       } else {
         const chosenContextArt =
           String(articleValue || "").trim().toLowerCase() || extractLeadingGermanArticle(value);
-        articleOk = chosenContextArt === articleCtx.expectedArticle;
+        articleOk =
+          diagDetail?.status === "exact" || chosenContextArt === articleCtx.expectedArticle;
       }
     }
     const ok = resStatus === "exact" || resStatus === "near" || resStatus === "hinted";

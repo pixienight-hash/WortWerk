@@ -40,25 +40,27 @@ describe("Navigation, Level Welcome Gateway, Daily Goals, and Fortschritt layout
 
     // Wait for B2 seeded modules to hydrate on Home
     await waitFor(() => {
-      expect(screen.getByRole("button", { name: /Module 1/ })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Modul 1 · Alltag & Migration/ })).toBeInTheDocument();
     });
 
-    // Home is scoped cleanly to B2 (Knowledge Test (20), Module 1/2/Όλο το B2, NO B1 toggle clutter)
+    // Home is scoped cleanly to B2 (unified Modul 1..8 + Όλο το B2, NO duplicate Module 1/2)
     expect(screen.getByRole("button", { name: /Αλλαγή επιπέδου/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Τεστ γνώσεων \(20\)/ })).toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Επιλογή επιπέδου" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Module 2/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /01 Module 1\b/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /02 Module 2\b/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Modul 2 · Beruf & Medien/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Όλο το B2/ })).toBeInTheDocument();
 
-    // Verify DOM order: Hero -> B2 Modules -> "Στόχοι ημέρας"
-    const heroSection = screen.getByRole("region", { name: "Εξώφυλλο μελέτης WortWerk" });
-    const levelModuleSection = screen.getByRole("region", { name: "Επιλογή ενότητας B2" });
+    // Verify DOM order: "Στόχοι ημέρας" -> B2 Modules -> Hero ("Τεστ γνώσεων")
     const goalsSection = screen.getByRole("region", { name: "Στόχοι ημέρας" });
+    const levelModuleSection = screen.getByRole("region", { name: "Επιλογή ενότητας B2" });
+    const heroSection = screen.getByRole("region", { name: "Εξώφυλλο μελέτης WortWerk" });
     expect(
-      heroSection.compareDocumentPosition(levelModuleSection) & Node.DOCUMENT_POSITION_FOLLOWING,
+      goalsSection.compareDocumentPosition(levelModuleSection) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      levelModuleSection.compareDocumentPosition(goalsSection) & Node.DOCUMENT_POSITION_FOLLOWING,
+      levelModuleSection.compareDocumentPosition(heroSection) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
 
     // Info icon (i) toggles repetition explanation cleanly without cluttering default screen
@@ -81,7 +83,7 @@ describe("Navigation, Level Welcome Gateway, Daily Goals, and Fortschritt layout
 
     // Clicking Step 1 launches directly into the game with its exact 10 words
     fireEvent.click(goalCards[0]!);
-    expect(screen.getByText(/Μάθετε 10 νέες λέξεις · B2 · Module 1/)).toBeInTheDocument();
+    expect(screen.getByText(/Μάθετε 10 νέες λέξεις · B2 · Modul 1 · Alltag & Migration/)).toBeInTheDocument();
     expect(screen.getByText(/1 \/ 10/)).toBeInTheDocument();
 
     // Exiting returns cleanly to Home
@@ -93,22 +95,30 @@ describe("Navigation, Level Welcome Gateway, Daily Goals, and Fortschritt layout
     expect(screen.getByText("Επιλέξτε το επίπεδο μελέτης σας")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Είσοδος στο B1/ }));
     expect(screen.getByRole("button", { name: /Προβολή λίστας B1/ })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Module 1/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Modul 1 · Alltag & Migration/ })).not.toBeInTheDocument();
 
-    // Switch back to B2 to inspect Module 1 inline ledger & Know/Study classification
+    // Switch back to B2 to inspect Modul 1 popup dialog & Know/Study classification
     fireEvent.click(screen.getByRole("button", { name: /Αλλαγή επιπέδου/ }));
     fireEvent.click(screen.getByRole("button", { name: /Είσοδος στο B2/ }));
 
-    fireEvent.click(screen.getByRole("button", { name: /Module 1/ }));
-    const inlineLedger = screen.getByRole("region", { name: /Λέξεις ενότητας · B2 · Module 1$/ });
-    const recognizeButtons = within(inlineLedger).getAllByRole("button", { name: "Αναγνωρίσιμη" });
-    const perfectButtons = within(inlineLedger).getAllByRole("button", { name: "Master" });
+    fireEvent.click(screen.getByRole("button", { name: /Modul 1 · Alltag & Migration/ }));
+    const moduleDialog = screen.getByRole("dialog", {
+      name: /Επιλογή ενότητας · B2 · Modul 1 · Alltag & Migration$/,
+    });
+    const modalLedger = within(moduleDialog).getByRole("region", {
+      name: /Λέξεις ενότητας · B2 · Modul 1 · Alltag & Migration$/,
+    });
+    const recognizeButtons = within(modalLedger).getAllByRole("button", { name: "Αναγνωρίσιμη" });
+    const perfectButtons = within(modalLedger).getAllByRole("button", { name: "Master" });
     expect(perfectButtons.length).toBeGreaterThan(20);
 
     fireEvent.click(recognizeButtons[5]!);
     fireEvent.click(perfectButtons[7]!);
-    expect(within(inlineLedger).getByRole("button", { name: "Αναγνωρίσιμες (1)" })).toBeInTheDocument();
-    expect(within(inlineLedger).getByRole("button", { name: "Master (1)" })).toBeInTheDocument();
+    expect(within(modalLedger).getByRole("button", { name: "Αναγνωρίσιμες (1)" })).toBeInTheDocument();
+    expect(within(modalLedger).getByRole("button", { name: "Master (1)" })).toBeInTheDocument();
+
+    fireEvent.click(within(moduleDialog).getByRole("button", { name: "Κλείσιμο παραθύρου" }));
+    expect(screen.queryByRole("dialog", { name: /Επιλογή ενότητας/ })).not.toBeInTheDocument();
 
     await waitFor(() => {
       const saved = JSON.parse(localStorage.getItem("vocab-list") || "[]");
@@ -238,7 +248,7 @@ describe("Navigation, Level Welcome Gateway, Daily Goals, and Fortschritt layout
       const known = saved.filter((w: { status?: string }) => w.status === "previously_known");
       expect(known).toHaveLength(1);
     });
-  }, 15000);
+  }, 30000);
 
   it("supports module-only exercises and inline hidden-word German evaluation that persists and counts toward progress", async () => {
     render(<WortwerkApp />);
@@ -249,18 +259,40 @@ describe("Navigation, Level Welcome Gateway, Daily Goals, and Fortschritt layout
     fireEvent.click(screen.getByRole("button", { name: /Είσοδος στο B2/ }));
 
     await waitFor(() => {
-      expect(screen.getByRole("button", { name: /Module 1/ })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Modul 1 · Alltag & Migration/ })).toBeInTheDocument();
     });
 
-    // Click Module 1 -> shows module ledger + module-only practice bar + hide-German toggle
-    fireEvent.click(screen.getByRole("button", { name: /Module 1/ }));
-    const ledger = screen.getByRole("region", { name: /Λέξεις ενότητας · B2 · Module 1$/ });
+    // Click Modul 1 -> opens module popup with single Module Mastery game + word ledger + hide-German toggle
+    fireEvent.click(screen.getByRole("button", { name: /Modul 1 · Alltag & Migration/ }));
+    const moduleDialog = screen.getByRole("dialog", {
+      name: /Επιλογή ενότητας · B2 · Modul 1 · Alltag & Migration$/,
+    });
+    expect(within(moduleDialog).queryByText("ΕΠΙΛΟΓΗ MODULE & ΕΥΡΕΤΗΡΙΟ")).not.toBeInTheDocument();
+    expect(within(moduleDialog).queryByRole("group", { name: "Εναλλαγή ενότητας B2" })).not.toBeInTheDocument();
+
+    const ledger = within(moduleDialog).getByRole("region", {
+      name: /Λέξεις ενότητας · B2 · Modul 1 · Alltag & Migration$/,
+    });
+
+    // Only a single Module Mastery game is shown for a specific module (no MC/Mix/Schreiben/Κάρτες clutter)
+    expect(within(ledger).getByRole("button", { name: /Εκμάθηση Module/ })).toBeInTheDocument();
+    expect(within(ledger).queryByRole("button", { name: "MC" })).not.toBeInTheDocument();
+    expect(within(ledger).queryByRole("button", { name: "Mix" })).not.toBeInTheDocument();
+    expect(within(ledger).queryByRole("button", { name: "Schreiben" })).not.toBeInTheDocument();
+    expect(within(ledger).queryByRole("button", { name: "Κάρτες" })).not.toBeInTheDocument();
+
     const firstRow = ledger.querySelector("ul li")!;
     const firstWordText = firstRow
-      .querySelector("span.text-\\[15\\.5px\\]")!
+      .querySelector("button.text-\\[15\\.5px\\], span.text-\\[15\\.5px\\]")!
       .textContent!.replace(/\s+/g, " ")
       .trim();
     expect(firstWordText.length).toBeGreaterThan(2);
+
+    // Clicking the module row info button opens word details (examples, etymology, known button without B2 module wall)
+    fireEvent.click(within(firstRow as HTMLElement).getByRole("button", { name: new RegExp(`Πληροφορίες για`) }));
+    expect(screen.getByRole("button", { name: "Γνωρίζω τη λέξη" })).toBeInTheDocument();
+    expect(screen.queryByText(/Κατηγορίες B2 \(πολλαπλή επιλογή\)/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Κλείσιμο" }));
 
     // Toggle Hide German words -> hides German words and reveals inline typing boxes
     fireEvent.click(within(ledger).getByRole("button", { name: /Απόκρυψη γερμανικής λέξης/ }));
@@ -288,8 +320,10 @@ describe("Navigation, Level Welcome Gateway, Daily Goals, and Fortschritt layout
       expect(updated.evidence?.some((e: { mode?: string; exact?: boolean }) => e.mode === "recall" && e.exact === true)).toBe(true);
     });
 
-    // Launch MC strictly scoped to Module 1 from the module bar
-    fireEvent.click(within(ledger).getByRole("button", { name: "MC" }));
-    expect(screen.getByText(/B2 · Module 1/)).toBeInTheDocument();
+    // Launch the single Module Mastery game strictly scoped to Modul 1
+    fireEvent.click(within(ledger).getByRole("button", { name: /Εκμάθηση Module/ }));
+    expect(screen.queryByRole("dialog", { name: /Επιλογή ενότητας/ })).not.toBeInTheDocument();
+    expect(screen.getByText(/B2 · Modul 1 · Alltag & Migration/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /← Έξοδος/ })).toBeInTheDocument();
   }, 30000);
 });

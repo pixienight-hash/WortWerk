@@ -3476,7 +3476,20 @@
         "de": "Aus jeder schwierigen Erfahrung kann man etwas Wertvolles lernen."
       }
     ],
-    "prefixFamily": []
+    "prefixFamily": [
+      {
+        "word": "fahren"
+      },
+      {
+        "word": "erfahren"
+      },
+      {
+        "word": "vorfahren"
+      },
+      {
+        "word": "der Vorfahr"
+      }
+    ]
   },
   {
     "id": "ww-17o2dps",
@@ -6691,7 +6704,20 @@
         "de": "Die Musikerin beherrscht ihr Instrument mit beeindruckender Leichtigkeit."
       }
     ],
-    "prefixFamily": []
+    "prefixFamily": [
+      {
+        "word": "herrschen"
+      },
+      {
+        "word": "die Herrschaft"
+      },
+      {
+        "word": "der Herrscher"
+      },
+      {
+        "word": "die Beherrschung"
+      }
+    ]
   },
   {
     "id": "ww-4cy1zg",
@@ -34399,7 +34425,14 @@
         "de": "Nach der Kündigung brauchte er Zeit, um die Enttäuschung zu verarbeiten."
       }
     ],
-    "prefixFamily": []
+    "prefixFamily": [
+      {
+        "word": "arbeiten"
+      },
+      {
+        "word": "bearbeiten"
+      }
+    ]
   },
   {
     "id": "ww-10305jq",

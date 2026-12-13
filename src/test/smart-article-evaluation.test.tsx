@@ -804,4 +804,210 @@ describe("Phase 3 — Smart Article Evaluation", () => {
       });
     });
   });
+
+  describe("9. Slash-separated plurals and dual-gender nouns in Fill & Context exercises", () => {
+    const ARBEITNEHMER: Word = {
+      id: "ww-h4645z",
+      word: "der Arbeitnehmer / die Arbeitnehmerin",
+      type: "Nomen",
+      cefr: "B2",
+      article: "der / die",
+      plural: "die Arbeitnehmer / Arbeitnehmerinnen",
+      meaning: {
+        greek: ["ο εργαζόμενος / η εργαζόμενη"],
+        english: ["employee"],
+      },
+      examples: [{ de: "Die Arbeitnehmerinnen forderten bessere Arbeitsbedingungen." }],
+      exercise: {
+        sentence: "Das passende Wort ist „___“.",
+        answer: "Arbeitnehmer/Arbeitnehmerin",
+      },
+      synonyms: [],
+      antonyms: [],
+      learning: { confidence: 0, timesSeen: 0, timesCorrect: 0, nextReview: 0 },
+      evidence: [],
+    };
+
+    const ANWOHNER: Word = {
+      id: "ww-1uiwfzh",
+      word: "der Anwohner / die Anwohnerin",
+      type: "Nomen",
+      cefr: "B2",
+      article: "der / die",
+      plural: "Anwohner / Anwohnerinnen",
+      meaning: { greek: ["ο κάτοικος / η κάτοικος"], english: ["resident"] },
+      examples: [{ de: "Die Anwohnerinnen und Anwohner wünschen sich mehr Grünflächen." }],
+      exercise: {
+        sentence: "Die _____ wünschen sich mehr Grünflächen.",
+        answer: "Anwohnerinnen und Anwohner",
+      },
+      synonyms: [],
+      antonyms: [],
+      learning: { confidence: 0, timesSeen: 0, timesCorrect: 0, nextReview: 0 },
+      evidence: [],
+    };
+
+    const GASTARBEITER: Word = {
+      id: "ww-8v9lqc",
+      word: "der Gastarbeiter / die Gastarbeiterin",
+      type: "Nomen",
+      cefr: "B2",
+      article: "der / die",
+      plural: "die Gastarbeiter / die Gastarbeiterinnen",
+      meaning: { greek: ["ο/η φιλοξενούμενος/-η εργάτης/-τρια"], english: ["guest worker"] },
+      examples: [{ de: "In den 1960er-Jahren kamen viele Gastarbeiter nach Deutschland." }],
+      exercise: {
+        sentence: "In den 1960er-Jahren kamen viele ______ nach Deutschland.",
+        answer: "Gastarbeiter",
+      },
+      synonyms: [],
+      antonyms: [],
+      learning: { confidence: 0, timesSeen: 0, timesCorrect: 0, nextReview: 0 },
+      evidence: [],
+    };
+
+    const TEAMLEITER: Word = {
+      id: "ww-1hkxhdz",
+      word: "der Teamleiter / die Teamleiterin",
+      type: "Nomen",
+      cefr: "B2",
+      article: "der / die",
+      plural: "die Teamleiter / die Teamleiterinnen",
+      meaning: { greek: ["ο/η επικεφαλής ομάδας"], english: ["team leader"] },
+      examples: [{ de: "Die Teamleiterin verteilt die Aufgaben gerecht." }],
+      exercise: {
+        sentence: "Die ___ verteilt die Aufgaben gerecht.",
+        answer: "Teamleiterin",
+      },
+      synonyms: [],
+      antonyms: [],
+      learning: { confidence: 0, timesSeen: 0, timesCorrect: 0, nextReview: 0 },
+      evidence: [],
+    };
+
+    it("detects slash-separated plurals accurately and accepts any valid plural form (e.g. Arbeitnehmerinnen and die Arbeitnehmer)", () => {
+      const sentence = "Die ______ forderten bessere Arbeitsbedingungen.";
+      const ctx = analyzeArticleContext({
+        sentence,
+        target: "Arbeitnehmerinnen",
+        word: ARBEITNEHMER,
+      });
+      expect(ctx.isPlural).toBe(true);
+      expect(ctx.gender).toBe("plural");
+      expect(ctx.detectedArticle).toBe("die");
+      expect(ctx.expectedArticle).toBe("die");
+      expect(ctx.shouldEvaluateArticle).toBe(false);
+
+      expect(
+        diagnoseTyped("Arbeitnehmerinnen", ARBEITNEHMER, { sentence, target: "Arbeitnehmerinnen" }),
+      ).toEqual({ status: "exact" });
+      expect(
+        diagnoseTyped("die Arbeitnehmerinnen", ARBEITNEHMER, { sentence, target: "Arbeitnehmerinnen" }),
+      ).toEqual({ status: "exact" });
+      expect(
+        diagnoseTyped("Arbeitnehmer", ARBEITNEHMER, { sentence, target: "Arbeitnehmerinnen" }),
+      ).toEqual({ status: "exact" });
+      expect(
+        diagnoseTyped("die Arbeitnehmer", ARBEITNEHMER, { sentence, target: "Arbeitnehmerinnen" }),
+      ).toEqual({ status: "exact" });
+      expect(
+        diagnoseTyped("der Arbeitnehmer", ARBEITNEHMER, { sentence, target: "Arbeitnehmerinnen" }),
+      ).toMatchObject({ status: "article", article: "die", inputArticle: "der", reason: "article_wrong" });
+      expect(
+        diagnoseTyped("Arbeitnehmerin", ARBEITNEHMER, { sentence, target: "Arbeitnehmerinnen" }).status,
+      ).toBe("wrong");
+
+      const onRecord = vi.fn();
+      wrap(
+        <FillQ
+          item={{
+            word: {
+              ...ARBEITNEHMER,
+              exercise: { sentence, answer: "Arbeitnehmerinnen" },
+            },
+            type: "context",
+          }}
+          onRecord={onRecord}
+          onNext={vi.fn()}
+        />,
+      );
+      fireEvent.change(screen.getByRole("textbox"), { target: { value: "die Arbeitnehmer" } });
+      fireEvent.click(screen.getByRole("button", { name: "OK" }));
+      expect(onRecord).toHaveBeenCalledTimes(1);
+      const [ok, boost, info] = onRecord.mock.calls[0]!;
+      expect(ok).toBe(true);
+      expect(boost).toBe(1);
+      expect(info.status).toBe("exact");
+      expect(info.articleCorrect).toBe(true);
+    });
+
+    it("accepts either slash option and plural forms on meta-fill prompts like 'Das passende Wort ist „___“.'", () => {
+      const sentence = "Das passende Wort ist „___“.";
+      const target = "Arbeitnehmer/Arbeitnehmerin";
+
+      expect(diagnoseTyped("Arbeitnehmer", ARBEITNEHMER, { sentence, target })).toEqual({ status: "exact" });
+      expect(diagnoseTyped("der Arbeitnehmer", ARBEITNEHMER, { sentence, target })).toEqual({ status: "exact" });
+      expect(diagnoseTyped("die Arbeitnehmer", ARBEITNEHMER, { sentence, target })).toEqual({ status: "exact" });
+      expect(diagnoseTyped("Arbeitnehmerin", ARBEITNEHMER, { sentence, target })).toEqual({ status: "exact" });
+      expect(diagnoseTyped("die Arbeitnehmerin", ARBEITNEHMER, { sentence, target })).toEqual({ status: "exact" });
+      expect(diagnoseTyped("Arbeitnehmerinnen", ARBEITNEHMER, { sentence, target })).toEqual({ status: "exact" });
+      expect(diagnoseTyped("die Arbeitnehmerinnen", ARBEITNEHMER, { sentence, target })).toEqual({ status: "exact" });
+      expect(
+        diagnoseTyped("der Arbeitnehmerin", ARBEITNEHMER, { sentence, target }),
+      ).toMatchObject({ status: "article", article: "die", inputArticle: "der", reason: "article_wrong" });
+    });
+
+    it("handles plural quantifiers and coordinated plural phrases across other dual-gender words", () => {
+      const gastSentence = "In den 1960er-Jahren kamen viele ______ nach Deutschland.";
+      const gastCtx = analyzeArticleContext({
+        sentence: gastSentence,
+        target: "Gastarbeiter",
+        word: GASTARBEITER,
+      });
+      expect(gastCtx.isPlural).toBe(true);
+      expect(diagnoseTyped("Gastarbeiter", GASTARBEITER, { sentence: gastSentence, target: "Gastarbeiter" })).toEqual({
+        status: "exact",
+      });
+      expect(diagnoseTyped("Gastarbeiterinnen", GASTARBEITER, { sentence: gastSentence, target: "Gastarbeiter" })).toEqual({
+        status: "exact",
+      });
+
+      const anwohnerSentence = "Die _____ wünschen sich mehr Grünflächen.";
+      const anwohnerTarget = "Anwohnerinnen und Anwohner";
+      expect(
+        diagnoseTyped("die Anwohner", ANWOHNER, { sentence: anwohnerSentence, target: anwohnerTarget }),
+      ).toEqual({ status: "exact" });
+      expect(
+        diagnoseTyped("Anwohner", ANWOHNER, { sentence: anwohnerSentence, target: anwohnerTarget }),
+      ).toEqual({ status: "exact" });
+      expect(
+        diagnoseTyped("Anwohnerinnen", ANWOHNER, { sentence: anwohnerSentence, target: anwohnerTarget }),
+      ).toEqual({ status: "exact" });
+      expect(
+        diagnoseTyped("Anwohner und Anwohnerinnen", ANWOHNER, { sentence: anwohnerSentence, target: anwohnerTarget }),
+      ).toEqual({ status: "exact" });
+    });
+
+    it("does NOT falsely accept masculine singular in feminine-singular contexts", () => {
+      const sentence = "Die ___ verteilt die Aufgaben gerecht.";
+      const ctx = analyzeArticleContext({
+        sentence,
+        target: "Teamleiterin",
+        word: TEAMLEITER,
+        requireContextArticle: true,
+      });
+      expect(ctx.isPlural).toBe(false);
+      expect(ctx.gender).toBe("feminine");
+      expect(ctx.expectedArticle).toBe("die");
+
+      expect(diagnoseTyped("Teamleiterin", TEAMLEITER, { sentence, target: "Teamleiterin" })).toEqual({
+        status: "exact",
+      });
+      expect(diagnoseTyped("die Teamleiterin", TEAMLEITER, { sentence, target: "Teamleiterin" })).toEqual({
+        status: "exact",
+      });
+      expect(diagnoseTyped("Teamleiter", TEAMLEITER, { sentence, target: "Teamleiterin" }).status).toBe("wrong");
+      expect(diagnoseTyped("die Teamleiter", TEAMLEITER, { sentence, target: "Teamleiterin" }).status).toBe("wrong");
+    });
+  });
 });
