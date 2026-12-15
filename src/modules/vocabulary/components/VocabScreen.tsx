@@ -5,6 +5,7 @@ import {
   GermanWordSplit,
   MeaningHierarchy,
   TopBar,
+  matchesWordSearch,
   useAppContext,
   useAppLang,
   useWordInspector,
@@ -54,27 +55,25 @@ export function VocabScreen({
   const favCount = vocab.filter((w) => w.fav).length;
   const types = ["Alle", ...Array.from(new Set(vocab.map((w) => String(w.type || "Sonstiges"))))];
   const CEFR_ORDER = ["A1", "A2", "B1", "B2", "C1", "C2"];
-  const levels = ["Alle", ...CEFR_ORDER.filter((lvl) => vocab.some((w) => w.cefr === lvl))];
-  const q = query.trim().toLowerCase();
+  const normalizedCefr = (w: Word) => String(w.cefr || "").trim().toUpperCase();
+  const levels = ["Alle", ...CEFR_ORDER.filter((lvl) => vocab.some((w) => normalizedCefr(w) === lvl))];
+  const q = query.trim();
 
   const filtered = vocab
     .filter((w) => {
       if (!q && (queuedView ? !w.queued : w.queued)) return false;
-      const searchableMeanings = [
+      const searchable = [
+        w.word,
+        w.plural,
         ...wordPrimaryMeanings(w, lang),
         ...wordPrimaryMeanings(w, "el"),
         ...wordPrimaryMeanings(w, "en"),
         ...((w.meaning && w.meaning.greek) || []),
         ...((w.meaning && w.meaning.english) || []),
       ];
-      const matchesQuery =
-        !q ||
-        String(w.word || "")
-          .toLowerCase()
-          .indexOf(q) > -1 ||
-        searchableMeanings.some((m: string) => m.toLowerCase().indexOf(q) > -1);
+      const matchesQuery = !q || matchesWordSearch(searchable, q);
       const matchesType = filterType === "Alle" || w.type === filterType;
-      const matchesLevel = filterLevel === "Alle" || w.cefr === filterLevel;
+      const matchesLevel = filterLevel === "Alle" || normalizedCefr(w) === filterLevel;
       const matchesFav = !favOnly || w.fav;
       return matchesQuery && matchesType && matchesLevel && matchesFav;
     })

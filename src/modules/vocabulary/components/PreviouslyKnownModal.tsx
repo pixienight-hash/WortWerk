@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Check, Search, X } from "lucide-react";
-import { normalizedWord, useAppLang, wordPrimaryMeanings, wordTypeLabel, type Word } from "@/core";
+import { matchesWordSearch, useAppLang, wordPrimaryMeanings, wordTypeLabel, type Word } from "@/core";
 import { isPreviouslyKnown } from "@/modules/mastery-engine";
 
 type Props = {
@@ -22,21 +22,22 @@ export default function PreviouslyKnownModal({ vocab, onClose, onSave }: Props) 
   const listCount = Math.max(0, (vocab || []).length - selectedIds.size);
 
   const filtered = useMemo(() => {
-    const q = normalizedWord(query);
+    const q = query.trim();
     return (vocab || []).filter((w) => {
       const isSelected = selectedIds.has(String(w.id));
       if (viewMode === "list" && isSelected) return false;
       if (viewMode === "known" && !isSelected) return false;
       if (!q) return true;
-      const hitWord = normalizedWord(w.word).includes(q);
       const searchable = [
+        w.word,
+        w.plural,
         ...wordPrimaryMeanings(w, lang),
         ...wordPrimaryMeanings(w, "el"),
         ...wordPrimaryMeanings(w, "en"),
         ...((w.meaning && w.meaning.greek) || []),
         ...((w.meaning && w.meaning.english) || []),
       ];
-      return hitWord || searchable.some((m: string) => normalizedWord(m).includes(q));
+      return matchesWordSearch(searchable, q);
     });
   }, [vocab, query, viewMode, selectedIds, lang]);
 

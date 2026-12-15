@@ -709,4 +709,70 @@ describe("Phase 1 — Unified Post-Answer Behavior Across All Games", () => {
     expect(screen.getByText("2 / 2")).toBeInTheDocument();
     expect(onRecordExpr).toHaveBeenCalledTimes(1);
   });
+
+  it("IntensiveSession runs Phase 1 Flip & Self-Rate across the wave before Phase 2 active verification and stops at the 30-word daily limit", () => {
+    const twoFresh = [POOL[0]!, POOL[1]!];
+    const onUpdateWords = vi.fn();
+    const onFinish = vi.fn();
+    const onNextWave = vi.fn();
+
+    wrap(
+      <IntensiveSession
+        initialWords={twoFresh}
+        distractorPool={POOL}
+        scopeLabel="B2 · Modul 3"
+        waveInfo={{
+          current: 3,
+          total: 3,
+          nextWaveCount: 10,
+          dailyNewCompleted: 30,
+          dailyNewCap: 30,
+          dailyCapReached: true,
+          onNextWave,
+        }}
+        onUpdateWords={onUpdateWords}
+        onFinish={onFinish}
+        onExit={vi.fn()}
+      />,
+    );
+
+    // Phase 1: Word 1 Flip & Self-Rate ("Τη γνωρίζω τέλεια") -> immediately shows Word 2 Flip & Self-Rate (NOT Word 1 active check!)
+    expect(screen.getByText(/Φάση 1\/2 · Αναστροφή & αξιολόγηση/)).toBeInTheDocument();
+    const w1Display = screen.getByText(
+      (_c, el) => el?.classList.contains("ww-display") === true && el.textContent === "die Entscheidung",
+    );
+    expect(w1Display).toBeInTheDocument();
+    fireEvent.click(w1Display);
+    fireEvent.click(screen.getByRole("button", { name: /Τη γνωρίζω τέλεια/ }));
+
+    expect(screen.getByText(/Φάση 1\/2 · Αναστροφή & αξιολόγηση/)).toBeInTheDocument();
+    const w2Display = screen.getByText(
+      (_c, el) => el?.classList.contains("ww-display") === true && el.textContent === "die Maßnahme",
+    );
+    expect(w2Display).toBeInTheDocument();
+    fireEvent.click(w2Display);
+    fireEvent.click(screen.getByRole("button", { name: /Τη γνωρίζω τέλεια/ }));
+
+    // Phase 2: Now active Schreiben verification begins!
+    expect(screen.getByText(/Φάση 2\/2 · Ενεργή εξάσκηση/)).toBeInTheDocument();
+    for (let i = 0; i < 2; i++) {
+      const input = screen.getByRole("textbox");
+      const isW1 = Boolean(
+        screen.queryByText(/η απόφαση/) || screen.queryByText(/schwere ______/),
+      );
+      const isCloze = Boolean(screen.queryByText(/______/));
+      fireEvent.change(input, {
+        target: {
+          value: isCloze ? (isW1 ? "Entscheidung" : "Maßnahme") : isW1 ? "die Entscheidung" : "die Maßnahme",
+        },
+      });
+      fireEvent.click(screen.getByRole("button", { name: "OK" }));
+      fireEvent.click(screen.getByRole("button", { name: "Επόμενο" }));
+    }
+
+    // Reached 30-word daily limit -> displays clean memory ceiling message & omits "Επόμενο κύμα"
+    expect(screen.getByText(/Ολοκληρώσατε το όριο των 30 νέων λέξεων!/)).toBeInTheDocument();
+    expect(screen.getByText(/30\/30 νέες λέξεις — το βέλτιστο ημερήσιο όριο/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Επόμενο κύμα/ })).not.toBeInTheDocument();
+  });
 });

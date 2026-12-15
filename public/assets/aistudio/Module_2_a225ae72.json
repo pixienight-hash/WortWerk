@@ -1,0 +1,6795 @@
+[
+  {
+    "word": "es besser haben",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "να περνάει καλύτερα, να έχει καλύτερη ζωή"
+      ],
+      "english": [
+        "to have it better"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bei ihren Großeltern hatte sie es besser als zu Hause.",
+        "el": "Στο σπίτι των παππούδων της περνούσε καλύτερα απ’ ό,τι στο δικό της.",
+        "en": "She had it better at her grandparents’ than at home."
+      },
+      {
+        "de": "Bei ihrer Tante hatten die Kinder mehr Freiheit und es besser als zu Hause.",
+        "el": "Στο σπίτι της θείας τους τα παιδιά είχαν περισσότερη ελευθερία και περνούσαν καλύτερα απ’ ό,τι στο δικό τους.",
+        "en": "At their aunt’s house, the children had more freedom and had it better than at home."
+      }
+    ],
+    "etymology": {
+      "greek": "έκφρασης: τα στοιχεία „es + besser + haben“ σχηματίζουν μαζί τη σημασία «να περνάει καλύτερα, να έχει καλύτερη ζωή». Η καθιερωμένη σημασία της έκφρασης μπορεί να είναι ιδιωματική και δεν συνάγεται μόνο από τα μεμονωμένα μέρη·",
+      "english": "the elements “es + besser + haben” together mean “to have it better”. The established sense may be idiomatic and cannot be inferred from the individual parts alone"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "es besser haben"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "es besser haben",
+    "prefixFamily": []
+  },
+  {
+    "word": "entscheiden über",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αποφασίζω για"
+      ],
+      "english": [
+        "to decide on/about"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Wir entscheiden morgen über den Vorschlag.",
+        "el": "Αύριο θα αποφασίσουμε για την πρόταση.",
+        "en": "We will decide on the proposal tomorrow."
+      },
+      {
+        "de": "Der Vorstand entscheidet nächste Woche über die neue Strategie.",
+        "el": "Το διοικητικό συμβούλιο θα αποφασίσει την επόμενη εβδομάδα για τη νέα στρατηγική.",
+        "en": "The board will decide on the new strategy next week."
+      }
+    ],
+    "etymology": {
+      "greek": "ent- + scheiden («χωρίζω, διακρίνω») → entscheiden («αποφασίζω»)· über («για, σχετικά με»).",
+      "english": "ent- + scheiden (“separate, distinguish”) → entscheiden (“decide”); über (“about, concerning”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "entscheiden über"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "scheid",
+    "prefixFamily": []
+  },
+  {
+    "word": "schulden",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "οφείλω, χρωστάω"
+      ],
+      "english": [
+        "to owe"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ich schulde dir noch eine Antwort.",
+        "el": "Σου οφείλω ακόμη μια απάντηση.",
+        "en": "I still owe you an answer."
+      },
+      {
+        "de": "Nach dem Mittagessen schulde ich dir noch fünf Euro.",
+        "el": "Μετά το μεσημεριανό σού χρωστάω ακόμη πέντε ευρώ.",
+        "en": "I still owe you five euros for lunch."
+      }
+    ],
+    "etymology": {
+      "greek": "Ανάγεται στο παλαιό υψηλογερμανικό sculdōn και στο μέσο υψηλό γερμανικό schulden, από την ίδια γερμανική βάση με Schuld («οφειλή, χρέος»): «οφείλω, χρωστάω».",
+      "english": "From Old High German sculdōn and Middle High German schulden, from the same Germanic base as Schuld (“debt, obligation”): “to owe.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "schulden"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "schulden",
+    "prefixFamily": []
+  },
+  {
+    "word": "übertreiben",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "υπερβάλλω"
+      ],
+      "english": [
+        "to exaggerate"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Du übertreibst; so schlimm war es nicht.",
+        "el": "Υπερβάλλεις· δεν ήταν τόσο άσχημα.",
+        "en": "You are exaggerating; it was not that bad."
+      },
+      {
+        "de": "Er übertreibt gern, wenn er von seinen Reisen erzählt.",
+        "el": "Του αρέσει να υπερβάλλει όταν διηγείται τα ταξίδια του.",
+        "en": "He likes to exaggerate when he talks about his travels."
+      }
+    ],
+    "etymology": {
+      "greek": "über- («πέρα από το μέτρο») + treiben («ωθώ, οδηγώ»): «υπερβάλλω».",
+      "english": "über- (“beyond the proper measure”) + treiben (“drive, urge”): “to exaggerate.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "übertreiben"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "treib",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Irrtum",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Irrtümer",
+    "meaning": {
+      "greek": [
+        "λάθος, πλάνη"
+      ],
+      "english": [
+        "mistake, error"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Irrtum wurde erst später bemerkt.",
+        "el": "Το λάθος έγινε αντιληπτό μόνο αργότερα.",
+        "en": "The mistake was noticed only later."
+      },
+      {
+        "de": "Aus einem kleinen Irrtum entstand ein langer Streit.",
+        "el": "Από ένα μικρό λάθος προέκυψε ένας μεγάλος καβγάς.",
+        "en": "A small mistake led to a long argument."
+      }
+    ],
+    "etymology": {
+      "greek": "irren («πλανώμαι, κάνω λάθος») + -tum (επίθημα ουσιαστικών που δηλώνει κατάσταση ή αποτέλεσμα): «πλάνη, λάθος».",
+      "english": "irren (“err, be mistaken”) + -tum (noun-forming suffix for a state or result): “error, mistaken belief.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "der Denkfehler",
+      "die Fehleinschätzung",
+      "der Fehler"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Irrtum"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "der Irrtum",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Verständnis für",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κατανόηση για"
+      ],
+      "english": [
+        "understanding of"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie hat viel Verständnis für die Sorgen ihrer Tochter.",
+        "el": "Δείχνει μεγάλη κατανόηση για τις ανησυχίες της κόρης της.",
+        "en": "She is very understanding of her daughter’s worries."
+      },
+      {
+        "de": "Der Lehrer zeigte Verständnis für ihre schwierige Lage.",
+        "el": "Ο δάσκαλος έδειξε κατανόηση για τη δύσκολη κατάστασή της.",
+        "en": "The teacher showed understanding for her difficult situation."
+      }
+    ],
+    "etymology": {
+      "greek": "ver- + stehen («στέκομαι») → verstehen («καταλαβαίνω») + -nis (επίθημα ουσιαστικού): Verständnis («κατανόηση»)· für («για»).",
+      "english": "ver- + stehen (“stand”) → verstehen (“understand”) + -nis (noun-forming suffix): Verständnis (“understanding”); für (“for”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Verständnis für"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "das Verständnis für",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Gespräch mit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Gespräche",
+    "meaning": {
+      "greek": [
+        "συζήτηση, συνομιλία με"
+      ],
+      "english": [
+        "conversation with"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Gespräch mit meinem Vater hat mir geholfen.",
+        "el": "Η συζήτηση με τον πατέρα μου με βοήθησε.",
+        "en": "The conversation with my father helped me."
+      },
+      {
+        "de": "Vor dem Gespräch mit der Ärztin notierte er seine Fragen.",
+        "el": "Πριν από τη συζήτηση με τη γιατρό, σημείωσε τις ερωτήσεις του.",
+        "en": "Before speaking with the doctor, he wrote down his questions."
+      }
+    ],
+    "etymology": {
+      "greek": "Το μεσαιωνικό υψηλογερμανικό gespræche και το παλαιό υψηλογερμανικό gisprāchi σήμαιναν «ομιλία, συνομιλία» και συνδέονται με το sprechen «μιλώ»",
+      "english": "Middle High German gespræche and Old High German gisprāchi meant “speech, conversation” and are related to sprechen, “to speak.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Gespräch mit"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "das Gespräch mit",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Fußstapfe",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Fußstapfen",
+    "meaning": {
+      "greek": [
+        "πατημασιά"
+      ],
+      "english": [
+        "footprint"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Nach dem Studium trat sie in die Fußstapfen ihrer Mutter.",
+        "el": "Μετά τις σπουδές της ακολούθησε τα βήματα της μητέρας της.",
+        "en": "After graduating, she followed in her mother’s footsteps."
+      },
+      {
+        "de": "Es war nicht leicht, in die Fußstapfen seines berühmten Vaters zu treten.",
+        "el": "Δεν ήταν εύκολο να ακολουθήσει τα χνάρια του διάσημου πατέρα του.",
+        "en": "It was not easy to follow in his famous father’s footsteps."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύνθετο από Fuß «πόδι» και Stapfe «ίχνος από βαρύ βήμα». Η καθιερωμένη μεταφορική φράση είναι in jemandes Fußstapfen treten «ακολουθώ το παράδειγμα κάποιου».",
+      "english": "A compound of Fuß, “foot,” and Stapfe, “track left by a heavy step.” The established figurative phrase is in jemandes Fußstapfen treten, “to follow someone’s example.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "der Fußabdruck",
+      "die Spur"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Fußstapfe"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Fußstapfe",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Erwartung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Erwartungen",
+    "meaning": {
+      "greek": [
+        "προσδοκία, προσμονή"
+      ],
+      "english": [
+        "expectation"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Erwartungen der Eltern waren hoch.",
+        "el": "Οι προσδοκίες των γονιών ήταν υψηλές.",
+        "en": "The parents’ expectations were high."
+      },
+      {
+        "de": "Das hat meine Erwartungen übertroffen.",
+        "el": "Αυτό ξεπέρασε τις προσδοκίες μου.",
+        "en": "That exceeded my expectations."
+      }
+    ],
+    "etymology": {
+      "greek": "er- («προς/σε αποτέλεσμα») + warten («περιμένω») + -ung (ουσιαστικό ενέργειας/αποτελέσματος): «προσδοκία».",
+      "english": "er- (result-forming prefix) + warten (“to wait”) + -ung (action/result noun suffix): “expectation.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Erwartung"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Erwartung",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Druck",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "πίεση"
+      ],
+      "english": [
+        "pressure"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Druck in der Schule wurde ihr zu groß.",
+        "el": "Η πίεση στο σχολείο έγινε υπερβολική για εκείνη.",
+        "en": "The pressure at school became too much for her."
+      },
+      {
+        "de": "Unter großem Druck machte er einen Fehler.",
+        "el": "Υπό μεγάλη πίεση έκανε ένα λάθος.",
+        "en": "Under a lot of pressure, he made a mistake."
+      }
+    ],
+    "etymology": {
+      "greek": "Druck («πίεση») συνδέεται μορφολογικά με το drücken («πιέζω»).",
+      "english": "Druck (“pressure”) is morphologically related to drücken (“press”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Belastung",
+      "der Zwang"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Druck"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "der Druck",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Entscheidung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Entscheidungen",
+    "meaning": {
+      "greek": [
+        "απόφαση"
+      ],
+      "english": [
+        "decision"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Diese Entscheidung fiel ihm nicht leicht.",
+        "el": "Αυτή η απόφαση δεν του ήταν εύκολη.",
+        "en": "This decision was not easy for him."
+      },
+      {
+        "de": "Das war eine schwere Entscheidung.",
+        "el": "Ήταν μια δύσκολη απόφαση.",
+        "en": "That was a tough decision."
+      }
+    ],
+    "etymology": {
+      "greek": "ent- + scheiden («χωρίζω, διακρίνω») → entscheiden («αποφασίζω») + -ung (ουσιαστικό πράξης ή αποτελέσματος).",
+      "english": "ent- + scheiden (“separate, distinguish”) → entscheiden (“decide”) + -ung (suffix forming an action or result noun)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "der Entscheid",
+      "die Auswahl",
+      "der Beschluss"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Entscheidung"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Entscheidung",
+    "prefixFamily": []
+  },
+  {
+    "word": "aufwachsen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "μεγαλώνω, ανατρέφομαι"
+      ],
+      "english": [
+        "to grow up"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er ist in einem kleinen Dorf aufgewachsen.",
+        "el": "Μεγάλωσε σε ένα μικρό χωριό.",
+        "en": "He grew up in a small village."
+      },
+      {
+        "de": "Sie wuchs zweisprachig auf und wechselte mühelos zwischen den Sprachen.",
+        "el": "Μεγάλωσε δίγλωσση και περνούσε άνετα από τη μία γλώσσα στην άλλη.",
+        "en": "She grew up bilingual and switched easily between the languages."
+      }
+    ],
+    "etymology": {
+      "greek": "auf- («προς τα πάνω») + wachsen («μεγαλώνω»): «μεγαλώνω, ανατρέφομαι».",
+      "english": "auf- (“upward”) + wachsen (“grow”): “to grow up.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "aufwachsen"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "wachs",
+    "prefixFamily": [
+      {
+        "word": "anwachsen",
+        "meaning": "μεγαλώνω· αυξάνομαι"
+      },
+      {
+        "word": "heranwachsen",
+        "meaning": "μεγαλώνω"
+      },
+      {
+        "word": "nachwachsen",
+        "meaning": "ξαναφυτρώνω· μεγαλώνω μετά"
+      },
+      {
+        "word": "wachsen",
+        "meaning": "μεγαλώνω"
+      }
+    ]
+  },
+  {
+    "word": "sich auswirken auf",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "έχω επίδραση σε, επηρεάζω"
+      ],
+      "english": [
+        "to affect, have an effect on"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die lange Arbeitszeit wirkt sich auf ihre Gesundheit aus.",
+        "el": "Το παρατεταμένο ωράριο επηρεάζει την υγεία της.",
+        "en": "The long working hours affect her health."
+      },
+      {
+        "de": "Zu wenig Schlaf wirkt sich oft auf die Konzentration aus.",
+        "el": "Ο ελάχιστος ύπνος επηρεάζει συχνά τη συγκέντρωση.",
+        "en": "Too little sleep often affects concentration."
+      }
+    ],
+    "etymology": {
+      "greek": "aus- («προς τα έξω») + wirken («ενεργώ, έχω αποτέλεσμα») + auf («σε»): «έχω επίδραση σε».",
+      "english": "aus- (“out”) + wirken (“act, have an effect”) + auf (“on”): “to have an effect on.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "sich auswirken auf"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "wirk",
+    "prefixFamily": [
+      {
+        "word": "wirken",
+        "meaning": "επιδρώ· λειτουργώ"
+      },
+      {
+        "word": "bewirken",
+        "meaning": "προκαλώ"
+      },
+      {
+        "word": "einwirken",
+        "meaning": "επιδρώ"
+      },
+      {
+        "word": "mitwirken",
+        "meaning": "συμμετέχω"
+      }
+    ]
+  },
+  {
+    "word": "reagieren auf",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αντιδρώ σε"
+      ],
+      "english": [
+        "to react to"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Wie reagierst du auf Kritik?",
+        "el": "Πώς αντιδράς στην κριτική;",
+        "en": "How do you react to criticism?"
+      },
+      {
+        "de": "Manche Menschen reagieren empfindlich auf bestimmte Cremes.",
+        "el": "Μερικοί άνθρωποι αντιδρούν με ευαισθησία σε ορισμένες κρέμες.",
+        "en": "Some people react sensitively to certain creams."
+      }
+    ],
+    "etymology": {
+      "greek": "Από το λατινικό reagere: re- («πίσω, εκ νέου») + agere («ενεργώ»)· το auf σημαίνει «σε».",
+      "english": "From Latin reagere: re- (“back, again”) + agere (“act”); auf means “to.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "reagieren auf"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "reagieren auf",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Wiedersehen mit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "επανένωση, ξανασυνάντηση με"
+      ],
+      "english": [
+        "reunion with, seeing again"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Wiedersehen mit ihrer Schwester war sehr emotional.",
+        "el": "Η επανένωση με την αδελφή της ήταν πολύ συγκινητική.",
+        "en": "Seeing her sister again was very emotional."
+      },
+      {
+        "de": "Beim Wiedersehen mit den alten Freunden lachten alle viel.",
+        "el": "Όταν ξανασυναντήθηκαν με τους παλιούς φίλους, γέλασαν πολύ.",
+        "en": "When they met their old friends again, everyone laughed a lot."
+      }
+    ],
+    "etymology": {
+      "greek": "wieder («ξανά») + sehen («βλέπω») σχηματίζουν Wiedersehen («ξανασυνάντηση, ξαναβλέπω»)· mit σημαίνει «με».",
+      "english": "wieder (“again”) + sehen (“see”) form Wiedersehen (“seeing again, reunion”); mit means “with.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Wiedersehen mit"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "das Wiedersehen mit",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Sicht",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "οπτική, θεώρηση"
+      ],
+      "english": [
+        "view, perspective"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Aus meiner Sicht brauchen wir mehr Zeit.",
+        "el": "Από τη δική μου οπτική, χρειαζόμαστε περισσότερο χρόνο.",
+        "en": "From my point of view, we need more time."
+      },
+      {
+        "de": "Von hier aus hat man eine schöne Sicht auf die Berge.",
+        "el": "Από εδώ έχει κανείς όμορφη θέα στα βουνά.",
+        "en": "From here, you have a beautiful view of the mountains."
+      }
+    ],
+    "etymology": {
+      "greek": "Από το παλαιό υψηλογερμανικό siht, ουσιαστικό ενέργειας από το sehan («βλέπω»), με το παλαιό επίθημα -t: «θέαση, οπτική».",
+      "english": "From Old High German siht, an action noun from sehan (“to see”), with the historical suffix -t: “sight, view.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Sicht"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Sicht",
+    "prefixFamily": []
+  },
+  {
+    "word": "nachvollziehbar",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κατανοητός, εύλογος"
+      ],
+      "english": [
+        "comprehensible, understandable"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Seine Sorge ist angesichts der Situation nachvollziehbar.",
+        "el": "Η ανησυχία του είναι κατανοητή με βάση την κατάσταση.",
+        "en": "His concern is understandable given the situation."
+      },
+      {
+        "de": "Die Entscheidung ist auch für Außenstehende nachvollziehbar.",
+        "el": "Η απόφαση είναι κατανοητή ακόμη και για όσους βρίσκονται έξω από την υπόθεση.",
+        "en": "The decision is understandable even to outsiders."
+      }
+    ],
+    "etymology": {
+      "greek": "nach- («ακολουθώντας») + voll («πλήρως») + ziehen («ακολουθώ, παρακολουθώ») + -bar («που μπορεί να…»): «που μπορεί να γίνει κατανοητός».",
+      "english": "nach- (“following”) + voll (“fully”) + ziehen (“to follow”) + -bar (“able to be”): “understandable; able to be followed.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "verständlich",
+      "begreiflich"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "nachvollziehbar"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "nachvollziehbar",
+    "prefixFamily": []
+  },
+  {
+    "word": "ehrlich",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ειλικρινής, τίμιος"
+      ],
+      "english": [
+        "honest, sincere"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bitte sei ehrlich zu mir.",
+        "el": "Σε παρακαλώ, να είσαι ειλικρινής μαζί μου.",
+        "en": "Please be honest with me."
+      },
+      {
+        "de": "Sei ehrlich: Hast du den Bericht schon gelesen?",
+        "el": "Να είσαι ειλικρινής: διάβασες ήδη την αναφορά;",
+        "en": "Be honest: have you read the report yet?"
+      }
+    ],
+    "etymology": {
+      "greek": "Ehre («τιμή») + -lich (επίθημα επιθέτων): «έντιμος, ειλικρινής».",
+      "english": "Ehre (“honor”) + -lich (adjective suffix): “honest, honorable.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "aufrichtig",
+      "wahrheitsgemäß"
+    ],
+    "antonyms": [
+      "unehrlich"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "ehrlich"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "ehrlich",
+    "prefixFamily": []
+  },
+  {
+    "word": "problematisch",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "προβληματικός"
+      ],
+      "english": [
+        "problematic"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die fehlende Kommunikation ist problematisch.",
+        "el": "Η έλλειψη επικοινωνίας είναι προβληματική.",
+        "en": "The lack of communication is problematic."
+      },
+      {
+        "de": "Die Lage wird problematisch, wenn niemand Verantwortung übernimmt.",
+        "el": "Η κατάσταση γίνεται προβληματική όταν κανείς δεν αναλαμβάνει την ευθύνη.",
+        "en": "The situation becomes problematic if no one takes responsibility."
+      }
+    ],
+    "etymology": {
+      "greek": "Problem («πρόβλημα») + -atisch (επίθημα επιθέτων): «προβληματικός».",
+      "english": "Problem (“problem”) + -atisch (adjective suffix): “problematic.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "schwierig",
+      "bedenklich"
+    ],
+    "antonyms": [
+      "unproblematisch"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "problematisch"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "problematisch",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Konkurrenz",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ανταγωνισμός"
+      ],
+      "english": [
+        "competition, rivalry"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Konkurrenz auf dem Arbeitsmarkt ist groß.",
+        "el": "Ο ανταγωνισμός στην αγορά εργασίας είναι έντονος.",
+        "en": "Competition in the job market is fierce."
+      },
+      {
+        "de": "Das Unternehmen muss sich gegen internationale Konkurrenz behaupten.",
+        "el": "Η επιχείρηση πρέπει να αντεπεξέλθει στον διεθνή ανταγωνισμό.",
+        "en": "The company has to hold its own against international competition."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το μεσαιωνικό λατινικό concurrentia («ανταγωνισμός»), από το concurrere («τρέχω μαζί, συναντιέμαι»).",
+      "english": "Borrowed from Medieval Latin concurrentia (“competition”), from concurrere (“run together, meet”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "der Wettbewerb",
+      "die Rivalität",
+      "der Wettstreit"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Konkurrenz"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Konkurrenz",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Zusammenhalt",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συνοχή, αλληλεγγύη"
+      ],
+      "english": [
+        "cohesion, solidarity"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Zusammenhalt in der Familie ist ihr wichtig.",
+        "el": "Η συνοχή στην οικογένεια είναι σημαντική για εκείνη.",
+        "en": "Family solidarity is important to her."
+      },
+      {
+        "de": "Gemeinsame Erlebnisse stärken den Zusammenhalt der Gruppe.",
+        "el": "Οι κοινές εμπειρίες ενισχύουν τη συνοχή της ομάδας.",
+        "en": "Shared experiences strengthen the group’s cohesion."
+      }
+    ],
+    "etymology": {
+      "greek": "zusammen («μαζί») + Halt («στήριγμα/κράτημα»), από halten («κρατώ»): η συνοχή που κρατά ενωμένα άτομα ή μέρη.",
+      "english": "zusammen (“together”) + Halt (“hold, support”), from halten (“to hold”): cohesion that keeps people or parts together."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Zusammenhalt"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "der Zusammenhalt",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Stolz",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "περηφάνια, υπερηφάνεια"
+      ],
+      "english": [
+        "pride"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sein Stolz ließ ihn nicht um Hilfe bitten.",
+        "el": "Η περηφάνια του δεν τον άφηνε να ζητήσει βοήθεια.",
+        "en": "His pride kept him from asking for help."
+      },
+      {
+        "de": "Sie zeigte ihren Stolz auf die Arbeit ihres Teams.",
+        "el": "Έδειξε την περηφάνια της για τη δουλειά της ομάδας της.",
+        "en": "She showed her pride in her team’s work."
+      }
+    ],
+    "etymology": {
+      "greek": "Το Stolz είναι η ουσιαστικοποιημένη χρήση του επιθέτου stolz («υπερήφανος»).",
+      "english": "Stolz is the substantivized use of the adjective stolz (“proud”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Stolz"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "stolz",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Respekt",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σεβασμός"
+      ],
+      "english": [
+        "respect"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie begegnet ihren Eltern mit Respekt.",
+        "el": "Αντιμετωπίζει τους γονείς της με σεβασμό.",
+        "en": "She treats her parents with respect."
+      },
+      {
+        "de": "Respekt vor anderen Meinungen ist in einer Diskussion wichtig.",
+        "el": "Ο σεβασμός στις διαφορετικές απόψεις είναι σημαντικός σε μια συζήτηση.",
+        "en": "Respect for other opinions is important in a discussion."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το γαλλικό respect και το λατινικό respectus «κοίταγμα προς τα πίσω· προσοχή/σεβασμός», από respicere «κοιτάζω πίσω, λαμβάνω υπόψη»: re- «πίσω» + specere «κοιτάζω»",
+      "english": "Borrowed from French respect and Latin respectus, “a looking back; regard/respect,” from respicere, “to look back, take into account”: re-, “back,” + specere, “to look.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Achtung",
+      "die Anerkennung",
+      "die Hochachtung"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Respekt"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "der Respekt",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Fürsorge",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "φροντίδα, μέριμνα"
+      ],
+      "english": [
+        "care, concern"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Fürsorge ihrer Großmutter gab ihr Sicherheit.",
+        "el": "Η φροντίδα της γιαγιάς της τής έδινε ασφάλεια.",
+        "en": "Her grandmother’s care made her feel secure."
+      },
+      {
+        "de": "Die älteren Tiere brauchen besondere Fürsorge.",
+        "el": "Τα ηλικιωμένα ζώα χρειάζονται ιδιαίτερη φροντίδα.",
+        "en": "The older animals need special care."
+      }
+    ],
+    "etymology": {
+      "greek": "für («για, προς») + Sorge («φροντίδα, μέριμνα»): «φροντίδα για κάποιον».",
+      "english": "für (“for”) + Sorge (“care, concern”): “care for someone.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Betreuung",
+      "die Fürsorglichkeit"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Fürsorge"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Fürsorge",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Macht",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Mächte",
+    "meaning": {
+      "greek": [
+        "δύναμη, εξουσία"
+      ],
+      "english": [
+        "power, authority"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Macht bringt auch Verantwortung mit sich.",
+        "el": "Η εξουσία συνεπάγεται και ευθύνη.",
+        "en": "Power also brings responsibility."
+      },
+      {
+        "de": "Niemand sollte seine Macht über andere missbrauchen.",
+        "el": "Κανείς δεν πρέπει να καταχράται την εξουσία του πάνω σε άλλους.",
+        "en": "No one should abuse their power over others."
+      }
+    ],
+    "etymology": {
+      "greek": "Ανάγεται στο παλαιό υψηλογερμανικό maht («δύναμη, ικανότητα, εξουσία»), ουσιαστικό με το παλαιό γερμανικό επίθημα *-ti. Συνδέεται ιστορικά με το magan / mögen («μπορώ»).",
+      "english": "From Old High German maht (“ability, strength, power”), a noun formed with the old Germanic suffix *-ti. Historically related to magan / mögen (“be able”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Macht"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Macht",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Vorschrift",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Vorschriften",
+    "meaning": {
+      "greek": [
+        "κανονισμός, διάταξη"
+      ],
+      "english": [
+        "regulation, rule"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Alle müssen diese Vorschrift beachten.",
+        "el": "Όλοι πρέπει να τηρούν αυτόν τον κανονισμό.",
+        "en": "Everyone must follow this regulation."
+      },
+      {
+        "de": "Laut Vorschrift müssen auf der Baustelle Schutzhelme getragen werden.",
+        "el": "Σύμφωνα με τον κανονισμό, στο εργοτάξιο πρέπει να φοριούνται προστατευτικά κράνη.",
+        "en": "According to the regulations, hard hats must be worn on the construction site."
+      }
+    ],
+    "etymology": {
+      "greek": "Διαφανής σχηματισμός από vor- «πριν/εκ των προτέρων» και Schrift «γραφή, γραπτό κείμενο», συνδεδεμένος με το vorschreiben «ορίζω ως υποχρεωτικό». Η ανάλυση περιγράφει τη σύγχρονη μορφολογία, όχι βέβαιη παλαιότερη διαδρομή",
+      "english": "A transparent formation from vor- “before/in advance” and Schrift “writing, written text,” related to vorschreiben, “to prescribe.” This describes modern morphology, not a fully established older semantic pathway"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Regel",
+      "die Bestimmung",
+      "die Anordnung"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Vorschrift"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "schreib",
+    "prefixFamily": [
+      {
+        "word": "aufschreiben",
+        "meaning": "σημειώνω"
+      },
+      {
+        "word": "beschreiben",
+        "meaning": "περιγράφω"
+      },
+      {
+        "word": "unterschreiben",
+        "meaning": "υπογράφω"
+      },
+      {
+        "word": "vorschreiben",
+        "meaning": "ορίζω ως υποχρεωτικό"
+      }
+    ]
+  },
+  {
+    "word": "das Vorbild",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Vorbilder",
+    "meaning": {
+      "greek": [
+        "πρότυπο, παράδειγμα προς μίμηση"
+      ],
+      "english": [
+        "role model, example"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Für viele junge Menschen ist sie ein Vorbild.",
+        "el": "Για πολλούς νέους ανθρώπους αποτελεί πρότυπο.",
+        "en": "She is a role model for many young people."
+      },
+      {
+        "de": "Sein Großvater war für ihn ein berufliches Vorbild.",
+        "el": "Ο παππούς του ήταν επαγγελματικό πρότυπο για εκείνον.",
+        "en": "His grandfather was a professional role model for him."
+      }
+    ],
+    "etymology": {
+      "greek": "Καταγράφεται ως μεσαιωνικό υψηλογερμανικό vorbilde και παλαιό υψηλογερμανικό forebilde· vor- δηλώνει «μπροστά/πριν» και Bild «εικόνα, μορφή»",
+      "english": "It is attested as Middle High German vorbilde and Old High German forebilde; vor- means “before/in front” and Bild means “image, form.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "das Muster",
+      "das Beispiel",
+      "das Modell"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Vorbild"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "das Vorbild",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Geborgenheit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αίσθημα ασφάλειας και προστασίας"
+      ],
+      "english": [
+        "sense of security and belonging"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bei ihrer Familie fühlte sie Geborgenheit.",
+        "el": "Κοντά στην οικογένειά της ένιωθε προστατευμένη και ασφαλής.",
+        "en": "She felt safe and secure with her family."
+      },
+      {
+        "de": "Das vertraute Zimmer gab dem Kind ein Gefühl der Geborgenheit.",
+        "el": "Το γνώριμο δωμάτιο έδωσε στο παιδί ένα αίσθημα ασφάλειας και θαλπωρής.",
+        "en": "The familiar room gave the child a sense of security and comfort."
+      }
+    ],
+    "etymology": {
+      "greek": "geborgen («προστατευμένος, ασφαλής») + -heit (επίθημα που σχηματίζει αφηρημένα ουσιαστικά): «αίσθημα ασφάλειας και προστασίας».",
+      "english": "geborgen (“safe, protected”) + -heit (a suffix forming abstract nouns): “a sense of safety and security.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Geborgenheit"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Geborgenheit",
+    "prefixFamily": []
+  },
+  {
+    "word": "jdn. unter Druck setzen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ασκώ πίεση σε κάποιον"
+      ],
+      "english": [
+        "to put pressure on someone"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Seine Familie setzte ihn unter Druck, das Geschäft zu übernehmen.",
+        "el": "Η οικογένειά του τον πίεσε να αναλάβει την επιχείρηση.",
+        "en": "His family pressured him to take over the business."
+      },
+      {
+        "de": "Die kurze Frist setzte alle Beteiligten unter Druck.",
+        "el": "Η σύντομη προθεσμία άσκησε πίεση σε όλους τους εμπλεκομένους.",
+        "en": "The short deadline put pressure on everyone involved."
+      }
+    ],
+    "etymology": {
+      "greek": "έκφρασης: τα στοιχεία „unter + Druck + setzen“ σχηματίζουν μαζί τη σημασία «ασκώ πίεση σε κάποιον». Η καθιερωμένη σημασία της έκφρασης μπορεί να είναι ιδιωματική και δεν συνάγεται μόνο από τα μεμονωμένα μέρη·",
+      "english": "the elements “unter + Druck + setzen” together mean “to put pressure on someone”. The established sense may be idiomatic and cannot be inferred from the individual parts alone"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "jdn. unter Druck setzen"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "jdn. unter Druck setzen",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Abstand",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Abstände",
+    "meaning": {
+      "greek": [
+        "απόσταση, διαφορά"
+      ],
+      "english": [
+        "distance, gap"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Zwischen den beiden Häusern liegt nur ein kleiner Abstand.",
+        "el": "Ανάμεσα στα δύο σπίτια υπάρχει μόνο μικρή απόσταση.",
+        "en": "There is only a short distance between the two houses."
+      },
+      {
+        "de": "Bitte halten Sie ausreichend Abstand zum Bahnsteigrand.",
+        "el": "Παρακαλώ κρατήστε επαρκή απόσταση από την άκρη της αποβάθρας.",
+        "en": "Please keep a sufficient distance from the edge of the platform."
+      }
+    ],
+    "etymology": {
+      "greek": "από ab- «μακριά/προς τα πίσω» και Stand, ουσιαστικοποιημένο από stehen «στέκομαι»: η απόσταση ανάμεσα σε δύο θέσεις",
+      "english": "from ab-, “away/back,” and Stand, nominalized from stehen, “to stand”: the distance between two positions"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Distanz",
+      "der Zwischenraum"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Abstand"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "der Abstand",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Abhängigkeit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Abhängigkeiten",
+    "meaning": {
+      "greek": [
+        "εξάρτηση"
+      ],
+      "english": [
+        "dependence"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie möchte ihre finanzielle Abhängigkeit von den Eltern beenden.",
+        "el": "Θέλει να τερματίσει την οικονομική εξάρτησή της από τους γονείς της.",
+        "en": "She wants to end her financial dependence on her parents."
+      },
+      {
+        "de": "Der Betrieb verringerte seine Abhängigkeit von einem einzigen Lieferanten.",
+        "el": "Η επιχείρηση μείωσε την εξάρτησή της από έναν μόνο προμηθευτή.",
+        "en": "The business reduced its dependence on a single supplier."
+      }
+    ],
+    "etymology": {
+      "greek": "ab- («από, σε εξάρτηση») + hängen («κρέμομαι, εξαρτώμαι») + -igkeit (αφηρημένο ουσιαστικό): «εξάρτηση».",
+      "english": "ab- (“from, dependent on”) + hängen (“to hang, depend”) + -igkeit (abstract-noun suffix): “dependence.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Abhängigkeit"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "häng",
+    "prefixFamily": []
+  },
+  {
+    "word": "hingehören",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ανήκω κάπου, βρίσκομαι στη σωστή θέση"
+      ],
+      "english": [
+        "to belong there"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Diese Bücher gehören ins Regal.",
+        "el": "Αυτά τα βιβλία πρέπει να μπουν στο ράφι.",
+        "en": "These books belong on the shelf."
+      },
+      {
+        "de": "Diese alten Fotos gehören in das Familienalbum.",
+        "el": "Αυτές οι παλιές φωτογραφίες ανήκουν στο οικογενειακό άλμπουμ.",
+        "en": "These old photographs belong in the family album."
+      }
+    ],
+    "etymology": {
+      "greek": "hin («προς τα εκεί») + gehören («ανήκω»): «ανήκω εκεί, βρίσκομαι στη σωστή θέση».",
+      "english": "hin (“toward there”) + gehören (“belong”): “to belong there, be in the right place.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "hingehören"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "gehör",
+    "prefixFamily": []
+  },
+  {
+    "word": "erfüllen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "εκπληρώνω, ικανοποιώ"
+      ],
+      "english": [
+        "to fulfil, satisfy"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie konnte sich ihren Kindheitstraum erfüllen.",
+        "el": "Μπόρεσε να πραγματοποιήσει το παιδικό της όνειρο.",
+        "en": "She was able to fulfil her childhood dream."
+      },
+      {
+        "de": "Das Hotel konnte die Erwartungen der Gäste nicht erfüllen.",
+        "el": "Το ξενοδοχείο δεν μπόρεσε να ανταποκριθεί στις προσδοκίες των επισκεπτών.",
+        "en": "The hotel could not meet the guests’ expectations."
+      }
+    ],
+    "etymology": {
+      "greek": "er- (ρηματικό πρόθημα που δηλώνει επίτευξη αποτελέσματος) + füllen («γεμίζω»): «εκπληρώνω, ικανοποιώ».",
+      "english": "er- (a verbal prefix marking a result) + füllen (“fill”): “to fulfil, satisfy.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "erfüllen"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "erfüllen",
+    "prefixFamily": []
+  },
+  {
+    "word": "ausüben",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ασκώ"
+      ],
+      "english": [
+        "to exercise, exert"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Chef übt großen Einfluss auf das Team aus.",
+        "el": "Ο διευθυντής ασκεί μεγάλη επιρροή στην ομάδα.",
+        "en": "The manager exerts a great deal of influence on the team."
+      },
+      {
+        "de": "Sie übt ihren Beruf mit großer Leidenschaft aus.",
+        "el": "Ασκεί το επάγγελμά της με μεγάλο πάθος.",
+        "en": "She practices her profession with great passion."
+      }
+    ],
+    "etymology": {
+      "greek": "aus («προς τα έξω») + üben («ασκώ, εξασκούμαι»): «ασκώ, εφαρμόζω».",
+      "english": "aus (“out”) + üben (“practise, exercise”): “to exercise, practise.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "ausüben"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "üb",
+    "prefixFamily": []
+  },
+  {
+    "word": "sofern",
+    "type": "Konjunktion",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "εφόσον, υπό την προϋπόθεση ότι"
+      ],
+      "english": [
+        "provided that, insofar as"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sofern du heute Zeit hast, können wir telefonieren.",
+        "el": "Εφόσον έχεις χρόνο σήμερα, μπορούμε να μιλήσουμε στο τηλέφωνο.",
+        "en": "If you have time today, we can talk on the phone."
+      },
+      {
+        "de": "Sofern keine Fragen mehr offen sind, beenden wir die Sitzung.",
+        "el": "Εφόσον δεν υπάρχουν άλλες ερωτήσεις, ολοκληρώνουμε τη συνεδρίαση.",
+        "en": "If there are no further questions, we will end the meeting."
+      }
+    ],
+    "etymology": {
+      "greek": "so («τόσο») + fern («μακριά»): κυριολεκτικά «τόσο μακριά»· ως σύνδεσμος σημαίνει «εφόσον, υπό την προϋπόθεση ότι».",
+      "english": "so (“so”) + fern (“far”): literally “so far”; as a conjunction, “provided that, insofar as.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "sofern"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "sofern",
+    "prefixFamily": []
+  },
+  {
+    "word": "bei",
+    "type": "Präposition",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σε περίπτωση που, αν"
+      ],
+      "english": [
+        "if, in the event of"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bei starkem Regen bleibt das Fest im Haus.",
+        "el": "Σε περίπτωση δυνατής βροχής, η γιορτή θα γίνει μέσα στο σπίτι.",
+        "en": "In the event of heavy rain, the celebration will be held indoors."
+      },
+      {
+        "de": "Bei schlechter Sicht sollte man die Geschwindigkeit verringern.",
+        "el": "Σε συνθήκες κακής ορατότητας πρέπει να μειώνει κανείς την ταχύτητα.",
+        "en": "In poor visibility, you should reduce your speed."
+      }
+    ],
+    "etymology": {
+      "greek": "Παλαιό υψηλογερμανικό bī («κοντά, δίπλα»), συγγενές με το αγγλικό by.",
+      "english": "Old High German bī (“near, beside”), related to English by."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "bei"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "bei",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Erwartung an",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Erwartungen",
+    "meaning": {
+      "greek": [
+        "προσδοκία από"
+      ],
+      "english": [
+        "expectation of"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Erwartungen an den neuen Chef sind hoch.",
+        "el": "Οι προσδοκίες από τον νέο διευθυντή είναι υψηλές.",
+        "en": "Expectations of the new manager are high."
+      },
+      {
+        "de": "Die Erwartungen der Belegschaft an die neue Chefin sind hoch.",
+        "el": "Οι προσδοκίες του προσωπικού από τη νέα διευθύντρια είναι υψηλές.",
+        "en": "The staff’s expectations of the new manager are high."
+      }
+    ],
+    "etymology": {
+      "greek": "er- + warten («περιμένω») + -ung (ουσιαστικό ενέργειας/αποτελέσματος) σχηματίζουν Erwartung («προσδοκία»)· an («προς, από») εισάγει αυτό στο οποίο στρέφεται η προσδοκία.",
+      "english": "er- + warten (“wait”) + -ung (a noun-forming suffix) form Erwartung (“expectation”); an (“of, toward”) introduces its object."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Erwartung an"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Erwartung an",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Idee",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Ideen",
+    "meaning": {
+      "greek": [
+        "ιδέα"
+      ],
+      "english": [
+        "idea"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Idee kam ihr während des Gesprächs.",
+        "el": "Η ιδέα τής ήρθε κατά τη διάρκεια της συζήτησης.",
+        "en": "The idea came to her during the conversation."
+      },
+      {
+        "de": "Die Idee für das Projekt kam ihr bei einem Spaziergang.",
+        "el": "Η ιδέα για το έργο τής ήρθε σε έναν περίπατο.",
+        "en": "She got the idea for the project while out walking."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο μέσω του λατινικού idea από το αρχαίο ελληνικό ἰδέα («μορφή, όψη»), από το ἰδεῖν («βλέπω»).",
+      "english": "Borrowed via Latin idea from Ancient Greek ἰδέα (“form, appearance”), from ἰδεῖν (“see”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "der Gedanke",
+      "der Einfall",
+      "der Vorschlag"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Idee"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Idee",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Beitrag",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Beiträge",
+    "meaning": {
+      "greek": [
+        "συνεισφορά, συμβολή"
+      ],
+      "english": [
+        "contribution"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Artikel enthält einen ausführlichen Beitrag zur aktuellen Debatte.",
+        "el": "Το άρθρο περιέχει μια εκτενή συνεισφορά στην τρέχουσα συζήτηση.",
+        "en": "The article contains an in-depth contribution to the current debate."
+      },
+      {
+        "de": "Jeder kann einen Beitrag zum Umweltschutz leisten.",
+        "el": "Ο καθένας μπορεί να συμβάλει στην προστασία του περιβάλλοντος.",
+        "en": "Everyone can contribute to environmental protection."
+      }
+    ],
+    "etymology": {
+      "greek": "bei- («προς, σε σχέση με») + tragen («φέρω, συνεισφέρω») σχηματίζουν Beitrag («συνεισφορά, συμβολή»).",
+      "english": "bei- (“toward, in relation to”) + tragen (“carry, contribute”) form Beitrag (“contribution”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Beitrag"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "der Beitrag",
+    "prefixFamily": []
+  },
+  {
+    "word": "sich bedanken bei",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ευχαριστώ κάποιον"
+      ],
+      "english": [
+        "to thank someone"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ich bedanke mich bei Ihnen für Ihre Unterstützung.",
+        "el": "Σας ευχαριστώ για την υποστήριξή σας.",
+        "en": "I would like to thank you for your support."
+      },
+      {
+        "de": "Die Schülerin bedankte sich bei ihrem Lehrer für seine Geduld.",
+        "el": "Η μαθήτρια ευχαρίστησε τον καθηγητή της για την υπομονή του.",
+        "en": "The student thanked her teacher for his patience."
+      }
+    ],
+    "etymology": {
+      "greek": "be- + Dank («ευχαριστία») + -en σχηματίζουν bedanken («ευχαριστώ»)· bei σημαίνει «σε, προς» το πρόσωπο που ευχαριστώ.",
+      "english": "be- + Dank (“thanks”) + -en form bedanken (“thank”); bei means “to” the person being thanked."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "sich bedanken bei"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "sich bedanken bei",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Ansicht",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Ansichten",
+    "meaning": {
+      "greek": [
+        "άποψη"
+      ],
+      "english": [
+        "view, opinion"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Meiner Ansicht nach sollten Eltern ihre Kinder unterstützen.",
+        "el": "Κατά τη γνώμη μου, οι γονείς πρέπει να στηρίζουν τα παιδιά τους.",
+        "en": "In my opinion, parents should support their children."
+      },
+      {
+        "de": "Nach Ansicht der Fachleute braucht die Schule mehr Räume.",
+        "el": "Κατά τη γνώμη των ειδικών, το σχολείο χρειάζεται περισσότερες αίθουσες.",
+        "en": "In the experts’ view, the school needs more rooms."
+      }
+    ],
+    "etymology": {
+      "greek": "an («επάνω, προς») + Sicht («θέαση», από sehen «βλέπω»): «άποψη, θεώρηση».",
+      "english": "an (“at, toward”) + Sicht (“sight, view,” from sehen “see”): “view, opinion.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Auffassung",
+      "die Meinung",
+      "der Standpunkt"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Ansicht"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Ansicht",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Überzeugung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Überzeugungen",
+    "meaning": {
+      "greek": [
+        "πεποίθηση",
+        "βεβαιότητα"
+      ],
+      "english": [
+        "conviction, belief"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie vertritt ihre Überzeugung mit großer Ruhe.",
+        "el": "Υποστηρίζει την πεποίθησή της με μεγάλη ψυχραιμία.",
+        "en": "She stands by her conviction very calmly."
+      },
+      {
+        "de": "Aus Überzeugung verzichtet er auf ein eigenes Auto.",
+        "el": "Από πεποίθηση επιλέγει να μη διαθέτει δικό του αυτοκίνητο.",
+        "en": "Out of conviction, he chooses not to own a car."
+      }
+    ],
+    "etymology": {
+      "greek": "überzeugen («πείθω») + -ung (ουσιαστικό ενέργειας ή αποτελέσματος): «πεποίθηση, βεβαιότητα».",
+      "english": "überzeugen (“to convince”) + -ung (action/result noun suffix): “conviction, belief.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Überzeugung"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "die Überzeugung",
+    "prefixFamily": []
+  },
+  {
+    "word": "einhaken",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "παρεμβαίνω, επανέρχομαι σε κάτι"
+      ],
+      "english": [
+        "to interject, follow up"
+      ]
+    },
+    "examples": [
+      {
+        "de": "An dieser Stelle möchte ich kurz einhaken.",
+        "el": "Σε αυτό το σημείο θα ήθελα να παρέμβω για λίγο.",
+        "en": "I would like to interject briefly at this point."
+      },
+      {
+        "de": "Wenn ich kurz einhaken darf: Der Zeitplan stimmt noch nicht.",
+        "el": "Αν μου επιτρέπετε να παρέμβω για λίγο: το χρονοδιάγραμμα δεν είναι ακόμη σωστό.",
+        "en": "If I may jump in briefly: the schedule is still not right."
+      }
+    ],
+    "etymology": {
+      "greek": "ein- («μέσα, επάνω») + Haken («γάντζος»): η εικόνα του «γαντζώνομαι» χρησιμοποιείται μεταφορικά για την παρέμβαση στη συζήτηση.",
+      "english": "ein- (“in, onto”) + Haken (“hook”): the image of hooking in is used figuratively for interjecting."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "einhaken"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "einhaken",
+    "prefixFamily": []
+  },
+  {
+    "word": "eingehen auf",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αναφέρομαι σε, λαμβάνω υπόψη"
+      ],
+      "english": [
+        "to address, respond to"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Artikel geht auf die wichtigsten Fragen ein.",
+        "el": "Το άρθρο αναφέρεται στα σημαντικότερα ερωτήματα.",
+        "en": "The article addresses the most important questions."
+      },
+      {
+        "de": "Im nächsten Kapitel geht die Autorin genauer auf diese Frage ein.",
+        "el": "Στο επόμενο κεφάλαιο η συγγραφέας εξετάζει αυτή την ερώτηση λεπτομερέστερα.",
+        "en": "In the next chapter, the author addresses this question in more detail."
+      }
+    ],
+    "etymology": {
+      "greek": "ein- («μέσα») + gehen («πηγαίνω») + auf («σε»): «στρέφομαι σε ένα θέμα, αναφέρομαι σε αυτό».",
+      "english": "ein- (“in”) + gehen (“go”) + auf (“to”): “to address or respond to a topic.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "eingehen auf"
+    },
+    "tags": [
+      "Familie",
+      "Beziehungen"
+    ],
+    "stem": "geh",
+    "prefixFamily": [
+      {
+        "word": "angehen",
+        "meaning": "αφορά· αντιμετωπίζω"
+      },
+      {
+        "word": "aufgehen",
+        "meaning": "ανατέλλω· ανοίγω"
+      },
+      {
+        "word": "zurückgehen",
+        "meaning": "επιστρέφω· μειώνομαι"
+      },
+      {
+        "word": "vergehen",
+        "meaning": "περνώ· παρέρχομαι"
+      }
+    ]
+  },
+  {
+    "word": "dynamisch",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "δυναμικός"
+      ],
+      "english": [
+        "dynamic"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie leitet ein dynamisches und erfolgreiches Team.",
+        "el": "Διευθύνει μια δυναμική και επιτυχημένη ομάδα.",
+        "en": "She leads a dynamic and successful team."
+      },
+      {
+        "de": "Die Region hat sich in den vergangenen Jahren dynamisch entwickelt.",
+        "el": "Η περιοχή αναπτύχθηκε δυναμικά τα τελευταία χρόνια.",
+        "en": "The region has developed dynamically in recent years."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το ελληνικό δυναμικός («ισχυρός, δραστικός»), από δύναμις («δύναμη, ικανότητα»).",
+      "english": "Borrowed from Greek δυναμικός (“powerful, forceful”), from δύναμις (“power, capacity”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "agil",
+      "aktiv",
+      "energiegeladen"
+    ],
+    "antonyms": [
+      "statisch"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "dynamisch"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "dynamisch",
+    "prefixFamily": []
+  },
+  {
+    "word": "seriös",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σοβαρός, αξιόπιστος"
+      ],
+      "english": [
+        "serious, reputable"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Firma wirkt seriös und zuverlässig.",
+        "el": "Η εταιρεία φαίνεται σοβαρή και αξιόπιστη.",
+        "en": "The company seems reputable and reliable."
+      },
+      {
+        "de": "Der Verlag prüft alle Angaben, bevor er sie veröffentlicht.",
+        "el": "Ο εκδοτικός οίκος ελέγχει όλα τα στοιχεία πριν τα δημοσιεύσει.",
+        "en": "The publisher checks all details before publishing them."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το γαλλικό sérieux, από το μεσαιωνικό λατινικό seriosus και τελικά το λατινικό serius «σοβαρός»",
+      "english": "Borrowed from French sérieux, from Medieval Latin seriosus and ultimately Latin serius, “serious.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "ernsthaft",
+      "vertrauenswürdig"
+    ],
+    "antonyms": [
+      "unseriös"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "seriös"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "seriös",
+    "prefixFamily": []
+  },
+  {
+    "word": "natürlich",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "φυσικός, βέβαια"
+      ],
+      "english": [
+        "natural, of course"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Natürlich helfe ich dir bei der Bewerbung.",
+        "el": "Φυσικά και θα σε βοηθήσω με την αίτηση.",
+        "en": "Of course I will help you with the application."
+      },
+      {
+        "de": "Natürlich können Sie den Termin noch verschieben.",
+        "el": "Φυσικά μπορείτε ακόμη να αλλάξετε την ημερομηνία.",
+        "en": "Of course, you can still reschedule the appointment."
+      }
+    ],
+    "etymology": {
+      "greek": "Natur («φύση») + -lich (επίθημα επιθέτων): «φυσικός». Natur προέρχεται από το λατινικό natura («φύση, γέννηση»).",
+      "english": "Natur (“nature”) + -lich (adjective suffix): “natural.” Natur comes from Latin natura (“nature, birth”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "natürlich"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "natürlich",
+    "prefixFamily": []
+  },
+  {
+    "word": "bieder",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συντηρητικός, παλιομοδίτικος"
+      ],
+      "english": [
+        "conventional, old-fashioned"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sein biederer Kleidungsstil passt nicht zu seinem Beruf.",
+        "el": "Το συντηρητικό ντύσιμό του δεν ταιριάζει στο επάγγελμά του.",
+        "en": "His old-fashioned style of dress does not suit his job."
+      },
+      {
+        "de": "Sein biederer Anzug passte nicht zu der bunten Feier.",
+        "el": "Το συντηρητικό κοστούμι του δεν ταίριαζε με την πολύχρωμη γιορτή.",
+        "en": "His old-fashioned suit did not fit the colorful celebration."
+      }
+    ],
+    "etymology": {
+      "greek": "Ανάγεται στο παλαιό υψηλογερμανικό bitherbi και στο μεσαιωνικό υψηλογερμανικό biderbe («χρήσιμος, κατάλληλος, έντιμος»). Συνδέεται μορφολογικά με το bedürfen («χρειάζομαι»).",
+      "english": "From Old High German bitherbi and Middle High German biderbe (“useful, suitable, upright”). It is morphologically related to bedürfen (“need”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "konventionell",
+      "altmodisch"
+    ],
+    "antonyms": [
+      "unkonventionell",
+      "modern"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "bieder"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "bieder",
+    "prefixFamily": []
+  },
+  {
+    "word": "unkonventionell",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ασυνήθιστος, αντισυμβατικός"
+      ],
+      "english": [
+        "unconventional"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie fand eine unkonventionelle Lösung für das Problem.",
+        "el": "Βρήκε μια αντισυμβατική λύση για το πρόβλημα.",
+        "en": "She found an unconventional solution to the problem."
+      },
+      {
+        "de": "Das Café ist für seine unkonventionelle Einrichtung bekannt.",
+        "el": "Το καφέ είναι γνωστό για την αντισυμβατική διακόσμησή του.",
+        "en": "The café is known for its unconventional decor."
+      }
+    ],
+    "etymology": {
+      "greek": "un- («μη-, χωρίς») + Konvention («σύμβαση, καθιερωμένη πρακτική») + -ell (επίθημα επιθέτων): «αντισυμβατικός».",
+      "english": "un- (“not, lacking”) + Konvention (“convention, established practice”) + -ell (adjective suffix): “unconventional.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "unorthodox",
+      "ungewöhnlich"
+    ],
+    "antonyms": [
+      "konventionell"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "unkonventionell"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "unkonventionell",
+    "prefixFamily": []
+  },
+  {
+    "word": "äußerst",
+    "type": "Adverb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "εξαιρετικά, πάρα πολύ"
+      ],
+      "english": [
+        "extremely"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Rückmeldung war äußerst positiv.",
+        "el": "Η απάντηση ήταν εξαιρετικά θετική.",
+        "en": "The feedback was extremely positive."
+      },
+      {
+        "de": "Die Reparatur war äußerst schwierig.",
+        "el": "Η επισκευή ήταν εξαιρετικά δύσκολη.",
+        "en": "The repair was extremely difficult."
+      }
+    ],
+    "etymology": {
+      "greek": "äußer- («ακραίος, εξωτερικός») + -st (υπερθετικός σχηματισμός): «στον υψηλότερο βαθμό», άρα «εξαιρετικά».",
+      "english": "äußer- (“outermost, extreme”) + -st (superlative ending): “to the highest degree,” hence “extremely.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "äußerst"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "äußerst",
+    "prefixFamily": []
+  },
+  {
+    "word": "rüberkommen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "δίνω την εντύπωση, περνάω ως"
+      ],
+      "english": [
+        "to come across"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Mit dieser Antwort kommt er ziemlich arrogant rüber.",
+        "el": "Με αυτή την απάντηση δίνει την εντύπωση ότι είναι αρκετά αλαζόνας.",
+        "en": "He comes across as rather arrogant with that answer."
+      },
+      {
+        "de": "Mit seiner ruhigen Stimme kam er sehr überzeugend rüber.",
+        "el": "Με την ήρεμη φωνή του έδωσε πολύ πειστική εντύπωση.",
+        "en": "With his calm voice, he came across as very convincing."
+      }
+    ],
+    "etymology": {
+      "greek": "rüber (καθημερινός τύπος του herüber/hinüber, «προς τα εδώ/πέρα») + kommen («έρχομαι»): «περνώ ως, δίνω μια εντύπωση».",
+      "english": "rüber (colloquial for herüber/hinüber, “over/across”) + kommen (“come”): “to come across, give an impression.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "rüberkommen"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "komm",
+    "prefixFamily": [
+      {
+        "word": "ankommen",
+        "meaning": "φτάνω"
+      },
+      {
+        "word": "mitkommen",
+        "meaning": "έρχομαι μαζί"
+      },
+      {
+        "word": "vorkommen",
+        "meaning": "συμβαίνω· εμφανίζομαι"
+      },
+      {
+        "word": "weiterkommen",
+        "meaning": "προοδεύω"
+      }
+    ]
+  },
+  {
+    "word": "der Kabarettist / die Kabarettistin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Kabarettisten / Kabarettistinnen",
+    "meaning": {
+      "greek": [
+        "καλλιτέχνης καμπαρέ, σατιρικός καλλιτέχνης"
+      ],
+      "english": [
+        "cabaret performer, satirist"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Kabarettistin kommentierte die Politik mit Humor.",
+        "el": "Η καλλιτέχνιδα του καμπαρέ σχολίασε την πολιτική με χιούμορ.",
+        "en": "The cabaret performer commented on politics with humour."
+      },
+      {
+        "de": "Die Kabarettistin kommentierte die aktuelle Politik mit scharfem Humor.",
+        "el": "Η καλλιτέχνιδα καμπαρέ σχολίασε την επικαιρότητα με αιχμηρό χιούμορ.",
+        "en": "The cabaret performer commented on current politics with sharp humor."
+      }
+    ],
+    "etymology": {
+      "greek": "Kabarett («καμπαρέ») + -ist («καλλιτέχνης/επαγγελματίας»)· η θηλυκή μορφή σχηματίζεται με -in.",
+      "english": "Kabarett (“cabaret”) + -ist (“performer/professional”); the feminine form uses -in."
+    },
+    "funFact": {
+      "greek": "Το πρώτο γερμανικό καμπαρέ, το Überbrettl του Ernst von Wolzogen, άνοιξε στο Βερολίνο το 1901. Η λογοκρισία της εποχής περιόριζε την πολιτική σάτιρα, σε αντίθεση με τα γαλλικά καμπαρέ που το ενέπνευσαν.",
+      "english": "The first German cabaret, Ernst von Wolzogen’s Überbrettl, opened in Berlin in 1901. Censorship at the time restricted political satire, unlike the French cabarets that inspired it."
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Kabarettist/Kabarettistin"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Kabarettist / die Kabarettistin",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Steuerberater / die Steuerberaterin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Steuerberater / Steuerberaterinnen",
+    "meaning": {
+      "greek": [
+        "φοροτεχνικός σύμβουλος"
+      ],
+      "english": [
+        "tax adviser"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Unsere Steuerberaterin prüft die Unterlagen.",
+        "el": "Η φοροτεχνική μας σύμβουλος ελέγχει τα έγγραφα.",
+        "en": "Our tax adviser is checking the documents."
+      },
+      {
+        "de": "Vor der Abgabe der Erklärung fragte sie ihren Steuerberater um Rat.",
+        "el": "Πριν υποβάλει τη δήλωση, ζήτησε τη συμβουλή του φοροτεχνικού της.",
+        "en": "Before filing the return, she asked her tax adviser for advice."
+      }
+    ],
+    "etymology": {
+      "greek": "Steuer («φόρος») + Berater («σύμβουλος», από beraten «συμβουλεύω»)· -in σχηματίζει τον θηλυκό τύπο.",
+      "english": "Steuer (“tax”) + Berater (“adviser,” from beraten “advise”); -in marks the feminine form."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Steuerberater/Steuerberaterin"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Steuerberater / die Steuerberaterin",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Präsenz",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Präsenzen",
+    "meaning": {
+      "greek": [
+        "παρουσία"
+      ],
+      "english": [
+        "presence"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ihre Präsenz auf der Bühne beeindruckte das Publikum.",
+        "el": "Η παρουσία της στη σκηνή εντυπωσίασε το κοινό.",
+        "en": "Her presence on stage impressed the audience."
+      },
+      {
+        "de": "Seine Präsenz auf der Bühne fesselte das Publikum.",
+        "el": "Η παρουσία του στη σκηνή καθήλωσε το κοινό.",
+        "en": "His presence on stage captivated the audience."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το λατινικό praesentia «παρουσία», από praesens «παρών, διαθέσιμος»",
+      "english": "Borrowed from Latin praesentia, “presence,” from praesens, “present, at hand.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Präsenz"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "die Präsenz",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Abonnent / die Abonnentin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Abonnenten / Abonnentinnen",
+    "meaning": {
+      "greek": [
+        "συνδρομητής / συνδρομήτρια"
+      ],
+      "english": [
+        "subscriber"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Kanal hat inzwischen tausend Abonnenten.",
+        "el": "Το κανάλι έχει πλέον χίλιους συνδρομητές.",
+        "en": "The channel now has a thousand subscribers."
+      },
+      {
+        "de": "Der Kanal gewann innerhalb eines Monats tausend neue Abonnenten.",
+        "el": "Το κανάλι απέκτησε χίλιους νέους συνδρομητές μέσα σε έναν μήνα.",
+        "en": "The channel gained a thousand new subscribers within a month."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το γαλλικό abonné («συνδρομητής»), μετοχή του s’abonner («γίνομαι συνδρομητής»). Το -in σχηματίζει τον θηλυκό τύπο.",
+      "english": "Borrowed from French abonné (“subscriber”), the past participle of s’abonner (“subscribe”). The suffix -in forms the feminine noun."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Abonnent/Abonnentin"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Abonnent / die Abonnentin",
+    "prefixFamily": []
+  },
+  {
+    "word": "hellauf",
+    "type": "Adverb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "εξαιρετικά, πάρα πολύ (σε έντονη, συχνά θετική συναισθηματική αντίδραση)"
+      ],
+      "english": [
+        "very, extremely (in an intense, often positive emotional reaction)"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Kinder waren hellauf begeistert.",
+        "el": "Τα παιδιά ενθουσιάστηκαν πάρα πολύ.",
+        "en": "The children were absolutely delighted."
+      },
+      {
+        "de": "Die Kinder waren hellauf begeistert von der Überraschung.",
+        "el": "Τα παιδιά ενθουσιάστηκαν πάρα πολύ με την έκπληξη.",
+        "en": "The children were absolutely delighted by the surprise."
+      }
+    ],
+    "etymology": {
+      "greek": "hell («φωτεινός, έντονος») + auf («επάνω»): σταθερός ενισχυτικός συνδυασμός, όπως hellauf begeistert («ενθουσιασμένος στον ύψιστο βαθμό»).",
+      "english": "hell (“bright, intense”) + auf (“up”): a fixed intensifying combination, as in hellauf begeistert (“thoroughly delighted”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "hellauf"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "hellauf",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Event",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Events",
+    "meaning": {
+      "greek": [
+        "εκδήλωση, event"
+      ],
+      "english": [
+        "event"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Event findet am Samstag im Stadtzentrum statt.",
+        "el": "Η εκδήλωση θα γίνει το Σάββατο στο κέντρο της πόλης.",
+        "en": "The event will take place downtown on Saturday."
+      },
+      {
+        "de": "Für das Event wurden zusätzliche Sitzplätze aufgestellt.",
+        "el": "Για την εκδήλωση τοποθετήθηκαν επιπλέον καθίσματα.",
+        "en": "Extra seats were set up for the event."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το αγγλικό event «συμβάν», τελικά από το λατινικό ēventus «έκβαση, συμβάν», από ēvenīre «συμβαίνω»",
+      "english": "Borrowed from English event, ultimately from Latin ēventus, “outcome, occurrence,” from ēvenīre, “to happen.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Event"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "das Event",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Design",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Designs",
+    "meaning": {
+      "greek": [
+        "σχεδιασμός, ντιζάιν"
+      ],
+      "english": [
+        "design"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das klare Design macht die Webseite übersichtlich.",
+        "el": "Ο λιτός σχεδιασμός κάνει τον ιστότοπο ευανάγνωστο.",
+        "en": "The clean design makes the website easy to navigate."
+      },
+      {
+        "de": "Das klare Design macht die Website leicht verständlich.",
+        "el": "Ο λιτός σχεδιασμός κάνει τον ιστότοπο εύχρηστο.",
+        "en": "The clean design makes the website easy to understand."
+      }
+    ],
+    "etymology": {
+      "greek": "Το γερμανικό Design είναι δάνειο από το αγγλικό design. Η λέξη συνδέεται με το γαλλικό dessein «σχέδιο» και το ιταλικό disegno «σχέδιο/σχεδίαση»· δεν αποδίδεται εδώ ατεκμηρίωτη ακριβής διαδρομή μεταξύ τους",
+      "english": "German Design is borrowed from English design. The word is related to French dessein, “plan,” and Italian disegno, “drawing/design”; no unsupported exact route between them is asserted here"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Design"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "das Design",
+    "prefixFamily": []
+  },
+  {
+    "word": "professionell",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "επαγγελματικός, επαγγελματικά"
+      ],
+      "english": [
+        "professional, professionally"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie beantwortete die Beschwerde professionell.",
+        "el": "Απάντησε στο παράπονο με επαγγελματισμό.",
+        "en": "She handled the complaint professionally."
+      },
+      {
+        "de": "Das Team reagierte auch in der Krise professionell.",
+        "el": "Η ομάδα αντέδρασε επαγγελματικά ακόμη και στην κρίση.",
+        "en": "The team responded professionally even during the crisis."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο μέσω του γαλλικού professionnel, από profession («επάγγελμα»), με κατάληξη -ell· το γαλλικό profession ανάγεται στο λατινικό professio («δημόσια δήλωση, επάγγελμα»), από profiteri («δηλώνω δημόσια»).",
+      "english": "Borrowed via French professionnel from profession, with -ell; French profession comes from Latin professio (“public declaration, profession”), from profiteri (“declare publicly”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "professionell"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "professionell",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Berater",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Berater",
+    "meaning": {
+      "greek": [
+        "σύμβουλος"
+      ],
+      "english": [
+        "consultant, adviser"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Berater erklärte uns die nächsten Schritte.",
+        "el": "Ο σύμβουλος μάς εξήγησε τα επόμενα βήματα.",
+        "en": "The adviser explained the next steps to us."
+      },
+      {
+        "de": "Ein unabhängiger Berater half dem Betrieb bei der Planung.",
+        "el": "Ένας ανεξάρτητος σύμβουλος βοήθησε την επιχείρηση στον σχεδιασμό.",
+        "en": "An independent consultant helped the business with its planning."
+      }
+    ],
+    "etymology": {
+      "greek": "be- + raten («συμβουλεύω») σχηματίζουν beraten («συμβουλεύω»)· -er δηλώνει το πρόσωπο που κάνει την ενέργεια.",
+      "english": "be- + raten (“advise”) form beraten (“advise”); -er marks the person who performs the action."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Berater"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Berater",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Absatz",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Absätze",
+    "meaning": {
+      "greek": [
+        "παράγραφος, τμήμα κειμένου"
+      ],
+      "english": [
+        "paragraph, section"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der erste Absatz fasst das Thema zusammen.",
+        "el": "Η πρώτη παράγραφος συνοψίζει το θέμα.",
+        "en": "The first paragraph summarizes the topic."
+      },
+      {
+        "de": "Der letzte Absatz fasst die wichtigsten Ergebnisse zusammen.",
+        "el": "Η τελευταία παράγραφος συνοψίζει τα σημαντικότερα αποτελέσματα.",
+        "en": "The final paragraph summarizes the most important findings."
+      }
+    ],
+    "etymology": {
+      "greek": "ab- («χωριστά, προς τα κάτω») + setzen («τοποθετώ»)· ως παράγραφος, Absatz είναι τμήμα κειμένου που χωρίζεται από το επόμενο.",
+      "english": "ab- (“apart, down”) + setzen (“set, place”); in the sense “paragraph,” an Absatz is a section set apart from the next."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Absatz"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Absatz",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Zwischenüberschrift",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Zwischenüberschriften",
+    "meaning": {
+      "greek": [
+        "μεσότιτλος, ενδιάμεση επικεφαλίδα"
+      ],
+      "english": [
+        "subheading"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Eine Zwischenüberschrift erleichtert das Lesen.",
+        "el": "Ένας μεσότιτλος διευκολύνει την ανάγνωση.",
+        "en": "A subheading makes the text easier to read."
+      },
+      {
+        "de": "Eine Zwischenüberschrift erleichtert das Lesen des langen Artikels.",
+        "el": "Ένας μεσότιτλος διευκολύνει την ανάγνωση του μεγάλου άρθρου.",
+        "en": "A subheading makes the long article easier to read."
+      }
+    ],
+    "etymology": {
+      "greek": "zwischen («ανάμεσα») + über («πάνω») + Schrift («γραφή, κείμενο»): επικεφαλίδα τοποθετημένη ανάμεσα σε ενότητες κειμένου.",
+      "english": "zwischen (“between”) + über (“above”) + Schrift (“writing, text”): a heading placed between sections of text."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Zwischenüberschrift"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "die Zwischenüberschrift",
+    "prefixFamily": []
+  },
+  {
+    "word": "erfassen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "καταγράφω, αντιλαμβάνομαι"
+      ],
+      "english": [
+        "to record, grasp"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Formular erfasst die wichtigsten Angaben.",
+        "el": "Το έντυπο καταγράφει τα σημαντικότερα στοιχεία.",
+        "en": "The form records the most important details."
+      },
+      {
+        "de": "Die Umfrage erfasst die Meinung von mehr als tausend Personen.",
+        "el": "Η έρευνα καταγράφει τη γνώμη περισσότερων από χιλίων ατόμων.",
+        "en": "The survey records the opinions of more than a thousand people."
+      }
+    ],
+    "etymology": {
+      "greek": "er- (ρηματικό πρόθημα αποτελέσματος) + fassen («πιάνω, συλλαμβάνω»): «καταγράφω, αντιλαμβάνομαι».",
+      "english": "er- (a result-marking verbal prefix) + fassen (“grasp, capture”): “to record, comprehend.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "erfassen"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "erfassen",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Lesedauer",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "χρόνος ανάγνωσης"
+      ],
+      "english": [
+        "reading time"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Lesedauer beträgt ungefähr fünf Minuten.",
+        "el": "Ο χρόνος ανάγνωσης είναι περίπου πέντε λεπτά.",
+        "en": "The reading time is about five minutes."
+      },
+      {
+        "de": "Die geschätzte Lesedauer beträgt etwa fünf Minuten.",
+        "el": "Ο εκτιμώμενος χρόνος ανάγνωσης είναι περίπου πέντε λεπτά.",
+        "en": "The estimated reading time is about five minutes."
+      }
+    ],
+    "etymology": {
+      "greek": "lesen («διαβάζω») + Dauer («διάρκεια»): ο χρόνος που απαιτείται για την ανάγνωση.",
+      "english": "lesen (“read”) + Dauer (“duration”): the time needed to read."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Lesedauer"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "die Lesedauer",
+    "prefixFamily": []
+  },
+  {
+    "word": "verspielt",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "παιχνιδιάρικος, παιχνιδιάρης"
+      ],
+      "english": [
+        "playful"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Webseite hat ein verspieltes Design.",
+        "el": "Ο ιστότοπος έχει παιχνιδιάρικο σχεδιασμό.",
+        "en": "The website has a playful design."
+      },
+      {
+        "de": "Die Verpackung wirkt verspielt, bleibt aber gut lesbar.",
+        "el": "Η συσκευασία έχει παιχνιδιάρικη όψη, αλλά παραμένει ευανάγνωστη.",
+        "en": "The packaging looks playful but remains easy to read."
+      }
+    ],
+    "etymology": {
+      "greek": "ver- + spielen («παίζω») + -t (μετοχικός/επιθετικός σχηματισμός): «παιχνιδιάρικος».",
+      "english": "ver- + spielen (“play”) + -t (participial/adjectival ending): “playful.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "verspielt"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "verspielt",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Schriftart",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Schriftarten",
+    "meaning": {
+      "greek": [
+        "γραμματοσειρά"
+      ],
+      "english": [
+        "typeface, font"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Für die Überschrift wurde eine gut lesbare Schriftart gewählt.",
+        "el": "Για τον τίτλο επιλέχθηκε μια ευανάγνωστη γραμματοσειρά.",
+        "en": "A legible typeface was chosen for the heading."
+      },
+      {
+        "de": "Für den Fließtext wählte sie eine gut lesbare Schriftart.",
+        "el": "Για το κυρίως κείμενο επέλεξε μια ευανάγνωστη γραμματοσειρά.",
+        "en": "She chose an easy-to-read typeface for the body text."
+      }
+    ],
+    "etymology": {
+      "greek": "Schrift («γραφή, γραφήματα») + Art («είδος, τρόπος»): είδος σχεδίασης των γραμμάτων.",
+      "english": "Schrift (“writing, script”) + Art (“kind, type”): a style or typeface of lettering."
+    },
+    "funFact": {
+      "greek": "Η Arial σχεδιάστηκε το 1982 από τον Robin Nicholas της Monotype αρχικά για εκτυπωτές λέιζερ χαμηλής ανάλυσης· αργότερα εξελίχθηκε σε οικογένεια γραμματοσειρών και έγινε μία από τις βασικές γραμματοσειρές των Windows 3.1 το 1992.",
+      "english": "Arial was designed in 1982 by Monotype’s Robin Nicholas initially for low-resolution laser printers; it was later developed into a type family and became one of the core fonts in Windows 3.1 in 1992."
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Schriftart"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "die Schriftart",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Hintergrund",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Hintergründe",
+    "meaning": {
+      "greek": [
+        "φόντο, υπόβαθρο"
+      ],
+      "english": [
+        "background"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der helle Hintergrund verbessert die Lesbarkeit.",
+        "el": "Το ανοιχτόχρωμο φόντο βελτιώνει την αναγνωσιμότητα.",
+        "en": "The light background improves readability."
+      },
+      {
+        "de": "Vor ihrem beruflichen Hintergrund überrascht mich der Erfolg nicht.",
+        "el": "Με το επαγγελματικό της υπόβαθρο, η επιτυχία δεν με εκπλήσσει.",
+        "en": "Given her professional background, the success does not surprise me."
+      }
+    ],
+    "etymology": {
+      "greek": "Διαφανές σύνθετο από hinter «πίσω» και Grund «έδαφος, βάση»: αρχικά ο χώρος πίσω από κάτι, έπειτα και το μεταφορικό υπόβαθρο",
+      "english": "A transparent compound of hinter, “behind,” and Grund, “ground, basis”: first the space behind something, then also a figurative background"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Hintergrund"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Hintergrund",
+    "prefixFamily": []
+  },
+  {
+    "word": "beauftragen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αναθέτω εργασία σε"
+      ],
+      "english": [
+        "to commission, assign"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Firma beauftragte eine Designerin mit der Webseite.",
+        "el": "Η εταιρεία ανέθεσε τον ιστότοπο σε μια σχεδιάστρια.",
+        "en": "The company commissioned a designer to create the website."
+      },
+      {
+        "de": "Die Stadt beauftragte ein Architekturbüro mit dem Entwurf.",
+        "el": "Ο δήμος ανέθεσε τον σχεδιασμό σε ένα αρχιτεκτονικό γραφείο.",
+        "en": "The city commissioned an architecture firm to create the design."
+      }
+    ],
+    "etymology": {
+      "greek": "be- + Auftrag («ανάθεση, εντολή») + -en· Auftrag σχηματίζεται από auf- («επάνω») + tragen («φέρω»). Η λέξη σημαίνει «αναθέτω εργασία».",
+      "english": "be- + Auftrag (“commission, task”) + -en; Auftrag consists of auf- (“up, onto”) + tragen (“carry”). The verb means “to commission, assign.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "beauftragen"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "beauftragen",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Neukunde / die Neukundin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Neukunden / Neukundinnen",
+    "meaning": {
+      "greek": [
+        "νέος πελάτης"
+      ],
+      "english": [
+        "new customer"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Team begrüßte einen neuen Kunden.",
+        "el": "Η ομάδα καλωσόρισε έναν νέο πελάτη.",
+        "en": "The team welcomed a new customer."
+      },
+      {
+        "de": "Für Neukunden bietet die Bank ein kostenloses Beratungsgespräch an.",
+        "el": "Για νέους πελάτες η τράπεζα προσφέρει δωρεάν συμβουλευτική συνάντηση.",
+        "en": "The bank offers new customers a free consultation."
+      }
+    ],
+    "etymology": {
+      "greek": "neu («νέος») + Kunde («πελάτης»)· -in σχηματίζει τον θηλυκό τύπο.",
+      "english": "neu (“new”) + Kunde (“customer”); -in forms the feminine noun."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Neukunde/Neukundin"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Neukunde / die Neukundin",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Videokanal",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Videokanäle",
+    "meaning": {
+      "greek": [
+        "κανάλι βίντεο"
+      ],
+      "english": [
+        "video channel"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Auf ihrem Videokanal veröffentlicht sie jede Woche ein Interview.",
+        "el": "Στο κανάλι βίντεο που διατηρεί δημοσιεύει κάθε εβδομάδα μια συνέντευξη.",
+        "en": "She publishes an interview on her video channel every week."
+      },
+      {
+        "de": "Auf ihrem Videokanal erklärt sie einfache Rezepte.",
+        "el": "Στο κανάλι βίντεο της εξηγεί απλές συνταγές.",
+        "en": "She explains simple recipes on her video channel."
+      }
+    ],
+    "etymology": {
+      "greek": "Video («βίντεο») + Kanal («κανάλι»): κανάλι που μεταδίδει ή φιλοξενεί βίντεο.",
+      "english": "Video + Kanal (“channel”): a channel that carries or hosts videos."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Videokanal"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Videokanal",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Kontakt",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Kontakte",
+    "meaning": {
+      "greek": [
+        "επαφή, επικοινωνία"
+      ],
+      "english": [
+        "contact"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Kontakt mit der Kundin blieb freundlich.",
+        "el": "Η επικοινωνία με την πελάτισσα παρέμεινε φιλική.",
+        "en": "The contact with the customer remained friendly."
+      },
+      {
+        "de": "Sie hat heute keinen Kontakt mehr nach Bosnien.",
+        "el": "Σήμερα δεν έχει πια επαφή με τη Βοσνία.",
+        "en": "She is no longer in contact with Bosnia."
+      }
+    ],
+    "etymology": {
+      "greek": "Από το λατινικό contactus («επαφή»), από contingere («αγγίζω, έρχομαι σε επαφή»): con- («μαζί») + tangere («αγγίζω»).",
+      "english": "From Latin contactus (“contact”), from contingere (“touch, come into contact”): con- (“together”) + tangere (“touch”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Kontakt"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Kontakt",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Einstieg",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Einstiege",
+    "meaning": {
+      "greek": [
+        "εισαγωγή, ξεκίνημα"
+      ],
+      "english": [
+        "introduction, entry"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Einstieg in den Text macht neugierig.",
+        "el": "Η εισαγωγή του κειμένου κινεί την περιέργεια.",
+        "en": "The opening of the text makes you curious."
+      },
+      {
+        "de": "Der Einstieg in den Bericht fasst die Ausgangslage knapp zusammen.",
+        "el": "Η εισαγωγή της αναφοράς συνοψίζει σύντομα την αρχική κατάσταση.",
+        "en": "The opening of the report briefly summarizes the initial situation."
+      }
+    ],
+    "etymology": {
+      "greek": "ein- («μέσα») + steigen («ανεβαίνω, μπαίνω»): «είσοδος, ξεκίνημα».",
+      "english": "ein- (“in”) + steigen (“climb, step”): “entry, start.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Einstieg"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Einstieg",
+    "prefixFamily": []
+  },
+  {
+    "word": "wegklicken",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κλείνω/παρακάμπτω με κλικ"
+      ],
+      "english": [
+        "to click away"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Besucher klicken die Werbung sofort weg.",
+        "el": "Πολλοί επισκέπτες κλείνουν αμέσως τη διαφήμιση με κλικ.",
+        "en": "Many visitors immediately click away from the advertisement."
+      },
+      {
+        "de": "Viele Nutzer klicken Werbung sofort weg.",
+        "el": "Πολλοί χρήστες κλείνουν αμέσως τις διαφημίσεις με κλικ.",
+        "en": "Many users immediately click away advertisements."
+      }
+    ],
+    "etymology": {
+      "greek": "weg («μακριά») + klicken («κάνω κλικ»): απομακρύνω ή κλείνω κάτι με κλικ.",
+      "english": "weg (“away”) + klicken (“click”): to dismiss or remove something with a click."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "wegklicken"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "klick",
+    "prefixFamily": [
+      {
+        "word": "anklicken",
+        "meaning": "κάνω κλικ σε"
+      },
+      {
+        "word": "durchklicken",
+        "meaning": "περιηγούμαι με κλικ"
+      },
+      {
+        "word": "weiterklicken",
+        "meaning": "συνεχίζω με κλικ"
+      }
+    ]
+  },
+  {
+    "word": "das Intro",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Intros",
+    "meaning": {
+      "greek": [
+        "εισαγωγή, εισαγωγικό μέρος"
+      ],
+      "english": [
+        "intro, introduction"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Intro des Videos dauert nur zehn Sekunden.",
+        "el": "Η εισαγωγή του βίντεο διαρκεί μόνο δέκα δευτερόλεπτα.",
+        "en": "The video intro lasts only ten seconds."
+      },
+      {
+        "de": "Das Intro der Sendung dauert nur wenige Sekunden.",
+        "el": "Η εισαγωγή της εκπομπής διαρκεί μόνο λίγα δευτερόλεπτα.",
+        "en": "The show’s intro lasts only a few seconds."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύντμηση του αγγλικού introduction («εισαγωγή»), από το λατινικό introductio: intro- («προς τα μέσα») + ducere («οδηγώ»).",
+      "english": "Short for English introduction, from Latin introductio: intro- (“inward”) + ducere (“lead”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Intro"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "das Intro",
+    "prefixFamily": []
+  },
+  {
+    "word": "ewig",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αιώνιος, για πάρα πολύ καιρό"
+      ],
+      "english": [
+        "eternal, ages"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Wir mussten ewig auf den Bus warten.",
+        "el": "Περιμέναμε το λεωφορείο πάρα πολλή ώρα.",
+        "en": "We had to wait ages for the bus."
+      },
+      {
+        "de": "Wir mussten eine Ewigkeit auf den Zug warten.",
+        "el": "Περιμέναμε το τρένο μια αιωνιότητα.",
+        "en": "We had to wait ages for the train."
+      }
+    ],
+    "etymology": {
+      "greek": "Ανάγεται στο παλαιό υψηλογερμανικό ēwig και στο μεσαιωνικό υψηλογερμανικό ēwic, από το ēwa («αιωνιότητα»).",
+      "english": "From Old High German ēwig and Middle High German ēwic, from ēwa (“eternity”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "ewig"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "ewig",
+    "prefixFamily": []
+  },
+  {
+    "word": "spärlich",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αραιός, λιγοστός"
+      ],
+      "english": [
+        "sparse, scant"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Informationen auf der Webseite sind spärlich.",
+        "el": "Οι πληροφορίες στον ιστότοπο είναι λιγοστές.",
+        "en": "The information on the website is sparse."
+      },
+      {
+        "de": "Im Winter wächst im Garten nur spärliches Gras.",
+        "el": "Τον χειμώνα φυτρώνει στον κήπο μόνο αραιό γρασίδι.",
+        "en": "Only sparse grass grows in the garden in winter."
+      }
+    ],
+    "etymology": {
+      "greek": "Η μεσαιωνική/παλαιά γερμανική μορφή sparalihho ήταν επίρρημα από το spar «λιτός, φειδωλός, περιορισμένος»· η σημερινή σημασία «σε μικρή ποσότητα» διατηρεί αυτή την έννοια της σπανιότητας",
+      "english": "The Old High German form sparalihho was an adverb formed from spar, “sparing, scant”; the modern sense “in small quantity” preserves this idea of scarcity"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "knapp",
+      "kärglich"
+    ],
+    "antonyms": [
+      "reichlich"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "spärlich"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "spärlich",
+    "prefixFamily": []
+  },
+  {
+    "word": "beleuchtet",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "φωτισμένος"
+      ],
+      "english": [
+        "lit, illuminated"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Eingang ist auch nachts gut beleuchtet.",
+        "el": "Η είσοδος είναι καλά φωτισμένη ακόμη και τη νύχτα.",
+        "en": "The entrance is well lit even at night."
+      },
+      {
+        "de": "Der Weg zum Eingang ist nachts gut beleuchtet.",
+        "el": "Ο δρόμος προς την είσοδο φωτίζεται καλά τη νύχτα.",
+        "en": "The path to the entrance is well lit at night."
+      }
+    ],
+    "etymology": {
+      "greek": "be- + leuchten («λάμπω, φωτίζω») + -t (μετοχική κατάληξη): «φωτισμένος».",
+      "english": "be- + leuchten (“shine, illuminate”) + -t (participial ending): “illuminated.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "beleuchtet"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "beleuchtet",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Miniaturansicht",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Miniaturansichten",
+    "meaning": {
+      "greek": [
+        "μικρογραφία, προεπισκόπηση σε μικρό μέγεθος"
+      ],
+      "english": [
+        "thumbnail, miniature view"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Miniaturansicht zeigt den Inhalt des Videos.",
+        "el": "Η μικρογραφία δείχνει το περιεχόμενο του βίντεο.",
+        "en": "The thumbnail shows what the video is about."
+      },
+      {
+        "de": "In der Miniaturansicht erkennt man den Inhalt des Videos kaum.",
+        "el": "Στη μικρογραφία δύσκολα διακρίνει κανείς το περιεχόμενο του βίντεο.",
+        "en": "The video’s content is hard to make out in the thumbnail."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύνθετο από Miniatur «μικρογραφία» και Ansicht «όψη/προβολή». Το Miniatur ανάγεται στο ιταλικό miniatura, αρχικά «ζωγραφική με κιννάβαρι», από το μεσαιωνικό λατινικό miniatura και miniare «βάφω κόκκινο»· η σημασία «μικρό έργο» επηρεάστηκε από το λατινικό minor «μικρότερος»",
+      "english": "A compound of Miniatur, “miniature,” and Ansicht, “view/display.” Miniatur goes back to Italian miniatura, originally “painting with vermilion,” from Medieval Latin miniatura and miniare, “to paint red”; the sense “small-scale work” was influenced by Latin minor, “smaller.”"
+    },
+    "funFact": {
+      "greek": "Το Miniatur δεν σήμαινε αρχικά «μικρό»: ανάγεται στο μεσαιωνικό λατινικό miniare, «ζωγραφίζω με κόκκινη χρωστική», από το minium. Η λέξη συνδέθηκε με το μικρό μέγεθος αργότερα.",
+      "english": "Miniatur did not originally mean “small”: it traces to Medieval Latin miniare, “to paint with red pigment,” from minium. The word became associated with small size later."
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Miniaturansicht"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "die Miniaturansicht",
+    "prefixFamily": []
+  },
+  {
+    "word": "sich vernetzen mit",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "δικτυώνομαι με, συνδέομαι με"
+      ],
+      "english": [
+        "to network with"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie vernetzt sich mit anderen Fachleuten.",
+        "el": "Δικτυώνεται με άλλους επαγγελματίες.",
+        "en": "She networks with other professionals."
+      },
+      {
+        "de": "Auf der Konferenz konnte sie sich mit Fachleuten aus mehreren Ländern vernetzen.",
+        "el": "Στο συνέδριο μπόρεσε να δικτυωθεί με ειδικούς από πολλές χώρες.",
+        "en": "At the conference, she was able to network with experts from several countries."
+      }
+    ],
+    "etymology": {
+      "greek": "ver- + Netz («δίκτυο») + -en σχηματίζουν vernetzen («συνδέω σε δίκτυο, δικτυώνω»)· mit σημαίνει «με».",
+      "english": "ver- + Netz (“network”) + -en form vernetzen (“connect or network”); mit means “with.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "sich vernetzen mit"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "netz",
+    "prefixFamily": [
+      {
+        "word": "das Netz",
+        "meaning": "δίκτυο"
+      },
+      {
+        "word": "das Netzwerk",
+        "meaning": "δίκτυο"
+      },
+      {
+        "word": "netzwerken",
+        "meaning": "δικτυώνομαι"
+      },
+      {
+        "word": "vernetzt",
+        "meaning": "διασυνδεδεμένος"
+      }
+    ]
+  },
+  {
+    "word": "profitieren von",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ωφελούμαι από"
+      ],
+      "english": [
+        "to benefit from"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Kleine Firmen profitieren von der Zusammenarbeit.",
+        "el": "Οι μικρές εταιρείες ωφελούνται από τη συνεργασία.",
+        "en": "Small companies benefit from the collaboration."
+      },
+      {
+        "de": "Kleine Betriebe können von gemeinsamen Werbeaktionen profitieren.",
+        "el": "Οι μικρές επιχειρήσεις μπορούν να ωφεληθούν από κοινές διαφημιστικές ενέργειες.",
+        "en": "Small businesses can benefit from joint promotional campaigns."
+      }
+    ],
+    "etymology": {
+      "greek": "Profit («κέρδος») + -ieren σχηματίζουν profitieren («ωφελούμαι, αποκομίζω όφελος»)· von σημαίνει «από».",
+      "english": "Profit (“profit”) + -ieren form profitieren (“benefit, gain”); von means “from.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "profitieren von"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "profitieren von",
+    "prefixFamily": []
+  },
+  {
+    "word": "gegenseitig",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αμοιβαίος, ο ένας τον άλλον"
+      ],
+      "english": [
+        "mutual, each other"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die beiden Teams unterstützen sich gegenseitig.",
+        "el": "Οι δύο ομάδες υποστηρίζουν η μία την άλλη.",
+        "en": "The two teams support each other."
+      },
+      {
+        "de": "Sie respektieren sich gegenseitig.",
+        "el": "Σέβονται ο ένας τον άλλον.",
+        "en": "They respect each other."
+      }
+    ],
+    "etymology": {
+      "greek": "gegen («προς/αντί») + Seite («πλευρά») + -ig (επίθημα επιθέτων): «αμοιβαίος, από τη μια πλευρά προς την άλλη».",
+      "english": "gegen (“toward/against”) + Seite (“side”) + -ig (adjective suffix): “mutual, on each other’s side.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "wechselseitig"
+    ],
+    "antonyms": [
+      "einseitig"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "gegenseitig"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "gegenseitig",
+    "prefixFamily": []
+  },
+  {
+    "word": "verlinken",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συνδέω με σύνδεσμο"
+      ],
+      "english": [
+        "to link"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bitte verlinken Sie die Quelle im Beitrag.",
+        "el": "Παρακαλώ προσθέστε σύνδεσμο προς την πηγή στην ανάρτηση.",
+        "en": "Please link to the source in the post."
+      },
+      {
+        "de": "Der Artikel verlinkt auf die Studie, auf die er sich bezieht.",
+        "el": "Το άρθρο παραπέμπει με σύνδεσμο στη μελέτη στην οποία βασίζεται.",
+        "en": "The article links to the study it refers to."
+      }
+    ],
+    "etymology": {
+      "greek": "ver- + Link («σύνδεσμος») + -en: «συνδέω με ηλεκτρονικό σύνδεσμο».",
+      "english": "ver- + Link (“link”) + -en: “to link electronically.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "verlinken"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "link",
+    "prefixFamily": []
+  },
+  {
+    "word": "beständig",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σταθερός, διαρκής"
+      ],
+      "english": [
+        "constant, steady"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie arbeitet beständig an ihrem Profil.",
+        "el": "Εργάζεται σταθερά για να βελτιώσει το προφίλ της.",
+        "en": "She works steadily on her profile."
+      },
+      {
+        "de": "Die Nachfrage nach dem Produkt blieb über Jahre beständig.",
+        "el": "Η ζήτηση για το προϊόν παρέμεινε σταθερή επί χρόνια.",
+        "en": "Demand for the product remained steady for years."
+      }
+    ],
+    "etymology": {
+      "greek": "bestehen («αντέχω, εξακολουθώ να ισχύω») + -ig (επίθημα επιθέτων): «σταθερός, διαρκής».",
+      "english": "bestehen (“persist, remain valid”) + -ig (adjective suffix): “lasting, constant.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "dauerhaft",
+      "konstant",
+      "stetig"
+    ],
+    "antonyms": [
+      "unbeständig"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "beständig"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "beständig",
+    "prefixFamily": []
+  },
+  {
+    "word": "rasend",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ιλιγγιώδης, εξαιρετικά γρήγορος"
+      ],
+      "english": [
+        "breakneck, extremely fast"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Video verbreitete sich rasend schnell.",
+        "el": "Το βίντεο διαδόθηκε με αστραπιαία ταχύτητα.",
+        "en": "The video spread at breakneck speed."
+      },
+      {
+        "de": "Die Nachricht verbreitete sich rasend schnell im Internet.",
+        "el": "Η είδηση διαδόθηκε με αστραπιαία ταχύτητα στο διαδίκτυο.",
+        "en": "The news spread at breakneck speed online."
+      }
+    ],
+    "etymology": {
+      "greek": "rasen («τρέχω με ορμή, μαίνομαι») + -end (ενεργητική μετοχή): κυριολεκτικά «ορμώντας» και, ως επίθετο, «ιλιγγιώδης».",
+      "english": "rasen (“race, rage”) + -end (present participle): literally “racing/raging,” used adjectivally for “extremely fast.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "rasend"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "rasend",
+    "prefixFamily": []
+  },
+  {
+    "word": "posten",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αναρτώ"
+      ],
+      "english": [
+        "to post"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er postet regelmäßig neue Fotos.",
+        "el": "Αναρτά τακτικά νέες φωτογραφίες.",
+        "en": "He regularly posts new photos."
+      },
+      {
+        "de": "Sie postet regelmäßig kurze Beiträge über nachhaltiges Reisen.",
+        "el": "Αναρτά τακτικά σύντομες δημοσιεύσεις για βιώσιμα ταξίδια.",
+        "en": "She regularly posts short updates about sustainable travel."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το αγγλικό post («αναρτώ, δημοσιεύω»), που στη σημερινή χρήση δηλώνει δημοσίευση περιεχομένου στο διαδίκτυο.",
+      "english": "Borrowed from English post (“publish, post”), now used for publishing content online."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "posten"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "posten",
+    "prefixFamily": []
+  },
+  {
+    "word": "kommentieren",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σχολιάζω"
+      ],
+      "english": [
+        "to comment"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Leser kommentierten den Beitrag.",
+        "el": "Πολλοί αναγνώστες σχολίασαν την ανάρτηση.",
+        "en": "Many readers commented on the post."
+      },
+      {
+        "de": "Der Journalist kommentierte das Ergebnis noch am selben Abend.",
+        "el": "Ο δημοσιογράφος σχολίασε το αποτέλεσμα το ίδιο βράδυ.",
+        "en": "The journalist commented on the result that same evening."
+      }
+    ],
+    "etymology": {
+      "greek": "Από το γαλλικό commenter, από το λατινικό commentari («σχολιάζω, εξηγώ»), συγγενές με commentum («σκέψη, σχόλιο»).",
+      "english": "From French commenter, from Latin commentari (“comment, explain”), related to commentum (“thought, comment”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "kommentieren"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "kommentieren",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Berufseinstieg",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Berufseinstiege",
+    "meaning": {
+      "greek": [
+        "είσοδος στην επαγγελματική ζωή"
+      ],
+      "english": [
+        "entry into working life"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Praktika können den Berufseinstieg erleichtern.",
+        "el": "Οι πρακτικές ασκήσεις μπορούν να διευκολύνουν την είσοδο στην επαγγελματική ζωή.",
+        "en": "Internships can make it easier to enter the workforce."
+      },
+      {
+        "de": "Ein Praktikum kann den Berufseinstieg deutlich erleichtern.",
+        "el": "Μια πρακτική άσκηση μπορεί να διευκολύνει σημαντικά την είσοδο στην επαγγελματική ζωή.",
+        "en": "An internship can make the transition into working life much easier."
+      }
+    ],
+    "etymology": {
+      "greek": "Beruf («επάγγελμα») + Einstieg («είσοδος»), από ein- («μέσα») + steigen («μπαίνω, ανεβαίνω»): η είσοδος στην επαγγελματική ζωή.",
+      "english": "Beruf (“profession”) + Einstieg (“entry”), from ein- (“in”) + steigen (“step, climb”): entry into working life."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Berufseinstieg"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "der Berufseinstieg",
+    "prefixFamily": []
+  },
+  {
+    "word": "empfehlenswert",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "που αξίζει να συστήσει κανείς"
+      ],
+      "english": [
+        "recommendable"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Kurs ist für Berufseinsteiger empfehlenswert.",
+        "el": "Το σεμινάριο αξίζει να συστηθεί σε όσους ξεκινούν την επαγγελματική τους πορεία.",
+        "en": "The course is worth recommending to people starting their careers."
+      },
+      {
+        "de": "Für längere Strecken ist eine Reservierung empfehlenswert.",
+        "el": "Για μεγαλύτερες διαδρομές συνιστάται να γίνει κράτηση.",
+        "en": "For longer journeys, making a reservation is advisable."
+      }
+    ],
+    "etymology": {
+      "greek": "empfehlenswert = empfehlen («συστήνω») + wert («άξιος, που έχει αξία»): «που αξίζει να συστήσει κανείς».",
+      "english": "empfehlenswert = empfehlen (“recommend”) + wert (“worth”): “worth recommending.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "empfehlenswert"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "empfehlenswert",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Image",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Images",
+    "meaning": {
+      "greek": [
+        "εικόνα, προφίλ (δημόσια εντύπωση)"
+      ],
+      "english": [
+        "image, public profile"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Unternehmen möchte sein Image verbessern.",
+        "el": "Η εταιρεία θέλει να βελτιώσει την εικόνα της.",
+        "en": "The company wants to improve its image."
+      },
+      {
+        "de": "Das Unternehmen arbeitet daran, sein Image zu verbessern.",
+        "el": "Η εταιρεία προσπαθεί να βελτιώσει τη δημόσια εικόνα της.",
+        "en": "The company is working to improve its public image."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το αγγλικό image, μέσω του γαλλικού image από το λατινικό imago («εικόνα»).",
+      "english": "Borrowed from English image, via French image from Latin imago (“image”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Image"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "das Image",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Gesicht",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Gesichter",
+    "meaning": {
+      "greek": [
+        "πρόσωπο"
+      ],
+      "english": [
+        "face"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ein freundliches Gesicht auf der Webseite wirkt einladend.",
+        "el": "Ένα φιλικό πρόσωπο στον ιστότοπο δημιουργεί φιλόξενη εντύπωση.",
+        "en": "A friendly face on the website makes it feel welcoming."
+      },
+      {
+        "de": "Das Gesicht der Kampagne ist eine bekannte Schauspielerin.",
+        "el": "Το πρόσωπο της καμπάνιας είναι μια γνωστή ηθοποιός.",
+        "en": "The face of the campaign is a well-known actor."
+      }
+    ],
+    "etymology": {
+      "greek": "Από το παλαιό υψηλογερμανικό gisiht: το gi- σχηματίζει ουσιαστικό ενέργειας από το sehan («βλέπω»). Η σημασία εξελίχθηκε από «θέαση» σε «πρόσωπο».",
+      "english": "From Old High German gisiht: gi- forms an action noun from sehan (“to see”). Its sense developed from “seeing, sight” to “face.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Gesicht"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "das Gesicht",
+    "prefixFamily": []
+  },
+  {
+    "word": "ausführlich",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "λεπτομερής, διεξοδικός"
+      ],
+      "english": [
+        "detailed, extensive"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie beschrieb ihre Aufgaben ausführlich.",
+        "el": "Περιέγραψε αναλυτικά τα καθήκοντά της.",
+        "en": "She described her responsibilities in detail."
+      },
+      {
+        "de": "Der Bericht erläutert ausführlich, wie die Daten erhoben wurden.",
+        "el": "Η αναφορά εξηγεί αναλυτικά πώς συλλέχθηκαν τα δεδομένα.",
+        "en": "The report explains in detail how the data was collected."
+      }
+    ],
+    "etymology": {
+      "greek": "ausführen («αναπτύσσω, εκτελώ») + -lich (επίθημα επιθέτων): «εκτενής, λεπτομερής».",
+      "english": "ausführen (“to elaborate, carry out”) + -lich (adjective suffix): “detailed, extensive.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "ausführlich"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "ausführlich",
+    "prefixFamily": []
+  },
+  {
+    "word": "gezielt",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "στοχευμένος, σκόπιμα"
+      ],
+      "english": [
+        "targeted, deliberately"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er sucht gezielt nach neuen Kontakten.",
+        "el": "Αναζητά στοχευμένα νέες επαφές.",
+        "en": "He is deliberately looking for new contacts."
+      },
+      {
+        "de": "Das Programm unterstützt gezielt junge Unternehmen auf dem Land.",
+        "el": "Το πρόγραμμα στηρίζει στοχευμένα νέες επιχειρήσεις στην ύπαιθρο.",
+        "en": "The program specifically supports young businesses in rural areas."
+      }
+    ],
+    "etymology": {
+      "greek": "ge- + Ziel («στόχος») + -t (μετοχικός σχηματισμός από zielen «στοχεύω»): «στοχευμένος, σκόπιμος».",
+      "english": "ge- + Ziel (“target”) + -t (participle of zielen “aim”): “targeted, deliberate.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "gezielt"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "gezielt",
+    "prefixFamily": []
+  },
+  {
+    "word": "überraschend",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "απρόσμενος, εκπληκτικός"
+      ],
+      "english": [
+        "surprising"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Rückmeldungen waren überraschend positiv.",
+        "el": "Οι απαντήσεις ήταν απροσδόκητα θετικές.",
+        "en": "The feedback was surprisingly positive."
+      },
+      {
+        "de": "Die überraschende Wendung veränderte den ganzen Film.",
+        "el": "Η απρόσμενη εξέλιξη άλλαξε ολόκληρη την ταινία.",
+        "en": "The surprising twist changed the entire film."
+      }
+    ],
+    "etymology": {
+      "greek": "überraschen («αιφνιδιάζω, εκπλήσσω») + -end (ενεργητική μετοχή): «που προκαλεί έκπληξη».",
+      "english": "überraschen (“surprise”) + -end (present participle): “surprising.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "überraschend"
+    },
+    "tags": [
+      "Kommunikation",
+      "Medien",
+      "Beruf"
+    ],
+    "stem": "überraschend",
+    "prefixFamily": []
+  },
+  {
+    "word": "abgeben",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "παραδίδω, δίνω"
+      ],
+      "english": [
+        "to hand in, give"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Bitte geben Sie den Bericht bis Freitag ab.",
+        "el": "Παρακαλώ παραδώστε την αναφορά μέχρι την Παρασκευή.",
+        "en": "Please hand in the report by Friday."
+      },
+      {
+        "de": "Bitte geben Sie den ausgefüllten Fragebogen am Empfang ab.",
+        "el": "Παρακαλώ παραδώστε το συμπληρωμένο ερωτηματολόγιο στη reception.",
+        "en": "Please hand in the completed questionnaire at reception."
+      }
+    ],
+    "etymology": {
+      "greek": "ab- («μακριά, προς τα έξω») + geben («δίνω»): «παραδίδω, δίνω».",
+      "english": "ab- (“away, off”) + geben (“give”): “to hand in, give.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "abgeben"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "geb",
+    "prefixFamily": [
+      {
+        "word": "aufgeben",
+        "meaning": "παραδίδω· εγκαταλείπω"
+      },
+      {
+        "word": "ausgeben",
+        "meaning": "ξοδεύω· διανέμω"
+      },
+      {
+        "word": "zugeben",
+        "meaning": "παραδέχομαι"
+      },
+      {
+        "word": "mitgeben",
+        "meaning": "δίνω μαζί"
+      }
+    ]
+  },
+  {
+    "word": "die Kompetenz",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Kompetenzen",
+    "meaning": {
+      "greek": [
+        "ικανότητα, αρμοδιότητα"
+      ],
+      "english": [
+        "competence, authority"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Für diese Aufgabe braucht man fachliche Kompetenz.",
+        "el": "Για αυτή την εργασία χρειάζεται κανείς επαγγελματική ικανότητα.",
+        "en": "This task requires professional competence."
+      },
+      {
+        "de": "Zur fachlichen Kompetenz gehört auch, die eigenen Grenzen zu kennen.",
+        "el": "Στην επαγγελματική ικανότητα ανήκει και η γνώση των προσωπικών ορίων.",
+        "en": "Professional competence also includes knowing one’s limits."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το λατινικό competentia («ικανότητα, αρμοδιότητα»), από το competere («ταιριάζω, είμαι κατάλληλος»).",
+      "english": "Borrowed from Latin competentia (“competence, authority”), from competere (“be suitable, be qualified”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Kompetenz"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "die Kompetenz",
+    "prefixFamily": []
+  },
+  {
+    "word": "einbringen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συνεισφέρω, εισφέρω"
+      ],
+      "english": [
+        "to contribute"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Jedes Teammitglied kann eigene Ideen einbringen.",
+        "el": "Κάθε μέλος της ομάδας μπορεί να συνεισφέρει τις δικές του ιδέες.",
+        "en": "Every team member can contribute their own ideas."
+      },
+      {
+        "de": "Jedes Teammitglied kann eigene Ideen in das Projekt einbringen.",
+        "el": "Κάθε μέλος της ομάδας μπορεί να συνεισφέρει τις δικές του ιδέες στο έργο.",
+        "en": "Every team member can contribute their own ideas to the project."
+      }
+    ],
+    "etymology": {
+      "greek": "ein- («μέσα») + bringen («φέρνω»): «εισφέρω, συνεισφέρω».",
+      "english": "ein- (“in”) + bringen (“bring”): “to contribute, bring in.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "einbringen"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "bring",
+    "prefixFamily": [
+      {
+        "word": "mitbringen",
+        "meaning": "φέρνω μαζί"
+      },
+      {
+        "word": "anbringen",
+        "meaning": "τοποθετώ· προσαρτώ"
+      },
+      {
+        "word": "aufbringen",
+        "meaning": "συγκεντρώνω"
+      },
+      {
+        "word": "unterbringen",
+        "meaning": "στεγάζω· τακτοποιώ"
+      }
+    ]
+  },
+  {
+    "word": "die Wertschätzung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Wertschätzungen",
+    "meaning": {
+      "greek": [
+        "εκτίμηση, αναγνώριση"
+      ],
+      "english": [
+        "appreciation"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie zeigte ihrem Team große Wertschätzung.",
+        "el": "Έδειξε μεγάλη εκτίμηση στην ομάδα της.",
+        "en": "She showed her team great appreciation."
+      },
+      {
+        "de": "Die Wertschätzung für ihre langjährige Arbeit zeigte sich in der Einladung.",
+        "el": "Η εκτίμηση για την πολυετή εργασία της φάνηκε από την πρόσκληση.",
+        "en": "The invitation showed appreciation for her many years of work."
+      }
+    ],
+    "etymology": {
+      "greek": "Wert («αξία») + schätzen («εκτιμώ») + -ung (ουσιαστικό ενέργειας ή αποτελέσματος): «αναγνώριση της αξίας, εκτίμηση».",
+      "english": "Wert (“value”) + schätzen (“to value”) + -ung (action or result noun suffix): “appreciation, recognition of worth.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Wertschätzung"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "schätz",
+    "prefixFamily": []
+  },
+  {
+    "word": "entgegenbringen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "δείχνω, επιδεικνύω (σε κάποιον)"
+      ],
+      "english": [
+        "to show, extend (to someone)"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Kolleginnen brachten ihm viel Vertrauen entgegen.",
+        "el": "Οι συνάδελφοι τού έδειξαν μεγάλη εμπιστοσύνη.",
+        "en": "His colleagues showed him a great deal of trust."
+      },
+      {
+        "de": "Der Verein brachte den neuen Mitgliedern großes Interesse entgegen.",
+        "el": "Ο σύλλογος έδειξε μεγάλο ενδιαφέρον για τα νέα μέλη.",
+        "en": "The association showed great interest in its new members."
+      }
+    ],
+    "etymology": {
+      "greek": "entgegen («προς συνάντηση, απέναντι») + bringen («φέρνω»): «δείχνω ή προσφέρω κάτι σε κάποιον».",
+      "english": "entgegen (“toward, to meet”) + bringen (“bring”): “to show or extend something to someone.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "entgegenbringen"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "bring",
+    "prefixFamily": [
+      {
+        "word": "entgegenkommen",
+        "meaning": "έρχομαι προς· δείχνω κατανόηση"
+      },
+      {
+        "word": "entgegennehmen",
+        "meaning": "παραλαμβάνω"
+      },
+      {
+        "word": "entgegenwirken",
+        "meaning": "αντισταθμίζω· αντιδρώ"
+      },
+      {
+        "word": "entgegenstellen",
+        "meaning": "αντιπαραθέτω"
+      }
+    ]
+  },
+  {
+    "word": "der Auftrag",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Aufträge",
+    "meaning": {
+      "greek": [
+        "ανάθεση, παραγγελία"
+      ],
+      "english": [
+        "assignment, order"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der Auftrag muss bis Monatsende fertig sein.",
+        "el": "Η ανάθεση πρέπει να ολοκληρωθεί μέχρι το τέλος του μήνα.",
+        "en": "The assignment must be finished by the end of the month."
+      },
+      {
+        "de": "Das Architekturbüro erhielt den Auftrag, ein barrierefreies Gebäude zu planen.",
+        "el": "Το αρχιτεκτονικό γραφείο ανέλαβε να σχεδιάσει ένα προσβάσιμο κτίριο.",
+        "en": "The architecture firm was commissioned to design an accessible building."
+      }
+    ],
+    "etymology": {
+      "greek": "auf- («πάνω, προς») + tragen («φέρω») → auftragen («αναθέτω»): Auftrag («ανάθεση, εντολή»).",
+      "english": "auf- (“on, onto”) + tragen (“carry”) → auftragen (“assign”): Auftrag (“assignment, commission”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Aufgabe",
+      "die Anweisung",
+      "die Bestellung"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Auftrag"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "trag",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Verantwortung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ευθύνη"
+      ],
+      "english": [
+        "responsibility"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie trägt die Verantwortung für das ganze Projekt.",
+        "el": "Έχει την ευθύνη για ολόκληρο το έργο.",
+        "en": "She is responsible for the entire project."
+      },
+      {
+        "de": "Er trägt die Verantwortung für das Projekt.",
+        "el": "Φέρει την ευθύνη για το έργο.",
+        "en": "He bears the responsibility for the project."
+      }
+    ],
+    "etymology": {
+      "greek": "verantworten («λογοδοτώ, αναλαμβάνω την ευθύνη») + -ung (ουσιαστικό ενέργειας/κατάστασης): «ευθύνη».",
+      "english": "verantworten (“to answer for, take responsibility”) + -ung (noun suffix): “responsibility.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Verantwortung"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "die Verantwortung",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Eigeninitiative",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Eigeninitiativen",
+    "meaning": {
+      "greek": [
+        "προσωπική πρωτοβουλία"
+      ],
+      "english": [
+        "personal initiative"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Für diese Stelle ist Eigeninitiative wichtig.",
+        "el": "Για αυτή τη θέση είναι σημαντική η προσωπική πρωτοβουλία.",
+        "en": "Personal initiative is important for this position."
+      },
+      {
+        "de": "Mit Eigeninitiative organisierte sie eine Fortbildung für das ganze Team.",
+        "el": "Με δική της πρωτοβουλία οργάνωσε επιμόρφωση για όλη την ομάδα.",
+        "en": "On her own initiative, she organized training for the entire team."
+      }
+    ],
+    "etymology": {
+      "greek": "eigen («δικός του, αυτόνομος») + Initiative («πρωτοβουλία»). Initiative προέρχεται από το γαλλικό initiative, από το λατινικό initium («αρχή»).",
+      "english": "eigen (“one’s own, independent”) + Initiative (“initiative”). Initiative comes from French initiative, from Latin initium (“beginning”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Selbstständigkeit",
+      "die Eigenverantwortlichkeit"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Eigeninitiative"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "initiativ",
+    "prefixFamily": []
+  },
+  {
+    "word": "bedeutsam",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "σημαντικός, με σημασία"
+      ],
+      "english": [
+        "significant, meaningful"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Gespräch war für seine berufliche Entwicklung bedeutsam.",
+        "el": "Η συζήτηση ήταν σημαντική για την επαγγελματική του εξέλιξη.",
+        "en": "The conversation was significant for his career development."
+      },
+      {
+        "de": "Der Austausch mit internationalen Partnern war für das Projekt bedeutsam.",
+        "el": "Η ανταλλαγή απόψεων με διεθνείς συνεργάτες ήταν σημαντική για το έργο.",
+        "en": "The exchange with international partners was significant for the project."
+      }
+    ],
+    "etymology": {
+      "greek": "Bedeutung («σημασία») + -sam (επίθημα επιθέτων): «σημαντικός, με σημασία».",
+      "english": "Bedeutung (“meaning, significance”) + -sam (adjective suffix): “significant, meaningful.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "bedeutsam"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "bedeutsam",
+    "prefixFamily": []
+  },
+  {
+    "word": "wesentlich",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ουσιώδης, σημαντικός"
+      ],
+      "english": [
+        "essential, significant"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Vertrauen ist ein wesentlicher Teil guter Zusammenarbeit.",
+        "el": "Η εμπιστοσύνη είναι ουσιώδες μέρος της καλής συνεργασίας.",
+        "en": "Trust is an essential part of good collaboration."
+      },
+      {
+        "de": "Regelmäßige Pausen sind wesentlich für konzentriertes Arbeiten.",
+        "el": "Τα τακτικά διαλείμματα είναι ουσιώδη για συγκεντρωμένη εργασία.",
+        "en": "Regular breaks are essential for focused work."
+      }
+    ],
+    "etymology": {
+      "greek": "Wesen («ουσία») + -lich (επίθημα επιθέτων): «ουσιώδης, βασικός».",
+      "english": "Wesen (“essence”) + -lich (adjective suffix): “essential, fundamental.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "wesentlich"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "wesentlich",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Aspekt",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Aspekte",
+    "meaning": {
+      "greek": [
+        "πλευρά, πτυχή"
+      ],
+      "english": [
+        "aspect"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ein wichtiger Aspekt der Arbeit ist die Kommunikation.",
+        "el": "Μια σημαντική πτυχή της εργασίας είναι η επικοινωνία.",
+        "en": "An important aspect of the work is communication."
+      },
+      {
+        "de": "Ein weiterer Aspekt der Untersuchung betrifft die Kosten.",
+        "el": "Μια ακόμη πτυχή της έρευνας αφορά το κόστος.",
+        "en": "Another aspect of the study concerns the costs."
+      }
+    ],
+    "etymology": {
+      "greek": "Από το λατινικό aspectus («θέα, όψη»), από aspicere («κοιτάζω»): ad- («προς») + specere («βλέπω»).",
+      "english": "From Latin aspectus (“view, appearance”), from aspicere (“look at”): ad- (“toward”) + specere (“see”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Aspekt"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der Aspekt",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Zufriedenheit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Zufriedenheiten",
+    "meaning": {
+      "greek": [
+        "ικανοποίηση"
+      ],
+      "english": [
+        "satisfaction"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Zufriedenheit der Mitarbeitenden ist gestiegen.",
+        "el": "Η ικανοποίηση των εργαζομένων έχει αυξηθεί.",
+        "en": "Employee satisfaction has increased."
+      },
+      {
+        "de": "Eine anonyme Umfrage misst die Zufriedenheit im Betrieb.",
+        "el": "Μια ανώνυμη έρευνα μετρά την ικανοποίηση στον χώρο εργασίας.",
+        "en": "An anonymous survey measures workplace satisfaction."
+      }
+    ],
+    "etymology": {
+      "greek": "zufrieden («ικανοποιημένος») + -heit (αφηρημένο ουσιαστικό): «ικανοποίηση».",
+      "english": "zufrieden (“satisfied”) + -heit (abstract-noun suffix): “satisfaction.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Zufriedenheit"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "zufrieden",
+    "prefixFamily": []
+  },
+  {
+    "word": "der/die Vorgesetzte",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Vorgesetzten",
+    "meaning": {
+      "greek": [
+        "προϊστάμενος / προϊσταμένη"
+      ],
+      "english": [
+        "supervisor"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Vorgesetzte bespricht die Ziele mit dem Team.",
+        "el": "Η προϊσταμένη συζητά τους στόχους με την ομάδα.",
+        "en": "The supervisor discusses the goals with the team."
+      },
+      {
+        "de": "Die Vorgesetzten müssen die neuen Sicherheitsregeln erklären.",
+        "el": "Οι προϊστάμενοι πρέπει να εξηγήσουν τους νέους κανόνες ασφαλείας.",
+        "en": "Supervisors must explain the new safety rules."
+      }
+    ],
+    "etymology": {
+      "greek": "έκφρασης: τα στοιχεία „der/die + Vorgesetzte“ σχηματίζουν μαζί τη σημασία «προϊστάμενος / προϊσταμένη». Η καθιερωμένη σημασία της έκφρασης μπορεί να είναι ιδιωματική και δεν συνάγεται μόνο από τα μεμονωμένα μέρη·",
+      "english": "the elements “der/die + Vorgesetzte” together mean “supervisor”. The established sense may be idiomatic and cannot be inferred from the individual parts alone"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Vorgesetzte"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der/die Vorgesetzte",
+    "prefixFamily": []
+  },
+  {
+    "word": "autoritär",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "αυταρχικός"
+      ],
+      "english": [
+        "authoritarian"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ein autoritärer Führungsstil lässt wenig Raum für Diskussionen.",
+        "el": "Ένα αυταρχικό στυλ ηγεσίας αφήνει ελάχιστα περιθώρια για συζήτηση.",
+        "en": "An authoritarian leadership style leaves little room for discussion."
+      },
+      {
+        "de": "Die autoritäre Leitung entschied ohne Rücksprache mit dem Team.",
+        "el": "Η αυταρχική διοίκηση αποφάσισε χωρίς να συμβουλευτεί την ομάδα.",
+        "en": "The authoritarian management decided without consulting the team."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το γαλλικό autoritaire, από autorité («εξουσία»), που ανάγεται στο λατινικό auctoritas («κύρος, εξουσία»), από auctor («δημιουργός, εγγυητής»).",
+      "english": "Borrowed from French autoritaire, from autorité (“authority”), from Latin auctoritas (“authority”), from auctor (“originator, guarantor”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "autoritär"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "autoritär",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Führungsstil",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "die Führungsstile",
+    "meaning": {
+      "greek": [
+        "στυλ ηγεσίας"
+      ],
+      "english": [
+        "leadership style"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Ein kooperativer Führungsstil stärkt das Team.",
+        "el": "Ένα συνεργατικό στυλ ηγεσίας ενισχύει την ομάδα.",
+        "en": "A collaborative leadership style strengthens the team."
+      },
+      {
+        "de": "Ihr Führungsstil verbindet klare Ziele mit regelmäßigen Gesprächen.",
+        "el": "Το στυλ ηγεσίας της συνδυάζει σαφείς στόχους με τακτικές συζητήσεις.",
+        "en": "Her leadership style combines clear goals with regular conversations."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύνθετο από Führung, ουσιαστικό από führen «καθοδηγώ/ηγούμαι», και Stil «τρόπος/ύφος»: ο τρόπος άσκησης ηγεσίας",
+      "english": "A compound of Führung, a noun from führen, “to lead,” and Stil, “style”: the manner of exercising leadership"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Führungsstil"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der Führungsstil",
+    "prefixFamily": []
+  },
+  {
+    "word": "motivieren",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "παρακινώ"
+      ],
+      "english": [
+        "to motivate"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Anerkennung kann Mitarbeitende motivieren.",
+        "el": "Η αναγνώριση μπορεί να παρακινήσει τους εργαζομένους.",
+        "en": "Recognition can motivate employees."
+      },
+      {
+        "de": "Ein sichtbarer Fortschritt kann Lernende zusätzlich motivieren.",
+        "el": "Η ορατή πρόοδος μπορεί να παρακινήσει ακόμη περισσότερο τους μαθητές.",
+        "en": "Visible progress can further motivate learners."
+      }
+    ],
+    "etymology": {
+      "greek": "Motiv («κίνητρο»), από το ύστερο λατινικό motivus («που προκαλεί κίνηση»), από movere («κινώ»), + -ieren (ρηματικό επίθημα): «παρακινώ».",
+      "english": "Motiv (“motive”), from Late Latin motivus (“causing movement”), from movere (“move”), + -ieren (verb-forming suffix): “to motivate.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "motivieren"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "motivieren",
+    "prefixFamily": []
+  },
+  {
+    "word": "verantwortungsvoll",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "υπεύθυνος"
+      ],
+      "english": [
+        "responsible"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie übernahm eine verantwortungsvolle Aufgabe.",
+        "el": "Ανέλαβε ένα υπεύθυνο καθήκον.",
+        "en": "She took on a responsible role."
+      },
+      {
+        "de": "Die verantwortungsvolle Entscheidung berücksichtigte auch die langfristigen Folgen.",
+        "el": "Η υπεύθυνη απόφαση έλαβε υπόψη και τις μακροπρόθεσμες συνέπειες.",
+        "en": "The responsible decision also considered the long-term consequences."
+      }
+    ],
+    "etymology": {
+      "greek": "Verantwortung («ευθύνη») + voll («γεμάτος, με άφθονο»): «υπεύθυνος».",
+      "english": "Verantwortung (“responsibility”) + voll (“full of”): “responsible.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "verantwortungsvoll"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "verantwortungsvoll",
+    "prefixFamily": []
+  },
+  {
+    "word": "starr",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "άκαμπτος, άκαμπτα"
+      ],
+      "english": [
+        "rigid, inflexible"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Starre Regeln erschweren die Zusammenarbeit.",
+        "el": "Οι άκαμπτοι κανόνες δυσκολεύουν τη συνεργασία.",
+        "en": "Rigid rules make collaboration harder."
+      },
+      {
+        "de": "Ein starrer Zeitplan lässt kaum Raum für unerwartete Aufgaben.",
+        "el": "Ένα άκαμπτο χρονοδιάγραμμα δεν αφήνει περιθώρια για απρόβλεπτες εργασίες.",
+        "en": "A rigid schedule leaves little room for unexpected tasks."
+      }
+    ],
+    "etymology": {
+      "greek": "Ανάγεται στο παλαιό υψηλογερμανικό starri («άκαμπτος, ακίνητος»): «άκαμπτος, δύσκαμπτος».",
+      "english": "From Old High German starri (“rigid, immobile”): “stiff, rigid.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "rigide",
+      "unbeweglich"
+    ],
+    "antonyms": [
+      "flexibel"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "starr"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "starr",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Hierarchie",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Hierarchien",
+    "meaning": {
+      "greek": [
+        "ιεραρχία"
+      ],
+      "english": [
+        "hierarchy"
+      ]
+    },
+    "examples": [
+      {
+        "de": "In dieser Firma gibt es nur wenige Hierarchiestufen.",
+        "el": "Σε αυτή την εταιρεία υπάρχουν λίγα επίπεδα ιεραρχίας.",
+        "en": "There are only a few levels in this company’s hierarchy."
+      },
+      {
+        "de": "In der flachen Hierarchie können Mitarbeitende direkt mit der Leitung sprechen.",
+        "el": "Στην επίπεδη ιεραρχία οι εργαζόμενοι μπορούν να μιλήσουν απευθείας με τη διοίκηση.",
+        "en": "In the flat hierarchy, employees can speak directly with management."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το ελληνικό ἱεραρχία («ιεραρχία, ιερατικό αξίωμα»), από ἱερός («ιερός») + ἀρχή («εξουσία, αρχή»).",
+      "english": "Borrowed from Greek ἱεραρχία (“hierarchy, sacred office”), from ἱερός (“sacred”) + ἀρχή (“rule, authority”)."
+    },
+    "funFact": {
+      "greek": "Η αρχική ελληνική σημασία συνδεόταν με ιερατική τάξη/αξίωμα· η σημερινή χρήση γενικεύτηκε σε κάθε οργανωμένη κλίμακα βαθμίδων.",
+      "english": "The original Greek sense concerned a sacred office/order; modern usage generalized to any organized ranking."
+    },
+    "synonyms": [
+      "die Rangordnung",
+      "die Rangfolge"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Hierarchie"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "die Hierarchie",
+    "prefixFamily": []
+  },
+  {
+    "word": "agil",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ευέλικτος",
+        "ευκίνητος"
+      ],
+      "english": [
+        "agile",
+        "nimble"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das agile Team reagiert schnell auf Veränderungen.",
+        "el": "Η ευέλικτη ομάδα αντιδρά γρήγορα στις αλλαγές.",
+        "en": "The agile team responds quickly to changes."
+      },
+      {
+        "de": "Das agile Projektteam passt seine Planung nach jedem Test an.",
+        "el": "Η ευέλικτη ομάδα έργου προσαρμόζει τον σχεδιασμό της μετά από κάθε δοκιμή.",
+        "en": "The agile project team adjusts its plan after every test."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο μέσω γαλλικού agile από το λατινικό agilis «ευκίνητος, δραστήριος»",
+      "english": "Borrowed through French agile from Latin agilis, “nimble, active.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "beweglich",
+      "wendig",
+      "regsam"
+    ],
+    "antonyms": [
+      "träge",
+      "statisch"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "agil"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "agil",
+    "prefixFamily": []
+  },
+  {
+    "word": "anpassen an",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "προσαρμόζω σε, προσαρμόζομαι σε"
+      ],
+      "english": [
+        "to adapt to"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Wir müssen den Plan an die neuen Anforderungen anpassen.",
+        "el": "Πρέπει να προσαρμόσουμε το σχέδιο στις νέες απαιτήσεις.",
+        "en": "We need to adapt the plan to the new requirements."
+      },
+      {
+        "de": "Die Redaktion passte den Text an die Bedürfnisse der Zielgruppe an.",
+        "el": "Η συντακτική ομάδα προσάρμοσε το κείμενο στις ανάγκες του κοινού-στόχου.",
+        "en": "The editorial team adapted the text to the needs of its target audience."
+      }
+    ],
+    "etymology": {
+      "greek": "an- («προς, κοντά») + passen («ταιριάζω») σχηματίζουν anpassen («προσαρμόζω»)· an («σε») δηλώνει αυτό στο οποίο γίνεται η προσαρμογή.",
+      "english": "an- (“to, toward”) + passen (“fit”) form anpassen (“adapt”); the second an (“to”) marks what something is adapted to."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "anpassen an"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "pass",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Anforderung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Anforderungen",
+    "meaning": {
+      "greek": [
+        "απαίτηση, προϋπόθεση"
+      ],
+      "english": [
+        "requirement"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Stelle stellt hohe Anforderungen an die Bewerber.",
+        "el": "Η θέση έχει υψηλές απαιτήσεις από τους υποψηφίους.",
+        "en": "The position places high demands on applicants."
+      },
+      {
+        "de": "Eine wichtige Anforderung an die Stelle ist Erfahrung im Kundenkontakt.",
+        "el": "Μια σημαντική απαίτηση για τη θέση είναι η εμπειρία στην εξυπηρέτηση πελατών.",
+        "en": "An important requirement for the position is experience in customer service."
+      }
+    ],
+    "etymology": {
+      "greek": "anfordern («ζητώ, απαιτώ») + -ung (ουσιαστικό ενέργειας/αποτελέσματος): «απαίτηση».",
+      "english": "anfordern (“to request, demand”) + -ung (action/result noun suffix): “requirement, demand.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Anforderung"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "die Anforderung",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Psychologe / die Psychologin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Psychologen / Psychologinnen",
+    "meaning": {
+      "greek": [
+        "ψυχολόγος"
+      ],
+      "english": [
+        "psychologist"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Psychologin untersuchte die Zusammenarbeit im Team.",
+        "el": "Η ψυχολόγος μελέτησε τη συνεργασία στην ομάδα.",
+        "en": "The psychologist studied teamwork."
+      },
+      {
+        "de": "Der Psychologe erklärte, wie sich Stress auf die Konzentration auswirkt.",
+        "el": "Ο ψυχολόγος εξήγησε πώς επηρεάζει το άγχος τη συγκέντρωση.",
+        "en": "The psychologist explained how stress affects concentration."
+      }
+    ],
+    "etymology": {
+      "greek": "Σχηματίζεται από το Psychologie «ψυχολογία» και τα επιθήματα προσώπου -e/-in. Το Psychologie ανάγεται στα ελληνικά ψυχή «νους/ψυχή» και λόγος «μελέτη/διδασκαλία»",
+      "english": "Formed from Psychologie, “psychology,” with the personal suffixes -e/-in. Psychologie goes back to Greek psychḗ, “mind/soul,” and lógos, “study/discourse.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Psychologe/Psychologin"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der Psychologe / die Psychologin",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Flexibilität",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ευελιξία"
+      ],
+      "english": [
+        "flexibility"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Flexibilität hilft, auf Veränderungen zu reagieren.",
+        "el": "Η ευελιξία βοηθά να ανταποκρίνεται κανείς στις αλλαγές.",
+        "en": "Flexibility helps people respond to change."
+      },
+      {
+        "de": "Die Flexibilität des Arbeitsmodells erleichtert die Betreuung der Kinder.",
+        "el": "Η ευελιξία του μοντέλου εργασίας διευκολύνει τη φροντίδα των παιδιών.",
+        "en": "The flexibility of the work arrangement makes childcare easier."
+      }
+    ],
+    "etymology": {
+      "greek": "flexibel («εύκαμπτος») + -ität (επίθημα αφηρημένων ουσιαστικών): «ευελιξία». flexibel ανάγεται στο λατινικό flexibilis, από flectere («λυγίζω»).",
+      "english": "flexibel (“flexible”) + -ität (abstract-noun suffix): “flexibility.” flexibel comes from Latin flexibilis, from flectere (“bend”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "die Wendigkeit",
+      "die Anpassungsfähigkeit"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Flexibilität"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "die Flexibilität",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Einzelkämpfer / die Einzelkämpferin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Einzelkämpfer / Einzelkämpferinnen",
+    "meaning": {
+      "greek": [
+        "μοναχικός αγωνιστής, άνθρωπος που δρα μόνος"
+      ],
+      "english": [
+        "lone fighter, someone who works alone"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Als Einzelkämpferin wollte sie alle Aufgaben allein lösen.",
+        "el": "Ως άνθρωπος που λειτουργεί μόνος της, ήθελε να λύσει όλες τις εργασίες μόνη της.",
+        "en": "As a lone operator, she wanted to solve every task on her own."
+      },
+      {
+        "de": "Im Rettungsteam darf niemand als Einzelkämpfer handeln.",
+        "el": "Στην ομάδα διάσωσης κανείς δεν πρέπει να δρα μόνος του.",
+        "en": "No one in the rescue team should act as a lone fighter."
+      }
+    ],
+    "etymology": {
+      "greek": "einzeln («μεμονωμένα») + Kämpfer («μαχητής», από Kampf «μάχη»)· -in σχηματίζει τον θηλυκό τύπο.",
+      "english": "einzeln (“alone, individual”) + Kämpfer (“fighter,” from Kampf “fight”); -in forms the feminine noun."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Einzelkämpfer/Einzelkämpferin"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der Einzelkämpfer / die Einzelkämpferin",
+    "prefixFamily": []
+  },
+  {
+    "word": "programmieren",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "προγραμματίζω"
+      ],
+      "english": [
+        "to program"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Er programmiert eine neue Anwendung.",
+        "el": "Προγραμματίζει μια νέα εφαρμογή.",
+        "en": "He is programming a new application."
+      },
+      {
+        "de": "Die Jugendlichen lernen, einfache Spiele zu programmieren.",
+        "el": "Οι έφηβοι μαθαίνουν να προγραμματίζουν απλά παιχνίδια.",
+        "en": "The teenagers are learning to program simple games."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο μέσω του γαλλικού programmer· programme ανάγεται στο λατινικό programma και στο ελληνικό πρόγραμμα («γραπτή ανακοίνωση»), από προ- («πριν») + γράμμα.",
+      "english": "Borrowed via French programmer; programme comes from Latin programma and Greek programma (“written notice”), from pro- (“before”) + gramma (“writing”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "programmieren"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "programmieren",
+    "prefixFamily": []
+  },
+  {
+    "word": "flach",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "επίπεδος, χαμηλός"
+      ],
+      "english": [
+        "flat, shallow"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Unternehmen hat eine flache Hierarchie.",
+        "el": "Η εταιρεία έχει επίπεδη ιεραρχία.",
+        "en": "The company has a flat hierarchy."
+      },
+      {
+        "de": "Der Bildschirm ist besonders flach und passt in jede Tasche.",
+        "el": "Η οθόνη είναι ιδιαίτερα λεπτή και χωρά σε κάθε τσάντα.",
+        "en": "The screen is especially slim and fits in any bag."
+      }
+    ],
+    "etymology": {
+      "greek": "Παλαιό υψηλογερμανικό flah («επίπεδος, ρηχός»): «επίπεδος, χωρίς μεγάλο βάθος».",
+      "english": "Old High German flah (“flat, shallow”): “flat, not deep.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "eben"
+    ],
+    "antonyms": [
+      "tief"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "flach"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "flach",
+    "prefixFamily": []
+  },
+  {
+    "word": "zwanglos",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ανεπιτήδευτος, χαλαρός"
+      ],
+      "english": [
+        "informal, relaxed"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Gespräch fand in einer zwanglosen Atmosphäre statt.",
+        "el": "Η συζήτηση έγινε σε χαλαρή ατμόσφαιρα.",
+        "en": "The conversation took place in a relaxed atmosphere."
+      },
+      {
+        "de": "Bei einem zwanglosen Treffen kamen auch neue Ideen zur Sprache.",
+        "el": "Σε μια ανεπίσημη συνάντηση συζητήθηκαν και νέες ιδέες.",
+        "en": "New ideas also came up at an informal meeting."
+      }
+    ],
+    "etymology": {
+      "greek": "Zwang («καταναγκασμός») + -los («χωρίς»): «χωρίς τυπικότητα ή πίεση, ανεπιτήδευτος».",
+      "english": "Zwang (“constraint”) + -los (“without”): “informal, unconstrained.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "ungezwungen",
+      "locker"
+    ],
+    "antonyms": [
+      "gezwungen"
+    ],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "zwanglos"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "zwanglos",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Arbeitnehmer / die Arbeitnehmerin",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der / die",
+    "plural": "die Arbeitnehmer / Arbeitnehmerinnen",
+    "meaning": {
+      "greek": [
+        "εργαζόμενος / εργαζόμενη"
+      ],
+      "english": [
+        "employee"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Arbeitnehmerinnen forderten bessere Arbeitsbedingungen.",
+        "el": "Οι εργαζόμενες ζήτησαν καλύτερες συνθήκες εργασίας.",
+        "en": "The employees demanded better working conditions."
+      },
+      {
+        "de": "Arbeitnehmer haben Anspruch auf eine schriftliche Vereinbarung.",
+        "el": "Οι εργαζόμενοι δικαιούνται γραπτή συμφωνία.",
+        "en": "Employees are entitled to a written agreement."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύνθετο από Arbeit «εργασία» και Nehmer/Nehmerin, πρόσωπο που «λαμβάνει»· πρόκειται για σύγχρονο όρο της εργασιακής σχέσης, σε αντιδιαστολή προς τον Arbeitgeber",
+      "english": "A compound of Arbeit, “work,” and Nehmer/Nehmerin, a person who “takes/receives”; a modern employment term contrasted with Arbeitgeber, “employer.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Arbeitnehmer/Arbeitnehmerin"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der Arbeitnehmer / die Arbeitnehmerin",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Stichwort",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Stichwörter",
+    "meaning": {
+      "greek": [
+        "λέξη-κλειδί, σύνθημα/υπόδειξη"
+      ],
+      "english": [
+        "keyword, cue"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Beim Stichwort „Teamarbeit“ meldeten sich alle.",
+        "el": "Στη λέξη-κλειδί «ομαδική εργασία» ανταποκρίθηκαν όλοι.",
+        "en": "When the keyword “teamwork” came up, everyone responded."
+      },
+      {
+        "de": "Das Stichwort „Vertrauen“ führte zu einer lebhaften Diskussion.",
+        "el": "Η λέξη «εμπιστοσύνη» πυροδότησε μια ζωηρή συζήτηση.",
+        "en": "The keyword “trust” sparked a lively discussion."
+      }
+    ],
+    "etymology": {
+      "greek": "Stich («κέντημα, σύνθημα») + Wort («λέξη»): Stichwort («λέξη-κλειδί, σύνθημα»). Stich συνδέεται με το stechen («τρυπώ»).",
+      "english": "Stich (“cue, prompt”) + Wort (“word”): Stichwort (“keyword, cue”). Stich is related to stechen (“pierce”)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "das Schlagwort",
+      "das Leitwort",
+      "das Einsatzzeichen"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Stichwort"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "stich",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Selbstverwirklichung",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Selbstverwirklichungen",
+    "meaning": {
+      "greek": [
+        "αυτοπραγμάτωση"
+      ],
+      "english": [
+        "self-fulfilment, self-realization"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Für sie bedeutet der Beruf auch Selbstverwirklichung.",
+        "el": "Για εκείνη, το επάγγελμα σημαίνει και αυτοπραγμάτωση.",
+        "en": "For her, her profession also means self-fulfilment."
+      },
+      {
+        "de": "Für manche Menschen ist kreative Arbeit ein Weg zur Selbstverwirklichung.",
+        "el": "Για ορισμένους ανθρώπους η δημιουργική εργασία είναι δρόμος προς την αυτοπραγμάτωση.",
+        "en": "For some people, creative work is a path to self-fulfillment."
+      }
+    ],
+    "etymology": {
+      "greek": "selbst («ο ίδιος») + Verwirklichung («πραγμάτωση»), από ver- + wirklich («πραγματικός») + -ung (ουσιαστικό πράξης ή αποτελέσματος).",
+      "english": "selbst (“self”) + Verwirklichung (“realization”), from ver- + wirklich (“real”) + -ung (action or result noun suffix)."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Selbstverwirklichung"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "wirklich",
+    "prefixFamily": []
+  },
+  {
+    "word": "offen für",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "ανοιχτός σε"
+      ],
+      "english": [
+        "open to"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Unser Team ist offen für neue Ideen.",
+        "el": "Η ομάδα μας είναι ανοιχτή σε νέες ιδέες.",
+        "en": "Our team is open to new ideas."
+      },
+      {
+        "de": "Die Schule ist offen für Vorschläge von Eltern und Lernenden.",
+        "el": "Το σχολείο είναι ανοιχτό σε προτάσεις από γονείς και μαθητές.",
+        "en": "The school is open to suggestions from parents and students."
+      }
+    ],
+    "etymology": {
+      "greek": "offen («ανοιχτός») + für («για, προς»): «ανοιχτός σε κάτι ή σε κάποιον».",
+      "english": "offen (“open”) + für (“for, to”): “open to something or someone.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "offen für"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "offen für",
+    "prefixFamily": []
+  },
+  {
+    "word": "die Teamarbeit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "die",
+    "plural": "die Teamarbeiten",
+    "meaning": {
+      "greek": [
+        "ομαδική εργασία"
+      ],
+      "english": [
+        "teamwork"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Gute Teamarbeit braucht klare Absprachen.",
+        "el": "Η καλή ομαδική εργασία χρειάζεται σαφείς συνεννοήσεις.",
+        "en": "Good teamwork requires clear agreements."
+      },
+      {
+        "de": "Bei der Teamarbeit ergänzen sich die unterschiedlichen Fähigkeiten.",
+        "el": "Στην ομαδική εργασία οι διαφορετικές δεξιότητες συμπληρώνουν η μία την άλλη.",
+        "en": "In teamwork, different abilities complement one another."
+      }
+    ],
+    "etymology": {
+      "greek": "Σύνθετο από το αγγλικό δάνειο Team «ομάδα» και Arbeit «εργασία»: εργασία που γίνεται από ομάδα",
+      "english": "A compound of the English loan Team, “group,” and Arbeit, “work”: work carried out by a team"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Teamarbeit"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "die Teamarbeit",
+    "prefixFamily": []
+  },
+  {
+    "word": "der Stand",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "der",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κατάσταση, επίπεδο"
+      ],
+      "english": [
+        "state, status"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Der aktuelle Stand des Projekts ist im Bericht beschrieben.",
+        "el": "Η τρέχουσα κατάσταση του έργου περιγράφεται στην αναφορά.",
+        "en": "The current status of the project is described in the report."
+      },
+      {
+        "de": "Am Stand der Verhandlungen hat sich seit gestern wenig geändert.",
+        "el": "Η πορεία των διαπραγματεύσεων έχει αλλάξει ελάχιστα από χθες.",
+        "en": "The state of the negotiations has changed little since yesterday."
+      }
+    ],
+    "etymology": {
+      "greek": "Ουσιαστικό από το stehen («στέκομαι»): Stand αρχικά «στάση, θέση» και κατ’ επέκταση «κατάσταση, επίπεδο».",
+      "english": "A noun from stehen (“stand”): Stand first meant “standing, position,” then “state, status.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Stand"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "der Stand",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Argument",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Argumente",
+    "meaning": {
+      "greek": [
+        "επιχείρημα"
+      ],
+      "english": [
+        "argument"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sein stärkstes Argument war die fehlende Zeit.",
+        "el": "Το ισχυρότερο επιχείρημά του ήταν η έλλειψη χρόνου.",
+        "en": "His strongest argument was the lack of time."
+      },
+      {
+        "de": "Ein überzeugendes Argument für den Vorschlag sind die geringeren Kosten.",
+        "el": "Ένα πειστικό επιχείρημα υπέρ της πρότασης είναι το χαμηλότερο κόστος.",
+        "en": "A convincing argument for the proposal is the lower cost."
+      }
+    ],
+    "etymology": {
+      "greek": "Δάνειο από το λατινικό argumentum «επιχείρημα, απόδειξη», από arguere «κάνω σαφές, αποδεικνύω»· αρχικά κάτι που φωτίζει ή τεκμηριώνει μια θέση",
+      "english": "Borrowed from Latin argumentum, “argument, proof,” from arguere, “to make clear, prove”; originally, something that clarifies or substantiates a position"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Argument"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "das Argument",
+    "prefixFamily": []
+  },
+  {
+    "word": "ausreden",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "μιλώ μέχρι τέλους, αποτρέπω κάποιον από κάτι"
+      ],
+      "english": [
+        "to finish speaking, talk someone out of"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Lass mich bitte ausreden, bevor du antwortest.",
+        "el": "Άφησέ με σε παρακαλώ να ολοκληρώσω πριν απαντήσεις.",
+        "en": "Please let me finish speaking before you answer."
+      },
+      {
+        "de": "Sie ließ ihn ausreden, bevor sie ihre eigene Meinung erklärte.",
+        "el": "Τον άφησε να ολοκληρώσει πριν εξηγήσει τη δική της άποψη.",
+        "en": "She let him finish speaking before explaining her own view."
+      }
+    ],
+    "etymology": {
+      "greek": "aus- («μέχρι τέλους, έξω») + reden («μιλώ»): «μιλώ μέχρι τέλους»· στη σύνταξη jdm. etw. ausreden σημαίνει «αποτρέπω κάποιον από κάτι με επιχειρήματα».",
+      "english": "aus- (“to completion, out”) + reden (“speak”): “speak to the end”; in jdm. etw. ausreden, “talk someone out of something.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "ausreden"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "ausreden",
+    "prefixFamily": []
+  },
+  {
+    "word": "hinzufügen",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "προσθέτω"
+      ],
+      "english": [
+        "to add"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Sie fügte dem Bericht noch zwei Beispiele hinzu.",
+        "el": "Πρόσθεσε ακόμη δύο παραδείγματα στην αναφορά.",
+        "en": "She added two more examples to the report."
+      },
+      {
+        "de": "Der Bericht fügt den bisherigen Ergebnissen neue Messwerte hinzu.",
+        "el": "Η αναφορά προσθέτει νέες μετρήσεις στα μέχρι τώρα αποτελέσματα.",
+        "en": "The report adds new measurements to the existing results."
+      }
+    ],
+    "etymology": {
+      "greek": "hin- («προς τα εκεί») + zu- («προς, επιπλέον») + fügen («ενώνω, προσαρμόζω»): hinzufügen = «προσθέτω»",
+      "english": "hin- (“toward there”) + zu- (“to; in addition”) + fügen (“to join, fit”): hinzufügen = “to add”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "hinzufügen"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "füg",
+    "prefixFamily": []
+  },
+  {
+    "word": "plädieren für",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "τάσσομαι υπέρ, συνηγορώ υπέρ"
+      ],
+      "english": [
+        "to argue for, advocate"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Viele Beschäftigte plädieren für flexible Arbeitszeiten.",
+        "el": "Πολλοί εργαζόμενοι τάσσονται υπέρ του ευέλικτου ωραρίου.",
+        "en": "Many employees argue for flexible working hours."
+      },
+      {
+        "de": "Die Fachleute plädieren für eine schrittweise Einführung der Regelung.",
+        "el": "Οι ειδικοί τάσσονται υπέρ της σταδιακής εφαρμογής του κανονισμού.",
+        "en": "The experts advocate a gradual introduction of the regulation."
+      }
+    ],
+    "etymology": {
+      "greek": "plädieren (από το γαλλικό plaider, «υπερασπίζομαι υπόθεση») + für («υπέρ, για»): «συνηγορώ υπέρ».",
+      "english": "plädieren (from French plaider, “plead a case”) + für (“for, in favor of”): “to argue for, advocate.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "plädieren für"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "plädieren für",
+    "prefixFamily": []
+  },
+  {
+    "word": "bestehen in",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συνίσταμαι σε"
+      ],
+      "english": [
+        "to consist in"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Schwierigkeit besteht in der Abstimmung der Termine.",
+        "el": "Η δυσκολία έγκειται στον συντονισμό των ραντεβού.",
+        "en": "The difficulty lies in coordinating the appointments."
+      },
+      {
+        "de": "Der Vorteil der Methode besteht in ihrer einfachen Anwendung.",
+        "el": "Το πλεονέκτημα της μεθόδου έγκειται στην εύκολη εφαρμογή της.",
+        "en": "The advantage of the method lies in its ease of use."
+      }
+    ],
+    "etymology": {
+      "greek": "be- + stehen («στέκομαι, υφίσταμαι») σχηματίζουν bestehen· in («σε») εισάγει το στοιχείο στο οποίο συνίσταται κάτι.",
+      "english": "be- + stehen (“stand, exist”) form bestehen; in (“in”) introduces what something consists in."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "bestehen in"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "bestehen in",
+    "prefixFamily": []
+  },
+  {
+    "word": "durchaus",
+    "type": "Adverb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "οπωσδήποτε, πράγματι"
+      ],
+      "english": [
+        "definitely, indeed"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das ist durchaus eine sinnvolle Lösung.",
+        "el": "Αυτή είναι πράγματι μια λογική λύση.",
+        "en": "That is indeed a sensible solution."
+      },
+      {
+        "de": "Die Idee ist durchaus umsetzbar, wenn wir früh genug beginnen.",
+        "el": "Η ιδέα είναι πράγματι υλοποιήσιμη, αν ξεκινήσουμε αρκετά νωρίς.",
+        "en": "The idea is certainly feasible if we start early enough."
+      }
+    ],
+    "etymology": {
+      "greek": "durch («μέσα/διαμέσου») + aus («έξω/πλήρως»): ως επίρρημα «εντελώς, πράγματι».",
+      "english": "durch (“through”) + aus (“out/fully”): as an adverb, “quite; indeed”."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "durchaus"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "durchaus",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Erachten",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "κρίση, άποψη (κατά την κρίση κάποιου)"
+      ],
+      "english": [
+        "opinion, judgment"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Meines Erachtens sollte das Team früher informiert werden.",
+        "el": "Κατά τη γνώμη μου, η ομάδα πρέπει να ενημερωθεί νωρίτερα.",
+        "en": "In my opinion, the team should be informed earlier."
+      },
+      {
+        "de": "Nach meinem Erachten braucht die Entscheidung noch eine gründliche Prüfung.",
+        "el": "Κατά την κρίση μου, η απόφαση χρειάζεται ακόμη διεξοδικό έλεγχο.",
+        "en": "In my opinion, the decision still needs a thorough review."
+      }
+    ],
+    "etymology": {
+      "greek": "Ουσιαστικοποιημένο απαρέμφατο του erachten «θεωρώ, κρίνω». Στη φράση meines Erachtens έχει την παγιωμένη σημασία «κατά τη γνώμη μου»",
+      "english": "A nominalized infinitive of erachten, “to consider, judge.” In the fixed phrase meines Erachtens it means “in my opinion.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Erachten"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "das Erachten",
+    "prefixFamily": []
+  },
+  {
+    "word": "das Fazit",
+    "type": "Nomen",
+    "cefr": "B2",
+    "article": "das",
+    "plural": "die Fazite / die Fazits",
+    "meaning": {
+      "greek": [
+        "συμπέρασμα"
+      ],
+      "english": [
+        "conclusion"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Das Fazit des Berichts ist klar.",
+        "el": "Το συμπέρασμα της αναφοράς είναι σαφές.",
+        "en": "The report’s conclusion is clear."
+      },
+      {
+        "de": "Das Fazit der Untersuchung lautet, dass beide Ansätze Vorteile haben.",
+        "el": "Το συμπέρασμα της έρευνας είναι ότι και οι δύο προσεγγίσεις έχουν πλεονεκτήματα.",
+        "en": "The study concludes that both approaches have advantages."
+      }
+    ],
+    "etymology": {
+      "greek": "Από το λατινικό facit «κάνει, αποδίδει», τύπο του facere «κάνω»· χρησιμοποιήθηκε ως καταληκτική διατύπωση σε λογαριασμούς και συλλογισμούς.",
+      "english": "From Latin facit, “it makes/amounts to,” a form of facere, “to make”; it was used as a concluding formula in accounts and arguments."
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [
+      "das Ergebnis",
+      "das Resümee",
+      "die Schlussfolgerung"
+    ],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "Fazit"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "das Fazit",
+    "prefixFamily": []
+  },
+  {
+    "word": "lauten",
+    "type": "Verb",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "διατυπώνομαι, έχω ως εξής"
+      ],
+      "english": [
+        "to read, state"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Die Frage lautet: Wie können wir besser zusammenarbeiten?",
+        "el": "Το ερώτημα είναι: Πώς μπορούμε να συνεργαστούμε καλύτερα;",
+        "en": "The question is: How can we work together better?"
+      },
+      {
+        "de": "Die neue Regel lautet, dass alle Anträge digital eingereicht werden.",
+        "el": "Ο νέος κανόνας ορίζει ότι όλες οι αιτήσεις υποβάλλονται ψηφιακά.",
+        "en": "The new rule states that all applications must be submitted digitally."
+      }
+    ],
+    "etymology": {
+      "greek": "laut («ήχος, δυνατός») + -en (ρηματική κατάληξη): «ηχεί, διατυπώνεται ως εξής».",
+      "english": "laut (“sound, loud”) + -en (verbal ending): “to sound, read as follows.”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "lauten"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "lauten",
+    "prefixFamily": []
+  },
+  {
+    "word": "zusammenfassend",
+    "type": "Adjektiv",
+    "cefr": "B2",
+    "article": "",
+    "plural": "",
+    "meaning": {
+      "greek": [
+        "συνοπτικά, συνοψίζοντας"
+      ],
+      "english": [
+        "in summary, summarizing"
+      ]
+    },
+    "examples": [
+      {
+        "de": "Zusammenfassend lässt sich sagen, dass die Zusammenarbeit gut war.",
+        "el": "Συνοψίζοντας, μπορούμε να πούμε ότι η συνεργασία ήταν καλή.",
+        "en": "In summary, we can say that the collaboration went well."
+      },
+      {
+        "de": "Zusammenfassend sprechen die Ergebnisse für eine weitere Prüfung.",
+        "el": "Συνοψίζοντας, τα αποτελέσματα συνηγορούν υπέρ περαιτέρω διερεύνησης.",
+        "en": "In summary, the results support further investigation."
+      }
+    ],
+    "etymology": {
+      "greek": "zusammen («μαζί») + fass- (θέμα του fassen, «πιάνω, συγκεντρώνω») + -end (κατάληξη ενεργητικής μετοχής ενεστώτα): zusammenfassend = «συνοψίζοντας»",
+      "english": "zusammen (“together”) + fass- (stem of fassen, “to grasp, gather”) + -end (present participle ending): zusammenfassend = “summarizing; in summary”"
+    },
+    "funFact": {
+      "greek": "",
+      "english": ""
+    },
+    "synonyms": [],
+    "antonyms": [],
+    "exercise": {
+      "sentence": "Das passende Wort ist „___“.",
+      "answer": "zusammenfassend"
+    },
+    "tags": [
+      "Beruf",
+      "Zusammenarbeit"
+    ],
+    "stem": "zusammenfassend",
+    "prefixFamily": []
+  }
+]

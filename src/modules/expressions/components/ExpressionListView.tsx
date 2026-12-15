@@ -22,6 +22,7 @@ import {
   EXPRESSION_TYPES,
   type ExpressionType,
 } from "../model/types";
+import { matchesWordSearch } from "@/core/utils";
 import { computeExpressionMasteryStatus } from "../services/expressions-service";
 
 interface ExpressionListViewProps {
@@ -59,7 +60,7 @@ export function ExpressionListView({
   );
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     return expressions.filter((e) => {
       if (typeFilter !== "all" && e.type !== typeFilter) return false;
       if (cefrFilter !== "all" && e.cefr !== cefrFilter) return false;
@@ -67,17 +68,20 @@ export function ExpressionListView({
         return false;
       }
       if (!q) return true;
-      return (
-        e.sentence.toLowerCase().includes(q) ||
-        sentencePrimaryMeaning(e, lang).toLowerCase().includes(q) ||
-        sentencePrimaryMeaning(e, "el").toLowerCase().includes(q) ||
-        sentencePrimaryMeaning(e, "en").toLowerCase().includes(q) ||
-        e.meaning.el.toLowerCase().includes(q) ||
-        e.meaning.en.toLowerCase().includes(q) ||
-        e.context.toLowerCase().includes(q) ||
-        sentenceUsage(e, lang).toLowerCase().includes(q) ||
-        e.usage.toLowerCase().includes(q) ||
-        e.tags.some((tg) => tg.toLowerCase().includes(q))
+      return matchesWordSearch(
+        [
+          e.sentence,
+          sentencePrimaryMeaning(e, lang),
+          sentencePrimaryMeaning(e, "el"),
+          sentencePrimaryMeaning(e, "en"),
+          e.meaning.el,
+          e.meaning.en,
+          e.context,
+          sentenceUsage(e, lang),
+          e.usage,
+          ...e.tags,
+        ],
+        q,
       );
     });
   }, [expressions, query, typeFilter, cefrFilter, statusFilter, lang]);

@@ -9,12 +9,15 @@ import {
   todayWordProgress,
 } from "@/modules/mastery-engine";
 import {
+  DAILY_NEW_RECOMMENDED_CAP,
   GAP_FATIGUE_BREATHER,
   GAP_FLASHCARD_GUT,
   GAP_FLASHCARD_SUPER,
   GAP_PASS_1,
   GAP_PASS_2,
   GAP_WRONG_OR_NOCHMAL,
+  MODULE_WAVE_SIZE,
+  buildModuleLearningPlan,
   createAdaptiveSchedulerState,
   pickIntensiveType,
   pickNextAdaptiveWord,
@@ -439,5 +442,147 @@ describe("Adaptive Expanding-Retrieval Learning Algorithm & Super Fast-Track", (
       timestamp: BASE_TS + 2000,
     });
     expect(nextTestStepForWord(afterMc)).toBe("schreiben");
+  });
+
+  it("phase1First runs ONLY Flip & Self-Rate across all wave words before transitioning to Phase 2 active verification", () => {
+    const wave = Array.from({ length: 10 }, (_, i) => makeWord(i));
+    let state = createAdaptiveSchedulerState();
+
+    // First 10 picks MUST all be unique fresh words in Phase 1 (flashcard)
+    const phase1Ids: string[] = [];
+    for (let step = 0; step < 10; step++) {
+      const ts = BASE_TS + step * 1000;
+      const remaining = wave.filter((w) => !isMasteredToday(w, ts));
+      const next = pickNextAdaptiveWord(remaining, state, ts, { phase1First: true })!;
+      expect(pickIntensiveType(next, ts)).toBe("flashcard");
+      expect(phase1Ids).not.toContain(next.id);
+      phase1Ids.push(next.id);
+
+      // Rate half "Nochmal" (even index) and half "Super" (odd index)
+      const rating = step % 2 === 0 ? "Nochmal" : "Super";
+      const ok = rating !== "Nochmal";
+      const updated = applyAnswer(next, ok, rating === "Super" ? 2 : 0, {
+        id: `p1-${step}`,
+        mode: "flashcard",
+        selfRating: rating,
+        prompt: next.word,
+        answer: rating,
+        sessionId: "p1-wave",
+        timestamp: ts,
+      });
+      const idx = wave.findIndex((w) => w.id === updated.id);
+      wave[idx] = updated;
+      state = recordAdaptiveAnswer(state, updated, {
+        mode: "flashcard",
+        correct: ok,
+        selfRating: rating,
+        nowTs: ts,
+      });
+    }
+
+    expect(phase1Ids).toHaveLength(10);
+
+    // Step 10 transitions into Phase 2: ALL remaining words need MC (for Nochmal) or active Schreiben (for Super)
+    const ts10 = BASE_TS + 10_000;
+    const phase2First = pickNextAdaptiveWord(wave, state, ts10, { phase1First: true })!;
+    expect(["mc", "recall", "fill", "context"]).toContain(pickIntensiveType(phase2First, ts10));
+  });
+
+  it("buildModuleLearningPlan paces any large module in waves of 10 up to the 30 new words/day cap and allows due reviews past 30", () => {
+    const mod3Words = Array.from({ length: 155 }, (_, i) => makeWord(i));
+
+    const freshPlan = buildModuleLearningPlan(mod3Words, mod3Words, BASE_TS);
+    expect(freshPlan.totalWords).toBe(155);
+    expect(freshPlan.remainingToLearnCount).toBe(155);
+    expect(freshPlan.newCompletedToday).toBe(0);
+    expect(freshPlan.dailyNewCap).toBe(DAILY_NEW_RECOMMENDED_CAP);
+    expect(freshPlan.nextWaveWords).toHaveLength(MODULE_WAVE_SIZE);
+    expect(freshPlan.currentWave).toBe(1);
+    expect(freshPlan.totalWavesToday).toBe(3);
+    expect(freshPlan.dailyLimitReached).toBe(false);
+    expect(freshPlan.estimatedDays).toBe(Math.ceil(155 / 25));
+
+    // Complete 30 new words cleanly today (Wave 1 + Wave 2 + Wave 3)
+    const after30 = mod3Words.map((w, idx) => {
+      if (idx >= 30) return w;
+      const rated = applyAnswer(w, true, 2, {
+        id: `fc-30-${idx}`,
+        mode: "flashcard",
+        selfRating: "Super",
+        prompt: w.word,
+        answer: "Super",
+        sessionId: "s-30",
+        timestamp: BASE_TS + idx * 1000,
+      });
+      return applyAnswer(rated, true, 1, {
+        id: `rec-30-${idx}`,
+        mode: "recall",
+        typed: true,
+        exact: true,
+        articleCorrect: true,
+        prompt: `ενότητα ${idx}`,
+        context: `ενότητα ${idx}`,
+        contextId: `recall:${idx}`,
+        answer: w.word,
+        sessionId: "s-30",
+        timestamp: BASE_TS + 50_000 + idx * 1000,
+      });
+    });
+
+    const cappedPlan = buildModuleLearningPlan(after30, after30, BASE_TS + 100_000);
+    expect(cappedPlan.newCompletedToday).toBe(30);
+    expect(cappedPlan.dailyNewRemaining).toBe(0);
+    expect(cappedPlan.dailyLimitReached).toBe(true);
+    expect(cappedPlan.nextWaveWords).toHaveLength(0);
+    expect(cappedPlan.remainingToLearnCount).toBe(125);
+
+    // Due prior-day review word in the module is STILL scheduled even if 30 new words were learned today
+    const withPriorDue = [...after30];
+    withPriorDue[40] = applyAnswer(withPriorDue[40]!, true, 1, {
+      id: "old-due",
+      mode: "recall",
+      typed: true,
+      exact: true,
+      articleCorrect: true,
+      prompt: "ενότητα 40",
+      context: "ενότητα 40",
+      contextId: "recall:40",
+      answer: withPriorDue[40]!.word,
+      sessionId: "s-old",
+      timestamp: BASE_TS - 3 * DAY,
+    });
+    const reviewAwarePlan = buildModuleLearningPlan(withPriorDue, withPriorDue, BASE_TS + 120_000);
+    expect(reviewAwarePlan.dailyLimitReached).toBe(true);
+    expect(reviewAwarePlan.nextWaveWords.map((w) => w.id)).toEqual(["m1-40"]);
+  });
+
+  it("defers 3-miss words out of same-day subsequent waves and prioritizes them first on Day +1", () => {
+    const words = Array.from({ length: 25 }, (_, i) => makeWord(i));
+    let hardWord = words[0]!;
+    for (let m = 0; m < 3; m++) {
+      hardWord = applyAnswer(hardWord, false, 0, {
+        id: `miss-${m}`,
+        mode: "recall",
+        typed: true,
+        exact: false,
+        prompt: "ενότητα 0",
+        context: "ενότητα 0",
+        contextId: `recall:${m}`,
+        answer: "falsch",
+        sessionId: "s-miss",
+        timestamp: BASE_TS + m * 1000,
+      });
+    }
+    const afterWave1 = [hardWord, ...words.slice(1)];
+
+    // Same day: deferred word stays counted as remaining but does NOT steal a slot in Wave 2
+    const sameDayPlan = buildModuleLearningPlan(afterWave1, afterWave1, BASE_TS + 10_000);
+    expect(sameDayPlan.remainingToLearnCount).toBe(25);
+    expect(sameDayPlan.nextWaveWords).toHaveLength(MODULE_WAVE_SIZE);
+    expect(sameDayPlan.nextWaveWords.some((w) => w.id === "m1-0")).toBe(false);
+
+    // Day +1: deferred word surfaces FIRST in both buildModuleLearningPlan and weakening step
+    const nextDayPlan = buildModuleLearningPlan(afterWave1, afterWave1, BASE_TS + DAY + 10_000);
+    expect(nextDayPlan.nextWaveWords[0]!.id).toBe("m1-0");
   });
 });

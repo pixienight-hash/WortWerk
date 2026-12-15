@@ -1168,3 +1168,184 @@ export function getTodayStudyBriefing(
   };
 }
 
+export const MODULE_WAVE_SIZE = 10;
+export const DAILY_NEW_RECOMMENDED_CAP = 30;
+export const DAILY_MODULE_PACE_ESTIMATE = 25;
+
+export interface ModuleLearningPlan {
+  totalWords: number;
+  masteredCount: number;
+  remainingToLearnCount: number;
+  dueOrWeakCount: number;
+  inProgressTodayCount: number;
+  unworkedCount: number;
+  newCompletedToday: number;
+  dailyNewCap: number;
+  dailyNewRemaining: number;
+  dailyLimitReached: boolean;
+  waveSize: number;
+  currentWave: number;
+  totalWavesToday: number;
+  nextWaveWords: Word[];
+  estimatedDays: number;
+  allMastered: boolean;
+}
+
+/**
+ * Counts how many brand-new (no prior-day history) words in `vocab` were passed cleanly today.
+ */
+export function countNewWordsCompletedToday(vocab: Word[], nowTs = Date.now()): number {
+  const todayKey = localDay(nowTs);
+  let count = 0;
+  for (const w of vocab || []) {
+    if (!w || w.queued || isKnownOrAcquired(w)) continue;
+    if (!hasActivityBeforeToday(w, todayKey) && didPassWordCleanlyToday(w, todayKey, nowTs)) {
+      count++;
+    }
+  }
+  return count;
+}
+
+function isDeferredTodayByMisses(word: Word, todayKey: string, nowTs: number): boolean {
+  if (!word || isMasteredToday(word, nowTs)) return false;
+  const evs = Array.isArray(word.evidence) ? word.evidence : [];
+  let misses = 0;
+  for (const e of evs) {
+    if (!e || typeof e.timestamp !== "number" || localDay(e.timestamp) !== todayKey) continue;
+    if (e.neutral || e.status === "synonym") continue;
+    if (e.category === "exposure") {
+      if (isFlashcardDontKnow(e)) misses++;
+    } else if (e.category === "recognition" || e.category === "recall/production") {
+      if (e.hintUsed || (!(e.correct && (e.exact || e.status === "near")) && e.status !== "article")) {
+        misses++;
+      }
+    }
+  }
+  return misses >= 3;
+}
+
+/**
+ * Builds a clean, wave-based guided learning plan for any B2 module (or B1/level word slice),
+ * pacing waves of 10 words up to the optimal 30 new words/day ceiling while always allowing
+ * due/weakening/in-progress reinforcement within the scope.
+ */
+export function buildModuleLearningPlan(
+  moduleWords: Word[],
+  levelVocab: Word[] = moduleWords,
+  nowTs = Date.now(),
+  waveSize = MODULE_WAVE_SIZE,
+  dailyNewCap = DAILY_NEW_RECOMMENDED_CAP,
+): ModuleLearningPlan {
+  const activeMod = (Array.isArray(moduleWords) ? moduleWords : []).filter((w) => w && !w.queued);
+  const todayKey = localDay(nowTs);
+  const stableOrder = (w: Word) => hash(`${todayKey}:${w.id || normalizedWord(w.word)}`);
+  const newCompletedToday = countNewWordsCompletedToday(levelVocab, nowTs);
+  const dailyNewRemaining = Math.max(0, dailyNewCap - newCompletedToday);
+  const dailyLimitReached = newCompletedToday >= dailyNewCap;
+
+  const masteredOrKnown: Word[] = [];
+  const startedToday: Word[] = [];
+  const deferredToday: Word[] = [];
+  const weakeningOrDue: Word[] = [];
+  const inProgressPrior: Word[] = [];
+  const unworked: Word[] = [];
+  const alreadyMasteredToday: Word[] = [];
+
+  for (const w of activeMod) {
+    const m = mastery(w);
+    if (isKnownOrAcquired(w) || m.mastered) {
+      masteredOrKnown.push(w);
+      continue;
+    }
+    if (isMasteredToday(w, nowTs)) {
+      alreadyMasteredToday.push(w);
+      continue;
+    }
+    if (isDeferredTodayByMisses(w, todayKey, nowTs)) {
+      deferredToday.push(w);
+      continue;
+    }
+    if (todayWordProgress(w, nowTs) > 0) {
+      startedToday.push(w);
+      continue;
+    }
+    const sched = masteryScheduleState(w, nowTs);
+    const prior = hasActivityBeforeToday(w, todayKey);
+    if (m.triad.weakened || sched.inWindow || isScheduledReviewDue(w, nowTs) || (prior && m.failed)) {
+      weakeningOrDue.push(w);
+      continue;
+    }
+    if (hasWorkedOnWord(w)) {
+      inProgressPrior.push(w);
+    } else {
+      unworked.push(w);
+    }
+  }
+
+  startedToday.sort((a, b) => todayWordProgress(b, nowTs) - todayWordProgress(a, nowTs));
+  const sortedDue = sortWordsByReviewPriority(weakeningOrDue, nowTs, () => 0.5);
+  const sortedInProgress = [...inProgressPrior].sort(
+    (a, b) =>
+      masteryReadinessScore(b) - masteryReadinessScore(a) ||
+      stableOrder(a).localeCompare(stableOrder(b)),
+  );
+  const sortedUnworked = [...unworked].sort(
+    (a, b) =>
+      Number(isRecognizedWord(a)) - Number(isRecognizedWord(b)) ||
+      stableOrder(a).localeCompare(stableOrder(b)),
+  );
+
+  // Build next wave of up to `waveSize` words:
+  // 1. In-progress today (non-deferred), due/weakening, or prior-day in-progress (always allowed even past 30 new/day)
+  // 2. Fresh unworked words capped by `dailyNewRemaining` so new words never exceed 30/day
+  const nextWaveWords: Word[] = [];
+  const seen = new Set<string>();
+  const pushWave = (list: Word[], limit: number) => {
+    for (const w of list) {
+      if (nextWaveWords.length >= limit) break;
+      const key = String(w.id || normalizedWord(w.word));
+      if (seen.has(key)) continue;
+      seen.add(key);
+      nextWaveWords.push(w);
+    }
+  };
+
+  pushWave([...startedToday, ...sortedDue, ...sortedInProgress], waveSize);
+  const newSlotsAvailable = Math.min(Math.max(0, waveSize - nextWaveWords.length), dailyNewRemaining);
+  if (newSlotsAvailable > 0) {
+    pushWave(sortedUnworked, nextWaveWords.length + newSlotsAvailable);
+  }
+
+  const remainingToLearnCount =
+    startedToday.length +
+    deferredToday.length +
+    sortedDue.length +
+    sortedInProgress.length +
+    sortedUnworked.length;
+  const allMastered = activeMod.length > 0 && remainingToLearnCount === 0 && alreadyMasteredToday.length === 0;
+  const totalWavesToday = Math.max(1, Math.ceil(dailyNewCap / Math.max(1, waveSize)));
+  const currentWave = Math.min(totalWavesToday, Math.floor(newCompletedToday / Math.max(1, waveSize)) + 1);
+  const estimatedDays =
+    remainingToLearnCount === 0 ? 0 : Math.ceil(remainingToLearnCount / DAILY_MODULE_PACE_ESTIMATE);
+
+  return {
+    totalWords: activeMod.length,
+    masteredCount: masteredOrKnown.length,
+    remainingToLearnCount,
+    dueOrWeakCount: sortedDue.length + sortedInProgress.length + startedToday.length,
+    inProgressTodayCount: startedToday.length,
+    unworkedCount: sortedUnworked.length,
+    newCompletedToday,
+    dailyNewCap,
+    dailyNewRemaining,
+    dailyLimitReached,
+    waveSize,
+    currentWave,
+    totalWavesToday,
+    nextWaveWords,
+    estimatedDays,
+    allMastered,
+  };
+}
+
+

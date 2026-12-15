@@ -81,21 +81,36 @@ describe("Navigation, Level Welcome Gateway, Daily Goals, and Fortschritt layout
     expect(goalCards[1]).toHaveTextContent(/Θυμηθείτε έως 10 λέξεις/);
     expect(goalCards[2]).toHaveTextContent(/Ενίσχυση γνωστών λέξεων/);
 
-    // Clicking Step 1 launches directly into the game with its exact 10 words
+    // Clicking Step 1 launches directly into IntensiveSession (Phase 1 Flip & Self-Rate, 10-word wave)
     fireEvent.click(goalCards[0]!);
     expect(screen.getByText(/Μάθετε 10 νέες λέξεις · B2 · Modul 1 · Alltag & Migration/)).toBeInTheDocument();
-    expect(screen.getByText(/1 \/ 10/)).toBeInTheDocument();
+    expect(screen.getByText(/0\/10 · 0%/)).toBeInTheDocument();
+    expect(screen.getByText(/Φάση 1\/2 · Αναστροφή & αξιολόγηση/)).toBeInTheDocument();
+    expect(screen.getByText(/Πάτησε για αναστροφή κάρτας/)).toBeInTheDocument();
 
     // Exiting returns cleanly to Home
     fireEvent.click(screen.getByRole("button", { name: /← Έξοδος/ }));
     expect(screen.getByRole("region", { name: "Στόχοι ημέρας" })).toBeInTheDocument();
 
-    // Switching level returns to Welcome Gateway, choosing B1 loads ONLY B1
+    // Switching level returns to Welcome Gateway, choosing B1 loads ONLY B1 with guided 10-word wave learning
     fireEvent.click(screen.getByRole("button", { name: /Αλλαγή επιπέδου/ }));
     expect(screen.getByText("Επιλέξτε το επίπεδο μελέτης σας")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Είσοδος στο B1/ }));
+    expect(screen.getByRole("button", { name: /Εκμάθηση B1/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Προβολή λίστας B1/ })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Modul 1 · Alltag & Migration/ })).not.toBeInTheDocument();
+
+    // Open B1 modal -> guided wave card shown instead of legacy Mix/MC/Schreiben bar
+    fireEvent.click(screen.getByRole("button", { name: /Προβολή λίστας B1/ }));
+    const b1Dialog = screen.getByRole("dialog", { name: /Επιλογή ενότητας · B1$/ });
+    expect(within(b1Dialog).getByRole("button", { name: /Εκμάθηση B1/ })).toBeInTheDocument();
+    expect(within(b1Dialog).queryByRole("button", { name: "Mix" })).not.toBeInTheDocument();
+
+    // Launching Εκμάθηση B1 enters IntensiveSession Wave 1/3 Phase 1 Flip & Self-Rate
+    fireEvent.click(within(b1Dialog).getByRole("button", { name: /Εκμάθηση B1/ }));
+    expect(screen.getByText(/Κύμα 1\/3/)).toBeInTheDocument();
+    expect(screen.getByText(/Φάση 1\/2 · Αναστροφή & αξιολόγηση/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /← Έξοδος/ }));
 
     // Switch back to B2 to inspect Modul 1 popup dialog & Know/Study classification
     fireEvent.click(screen.getByRole("button", { name: /Αλλαγή επιπέδου/ }));
@@ -320,10 +335,12 @@ describe("Navigation, Level Welcome Gateway, Daily Goals, and Fortschritt layout
       expect(updated.evidence?.some((e: { mode?: string; exact?: boolean }) => e.mode === "recall" && e.exact === true)).toBe(true);
     });
 
-    // Launch the single Module Mastery game strictly scoped to Modul 1
+    // Launch the single Module Learning wave game strictly scoped to Modul 1 (IntensiveSession Phase 1, NOT cold TestSession)
     fireEvent.click(within(ledger).getByRole("button", { name: /Εκμάθηση Module/ }));
     expect(screen.queryByRole("dialog", { name: /Επιλογή ενότητας/ })).not.toBeInTheDocument();
     expect(screen.getByText(/B2 · Modul 1 · Alltag & Migration/)).toBeInTheDocument();
+    expect(screen.getByText(/Κύμα 1\/3/)).toBeInTheDocument();
+    expect(screen.getByText(/Φάση 1\/2 · Αναστροφή & αξιολόγηση/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /← Έξοδος/ })).toBeInTheDocument();
   }, 30000);
 });

@@ -18,7 +18,10 @@ import {
 import { useAppLang } from "@/core/i18n";
 import type { AppTab, PracticeScope, ProgressMeta, Word } from "@/core/types";
 import { now } from "@/core/utils";
-import { getTodayStudyBriefing } from "@/modules/games-practice/services/study-planner";
+import {
+  buildModuleLearningPlan,
+  getTodayStudyBriefing,
+} from "@/modules/games-practice/services/study-planner";
 import {
   computeOverallVocabProgress,
   getWordFamiliarity,
@@ -60,7 +63,12 @@ export interface HomeScreenProps {
   onSelectWeek?: (weekId: string | null) => void;
   onStartTest: (words: Word[], label: string, count: number) => void;
   onStartModuleMastery?: (words: Word[], label: string) => void;
-  onStartPractice?: (words: Word[], label: string, mode?: ModuleExerciseMode) => void;
+  onStartPractice?: (
+    words: Word[],
+    label: string,
+    mode?: ModuleExerciseMode | "intensive",
+    opts?: { modulePool?: Word[]; waveCurrent?: number; waveTotal?: number },
+  ) => void;
   onOpenLearn: () => void;
   onChangeWordFamiliarity?: (wordId: string, level: WordFamiliarityLevel) => void;
   onQuickEvaluateWord?: (word: Word, typed: string) => QuickEvalOutcome;
@@ -158,6 +166,11 @@ export function HomeScreen({
   const todayBriefing = useMemo(
     () => getTodayStudyBriefing(activeTargetWords, now()),
     [activeTargetWords],
+  );
+
+  const b1Plan = useMemo(
+    () => (selectedLevel === "b1" ? buildModuleLearningPlan(b1Vocab, b1Vocab, now()) : null),
+    [selectedLevel, b1Vocab],
   );
 
   const effectiveTestCount = Math.min(FIXED_TEST_WORD_COUNT, activeTargetWords.length);
@@ -548,7 +561,16 @@ export function HomeScreen({
                   disabled={count === 0}
                   onClick={() => {
                     if (count === 0) return;
-                    onStartPractice?.(step.words, playLabel);
+                    if (step.id === "newToday") {
+                      const plan = buildModuleLearningPlan(activeTargetWords, levelWords, now());
+                      onStartPractice?.(step.words, playLabel, "intensive", {
+                        modulePool: activeTargetWords,
+                        waveCurrent: plan.currentWave,
+                        waveTotal: plan.totalWavesToday,
+                      });
+                    } else {
+                      onStartPractice?.(step.words, playLabel, "intensive");
+                    }
                   }}
                   className={`group ww-folio-card relative flex flex-row overflow-hidden p-0 text-left transition-all duration-150 sm:flex-col ${
                     count > 0
@@ -704,8 +726,8 @@ export function HomeScreen({
                 </span>
                 <p className="mt-0.5 text-xs text-[#5C5149]">
                   {t(
-                    "Πατήστε ένα module για άνοιγμα παραθύρου εκμάθησης (στόχος Master) και ευρετηρίου λέξεων.",
-                    "Select a module to open its mastery window (goal: Master all words) and lexicon.",
+                    "Πατήστε ένα module για εκμάθηση σε κύματα 10 λέξεων και ευρετήριο λέξεων.",
+                    "Select a module for 10-word wave learning and vocabulary ledger.",
                   )}
                 </p>
               </div>
@@ -798,29 +820,77 @@ export function HomeScreen({
       ) : (
         <section
           aria-label={t("Επιλογή λίστας λέξεων B1", "B1 word list")}
-          className="ww-folio-card relative overflow-hidden px-5 py-4"
+          className="ww-folio-card relative overflow-hidden p-5 sm:p-6"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span className="ww-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7A5D3A]">
-                B1 · {t("ΕΠΙΠΕΔΟ ΜΕΛΕΤΗΣ", "STUDY LEVEL")}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-2 rounded-[13px] border border-[#C9A86A]/28"
+          />
+          <OrnateCorners tone="brass" />
+
+          <div className="relative z-10 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0 flex-1">
+              <span className="ww-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7A5D3A]">
+                B1 · {t("ΚΥΜΑΤΑ 10 ΛΕΞΕΩΝ", "10-WORD WAVES")}
               </span>
-              <p className="mt-0.5 text-[13px] text-[#4E433B]">
-                {t(
-                  `Ενεργό λεξιλόγιο ${b1Vocab.length} λέξεων B1.`,
-                  `${b1Vocab.length} active B1 vocabulary words.`,
-                )}
+              <p className="mt-1 text-[13px] leading-snug text-[#4E433B]">
+                {b1Plan && b1Plan.allMastered
+                  ? t(
+                      `Όλες οι ${b1Vocab.length} λέξεις B1 είναι ήδη Master.`,
+                      `All ${b1Vocab.length} B1 words are already Mastered.`,
+                    )
+                  : b1Plan && b1Plan.dailyLimitReached && b1Plan.dueOrWeakCount === 0
+                    ? t(
+                        `Έφτασες τις 30 νέες λέξεις σήμερα · ${b1Plan.remainingToLearnCount} απομένουν (~${b1Plan.estimatedDays} ημ.). Κάνε επανάληψη ή συνέχισε αύριο.`,
+                        `You reached 30 new words today · ${b1Plan.remainingToLearnCount} left (~${b1Plan.estimatedDays}d). Review or continue tomorrow.`,
+                      )
+                    : b1Plan
+                      ? t(
+                          `${b1Plan.remainingToLearnCount} από ${b1Vocab.length} λέξεις απομένουν (~${Math.max(1, b1Plan.estimatedDays)} ημ. με 20–30/ημέρα) · Σήμερα ${b1Plan.newCompletedToday}/30.`,
+                          `${b1Plan.remainingToLearnCount} of ${b1Vocab.length} words left (~${Math.max(1, b1Plan.estimatedDays)}d at 20–30/day) · Today ${b1Plan.newCompletedToday}/30.`,
+                        )
+                      : t(
+                          `Ενεργό λεξιλόγιο ${b1Vocab.length} λέξεων B1.`,
+                          `${b1Vocab.length} active B1 vocabulary words.`,
+                        )}
               </p>
+              <div className="mt-2.5 flex max-w-[360px] items-center gap-2.5">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E2D6C0]">
+                  <div
+                    className="h-full rounded-full bg-[#9A6B2F] transition-[width] duration-300"
+                    style={{ width: `${Math.max(activeProgress.pct, 3)}%` }}
+                  />
+                </div>
+                <span className="ww-mono shrink-0 text-[11px] font-semibold tabular-nums text-[#5C5149]">
+                  {activeProgress.covered}/{b1Vocab.length} · {activeProgress.pct}%
+                </span>
+              </div>
             </div>
-            <button
-              type="button"
-              aria-expanded={isModuleModalOpen}
-              onClick={() => setIsModuleModalOpen(true)}
-              className="ww-btn-secondary inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap px-3.5 text-xs font-semibold"
-            >
-              <BookOpen size={13} aria-hidden="true" />
-              <span>{t("Προβολή λίστας B1", "Inspect B1 word list")}</span>
-            </button>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={b1Vocab.length === 0}
+                onClick={() => launchModuleMastery(b1Vocab, "B1")}
+                className="ww-btn-primary group inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap px-4 py-2 text-[13px] font-semibold"
+              >
+                <span>
+                  {b1Plan && (b1Plan.allMastered || (b1Plan.dailyLimitReached && b1Plan.dueOrWeakCount === 0))
+                    ? t("Επανάληψη B1", "Review B1")
+                    : t("Εκμάθηση B1", "Learn B1")}
+                </span>
+                <BrassFleuronArrow size={12} />
+              </button>
+              <button
+                type="button"
+                aria-expanded={isModuleModalOpen}
+                onClick={() => setIsModuleModalOpen(true)}
+                className="ww-btn-secondary inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap px-3.5 text-xs font-semibold"
+              >
+                <BookOpen size={13} aria-hidden="true" />
+                <span>{t("Προβολή λίστας B1", "Inspect B1 word list")}</span>
+              </button>
+            </div>
           </div>
         </section>
       )}
@@ -1083,14 +1153,22 @@ export function HomeScreen({
                 key={`${selectedLevel}:${activeB2Module?.id ?? "all"}:modal`}
                 title={activeLabel}
                 words={activeTargetWords}
-                isModuleScoped={isSingleModuleSelected}
+                levelVocab={levelWords}
+                isModuleScoped={isSingleModuleSelected || selectedLevel === "b1"}
+                bannerTitle={
+                  selectedLevel === "b1"
+                    ? t("ΕΚΜΑΘΗΣΗ B1 · ΚΥΜΑΤΑ 10 ΛΕΞΕΩΝ", "B1 LEARNING · 10-WORD WAVES")
+                    : undefined
+                }
+                learnLabel={selectedLevel === "b1" ? t("Εκμάθηση B1", "Learn B1") : undefined}
+                reviewLabel={selectedLevel === "b1" ? t("Επανάληψη B1", "Review B1") : undefined}
                 onChangeFamiliarity={(wordId, level) => onChangeWordFamiliarity?.(wordId, level)}
                 onQuickEvaluateWord={onQuickEvaluateWord}
                 onStartModuleMastery={(modWords, modLabel) =>
                   launchModuleMastery(modWords, modLabel)
                 }
                 onStartModulePractice={
-                  onStartPractice && !isSingleModuleSelected
+                  onStartPractice && !isSingleModuleSelected && selectedLevel !== "b1"
                     ? (modWords, modLabel, modMode) => {
                         setIsModuleModalOpen(false);
                         onStartPractice(modWords, modLabel, modMode);
@@ -1098,7 +1176,7 @@ export function HomeScreen({
                     : undefined
                 }
                 onStartModuleTest={
-                  !isSingleModuleSelected
+                  !isSingleModuleSelected && selectedLevel !== "b1"
                     ? (modWords, modLabel, modCount) => {
                         setIsModuleModalOpen(false);
                         onStartTest(modWords, modLabel, modCount);

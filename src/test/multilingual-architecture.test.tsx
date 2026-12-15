@@ -403,9 +403,8 @@ describe("Multilingual Architecture & Language Packs", () => {
       prefixKeys,
     );
     expect(elAudit.totalVocab).toBe(VOCAB_CORE.length);
-    // 21 entries in Module 5 source JSON had Arabic instead of Greek, so Greek was intentionally left empty
-    expect(elAudit.vocabTranslated).toBe(VOCAB_CORE.length - 21);
-    expect(elAudit.vocabPct).toBeGreaterThanOrEqual(98);
+    expect(elAudit.vocabTranslated).toBe(VOCAB_CORE.length);
+    expect(elAudit.vocabPct).toBe(100);
     expect(elAudit.phrasesPct).toBe(100);
     expect(elAudit.prefixesTranslated).toBe(24);
     expect(enAudit.vocabPct).toBe(100);

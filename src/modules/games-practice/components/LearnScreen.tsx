@@ -11,12 +11,15 @@ import { useAppContext } from "@/core/navigation";
 import { now, trueShuffle } from "@/core/utils";
 import type { PracticeGame, PracticeScope, ProgressMeta, Word } from "@/core/types";
 import { mergeWordProgress } from "@/modules/mastery-engine";
-import type { TestSessionResult, VocabSessionResult } from "../model/types";
+import type { IntensiveSessionResult, TestSessionResult, VocabSessionResult } from "../model/types";
 import {
+  DAILY_NEW_RECOMMENDED_CAP,
+  buildModuleLearningPlan,
   getMasteryTestPool,
   nextStreak,
   pickMasteryTestWords,
 } from "../services/study-planner";
+import { IntensiveSession, type IntensiveWaveInfo } from "./IntensiveSession";
 import { RoundResult } from "./RoundResult";
 import { TestSession } from "./TestSession";
 import { VocabSession } from "./VocabSession";
@@ -41,7 +44,10 @@ export interface PendingTestLaunch {
 export interface PendingPracticeLaunch {
   words: Word[];
   label?: string | null;
-  mode?: FreePracticeMode;
+  mode?: FreePracticeMode | "intensive";
+  modulePool?: Word[] | null;
+  waveCurrent?: number;
+  waveTotal?: number;
   nonce: number;
 }
 
@@ -91,9 +97,15 @@ export function LearnScreen({
 }: LearnScreenProps) {
   const ctx = useAppContext();
   const { lang, t } = useAppLang();
-  const [mode, setMode] = useState<FreePracticeMode | "daily" | null>(null);
+  const [mode, setMode] = useState<FreePracticeMode | "daily" | "intensive" | null>(null);
   const [customWords, setCustomWords] = useState<Word[] | null>(null);
   const [customLabel, setCustomLabel] = useState<string | null>(null);
+  const [intensiveModulePool, setIntensiveModulePool] = useState<Word[] | null>(null);
+  const [intensiveWaveMeta, setIntensiveWaveMeta] = useState<{ current: number; total: number }>({
+    current: 1,
+    total: 1,
+  });
+  const [intensiveWaveKey, setIntensiveWaveKey] = useState(0);
   const [result, setResult] = useState<VocabSessionResult | null>(null);
   const [activeTest, setActiveTest] = useState<{ words: Word[]; label: string | null } | null>(null);
   const [note, setNote] = useState("");
@@ -162,16 +174,21 @@ export function LearnScreen({
     if (pendingPracticeLaunch && !mode && !result && !activeTest) {
       setNote("");
       if (pendingPracticeLaunch.words.length > 0) {
-        const basePool = pendingPracticeLaunch.words;
-        const pool =
-          lang === "el" || lang === "en"
-            ? basePool
-            : (() => {
-                const tPool = basePool.filter((w) => wordPrimaryMeanings(w, lang).length > 0);
-                return tPool.length > 0 ? tPool : basePool;
-              })();
+        const filterLangPool = (list: Word[]) => {
+          if (lang === "el" || lang === "en") return list;
+          const tPool = list.filter((w) => wordPrimaryMeanings(w, lang).length > 0);
+          return tPool.length > 0 ? tPool : list;
+        };
+        const pool = filterLangPool(pendingPracticeLaunch.words);
+        const rawModPool = pendingPracticeLaunch.modulePool;
         setCustomWords(pool);
         setCustomLabel(pendingPracticeLaunch.label ?? scopeLabel);
+        setIntensiveModulePool(rawModPool && rawModPool.length > 0 ? filterLangPool(rawModPool) : null);
+        setIntensiveWaveMeta({
+          current: pendingPracticeLaunch.waveCurrent ?? 1,
+          total: pendingPracticeLaunch.waveTotal ?? 1,
+        });
+        setIntensiveWaveKey((k) => k + 1);
         setMode(pendingPracticeLaunch.mode ?? "mix");
       }
       onPracticeLaunchConsumed?.();
@@ -269,6 +286,22 @@ export function LearnScreen({
       }),
     );
 
+  const applyIntensiveUpdates = (updatedList: Word[]) => {
+    const map: Record<string, Word> = {};
+    for (const w of updatedList) {
+      map[String(w.id)] = w;
+    }
+    applyUpdates(map);
+  };
+
+  function logIntensiveWaveResult(res: IntensiveSessionResult) {
+    const xp = res.masteredCount * 10;
+    sessionMeta(
+      { xp: (meta.xp || 0) + xp },
+      { correct: res.masteredCount, total: res.total, xp, kind: "vocab", durationMs: res.elapsedMs || 0 },
+    );
+  }
+
   if (activeTest) {
     return (
       <TestSession
@@ -286,7 +319,85 @@ export function LearnScreen({
     );
   }
 
-  if (mode && !result) {
+  if (mode === "intensive" && customWords && customWords.length > 0) {
+    const vocabById = new Map(vocab.map((w) => [String(w.id), w]));
+    const syncedPool = intensiveModulePool
+      ? intensiveModulePool.map((w) => vocabById.get(String(w.id)) || w)
+      : null;
+
+    let waveInfo: IntensiveWaveInfo | null = null;
+    if (syncedPool && syncedPool.length > 0) {
+      const livePlan = buildModuleLearningPlan(syncedPool, vocab, now());
+      const currentWaveIds = new Set(customWords.map((w) => String(w.id)));
+      const upcomingWords = livePlan.nextWaveWords.filter((w) => !currentWaveIds.has(String(w.id)));
+      const cappedAtDailyLimit = livePlan.dailyLimitReached && upcomingWords.length === 0;
+      waveInfo = {
+        current: intensiveWaveMeta.current,
+        total: Math.max(intensiveWaveMeta.total, intensiveWaveMeta.current),
+        nextWaveCount: cappedAtDailyLimit ? 0 : upcomingWords.length,
+        dailyNewCompleted: livePlan.newCompletedToday,
+        dailyNewCap: DAILY_NEW_RECOMMENDED_CAP,
+        dailyCapReached: cappedAtDailyLimit,
+        onNextWave: (res, finalWords) => {
+          logIntensiveWaveResult(res);
+          const mergedMap = new Map<string, Word>();
+          for (const w of finalWords) mergedMap.set(String(w.id), w);
+          const mergedLevelVocab = vocab.map((w) => {
+            const u = mergedMap.get(String(w.id));
+            return u ? mergeWordProgress(w, u) : w;
+          });
+          const mergedModulePool = syncedPool.map((w) => {
+            const u = mergedMap.get(String(w.id));
+            return u ? mergeWordProgress(w, u) : w;
+          });
+          const nextPlan = buildModuleLearningPlan(mergedModulePool, mergedLevelVocab, now());
+          const nextWave = nextPlan.nextWaveWords.filter((w) => !currentWaveIds.has(String(w.id)));
+          if (nextWave.length === 0) {
+            setMode(null);
+            setCustomWords(null);
+            setCustomLabel(null);
+            setIntensiveModulePool(null);
+            onPracticeSessionComplete?.();
+            return;
+          }
+          setCustomWords(nextWave);
+          setIntensiveWaveMeta((prev) => ({
+            current: prev.current + 1,
+            total: Math.max(prev.total, prev.current + 1),
+          }));
+          setIntensiveWaveKey((k) => k + 1);
+        },
+      };
+    }
+
+    return (
+      <IntensiveSession
+        key={intensiveWaveKey}
+        initialWords={customWords}
+        distractorPool={distractorPool}
+        scopeLabel={customLabel || scopeLabel}
+        waveInfo={waveInfo}
+        onUpdateWords={applyIntensiveUpdates}
+        onFinish={(res) => {
+          logIntensiveWaveResult(res);
+          setMode(null);
+          setCustomWords(null);
+          setCustomLabel(null);
+          setIntensiveModulePool(null);
+          onPracticeSessionComplete?.();
+        }}
+        onExit={() => {
+          setMode(null);
+          setCustomWords(null);
+          setCustomLabel(null);
+          setIntensiveModulePool(null);
+          onPracticeSessionComplete?.();
+        }}
+      />
+    );
+  }
+
+  if (mode && mode !== "intensive" && !result) {
     return (
       <VocabSession
         vocab={practiceVocab}
@@ -301,6 +412,7 @@ export function LearnScreen({
           setMode(null);
           setCustomWords(null);
           setCustomLabel(null);
+          setIntensiveModulePool(null);
           onPracticeSessionComplete?.();
         }}
       />

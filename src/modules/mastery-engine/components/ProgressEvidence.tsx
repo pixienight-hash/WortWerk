@@ -1,13 +1,24 @@
 import { useState } from "react";
-import { normalizedWord, type Word, useAppLang } from "@/core";
+import { matchesWordSearch, type Word, useAppLang, wordPrimaryMeanings } from "@/core";
 import { mastery } from "@/modules/mastery-engine/services/mastery";
 import MasteryEvidence from "@/modules/mastery-engine/components/MasteryEvidence";
 
 export default function ProgressEvidence({ vocab }: { vocab: Word[] }) {
-  const { t } = useAppLang();
+  const { lang, t } = useAppLang();
   const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState("");
-  const matches = vocab.filter((w) => normalizedWord(w.word).includes(normalizedWord(search)));
+  const matches = vocab.filter((w) =>
+    matchesWordSearch(
+      [
+        w.word,
+        w.plural,
+        ...wordPrimaryMeanings(w, lang),
+        ...wordPrimaryMeanings(w, "el"),
+        ...wordPrimaryMeanings(w, "en"),
+      ],
+      search,
+    ),
+  );
   const selected = vocab.find((w) => String(w.id) === String(selectedId));
   return (
     <section className="mt-6 text-foreground" aria-label={t("Μάθηση ανά λέξη", "Learning by word")}>

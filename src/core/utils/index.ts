@@ -153,6 +153,68 @@ export function foldGreek(s: any): string {
     .trim();
 }
 
+const LEADING_ARTICLE_ANY_RE = /^(?:(?:der|die|das)\s*\/\s*(?:der|die|das)\s+|(?:der|die|das)\s+)+/i;
+
+function foldBaseSearch(s: unknown, expandGermanUmlauts: boolean): string {
+  let text = String(s || "")
+    .normalize("NFC")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLocaleLowerCase("de");
+  if (!text) return "";
+  if (expandGermanUmlauts) {
+    text = text
+      .replace(/ä/g, "ae")
+      .replace(/ö/g, "oe")
+      .replace(/ü/g, "ue");
+  }
+  text = text
+    .replace(/ß/g, "ss")
+    .normalize("NFD")
+    .replace(/([a-z\u0370-\u03ff\u1f00-\u1fff])[\u0300-\u036f]+/gu, "$1")
+    .normalize("NFC")
+    .replace(/ς/g, "σ")
+    .replace(/[.,;:!?…]+$/gu, "")
+    .trim();
+  return text;
+}
+
+export function searchFold(s: unknown): string {
+  return foldBaseSearch(s, false);
+}
+
+export function matchesWordSearch(
+  candidates: readonly (string | null | undefined)[],
+  rawQuery: string,
+): boolean {
+  const trimmed = String(rawQuery || "").trim().replace(/\s+/g, " ");
+  if (!trimmed) return true;
+
+  const qFold = foldBaseSearch(trimmed, false);
+  const qDi = foldBaseSearch(trimmed, true);
+
+  if (!qFold && !qDi) {
+    const qRaw = trimmed.toLocaleLowerCase("de");
+    return candidates.some((c) => c != null && String(c).toLocaleLowerCase("de").includes(qRaw));
+  }
+
+  const qCore = qFold.replace(LEADING_ARTICLE_ANY_RE, "").trim();
+  const qCoreDi = qDi.replace(LEADING_ARTICLE_ANY_RE, "").trim();
+
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    const cFold = foldBaseSearch(candidate, false);
+    const cDi = foldBaseSearch(candidate, true);
+    if (cFold.includes(qFold) || cDi.includes(qDi)) return true;
+    if (qCore) {
+      const cCore = cFold.replace(LEADING_ARTICLE_ANY_RE, "").trim();
+      const cCoreDi = cDi.replace(LEADING_ARTICLE_ANY_RE, "").trim();
+      if (cCore.includes(qCore) || cCoreDi.includes(qCoreDi)) return true;
+    }
+  }
+  return false;
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function pos(v: any): string {
   return (

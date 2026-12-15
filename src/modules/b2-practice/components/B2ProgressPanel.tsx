@@ -14,7 +14,7 @@ import {
 } from "recharts";
 import { ChevronDown, ChevronRight, ChevronUp, Search, Sparkles, Target, TrendingUp } from "lucide-react";
 import { useAppLang, wordPrimaryMeanings, type AppLang } from "@/core/i18n";
-import { normalizedWord } from "@/core/utils";
+import { matchesWordSearch } from "@/core/utils";
 import type { Word } from "@/core/types";
 import { FolderOpen } from "lucide-react";
 import { MasteryEvidence } from "@/modules/mastery-engine";
@@ -268,7 +268,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
   }, [localizedByGame]);
 
   const filteredWords = useMemo(() => {
-    const q = normalizedWord(search);
+    const q = search.trim();
     const list = summary.words.filter((item) => {
       const isMasterItem =
         item.mastered ||
@@ -294,12 +294,17 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
       }
       if (posFilter !== "all" && item.type !== posFilter) return false;
       if (q) {
-        const hitWord = normalizedWord(item.label).includes(q);
-        const hitGreek = normalizedWord(item.greek).includes(q);
-        const hitEnglish = (item.word?.meaning?.english || []).some((e: string) =>
-          normalizedWord(e).includes(q),
-        );
-        if (!hitWord && !hitGreek && !hitEnglish) return false;
+        const candidates = [
+          item.label,
+          item.word?.plural,
+          item.greek,
+          ...wordPrimaryMeanings(item.word, lang),
+          ...wordPrimaryMeanings(item.word, "el"),
+          ...wordPrimaryMeanings(item.word, "en"),
+          ...(item.word?.meaning?.greek || []),
+          ...(item.word?.meaning?.english || []),
+        ];
+        if (!matchesWordSearch(candidates, q)) return false;
       }
       return true;
     });
@@ -331,7 +336,7 @@ export function B2ProgressPanel({ vocab, testLogs, onStartB2Practice }: B2Progre
       if (a.due !== b.due) return a.due ? -1 : 1;
       return a.label.localeCompare(b.label, "de");
     });
-  }, [summary.words, stageFilter, posFilter, search, sortBy]);
+  }, [summary.words, stageFilter, posFilter, search, sortBy, lang]);
 
   const visibleWords = showAllWords ? filteredWords : filteredWords.slice(0, 10);
 

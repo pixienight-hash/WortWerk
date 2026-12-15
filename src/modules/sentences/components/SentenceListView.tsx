@@ -22,6 +22,7 @@ import {
 } from "@/core/i18n";
 import { composePhraseWithPacks, preloadAllBuiltinPacks } from "@/core/language-engine";
 import { speakGerman } from "@/core/storage/phrase-store";
+import { matchesWordSearch } from "@/core/utils";
 
 interface Props {
   sentences: SentenceEntry[];
@@ -53,24 +54,27 @@ export default function SentenceListView({ sentences, onOpenAdd, onEdit, onDelet
   );
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     return sentences.filter((s) => {
       if (typeFilter !== "all" && s.type !== typeFilter) return false;
       if (cefrFilter !== "all" && s.cefr !== cefrFilter) return false;
       if (statusFilter !== "all" && computeSentenceMastery(s).status !== statusFilter) return false;
       if (!q) return true;
-      return (
-        s.sentence.toLowerCase().includes(q) ||
-        sentencePrimaryMeaning(s, lang).toLowerCase().includes(q) ||
-        sentencePrimaryMeaning(s, "el").toLowerCase().includes(q) ||
-        sentencePrimaryMeaning(s, "en").toLowerCase().includes(q) ||
-        s.meaning.el.toLowerCase().includes(q) ||
-        s.meaning.en.toLowerCase().includes(q) ||
-        s.context.toLowerCase().includes(q) ||
-        sentenceUsage(s, lang).toLowerCase().includes(q) ||
-        s.usage.toLowerCase().includes(q) ||
-        (s.usageEn || "").toLowerCase().includes(q) ||
-        s.tags.some((tg) => tg.toLowerCase().includes(q))
+      return matchesWordSearch(
+        [
+          s.sentence,
+          sentencePrimaryMeaning(s, lang),
+          sentencePrimaryMeaning(s, "el"),
+          sentencePrimaryMeaning(s, "en"),
+          s.meaning.el,
+          s.meaning.en,
+          s.context,
+          sentenceUsage(s, lang),
+          s.usage,
+          s.usageEn,
+          ...s.tags,
+        ],
+        q,
       );
     });
   }, [sentences, query, typeFilter, cefrFilter, statusFilter, lang]);

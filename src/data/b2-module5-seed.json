@@ -539,6 +539,90 @@
     {
       "word": "ausschlafen",
       "type": "Verb"
+    },
+    {
+      "word": "der Gegensatz",
+      "type": "Nomen"
+    },
+    {
+      "word": "im Gegensatz zu",
+      "type": "Präpositionale Wendung"
+    },
+    {
+      "word": "während",
+      "type": "Konjunktion"
+    },
+    {
+      "word": "hingegen",
+      "type": "Adverb"
+    },
+    {
+      "word": "dagegen",
+      "type": "Adverb"
+    },
+    {
+      "word": "energiegeladen",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "erzielen",
+      "type": "Verb"
+    },
+    {
+      "word": "das Glashaus",
+      "type": "Nomen"
+    },
+    {
+      "word": "der Forscher / die Forscherin",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Bewusstsein für",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Schichtarbeit",
+      "type": "Nomen"
+    },
+    {
+      "word": "herausfiltern",
+      "type": "Verb"
+    },
+    {
+      "word": "das Schlafmittel",
+      "type": "Nomen"
+    },
+    {
+      "word": "die Schlafstörung",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Aufputschmittel",
+      "type": "Nomen"
+    },
+    {
+      "word": "das Koffein",
+      "type": "Nomen"
+    },
+    {
+      "word": "pharmazeutisch",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "unglaubwürdig",
+      "type": "Adjektiv"
+    },
+    {
+      "word": "das Merkmal",
+      "type": "Nomen"
+    },
+    {
+      "word": "sich auszeichnen durch",
+      "type": "Verb"
+    },
+    {
+      "word": "einmalig",
+      "type": "Adjektiv"
     }
   ]
 }

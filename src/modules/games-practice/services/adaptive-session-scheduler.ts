@@ -1,12 +1,14 @@
 import type { Word } from "@/core";
 import {
   FLASHCARD_RATING_CODES,
+  hasPriorDayActiveSuccess,
   isMasteredToday,
   isSuperFastTrackedToday,
   normalizeFlashcardRating,
   todayWordProgress,
   todayWordStatus,
 } from "@/modules/mastery-engine";
+import { pickIntensiveType } from "./question-builder";
 
 /**
  * Adaptive Expanding-Retrieval & Sliding-Window Scheduler for IntensiveSession (Heute lernen).
@@ -80,6 +82,14 @@ function avoidRecent(candidates: Word[], state: AdaptiveSchedulerState): Word[] 
   return candidates;
 }
 
+export interface PickAdaptiveWordOptions {
+  /**
+   * When true, introduces all unexposed words in the wave through Phase 1 (Flip & Self-Rate)
+   * first before Phase 2 active retrieval (MC / Schreiben) begins.
+   */
+  phase1First?: boolean;
+}
+
 /**
  * Picks the next optimal word from the remaining uncompleted words in the session.
  */
@@ -87,6 +97,7 @@ export function pickNextAdaptiveWord(
   remaining: Word[],
   state: AdaptiveSchedulerState,
   nowTs = Date.now(),
+  opts?: PickAdaptiveWordOptions,
 ): Word | null {
   const deferredSet = new Set(state.deferredIds || []);
   const activeRemaining = deferredSet.size
@@ -94,6 +105,20 @@ export function pickNextAdaptiveWord(
     : remaining;
   if (!activeRemaining.length) return null;
   if (activeRemaining.length === 1) return activeRemaining[0]!;
+
+  // Phase 1 gate: Flip & Self-Rate every unexposed word in the wave first
+  if (opts?.phase1First) {
+    const phase1Pending = activeRemaining.filter((w) => {
+      const id = String(w.id);
+      if (state.slots[id]) return false;
+      if (todayWordProgress(w, nowTs) > 0 || hasPriorDayActiveSuccess(w, nowTs)) return false;
+      return pickIntensiveType(w, nowTs) === "flashcard";
+    });
+    if (phase1Pending.length > 0) {
+      const candidates = avoidRecent(phase1Pending, state);
+      return candidates[0]!;
+    }
+  }
 
   const slotted: Word[] = [];
   const startedPriorNoSlot: Word[] = [];

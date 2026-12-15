@@ -1,6 +1,7 @@
 import {
   familyItemMeaning,
   getUiString,
+  matchesWordSearch,
   normalizedWord,
   wordFamilyMemberMeaning,
   wordPrimaryMeanings,
@@ -128,14 +129,16 @@ export function familyCatalogue(vocab: Word[], query = "", sort = "az"): Word[] 
       owners.set(key, word);
     }
   }
-  const q = normalizedWord(query);
+  const q = query.trim();
   const name = (w: Word) => w.stem || w.word;
   return [...owners.values()]
     .filter(
       (w) =>
         !q ||
-        normalizedWord(name(w)).includes(q) ||
-        familyMembers(w).some((m) => normalizedWord(m.word).includes(q)),
+        matchesWordSearch(
+          [name(w), w.word, ...familyMembers(w).map((m) => m.word)],
+          q,
+        ),
     )
     .sort(
       (a, b) =>

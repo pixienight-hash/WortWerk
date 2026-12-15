@@ -4,7 +4,8 @@ import {
   BrassFleuronArrow,
   GermanWordSplit,
   MeaningHierarchy,
-  normalizedWord,
+  matchesWordSearch,
+  now,
   useAppLang,
   useWordInspector,
   wordPrimaryMeanings,
@@ -14,6 +15,7 @@ import {
   type Word,
 } from "@/core";
 import { diagnoseTyped } from "@/modules/games-practice/services/grading";
+import { buildModuleLearningPlan } from "@/modules/games-practice/services/study-planner";
 import {
   getWordFamiliarity,
   wordAcquisitionStatus,
@@ -31,7 +33,11 @@ export interface QuickEvalOutcome {
 export interface HomeScopeWordListProps {
   title: string;
   words: Word[];
+  levelVocab?: Word[] | undefined;
   isModuleScoped?: boolean;
+  bannerTitle?: string | undefined;
+  learnLabel?: string | undefined;
+  reviewLabel?: string | undefined;
   onChangeFamiliarity: (wordId: string, level: WordFamiliarityLevel) => void;
   onQuickEvaluateWord?: ((word: Word, typed: string) => QuickEvalOutcome) | undefined;
   onStartModuleMastery?: ((words: Word[], label: string) => void) | undefined;
@@ -74,7 +80,11 @@ export function evaluateQuickGermanGuess(word: Word, typed: string): QuickEvalOu
 export function HomeScopeWordList({
   title,
   words,
+  levelVocab,
   isModuleScoped = false,
+  bannerTitle,
+  learnLabel,
+  reviewLabel,
   onChangeFamiliarity,
   onQuickEvaluateWord,
   onStartModuleMastery,
@@ -110,22 +120,26 @@ export function HomeScopeWordList({
     [words],
   );
 
+  const modulePlan = useMemo(
+    () => buildModuleLearningPlan(words, levelVocab && levelVocab.length > 0 ? levelVocab : words, now()),
+    [words, levelVocab],
+  );
+
   const filtered = useMemo(() => {
-    const q = normalizedWord(query);
+    const q = query.trim();
     return words.filter((w) => {
       const fam = getWordFamiliarity(w);
       if (filter !== "all" && fam !== filter) return false;
       if (!q) return true;
-      const hitWord = !hideGerman && normalizedWord(w.word).includes(q);
-      const meanings = new Set([
+      const candidates = [
+        ...(hideGerman ? [] : [w.word, w.plural]),
         ...wordPrimaryMeanings(w, lang),
         ...wordPrimaryMeanings(w, "el"),
         ...wordPrimaryMeanings(w, "en"),
         ...(w.meaning?.greek || []),
         ...(w.meaning?.english || []),
-      ]);
-      const hitMeaning = Array.from(meanings).some((m) => normalizedWord(m).includes(q));
-      return hitWord || hitMeaning;
+      ];
+      return matchesWordSearch(candidates, q);
     });
   }, [words, filter, query, lang, hideGerman]);
 
@@ -160,6 +174,8 @@ export function HomeScopeWordList({
 
   const masterPct = words.length > 0 ? Math.round((counts.perfect / words.length) * 100) : 0;
   const allModuleMastered = words.length > 0 && remainingToMaster.length === 0;
+  const showReviewModuleCta =
+    allModuleMastered || (modulePlan.dailyLimitReached && modulePlan.dueOrWeakCount === 0);
 
   return (
     <section
@@ -217,7 +233,7 @@ export function HomeScopeWordList({
                 <div className="flex items-center gap-1.5 text-[#E8CB97]">
                   <Award size={14} aria-hidden="true" />
                   <span className="ww-mono text-[10px] font-semibold uppercase tracking-[0.14em]">
-                    {t("ΠΛΗΡΗΣ ΕΚΜΑΘΗΣΗ MODULE · ΣΤΟΧΟΣ MASTER", "MODULE MASTERY · GOAL: ALL MASTER")}
+                    {bannerTitle || t("ΕΚΜΑΘΗΣΗ MODULE · ΚΥΜΑΤΑ 10 ΛΕΞΕΩΝ", "MODULE LEARNING · 10-WORD WAVES")}
                   </span>
                 </div>
                 <p className="mt-1 text-[12.5px] leading-snug text-[#F1E7D8]">
@@ -226,10 +242,15 @@ export function HomeScopeWordList({
                         `Όλες οι ${words.length} λέξεις αυτού του module είναι ήδη Master.`,
                         `All ${words.length} words in this module are already Mastered.`,
                       )
-                    : t(
-                        `${remainingToMaster.length} ${remainingToMaster.length === 1 ? "λέξη απομένει" : "λέξεις απομένουν"} για να γίνουν Master (Κάρτα → MC → Schreiben).`,
-                        `${remainingToMaster.length} ${remainingToMaster.length === 1 ? "word remains" : "words remain"} to reach Master (Card → MC → Schreiben).`,
-                      )}
+                    : modulePlan.dailyLimitReached && modulePlan.dueOrWeakCount === 0
+                      ? t(
+                          `Έφτασες τις 30 νέες λέξεις σήμερα · ${modulePlan.remainingToLearnCount} απομένουν (~${modulePlan.estimatedDays} ημ.). Κάνε επανάληψη ή συνέχισε αύριο.`,
+                          `You reached 30 new words today · ${modulePlan.remainingToLearnCount} left (~${modulePlan.estimatedDays}d). Review or continue tomorrow.`,
+                        )
+                      : t(
+                          `${modulePlan.remainingToLearnCount} λέξεις απομένουν (~${Math.max(1, modulePlan.estimatedDays)} ημ. με 20–30/ημέρα) · Σήμερα ${modulePlan.newCompletedToday}/30 (Φάση 1 Αναστροφή → Φάση 2 Εξάσκηση).`,
+                          `${modulePlan.remainingToLearnCount} words left (~${Math.max(1, modulePlan.estimatedDays)}d at 20–30/day) · Today ${modulePlan.newCompletedToday}/30 (Phase 1 Flip → Phase 2 Practice).`,
+                        )}
                 </p>
                 <div className="mt-2 flex items-center gap-2.5">
                   <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#FAF5EB]/18">
@@ -257,9 +278,9 @@ export function HomeScopeWordList({
                 className="ww-btn-ivory group inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2.5 whitespace-nowrap px-4 py-2 text-[13px] font-semibold"
               >
                 <span>
-                  {allModuleMastered
-                    ? t("Επανάληψη Module", "Review Module")
-                    : t("Εκμάθηση Module", "Master Module")}
+                  {showReviewModuleCta
+                    ? reviewLabel || t("Επανάληψη Module", "Review Module")
+                    : learnLabel || t("Εκμάθηση Module", "Learn Module")}
                 </span>
                 <span
                   aria-hidden="true"

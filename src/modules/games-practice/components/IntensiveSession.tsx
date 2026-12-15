@@ -6,8 +6,10 @@ import { now } from "@/core/utils";
 import type { Word } from "@/core/types";
 import {
   applyAnswer,
+  hasPriorDayActiveSuccess,
   isMasteredToday,
   todayBatchProgress,
+  todayWordProgress,
 } from "@/modules/mastery-engine";
 import type { AnswerInfo, IntensiveSessionResult, PracticeQuestionItem } from "../model/types";
 import {
@@ -26,7 +28,10 @@ export interface IntensiveWaveInfo {
   current: number;
   total: number;
   nextWaveCount: number;
-  onNextWave: (res: IntensiveSessionResult) => void;
+  dailyNewCompleted?: number;
+  dailyNewCap?: number;
+  dailyCapReached?: boolean;
+  onNextWave: (res: IntensiveSessionResult, finalWords: Word[]) => void;
 }
 
 export interface IntensiveSessionProps {
@@ -65,11 +70,31 @@ export function IntensiveSession({
   const liveRef = useRef(liveWords);
   liveRef.current = liveWords;
 
+  const [hadPhase1] = useState(() => {
+    const ts = now();
+    return initialWords.some(
+      (w) =>
+        !isMasteredToday(w, ts) &&
+        todayWordProgress(w, ts) === 0 &&
+        !hasPriorDayActiveSuccess(w, ts) &&
+        pickIntensiveType(w, ts) === "flashcard",
+    );
+  });
+
   const deferredSet = new Set(schedulerRef.current.deferredIds || []);
   const remaining = liveWords.filter((w) => !isMasteredToday(w) && !deferredSet.has(String(w.id)));
   const deferredCount = liveWords.filter((w) => !isMasteredToday(w) && deferredSet.has(String(w.id))).length;
   const batch = todayBatchProgress(liveWords);
   const masteredCount = batch.completed;
+
+  const currentTs = now();
+  const phase1RemainingCount = remaining.filter((w) => {
+    const id = String(w.id);
+    if (schedulerRef.current.slots[id]) return false;
+    if (todayWordProgress(w, currentTs) > 0 || hasPriorDayActiveSuccess(w, currentTs)) return false;
+    return pickIntensiveType(w, currentTs) === "flashcard";
+  }).length;
+  const inPhase1 = hadPhase1 && (phase1RemainingCount > 0 || currentItem?.type === "flashcard");
 
   useEffect(() => {
     if (currentItem) return;
@@ -77,14 +102,18 @@ export function IntensiveSession({
       setDone(true);
       return;
     }
-    const next = pickNextAdaptiveWord(remaining, schedulerRef.current, now());
+    const ts = now();
+    const next = pickNextAdaptiveWord(remaining, schedulerRef.current, ts, { phase1First: true });
     if (!next) return;
-    setCurrentItem(buildPracticeQuestion(next, pickIntensiveType(next)));
+    setCurrentItem(buildPracticeQuestion(next, pickIntensiveType(next, ts)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentItem, liveWords]);
 
   if (done) {
     const elapsedMs = now() - startTimeRef.current;
+    const dailyCapReached = Boolean(waveInfo?.dailyCapReached);
+    const dailyNewCompleted = waveInfo?.dailyNewCompleted;
+    const dailyNewCap = waveInfo?.dailyNewCap ?? 30;
     return (
       <div
         className="ww-pop"
@@ -114,36 +143,49 @@ export function IntensiveSession({
           </span>
         </div>
         <div className="ww-display" style={{ fontSize: 22, fontWeight: 600, color: "#211B18" }}>
-          {waveInfo
+          {dailyCapReached
             ? t(
-                `Κύμα ${waveInfo.current}/${waveInfo.total} ολοκληρώθηκε!`,
-                `Wave ${waveInfo.current}/${waveInfo.total} complete!`,
+                `Ολοκληρώσατε το όριο των ${dailyNewCap} νέων λέξεων!`,
+                `You reached the ${dailyNewCap}-word daily goal!`,
               )
-            : t("Η σημερινή εξάσκηση ολοκληρώθηκε!", "Today's practice is complete!")}
+            : waveInfo
+              ? t(
+                  `Κύμα ${waveInfo.current}/${waveInfo.total} ολοκληρώθηκε!`,
+                  `Wave ${waveInfo.current}/${waveInfo.total} complete!`,
+                )
+              : t("Η σημερινή εξάσκηση ολοκληρώθηκε!", "Today's practice is complete!")}
         </div>
-        <div style={{ fontSize: 13.5, color: "#5C5149", lineHeight: 1.5 }}>
-          {deferredCount > 0
+        <div style={{ fontSize: 13.5, color: "#5C5149", lineHeight: 1.55, maxWidth: 340 }}>
+          {dailyCapReached
             ? t(
-                `${masteredCount} λέξεις ολοκληρώθηκαν για σήμερα · ${deferredCount} δύσκολες λέξεις αποθηκεύτηκαν για αύριο ώστε να προχωράς ομαλά.`,
-                `${masteredCount} words completed today · ${deferredCount} tricky words were saved for tomorrow to keep your pace smooth.`,
+                `Έφτασες τις ${dailyNewCompleted ?? dailyNewCap}/${dailyNewCap} νέες λέξεις — το βέλτιστο ημερήσιο όριο για τη μνήμη. Άφησε τον εγκέφαλο να τις εδραιώσει με επαναλήψεις αύριο.`,
+                `You learned ${dailyNewCompleted ?? dailyNewCap}/${dailyNewCap} new words — the optimal daily memory ceiling. Let your brain consolidate them with tomorrow's reviews.`,
               )
-            : t(
-                `${liveWords.length} λέξεις ολοκληρώθηκαν για σήμερα · η μακροπρόθεσμη κατάκτηση κρίνεται στις επαναλήψεις.`,
-                `${liveWords.length} words completed for today · long-term mastery is verified across spaced reviews.`,
-              )}
+            : deferredCount > 0
+              ? t(
+                  `${masteredCount} λέξεις ολοκληρώθηκαν για σήμερα · ${deferredCount} δύσκολες λέξεις αποθηκεύτηκαν για αύριο ώστε να προχωράς ομαλά.`,
+                  `${masteredCount} words completed today · ${deferredCount} tricky words were saved for tomorrow to keep your pace smooth.`,
+                )
+              : t(
+                  `${liveWords.length} λέξεις ολοκληρώθηκαν για σήμερα · η μακροπρόθεσμη κατάκτηση κρίνεται στις επαναλήψεις.`,
+                  `${liveWords.length} words completed for today · long-term mastery is verified across spaced reviews.`,
+                )}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 10, width: "100%", maxWidth: 260, marginTop: 6 }}>
-          {waveInfo && waveInfo.nextWaveCount > 0 && (
+          {waveInfo && !dailyCapReached && waveInfo.nextWaveCount > 0 && (
             <button
               type="button"
               onClick={() => {
                 const finalWords = liveRef.current;
                 onUpdateWords(finalWords);
-                waveInfo.onNextWave({
-                  elapsedMs,
-                  masteredCount,
-                  total: finalWords.length,
-                });
+                waveInfo.onNextWave(
+                  {
+                    elapsedMs,
+                    masteredCount,
+                    total: finalWords.length,
+                  },
+                  finalWords,
+                );
               }}
               style={{
                 width: "100%",
@@ -289,6 +331,22 @@ export function IntensiveSession({
         <div style={{ height: 5, background: "#EAE2D3", borderRadius: 999, overflow: "hidden" }}>
           <div style={{ height: "100%", width: `${batch.pct}%`, background: "#2F5E45", transition: "width 0.3s" }} />
         </div>
+        {hadPhase1 && (
+          <div
+            className="ww-mono"
+            style={{
+              marginTop: 6,
+              fontSize: 11,
+              fontWeight: 600,
+              color: inPhase1 ? "#784A10" : "#2F5E45",
+              textAlign: "center",
+            }}
+          >
+            {inPhase1
+              ? t("Φάση 1/2 · Αναστροφή & αξιολόγηση", "Phase 1/2 · Flip & self-rate")
+              : t("Φάση 2/2 · Ενεργή εξάσκηση", "Phase 2/2 · Active practice")}
+          </div>
+        )}
       </div>
       {currentItem.type === "flashcard" && (
         <FlashcardQ key={round} item={currentItem} onRecord={recordAnswer} onNext={advanceQuestion} />
@@ -305,3 +363,4 @@ export function IntensiveSession({
     </div>
   );
 }
+

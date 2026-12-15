@@ -24,6 +24,7 @@ import {
 import { VocabScreen } from "@/modules/vocabulary";
 import { FamiliesScreen } from "@/modules/word-families";
 import { LearnScreen } from "@/modules/games-practice";
+import { buildModuleLearningPlan } from "@/modules/games-practice/services/study-planner";
 import type { PendingPracticeLaunch, PendingTestLaunch } from "@/modules/games-practice/components/LearnScreen";
 import {
   B2CategoriesPanel,
@@ -426,21 +427,28 @@ function AppShellContent() {
                 }}
                 onStartModuleMastery={(modWords, modLabel) => {
                   if (!modWords.length) return;
-                  const remaining = modWords.filter((w) => getWordFamiliarity(w) !== "perfect");
-                  const targetPool = remaining.length > 0 ? remaining : modWords;
+                  const plan = buildModuleLearningPlan(modWords, levelScopedActiveVocab, now());
+                  const fallbackReviewPool = modWords.filter((w) => getWordFamiliarity(w) !== "perfect");
+                  const waveWords =
+                    plan.nextWaveWords.length > 0
+                      ? plan.nextWaveWords
+                      : (fallbackReviewPool.length > 0 ? fallbackReviewPool : modWords).slice(0, 10);
                   setPracticeScope(resolvedLevel);
                   b2Cats.setSelectedCategoryId(resolvedLevel === "b2" ? resolvedB2CategoryId : null);
-                  setPracticeOriginHome(false);
-                  setTestOriginHome(true);
-                  setPendingTestLaunch({
-                    words: targetPool,
+                  setTestOriginHome(false);
+                  setPracticeOriginHome(true);
+                  setPendingPracticeLaunch({
+                    words: waveWords,
                     label: modLabel,
-                    count: Math.min(20, targetPool.length),
+                    mode: "intensive",
+                    modulePool: modWords,
+                    waveCurrent: plan.currentWave,
+                    waveTotal: plan.totalWavesToday,
                     nonce: Date.now(),
                   });
                   setTab("learn");
                 }}
-                onStartPractice={(words, label, practiceMode = "mix") => {
+                onStartPractice={(words, label, practiceMode = "mix", opts) => {
                   if (!words.length) return;
                   setPracticeScope(resolvedLevel);
                   b2Cats.setSelectedCategoryId(resolvedLevel === "b2" ? resolvedB2CategoryId : null);
@@ -450,6 +458,9 @@ function AppShellContent() {
                     words,
                     label,
                     mode: practiceMode,
+                    modulePool: opts?.modulePool ?? null,
+                    waveCurrent: opts?.waveCurrent,
+                    waveTotal: opts?.waveTotal,
                     nonce: Date.now(),
                   });
                   setTab("learn");
@@ -496,7 +507,7 @@ function AppShellContent() {
             )}
             {tab === "vocab" && (
               <VocabScreen
-                vocab={levelScopedVocab}
+                vocab={vocab}
                 updateVocab={updateVocab}
                 onStartToday={(scope) => {
                   setPracticeScope(scope || resolvedLevel);
@@ -506,7 +517,7 @@ function AppShellContent() {
                 }}
               />
             )}
-            {tab === "families" && <FamiliesScreen vocab={levelScopedVocab} />}
+            {tab === "families" && <FamiliesScreen vocab={vocab} />}
             {tab === "learn" && (
               <LearnScreen
                 vocab={levelScopedActiveVocab}
